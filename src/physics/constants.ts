@@ -21,6 +21,12 @@ export const SPEED_OF_LIGHT = 299_792_458
 /** Boltzmann constant k_B, J/K (exact). */
 export const BOLTZMANN = 1.380649e-23
 
+/**
+ * Electron mass m_e, kg. Measured, not exact: CODATA 2018 recommended value
+ * 9.1093837015(28) × 10⁻³¹ kg, relative standard uncertainty 3.0 × 10⁻¹⁰.
+ */
+export const ELECTRON_MASS = 9.1093837015e-31
+
 /** Energy in joules for an energy in electronvolts. */
 export function electronvoltsToJoules(eV: number): number {
   return eV * ELEMENTARY_CHARGE

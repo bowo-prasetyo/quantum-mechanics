@@ -1,6 +1,6 @@
 # Architecture
 
-> Describes the code as built in roadmap P0. Product decisions live in the [vision](../product/PRODUCT_VISION.md) and [roadmap](../product/CURRICULUM_ROADMAP.md); house rules in [CLAUDE.md](../../CLAUDE.md).
+> Describes the code as built in roadmap P0 and P1. Product decisions live in the [vision](../product/PRODUCT_VISION.md) and [roadmap](../product/CURRICULUM_ROADMAP.md); house rules in [CLAUDE.md](../../CLAUDE.md).
 
 The skeleton was copied once from Physica (Vue 3, TypeScript, Vite, hash routing, the shared page layout, translations and audits) and is independent from here on. Three things are new, because quantum outcomes are random: a seeded random engine, statistical prediction rules, and the four kinds of *Meaning* statement.
 
@@ -22,11 +22,15 @@ Dependencies point one way: pages use components, the engine and i18n; the engin
 |---|---|---|
 | `complex.ts`, `linear-algebra.ts` | Complex numbers, kets, operators, inner products, Hermitian and unitary checks, expectation values | Pauli algebra, unitarity of rotations, ⟨σ_z⟩ = cos θ |
 | `random.ts` | xoshiro128\*\* seeded by splitmix32; `createRandom(seed)`, `freshSeed()` | Agreement with an independent implementation; χ² uniformity |
-| `statistics.ts` | Binomial standard error, `eventsToDistinguish(p₁, p₂)`, Pearson χ² and its critical value | Exact values and known quantiles |
+| `statistics.ts` | Binomial standard error, `eventsToDistinguish(p₁, p₂)`, Pearson χ² and its critical value, `eventsToDistinguishDistributions(p, q)` | Exact values and known quantiles; seeded rejection rates |
 | `sampling.ts` | Drawing outcomes, sequences and counts; inverse-transform sampling of a tabulated density | Born-rule χ² convergence over several seeds; Gaussian fractions |
 | `measurement.ts` | Born probabilities in an orthonormal basis; projective measurement | cos²(θ/2); global versus relative phase; repeated measurement |
 | `grid.ts` | 1D grids, trapezoid integration, normalisation, ⟨x⟩, spread, probability in a region | Second-order convergence; Gaussian moments |
-| `constants.ts` | Exact SI constants | CODATA values |
+| `constants.ts` | Exact SI constants; the electron mass (CODATA 2018, measured) | CODATA values |
+| `diffraction.ts` | De Broglie wavelength (relativistic), exact Fraunhofer two-slit intensity with finite slit width, the which-path incoherent sum, screen bin probabilities | Single-slit and cos² limits, fringe spacing λL/d, known wavelengths at 100 eV and 50 keV, bins summing to one |
+| `bound-states.ts` | Infinite well: E_n, eigenfunctions, exact time evolution of superpositions, ⟨x⟩(t) | Orthonormality, n − 1 nodes, stationary densities, the period h/(E₂ − E₁) |
+| `schrodinger.ts` | 1D Crank–Nicolson solver (tridiagonal), Gaussian packets, the exact free-packet width, `MIN_POINTS_PER_WAVELENGTH` | Exact free spreading and drift, box eigenstates stationary, second-order convergence, norm conserved, at the experiment's own resolution |
+| `photoemission.ts` | Einstein's relation: photon energy, threshold, K_max, stopping voltage, slope h/e, emission rate | Threshold, slope h/e, K_max independent of intensity |
 
 Tolerances are in `tolerances.ts` and match the [scientific validation policy](../science/SCIENTIFIC_VALIDATION.md).
 
@@ -35,6 +39,8 @@ Tolerances are in `tolerances.ts` and match the [scientific validation policy](.
 A prediction (`src/experiments/prediction.ts`) has an `evidence` function: a pure function of the runs so far that returns `none`, `collecting` (with events and required) or `decided`. `PredictionCard` moves from *Predict* to *Collect evidence* when the learner locks in, shows a progress bar and "not decided yet" while collecting, and shows the explanation only when the evidence is decided.
 
 - `decidedAfter(required, count)` is for statistical predictions. `required` usually comes from `eventsToDistinguish(p₁, p₂)`: the number of events after which the correct option's frequency and the nearest wrong option's are more than 1.96 combined standard deviations apart. The reason for each number is written beside it and tested.
+- `eventsToDistinguishDistributions(p, q)` is the same idea for whole distributions: the events after which about 95% of samples from p reject q in a χ² test at 5%. Its approximations overstate the power when many bins are sparse, so a page checks its own use by seeded simulation. The double slit measured the worst of 16 setups at 76% with 200 seeds each, and adds `RULE_MARGIN = 1.25` with a floor of `MIN_DETECTIONS = 100`: every setup then rejects in at least 93% of seeds (`double-slit/predictions.test.ts`).
+- `decidedWhenAll(tallies)` and `decidedByAny(tallies)` combine several `{events, required}` tallies: a prediction that compares two setups needs enough events in both, or one that either of two runs can settle.
 - `observedWhen(test)` is for deterministic predictions that one run settles.
 
 ## Meaning and result kinds
@@ -47,10 +53,23 @@ Each experiment's `meaning.ts` lists its statements in English with their kind; 
 
 The route exists only when `import.meta.env.DEV` or `VITE_TEMPLATE=1` (`src/router.ts`). Tests run in development mode; CI's browser job builds with `VITE_TEMPLATE=1`; the deployed site has no template.
 
+## The P1 experiments
+
+| Page | Path | Result kind | Predictions (level) |
+|---|---|---|---|
+| Photoelectric effect | `/classical/photoelectric` | Exact model | Colour and intensity (beginner); slope of V_s against f (intermediate) |
+| Double slit | `/duality/double-slit` | Simulated sample | Stripes and which-path (beginner), decided by χ² event counts; fringe spacing against energy (intermediate) |
+| Wave-packet evolution | `/wave-function/wave-packet` | Numerical model | Width and the narrow packet (beginner); speed (intermediate) |
+| Particle in a box | `/systems/particle-in-a-box` | Exact model | Width and stationary state (beginner); the swinging superposition (intermediate); nodes (advanced) |
+
+Each keeps its setup in the link (`useQuerySync`), the double slit also its seed. Shared pieces: `plot.ts` (scales, paths and ticks for the SVG plots), `copy.ts` (`createLocalizer` for a page's dictionary) and the `.lab-*` classes in `styles/lesson.css`. Test helpers end in `.testing.ts` (`copy-check.testing.ts` for dictionary completeness, `mount.testing.ts` for mounting a page and driving its cards, sliders and an animation clock) and are excluded from the app build.
+
+The wave-packet grid keeps at least 30 points per wavelength at the highest energy (`MIN_POINTS_PER_WAVELENGTH`), and a run stops before probability reaches the grid's edges; the page shows how much is there.
+
 ## Adding an experiment
 
 1. Give it a `path` in `src/modules.ts` and add its route in `src/router.ts`; run `npm run docs:catalogue`.
-2. Copy `src/experiments/template/` and rename. Replace the model (add engine functions under `src/physics/` with validation tests first), the predictions and their evidence rules, the Meaning statements and the text.
+2. Copy `src/experiments/template/` (or the P1 page closest to yours) and rename. Replace the model (add engine functions under `src/physics/` with validation tests first), the predictions and their evidence rules, the Meaning statements and the text.
 3. Translate: prediction text in `src/i18n/experiment-content.ts`, page text in the page's `copy.ts`. The completeness tests and both audits tell you what is missing.
 4. Run everything in [Before you push](../../CLAUDE.md#before-you-push).
 

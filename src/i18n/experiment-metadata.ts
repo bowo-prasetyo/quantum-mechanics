@@ -13,3 +13,10 @@ export function experimentEyebrow(path: string, locale: Locale): string {
   const module = getLocalizedModules(locale).find((entry) => entry.experiments.some((experiment) => experiment.path === path))
   return module ? format(locale, 'experiment.eyebrow.module', { number: module.number, title: module.title }) : ''
 }
+
+/** The experiment after this one in catalogue order, with its title in the learner's language, or null at the end. */
+export function nextExperiment(path: string, locale: Locale): { path: string; title: string } | null {
+  const built = getLocalizedModules(locale).flatMap((module) => module.experiments.flatMap((experiment) => (experiment.path ? [{ path: experiment.path, title: experiment.title }] : [])))
+  const index = built.findIndex((experiment) => experiment.path === path)
+  return index >= 0 ? built[index + 1] ?? null : null
+}

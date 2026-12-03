@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### P1: the first four experiments
+
+- **Photoelectric effect** (Module 1): wavelength, brightness and an abstract work function; Einstein's exact model. Predictions on colour against brightness and on the slope h/e. It uses no published measurements yet: the sources could not be checked from the build environment, so the page compares nothing with data and says so.
+- **Double slit** (Module 2): electrons detected one at a time from the exact Fraunhofer pattern, with a seeded generator; both slits or which-path. Statistical predictions decided by χ² event counts with a measured margin; fringe spacing against energy.
+- **Wave-packet evolution** (Module 3): a free Gaussian packet evolved by a Crank–Nicolson solver validated against the exact free spreading and the box's stationary states.
+- **Particle in a box** (Module 4): exact stationary states and an animated two-state superposition; predictions on width, stationary densities, the swing and nodes.
+- Each page has predictions at all three levels, four-kind *Meaning*, share links, screen-reader descriptions of its plots, and English, Bahasa Indonesia and Japanese text.
+- Engine: diffraction, bound states, the Schrödinger solver, photoemission, the electron mass (CODATA 2018) and an event count for telling distributions apart. Prediction cards gain `decidedWhenAll` and `decidedByAny`.
+
 ### Publishing and family
 
 - The site is published to GitHub Pages at https://bowo-prasetyo.github.io/quantum-mechanics/ on every merge to `main`. The template experiment is never part of it.

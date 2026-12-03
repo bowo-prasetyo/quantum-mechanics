@@ -3,8 +3,8 @@
  * Browser smoke test: every page in a real browser, at phone and desktop
  * widths, in both themes. It checks the page structure, horizontal overflow,
  * accessible names and keyboard focus, runs axe (WCAG 2.1 A and AA) with every
- * disclosure open, and plays the template experiment through to an unlocked
- * explanation. It expects a production preview with the template built in:
+ * disclosure open, and plays the template and the double-slit experiments
+ * through to an unlocked explanation. It expects a production preview with the template built in:
  *
  *   VITE_TEMPLATE=1 npm run build && npm run preview -- --port 4173 &
  *   npm run test:browser
@@ -21,6 +21,10 @@ const baseUrl = process.env.SMOKE_URL ?? 'http://127.0.0.1:4173/'
 const routes = [
   { path: '/', experiment: false },
   { path: '/template', experiment: true },
+  { path: '/classical/photoelectric', experiment: true },
+  { path: '/duality/double-slit', experiment: true },
+  { path: '/wave-function/wave-packet', experiment: true },
+  { path: '/systems/particle-in-a-box', experiment: true },
 ]
 const viewports = [{ width: 390, height: 844, label: 'mobile' }, { width: 1365, height: 900, label: 'desktop' }]
 const themes = ['light', 'dark']
@@ -46,7 +50,7 @@ try {
     await page.keyboard.press('Tab')
     assert.ok(await page.evaluate(() => Boolean(document.activeElement && document.activeElement !== document.body && document.activeElement.getClientRects().length)), `${label}: keyboard focus reaches a visible control`)
 
-    if (route.experiment) {
+    if (route.path === '/template') {
       // Play the acceptance scenario: predict, collect too few events, then enough.
       await page.goto(`${baseUrl}#/template?p=0.7&seed=42&level=beginner`)
       await page.locator('article.prediction').nth(1).waitFor()
@@ -60,6 +64,20 @@ try {
       await page.locator('.run-buttons button').nth(2).click()
       await page.waitForFunction(() => document.querySelectorAll('article.prediction')[1]?.getAttribute('data-stage') === 'explain', null, { timeout: 3000 })
       assert.ok(await card.locator('.verdict.right').isVisible(), `${label}: explanation unlocked`)
+    }
+
+    if (route.path === '/duality/double-slit') {
+      // Predict, send too few electrons, then enough: the explanation unlocks.
+      await page.goto(`${baseUrl}#/duality/double-slit?energy=200&separation=270&slits=both&seed=42&level=beginner`)
+      const card = page.locator('article.prediction').first()
+      await card.waitFor()
+      await card.locator('input[value="stripes"]').check()
+      await card.locator('button[type="submit"]').click()
+      await page.getByRole('button', { name: 'Send 10 electrons' }).click()
+      assert.equal(await card.getAttribute('data-stage'), 'observe', `${label}: 10 electrons do not decide`)
+      await page.getByRole('button', { name: 'Send 1000 electrons' }).click()
+      await page.waitForFunction(() => document.querySelector('article.prediction')?.getAttribute('data-stage') === 'explain', null, { timeout: 3000 })
+      assert.equal(await page.locator('.screen-dot').count(), 1010, `${label}: every electron drawn`)
     }
 
     // Open every disclosure so axe checks the mathematics and meaning too.

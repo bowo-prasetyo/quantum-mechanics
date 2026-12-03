@@ -24,24 +24,24 @@ How the code is organised, and how to add an experiment: [architecture](docs/eng
 ## Experiments
 
 <!-- catalogue:start (generated from src/modules.ts by `npm run docs:catalogue`; do not edit by hand) -->
-None of the eleven planned experiments is built yet. They span eight modules.
+Four of the eleven planned experiments built, across eight modules.
 
 **Module 1 · The breakdown of classical physics.** Observations that classical physics cannot explain, and the quantised energy that does.
 
-- Photoelectric effect (planned): Shine light of different colours and brightness on a metal. Which light ejects electrons, and how fast do they leave?
+- [Photoelectric effect](https://bowo-prasetyo.github.io/quantum-mechanics/#/classical/photoelectric): Shine light of different colours and brightness on a metal. Which light ejects electrons, and how fast do they leave?
 - Blackbody radiation (planned): Heat an object and compare the light it gives off with what classical physics predicts.
 
 **Module 2 · Wave–particle duality.** Single detection events that build an interference pattern, for light and for matter.
 
-- Double-slit experiment (planned): Send electrons through two slits one at a time and watch where each one lands. Does a pattern appear?
+- [Double-slit experiment](https://bowo-prasetyo.github.io/quantum-mechanics/#/duality/double-slit): Send electrons through two slits one at a time and watch where each one lands. Does a pattern appear?
 
 **Module 3 · The wave function.** A state that predicts probabilities: amplitude, phase, superposition and the Schrödinger equation.
 
-- Wave-packet evolution (planned): Release a quantum particle and follow its wave function. Does it keep the same width as it moves?
+- [Wave-packet evolution](https://bowo-prasetyo.github.io/quantum-mechanics/#/wave-function/wave-packet): Release a quantum particle and follow its wave function. Does it keep the same width as it moves?
 
 **Module 4 · Quantum systems and energy.** What the Schrödinger equation implies: bound states, quantised energies and tunnelling.
 
-- Particle in a box (planned): Trap a particle between two walls. Which energies can it have, and what happens when the box gets narrower?
+- [Particle in a box](https://bowo-prasetyo.github.io/quantum-mechanics/#/systems/particle-in-a-box): Trap a particle between two walls. Which energies can it have, and what happens when the box gets narrower?
 - Quantum tunnelling (planned): Send a particle at a barrier higher than its energy. Can it be found on the other side?
 - Harmonic oscillator (planned): A particle held by a spring-like force: why are its energy levels equally spaced, and why is the lowest one not zero?
 
