@@ -23,9 +23,10 @@ import { localizeDoubleSlitText } from './copy'
 import { MEANING } from './meaning'
 import {
   BINS, DEFAULTS, ENERGY, SCREEN_DISTANCE, SCREEN_HALF_WIDTH, SEPARATION, SLIT_SETTINGS, SLIT_WIDTH, binProbabilities, detectionTable, histogram, setupFor, spacing,
-  type DetectionRun, type SlitSetting,
+  type DetectionRun, type Look, type SlitSetting,
 } from './model'
 import { PREDICTIONS, requiredFor } from './predictions'
+import { COMPARED, COMPARED_54_VOLT, ROW_SPACING_NARROW, ROW_SPACING_WIDE, BEAM_54_VOLT, deBroglieAngstrom } from './published'
 
 /** Electrons sent through two slits one at a time: each lands at one point, and the points build the pattern. */
 const route = useRoute()
@@ -43,6 +44,8 @@ const separation = ref(snapToRange(route.query.separation, SEPARATION, DEFAULTS.
 const setting = ref<SlitSetting>(readSetting(route.query.slits) ?? 'both')
 const seed = ref(readSeed(route.query.seed) ?? freshSeed())
 const showModel = ref(false)
+// Whether Davisson and Germer’s measurements are shown is part of what a shared link shows.
+const published = ref(route.query.data === 'davisson-germer')
 if (isLevel(route.query.level)) level.value = route.query.level
 
 let random = createRandom(seed.value)
@@ -53,10 +56,14 @@ function startAgain(next: number): void {
   runs.value = []
 }
 useQuerySync({
-  sources: [energy, separation, setting, seed, level],
-  write: () => ({ level: level.value, energy: queryNumber(energy.value), separation: queryNumber(separation.value), slits: setting.value, seed: String(seed.value) }),
+  sources: [energy, separation, setting, seed, level, published],
+  write: () => ({
+    level: level.value, energy: queryNumber(energy.value), separation: queryNumber(separation.value), slits: setting.value, seed: String(seed.value),
+    ...(published.value ? { data: 'davisson-germer' } : {}),
+  }),
   read: (query) => {
     if (isLevel(query.level)) level.value = query.level
+    if (query.data === 'davisson-germer') published.value = true
     energy.value = snapToRange(query.energy, ENERGY, energy.value)
     separation.value = snapToRange(query.separation, SEPARATION, separation.value)
     setting.value = readSetting(query.slits) ?? setting.value
@@ -77,9 +84,11 @@ function send(count: number): void {
 }
 
 const predictions = computed(() => localizePredictions('double-slit', PREDICTIONS, locale.value).filter((p) => atLeast(level.value, p.minLevel)))
-const evidence = computed(() => Object.fromEntries(PREDICTIONS.map((p) => [p.id, p.evidence(runs.value)])))
+// Everything the predictions can see: the runs of electrons, and whether the published measurements were shown.
+const looks = computed<Look[]>(() => (published.value ? [...runs.value, { published: true }] : runs.value))
+const evidence = computed(() => Object.fromEntries(PREDICTIONS.map((p) => [p.id, p.evidence(looks.value)])))
 const hints = computed(() => Object.fromEntries(PREDICTIONS.map((p) => {
-  const hint = p.hint?.(runs.value) ?? null
+  const hint = p.hint?.(looks.value) ?? null
   return [p.id, hint === null ? null : tx(hint)]
 })))
 const intermediate = computed(() => atLeast(level.value, 'intermediate'))
@@ -123,6 +132,18 @@ const histogramLabel = computed(() =>
     count: formatNumber(detections.value), from: fixed(-SCREEN_HALF_WIDTH * 1e3, 1), to: fixed(SCREEN_HALF_WIDTH * 1e3, 1), bins: formatNumber(BINS),
   }),
 )
+// Davisson and Germer’s beams: the wavelength each beam’s angle gives, d sin θ, against h/p from its voltage, in ångström.
+const dataX = linearScale([1, 2.3], [52, W - 12])
+const dataY = linearScale([1, 2.3], [196, 12])
+const dataTicks = [1.2, 1.6, 2.0]
+const within = COMPARED.filter((c) => Math.abs(c.ratio - 1) < 0.03).length
+const farthest = COMPARED.reduce((a, b) => (Math.abs(b.ratio - 1) > Math.abs(a.ratio - 1) ? b : a))
+const dataLabel = computed(() => txf('Wavelengths from the angles of {count} beams against h/p from their voltages, with the line where the two are equal; {within} lie within 3 % of it', {
+  count: formatNumber(COMPARED.length), within: formatNumber(within),
+}))
+const unitConstant = deBroglieAngstrom(1)
+const unitDifference = (unitConstant / Math.sqrt(150) - 1) * 100
+
 const title = computed(() => getLocalizedExperiment(EXPERIMENT, locale.value).title)
 const next = computed(() => nextExperiment(EXPERIMENT.path, locale.value))
 const seedText = computed(() => formatNumber(seed.value, { useGrouping: false }))
@@ -204,6 +225,62 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
           <p class="small muted">{{ tx('The same seed and the same presses give the same detections. A shared link carries the seed, so a class can replay one sample together.') }}</p>
         </aside>
       </div>
+      <div class="card published">
+        <h3 id="published-title">{{ tx('Published measurements: Davisson and Germer, 1927, a nickel crystal') }}</h3>
+        <ResultKind kind="published" />
+        <p>{{ tx('Davisson and Germer aimed electrons of a known energy at a crystal of nickel and measured the angles at which beams of them came off. Predict how the wavelengths those angles give compare with h/p before you look.') }}</p>
+        <button v-if="!published" type="button" class="btn btn-primary" @click="published = true">{{ tx('Show Davisson and Germer’s measurements') }}</button>
+        <template v-else>
+          <strong>{{ tx('Wavelength from each beam’s angle, against h/p from its voltage') }}</strong>
+          <svg class="lab-plot" :viewBox="`0 0 ${W} 216`" role="img" :aria-label="dataLabel">
+            <line class="axis" :x1="dataX(1)" :y1="dataY(1)" :x2="dataX(2.3)" :y2="dataY(1)" />
+            <line class="axis" :x1="dataX(1)" y1="12" :x2="dataX(1)" :y2="dataY(1)" />
+            <line class="curve-dashed" :x1="dataX(1)" :y1="dataY(1)" :x2="dataX(2.3)" :y2="dataY(2.3)" />
+            <template v-for="(c, i) in COMPARED" :key="i">
+              <circle v-if="c.beam.azimuth !== '110'" class="dot" :cx="dataX(c.predicted)" :cy="dataY(c.measured)" r="5" />
+              <rect v-else class="dot-alt" :x="dataX(c.predicted) - 4.5" :y="dataY(c.measured) - 4.5" width="9" height="9" />
+            </template>
+            <circle class="ring" :cx="dataX(COMPARED_54_VOLT.predicted)" :cy="dataY(COMPARED_54_VOLT.measured)" r="7" />
+            <text v-for="t in dataTicks" :key="`x${t}`" class="tick" :x="dataX(t)" y="194" text-anchor="middle">{{ fixed(t, 1) }}</text>
+            <text v-for="t in dataTicks" :key="`y${t}`" class="tick" x="46" :y="dataY(t) + 4" text-anchor="end">{{ fixed(t, 1) }}</text>
+            <text class="axis-title" :x="dataX(1.65)" y="212" text-anchor="middle">{{ tx('h/p from the voltage (Å); the vertical axis is d sin θ from the angle (Å)') }}</text>
+          </svg>
+          <p class="lab-legend">
+            <span><i class="key-dot"></i>{{ txf('Rows of atoms {spacing} Å apart', { spacing: fixed(ROW_SPACING_WIDE, 2) }) }}</span>
+            <span><i class="key-square"></i>{{ txf('Rows of atoms {spacing} Å apart', { spacing: fixed(ROW_SPACING_NARROW, 2) }) }}</span>
+            <span><i class="key-ring"></i>{{ tx('The 54-volt beam') }}</span>
+            <span><i class="dashed"></i>{{ tx('Where the two wavelengths are equal') }}</span>
+          </p>
+          <div class="readouts">
+            <div><span>{{ tx('Beams compared (Table II)') }}</span><strong>{{ formatNumber(COMPARED.length) }}</strong></div>
+            <div><span>{{ tx('Within 3 % of h/p') }}</span><strong>{{ txf('{count} of {total}', { count: formatNumber(within), total: formatNumber(COMPARED.length) }) }}</strong></div>
+            <div><span>{{ tx('Farthest from h/p') }}</span><strong>{{ txf('{percent} % short', { percent: formatNumber(Math.round(100 * (1 - farthest.ratio))) }) }}</strong></div>
+            <div><span>{{ txf('The 54-volt beam: {spacing} Å × sin {angle}°', { spacing: fixed(ROW_SPACING_WIDE, 2), angle: formatNumber(BEAM_54_VOLT.colatitude) }) }}</span><strong>{{ fixed(COMPARED_54_VOLT.measured, 2) }} Å</strong></div>
+            <div><span>{{ txf('h/p at {potential} V', { potential: formatNumber(BEAM_54_VOLT.potential) }) }}</span><strong>{{ fixed(COMPARED_54_VOLT.predicted, 2) }} Å</strong></div>
+          </div>
+          <div class="table-scroll" role="region" tabindex="0" :aria-label="tx('Davisson and Germer’s Table II, with the wavelengths it gives')">
+          <table class="data-table">
+            <caption>{{ tx('Davisson and Germer’s Table II, with the wavelengths it gives') }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ tx('Direction') }}</th><th scope="col">{{ tx('Voltage (V)') }}</th><th scope="col">{{ tx('Angle θ') }}</th>
+                <th scope="col">{{ tx('V^½ sin θ, as printed') }}</th><th scope="col">{{ tx('From the angle, d sin θ (Å)') }}</th><th scope="col">{{ tx('From the voltage, h/p (Å)') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(c, i) in COMPARED" :key="i">
+                <td>{{ '{' + c.beam.azimuth + '}' }}</td><td>{{ fixed(c.beam.potential, 1) }}</td><td>{{ formatNumber(c.beam.colatitude) }}°</td>
+                <td>{{ fixed(c.beam.printed, 2) }}</td><td>{{ fixed(c.measured, 3) }}</td><td>{{ fixed(c.predicted, 3) }}</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="small muted">{{ txf('Each angle is where a beam was strongest, measured from the incoming electrons, after the authors corrected it for a slight tilt of the crystal. Rows of atoms {wide} Å apart give the beams in the {100} and {111} directions, and rows {narrow} Å apart those in the {110} directions.', { wide: fixed(ROW_SPACING_WIDE, 2), narrow: fixed(ROW_SPACING_NARROW, 2) }) }}</p>
+          <p class="small muted">{{ tx('These beams come mostly from the top layer of atoms, so they test d sin θ = λ directly. The crystal’s other beams, from deeper layers, lie off this simple rule by up to about 4°, which the authors provisionally put down to their apparatus; they are not plotted.') }}</p>
+          <p class="small muted">{{ tx('Their Table I gives a wavelength of 1.67 Å for the 54-volt beam, but that column is calculated from the voltage, not measured.') }}</p>
+          <p class="small muted">{{ tx('Source: C. Davisson and L. H. Germer, “Diffraction of electrons by a crystal of nickel”, Physical Review 30, 705 (1927): Table II, p. 725; the 54-volt beam, pp. 716–717.') }}</p>
+        </template>
+      </div>
     </section>
     <details class="lesson-disclosure">
       <summary>{{ section('experiment.section.mathematicsDisclosure') }}</summary>
@@ -218,6 +295,9 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
           <MathFormula display tex="\lambda = \frac{h}{p} = \frac{h}{\sqrt{2mK}}, \qquad P(x) = |\psi_1 + \psi_2|^2 = |\psi_1|^2 + |\psi_2|^2 + 2\,\mathrm{Re}\left(\psi_1^{*}\psi_2\right)" />
           <p>{{ tx('With the slit recorded, the alternatives are distinguishable and the cross term is gone:') }}</p>
           <MathFormula display tex="P_{\text{which-path}}(x) = |\psi_1|^2 + |\psi_2|^2" />
+          <h3>{{ tx('Electrons scattered by a crystal') }}</h3>
+          <p>{{ tx('Electrons that meet a crystal head on are scattered by its rows of atoms. A beam leaves wherever the waves from neighbouring rows, d apart, differ in path by one wavelength: the rule that also places the stripes. For Davisson and Germer’s 54-volt beam:') }}</p>
+          <MathFormula display :tex="`d\\sin\\theta = \\lambda = \\frac{h}{\\sqrt{2meV}}, \\qquad ${texNumber(ROW_SPACING_WIDE, 3)}\\,\\text{\\AA} \\times \\sin ${texNumber(BEAM_54_VOLT.colatitude, 2)}^{\\circ} = ${texNumber(COMPARED_54_VOLT.measured, 3)}\\,\\text{\\AA}, \\qquad \\frac{h}{\\sqrt{2me \\cdot ${texNumber(BEAM_54_VOLT.potential, 2)}\\,\\text{V}}} = ${texNumber(COMPARED_54_VOLT.predicted, 3)}\\,\\text{\\AA}`" />
         </template>
         <template v-if="advanced">
           <h3>{{ tx('The full pattern, and when the sample decides') }}</h3>
@@ -225,6 +305,9 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
           <MathFormula display :tex="`I(\\theta) \\propto \\cos^2\\!\\left(\\frac{\\pi d \\sin\\theta}{\\lambda}\\right) \\mathrm{sinc}^2\\!\\left(\\frac{\\pi a \\sin\\theta}{\\lambda}\\right), \\qquad a = ${texNumber(SLIT_WIDTH * 1e9, 2)}\\,\\text{nm}`" />
           <p>{{ tx('A sample of N detections with counts N_b in each bin is compared with a candidate pattern q_b by the chi-squared statistic. The prediction cards wait until the true pattern would give a statistic above the 95 % critical value in about 95 % of samples:') }}</p>
           <MathFormula display tex="\chi^2 = \sum_b \frac{(N_b - N q_b)^2}{N q_b}, \qquad \chi^2 > \chi^2_{0.95}(B - 1)" />
+          <h3>{{ tx('De Broglie’s wavelength in 1927') }}</h3>
+          <p>{{ txf('Davisson and Germer wrote de Broglie’s wavelength as λ = (150/V)^½ Å. Today’s exact constants give a wavelength {percent} % longer, too little to change the comparison:', { percent: fixed(unitDifference, 2) }) }}</p>
+          <MathFormula display :tex="`\\lambda = \\frac{h}{\\sqrt{2meV}} = \\frac{${texNumber(unitConstant, 4)}}{\\sqrt{V/\\text{volt}}}\\,\\text{\\AA}, \\qquad \\sqrt{150} = ${texNumber(Math.sqrt(150), 4)}`" />
         </template>
       </section>
     </details>
@@ -234,7 +317,7 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
         <h2 id="meaning-title"><span class="step-no">4</span> {{ section('experiment.section.meaning') }}</h2>
         <MeaningStatements :statements="MEANING" :translate="tx" />
         <h3 id="assumptions-title">{{ section('experiment.section.assumptions') }}</h3>
-        <p>{{ tx('A far-field model: the screen is 1 m from the slits, every electron has the same energy, and each slit is 60 nm wide with perfect edges. The which-path detector records the slit perfectly and changes nothing else. Each detection is drawn by a seeded pseudo-random generator from the model’s probabilities: the dots are simulated, not measured.') }}</p>
+        <p>{{ tx('A far-field model: the screen is 1 m from the slits, every electron has the same energy, and each slit is 60 nm wide with perfect edges. The which-path detector records the slit perfectly and changes nothing else. Each detection is drawn by a seeded pseudo-random generator from the model’s probabilities: the dots are simulated, not measured. The only measured values on this page are Davisson and Germer’s, in their own panel.') }}</p>
       </section>
     </details>
     <nav class="next card" :aria-label="section('experiment.section.nextSteps')">
@@ -254,4 +337,16 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
 .check { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
 .check input { accent-color: var(--accent); width: 18px; height: 18px; }
 .seed { font-variant-numeric: tabular-nums; }
+.published { margin-top: 14px; display: grid; gap: 10px; justify-items: start; }
+.published > * { width: 100%; }
+.published > button { width: auto; }
+.published .lab-plot { max-width: 640px; }
+.table-scroll { overflow-x: auto; }
+.table-scroll .data-table { min-width: 560px; }
+.published h3 { margin: 0; }
+.lab-plot .ring { fill: none; stroke: var(--text); stroke-width: 2; }
+.lab-legend i.key-dot, .lab-legend i.key-square, .lab-legend i.key-ring { width: 10px; height: 10px; border: none; vertical-align: middle; }
+.lab-legend i.key-dot { border-radius: 50%; background: var(--accent); }
+.lab-legend i.key-square { background: var(--warn); }
+.lab-legend i.key-ring { border-radius: 50%; border: 2px solid var(--text); width: 12px; height: 12px; }
 </style>

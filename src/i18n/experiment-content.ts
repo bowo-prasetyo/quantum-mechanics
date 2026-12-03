@@ -82,6 +82,16 @@ const catalogues: LocalizedCatalogues = {
         },
         explanation: 'Jarak antarpita adalah λL/d, dan panjang gelombang elektron adalah λ = h/p. Energi kinetik sebanding dengan kuadrat momentum, p = √(2mK), jadi empat kali energi melipatduakan momentum dan membuat panjang gelombang menjadi setengahnya: pita-pita menjadi dua kali lebih rapat. (Pada 800 eV, relativitas mengubah panjang gelombang kurang dari 0,1 %.)',
       },
+      'davisson-germer': {
+        question: "Pada 1927 Davisson dan Germer menembakkan elektron berenergi tertentu ke kristal nikel. Baris-baris atom di permukaannya, berjarak 2,15 Å, berperan seperti kisi, sehingga berkas keluar pada sudut tempat 2,15 Å × sin θ sama dengan satu panjang gelombang. Bagaimana menurut Anda panjang gelombang yang diukur dengan cara ini dibandingkan dengan λ = h/p, yang dihitung dari energi setiap elektron?",
+        task: "Tampilkan pengukuran Davisson dan Germer di bawah simulasi dan bandingkan setiap panjang gelombang terukur dengan h/p.",
+        options: {
+          'agree': "Keduanya sesuai dalam beberapa persen, dan keduanya makin pendek ketika energinya naik",
+          'fixed': "Sama pada setiap energi: sudutnya ditentukan oleh atom-atom kristal, bukan oleh elektron",
+          'longer': "Makin panjang ketika energinya naik, karena elektron yang lebih cepat membawa gelombang yang lebih panjang",
+        },
+        explanation: "Untuk 15 dari 16 berkas dalam Tabel II mereka, panjang gelombang terukur berada dalam 3 % dari h/p, dari 1,12 Å pada 112,5 V hingga 2,14 Å pada 32 V; yang terjauh 6 % lebih pendek. Ketika tegangan naik, setiap berkas bergerak naik ke arah elektron yang datang: panjang gelombang yang lebih pendek memerlukan sudut yang lebih kecil. Berkas 54 volt mereka yang terkenal, pada 50°, memberikan 2,15 Å × sin 50° = 1,65 Å, dibandingkan h/p = 1,67 Å. Elektron yang dihamburkan kristal berperilaku sebagai gelombang dengan panjang gelombang de Broglie, panjang gelombang yang sama yang menentukan jarak garis-garis terang dalam simulasi di atas.",
+      },
     },
     'particle-in-a-box': {
       'width': {
@@ -573,6 +583,16 @@ const catalogues: LocalizedCatalogues = {
           same: '変わらない：スリットは動いていない',
         },
         explanation: '縞の間隔は λL/d で、電子の波長は λ = h/p です。運動エネルギーは運動量の 2 乗に比例し、p = √(2mK) なので、エネルギーが 4 倍になると運動量は 2 倍になり、波長は半分になります。縞の間隔は半分に詰まります。（800 eV では、相対論による波長の変化は 0.1 % 未満です。）',
+      },
+      'davisson-germer': {
+        question: "1927 年、Davisson と Germer は決まったエネルギーの電子をニッケルの結晶に当てました。表面にある間隔 2.15 Å の原子の列は回折格子のようにはたらくので、2.15 Å × sin θ がちょうど 1 波長になる角度にビームが出ていきます。こうして測った波長は、各電子のエネルギーから計算した λ = h/p と比べてどうなると思いますか。",
+        task: "シミュレーションの下で Davisson と Germer の測定値を表示し、測った波長をそれぞれ h/p と比べましょう。",
+        options: {
+          'agree': "数 % 以内で一致し、どちらもエネルギーが上がると短くなる",
+          'fixed': "どのエネルギーでも同じ：角度は電子ではなく結晶の原子で決まる",
+          'longer': "エネルギーが上がると長くなる：速い電子ほど長い波をもつから",
+        },
+        explanation: "彼らの表 II の 16 本のビームのうち 15 本で、測った波長は h/p と 3 % 以内で一致し、112.5 V での 1.12 Å から 32 V での 2.14 Å まで及びます。最も離れたものは 6 % 短くなっています。電圧を上げると、どのビームも入射する電子の向きへと上がっていきます。波長が短いほど角度が小さくてすむからです。有名な 50° の 54 ボルトのビームでは 2.15 Å × sin 50° = 1.65 Å となり、h/p = 1.67 Å と比べられます。結晶で散乱された電子は、ド・ブロイ波長をもつ波としてふるまいます。上のシミュレーションで縞の間隔を決めているのと同じ波長です。",
       },
     },
     'particle-in-a-box': {

@@ -65,7 +65,7 @@ The route exists only when `import.meta.env.DEV` or `VITE_TEMPLATE=1` (`src/rout
 |---|---|---|---|
 | Photoelectric effect | `/classical/photoelectric` | Exact model; published measurement (Millikan 1916, in `published.ts`) | Colour and intensity (beginner); slope of V_s against f, and Millikan's points against h/e (intermediate) |
 | Blackbody radiation | `/classical/blackbody` | Exact model | The peak at 3000 and 6000 K, and the classical prediction at short wavelengths (beginner); total power at 1500 and 3000 K, and a mode's average energy (intermediate); visible light at room temperature (advanced) |
-| Double slit | `/duality/double-slit` | Simulated sample | Stripes and which-path (beginner), decided by χ² event counts; fringe spacing against energy (intermediate) |
+| Double slit | `/duality/double-slit` | Simulated sample | Stripes and which-path (beginner), decided by χ² event counts; fringe spacing against energy, and Davisson and Germer's published electron beams against λ = h/p (intermediate) |
 | Wave-packet evolution | `/wave-function/wave-packet` | Numerical model | Width and the narrow packet (beginner); speed (intermediate) |
 | Particle in a box | `/systems/particle-in-a-box` | Exact model | Width, stationary state and lowering the walls (beginner); the swinging superposition, probability inside finite walls and how many states they hold (intermediate); nodes and a shallow, narrow well (advanced) |
 | Harmonic oscillator | `/systems/harmonic-oscillator` | Exact model | Equal spacing, the ground-state energy and a four times stiffer spring (beginner); the coherent state's swing (intermediate); beyond the turning points (advanced) |

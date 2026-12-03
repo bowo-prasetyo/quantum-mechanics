@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Davisson and Germer's electron diffraction
+
+- **Published measurements on the double slit** (Module 2), at `/duality/double-slit`: a panel shows Davisson and Germer's 1927 electron beams from a nickel crystal. Each beam's wavelength from its angle, d sin θ, is plotted against h/p from its voltage: 15 of the 16 beams of their Table II lie within 3 %, and the 54-volt beam gives 1.65 Å against 1.67 Å. A table lists every beam as printed, and notes say what is not plotted and that Table I's wavelengths are calculated, not measured. A shared link can open with the panel shown (`data=davisson-germer`).
+- Prediction (Intermediate): how the measured wavelengths compare with λ = h/p. It is decided when the measurements are shown.
+- Mathematics adds the grating rule for a crystal at Intermediate, and de Broglie's wavelength as Davisson and Germer wrote it at Advanced. *Meaning* adds an observation from their measurements.
+- Fixed two section headings in `SCIENTIFIC_VALIDATION.md` (Finite well and Blackbody radiation) that the finite-well change had broken.
+
 ### Finite well
 
 - **Finite walls on the particle in a box** (Module 4), at `/systems/particle-in-a-box`: a *Walls* switch between infinitely high and a finite height, with a slider from 0.5 to 10 eV. With finite walls the plot shows half a width into each wall, the wave function reaching into the walls and decaying there, and only the bound states. Readouts add how many states are bound and, at Intermediate, the probability inside the walls. Infinitely high walls stay the default, so existing links open as before. Every curve is exact, and the page still labels it an exact model.
