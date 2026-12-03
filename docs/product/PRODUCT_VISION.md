@@ -135,7 +135,7 @@ Where an experiment needs prerequisites (complex numbers, a classical wave, kine
 
 ## Learning outcomes by module
 
-The outcomes below are curriculum-level targets, not a claim that anything is built. Modules 1 to 4 have the outcomes the first release (roadmap P1) is designed against. Module 5 has the outcomes its measurement and uncertainty experiment is designed against, with outcome 4 met by the Stern–Gerlach experiment, and Module 6 has the outcomes the Stern–Gerlach experiment is designed against. Modules 7 and 8 have provisional outcomes, to be ratified when the roadmap ranks their experiments.
+The outcomes below are curriculum-level targets, not a claim that anything is built. Modules 1 to 4 have the outcomes the first release (roadmap P1) is designed against, with Module 4's outcome 6 met by the harmonic oscillator experiment. Module 5 has the outcomes its measurement and uncertainty experiment is designed against, with outcome 4 met by the Stern–Gerlach experiment, and Module 6 has the outcomes the Stern–Gerlach experiment is designed against. Modules 7 and 8 have provisional outcomes, to be ratified when the roadmap ranks their experiments.
 
 ### Module 1 — The breakdown of classical physics
 
@@ -167,7 +167,7 @@ The outcomes below are curriculum-level targets, not a claim that anything is bu
 3. Describe the shape of the first few stationary states, including the number of nodes, and explain why a stationary state's probability density does not change in time.
 4. Explain why a superposition of two stationary states is not stationary, and relate the period of its motion to the energy difference.
 5. Predict how the probability of transmission through a barrier depends on the particle's energy and on the barrier's height and width, including transmission at energies below the barrier height and reflection at energies above it.
-6. (Provisional, for the harmonic oscillator) Explain the equal spacing of the oscillator's energy levels and the non-zero ground-state energy.
+6. Explain the equal spacing of the oscillator's energy levels and the non-zero ground-state energy.
 
 ### Module 5 — Measurement and uncertainty
 
