@@ -13,7 +13,7 @@ type Copy = {
   readonly options: Readonly<Record<string, string>>
   readonly explanation: string
 }
-export type PredictionExperimentId = 'template' | 'double-slit' | 'particle-in-a-box' | 'wave-packet' | 'photoelectric' | 'tunnelling' | 'stern-gerlach' | 'measurement-uncertainty'
+export type PredictionExperimentId = 'template' | 'double-slit' | 'particle-in-a-box' | 'wave-packet' | 'photoelectric' | 'tunnelling' | 'stern-gerlach' | 'measurement-uncertainty' | 'harmonic-oscillator'
 type Catalogue = Readonly<Record<string, Copy>>
 type LocalizedCatalogues = Record<Exclude<Locale, 'en'>, Record<PredictionExperimentId, Catalogue>>
 
@@ -365,6 +365,58 @@ const catalogues: LocalizedCatalogues = {
         explanation: "Hasilnya mempertahankan lebar keseluruhan satu paket tetapi jatuh dalam pita-pita: hampir tidak ada yang mendarat di dekat ±103 eV/c, dan bagian tengahnya dua kali lebih rapat. Amplitudo momentum kedua paket berinterferensi, φ(p) ∝ G(p) cos(pa/ħ), yang bernilai nol ketika pa/ħ = π/2 + nπ; untuk a = 3 nm nol pertama berada di p = πħ/(2a) ≈ 103 eV/c, dan jarak antarnol πħ/a ≈ 207 eV/c. Inilah celah ganda dalam momentum: dua sumber yang terpisah dalam posisi memberikan frinji dalam momentum, dengan jarak yang ditentukan oleh pemisahannya.",
       },
     },
+    'harmonic-oscillator': {
+      'spacing': {
+        question: "Sebuah elektron ditahan oleh gaya seperti pegas, V = ½kx². Bagaimana jarak antara energi-energi yang diizinkan?",
+        task: "Pilih n = 0, 1, 2, dan 3 bergantian, tanpa mengubah kekakuan, dan baca setiap energinya.",
+        options: {
+          'equal': "Sama: setiap tingkat berada satu langkah yang sama di atas tingkat di bawahnya",
+          'apart': "Makin berjauhan makin ke atas, seperti dalam kotak",
+          'closer': "Makin berdekatan makin ke atas, karena sumurnya makin lebar",
+        },
+        explanation: "Tingkat-tingkatnya berjarak sama: Eₙ = (n + ½)ħω, dengan langkah yang sama ħω = ħ√(k/m) di antara tingkat yang bertetangga. Dalam kotak, tingkat-tingkat makin berjauhan sebanding n², karena dindingnya tetap sementara panjang gelombangnya memendek. Dalam sumur ini, keadaan yang lebih tinggi menjangkau lebih jauh, ke tempat dinding naik makin curam, dan kedua efek itu seimbang tepat: langkahnya adalah energi satu kuantum dari frekuensi klasik ω.",
+      },
+      'ground': {
+        question: "Berapa energi terendah yang dapat dimiliki elektron dalam sumur ini?",
+        task: "Pilih n = 0 dan baca energinya serta langkah ke tingkat berikutnya.",
+        options: {
+          'half': "Setengah langkah di atas dasar sumur, ½ħω: tidak pernah nol",
+          'zero': "Nol: elektron dapat diam di dasar",
+          'step': "Satu langkah penuh, ħω: jumlah energi terkecil yang dapat dimilikinya",
+        },
+        explanation: "Energi terendahnya E₀ = ½ħω, setengah langkah di atas dasar. Elektron yang diam di dasar akan memiliki posisi tertentu, x = 0, sekaligus momentum tertentu, p = 0, yang tidak diizinkan oleh fungsi gelombang mana pun: menekannya ke dasar menaikkan energi kinetiknya, dan membiarkannya menyebar menaikkan energi potensialnya. Keadaan dasar adalah keseimbangan terbaik, sebuah Gauss yang sebarannya memberikan σ_x σ_p = ħ/2 tepat. Energi titik nol ini tidak pernah dapat dihilangkan.",
+      },
+      'stiffer': {
+        question: "Pegasnya dibuat empat kali lebih kaku, dari k = 1 menjadi 4 eV/nm². Apa yang terjadi pada langkah di antara tingkat yang bertetangga?",
+        task: "Pilih satu keadaan tunggal mana pun dan baca energinya dengan kekakuan 1 eV/nm², lalu 4 eV/nm².",
+        options: {
+          'double': "Menjadi dua kali lipat",
+          'four': "Menjadi empat kali lipat, seperti gayanya",
+          'same': "Tetap sama: tingkat-tingkatnya adalah bilangan bulat yang tetap",
+        },
+        explanation: "Langkahnya menjadi dua kali lipat, dari 0,276 eV menjadi 0,552 eV. Massa klasik pada pegas berosilasi dengan ω = √(k/m), jadi kekakuan empat kali lipat hanya menggandakan frekuensinya, dan langkah ħω mengikuti frekuensi itu. Setiap tingkat, termasuk energi titik nol, ikut menjadi dua kali lipat.",
+      },
+      'swing': {
+        question: "Elektron mulai dalam keadaan koheren: Gauss keadaan dasar, digeser ke satu sisi lalu dilepaskan. Apa yang dilakukannya seiring waktu?",
+        task: "Pilih keadaan koheren dan jalankan waktu setidaknya satu periode penuh. Amati rapat peluang dan grafik ⟨x⟩.",
+        options: {
+          'classical': "Berayun bolak-balik seperti massa pada pegas, dengan bentuk yang tetap",
+          'spread': "Menyebar sambil bergerak, seperti paket gelombang bebas, sampai memenuhi sumur",
+          'stay': "Tetap di tempatnya: keadaan dalam sumur tidak bergerak",
+        },
+        explanation: "Paketnya berayun dari sisi ke sisi dengan periode klasik 2π/ω dan bentuknya tetap persis sama. Dalam potensial ini, ⟨x⟩ mematuhi persamaan gerak klasik secara tepat, karena gayanya sebanding dengan x. Paketnya tidak menyebar, karena keadaan-keadaan penyusunnya memiliki energi yang berjarak sama: fase-fasenya selaras kembali setiap satu periode. Hanya keadaan dengan satu energi yang diam.",
+      },
+      'beyond': {
+        question: "Partikel klasik dengan energi keadaan dasar ½ħω tidak pernah dapat melewati titik-titik tempat ½kx² = ½ħω. Seberapa sering elektron dalam keadaan dasar ditemukan di luar titik-titik itu?",
+        task: "Pilih n = 0 dan baca peluang di luar titik balik klasik.",
+        options: {
+          'some': "Sekitar satu dari enam kali",
+          'never': "Tidak pernah: elektron tidak punya energi untuk sampai ke sana",
+          'half': "Sekitar separuh waktu: titik balik hanyalah rata-rata",
+        },
+        explanation: "Sekitar 16 % dari waktu: peluang di luar ξ = ±1 adalah erfc(1) ≈ 0,157. Di sana energi kinetik E − V akan bernilai negatif, yang secara klasik mustahil, tetapi fungsi gelombangnya hanya meluruh di sana, seperti di dalam penghalang. Setiap tingkat sedikit merembes ke luar titik baliknya; rembesan itu turun perlahan seiring bertambahnya n, dan rapat peluang menumpuk di dekat titik balik, tempat partikel klasik bergerak paling lambat.",
+      },
+    },
   },
   ja: {
     template: {
@@ -711,6 +763,58 @@ const catalogues: LocalizedCatalogues = {
           'narrow': "約 6 分の 1 の幅のなめらかな釣り鐘形。広くなった位置の広がりに見合う",
         },
         explanation: "結果は波束 1 つと同じ全体の幅を保ちながら、帯状に分かれます。±103 eV/c 付近にはほとんど出ず、中央の密度は 2 倍になります。2 つの波束の運動量振幅が干渉して φ(p) ∝ G(p) cos(pa/ħ) となり、pa/ħ = π/2 + nπ でゼロになります。a = 3 nm では最初のゼロは p = πħ/(2a) ≈ 103 eV/c にあり、ゼロどうしの間隔は πħ/a ≈ 207 eV/c です。これは運動量における二重スリットです。位置で離れた 2 つの源は、運動量に干渉縞を生み、その間隔は源どうしの距離で決まります。",
+      },
+    },
+    'harmonic-oscillator': {
+      'spacing': {
+        question: "電子がばねのような力 V = ½kx² で引き留められています。許されるエネルギーはどのような間隔で並ぶでしょうか。",
+        task: "ばね定数を変えずに n = 0、1、2、3 を順に選び、それぞれのエネルギーを読み取りましょう。",
+        options: {
+          'equal': "等間隔。どの準位も、すぐ下の準位から同じ段差だけ上にある",
+          'apart': "箱の中と同じように、上ほど間隔が広がる",
+          'closer': "井戸が上ほど広くなるので、上ほど間隔が狭まる",
+        },
+        explanation: "準位は等間隔に並びます。Eₙ = (n + ½)ħω で、隣り合う準位の間はいつも同じ段差 ħω = ħ√(k/m) です。箱の中では、壁が動かないまま波長が短くなるので、準位は n² に比例して広がります。この井戸では、上の状態ほど遠くまで広がり、そこでは壁がますます急に立ち上がるので、2 つの効果がちょうど釣り合います。段差は古典的な振動数 ω の 1 量子分のエネルギーです。",
+      },
+      'ground': {
+        question: "この井戸の中で、電子がとりうる最低のエネルギーはいくらでしょうか。",
+        task: "n = 0 を選び、そのエネルギーと次の準位までの段差を読み取りましょう。",
+        options: {
+          'half': "井戸の底から段差の半分だけ上、½ħω。決してゼロにならない",
+          'zero': "ゼロ。電子は底で静止していられる",
+          'step': "段差 1 つ分、ħω。電子がもてる最小のエネルギー",
+        },
+        explanation: "最低のエネルギーは E₀ = ½ħω で、底から段差の半分だけ上にあります。底で静止した電子は、確定した位置 x = 0 と確定した運動量 p = 0 を同時にもつことになり、そのような波動関数はありません。底に押し込めると運動エネルギーが上がり、広げると位置エネルギーが上がります。基底状態はその最もよい釣り合いで、広がりが σ_x σ_p = ħ/2 をちょうど満たすガウス関数です。この零点エネルギーは決して取り除けません。",
+      },
+      'stiffer': {
+        question: "ばねを 4 倍硬くし、k = 1 から 4 eV/nm² にします。隣り合う準位の段差はどうなるでしょうか。",
+        task: "単一の状態をどれか選び、ばね定数 1 eV/nm² と 4 eV/nm² でエネルギーを読み取りましょう。",
+        options: {
+          'double': "2 倍になる",
+          'four': "力と同じように 4 倍になる",
+          'same': "変わらない。準位は決まった整数だから",
+        },
+        explanation: "段差は 0.276 eV から 0.552 eV へと 2 倍になります。ばねにつながれた古典的な質点は ω = √(k/m) で振動するので、硬さを 4 倍にしても振動数は 2 倍にしかならず、段差 ħω は振動数に比例します。零点エネルギーを含むすべての準位が、いっしょに 2 倍になります。",
+      },
+      'swing': {
+        question: "電子はコヒーレント状態から始まります。基底状態のガウス関数を片側にずらして放したものです。時間がたつと、どうなるでしょうか。",
+        task: "コヒーレント状態を選び、少なくとも 1 周期の間、時間を進めましょう。確率密度と ⟨x⟩ のグラフを見ましょう。",
+        options: {
+          'classical': "ばねにつながれた質点のように、形を保ったまま行ったり来たりする",
+          'spread': "自由な波束のように、動きながら広がり、やがて井戸全体を満たす",
+          'stay': "その場にとどまる。井戸の中の状態は動かない",
+        },
+        explanation: "波束は古典的な周期 2π/ω で左右に振動し、形はまったく変わりません。このポテンシャルでは力が x に比例するので、⟨x⟩ は古典的な運動方程式に厳密に従います。波束が広がらないのは、それを形づくる状態のエネルギーが等間隔だからです。各状態の位相は 1 周期ごとにそろい直します。静止しているのは、エネルギーが 1 つだけの状態だけです。",
+      },
+      'beyond': {
+        question: "基底状態のエネルギー ½ħω をもつ古典的な粒子は、½kx² = ½ħω となる点の外側へは決して行けません。基底状態の電子がその外側に見つかるのは、どのくらいの頻度でしょうか。",
+        task: "n = 0 を選び、古典的な折り返し点の外側にある確率を読み取りましょう。",
+        options: {
+          'some': "およそ 6 回に 1 回",
+          'never': "決してない。そこまで行くエネルギーがない",
+          'half': "およそ半分。折り返し点は平均にすぎない",
+        },
+        explanation: "およそ 16 % です。ξ = ±1 の外側にある確率は erfc(1) ≈ 0.157 です。そこでは運動エネルギー E − V が負になり、古典的にはありえませんが、波動関数は障壁の中と同じように減衰するだけです。どの準位も折り返し点の外側にわずかにしみ出します。そのしみ出しは n が大きくなるにつれてゆっくり減り、確率密度は古典的な粒子がいちばんゆっくり動く折り返し点の近くに集まります。",
       },
     },
   },

@@ -58,6 +58,7 @@ If a simulation absorbs probability at the edge of its grid (to imitate an infin
 | Particle in a box | E_n = n²h²/(8mL²); states orthonormal; n − 1 interior nodes; a stationary state's density constant in time; a two-state superposition oscillating with period h/(E₂ − E₁); ⟨x⟩ = L/2 for every stationary state |
 | Wave-packet evolution | A free Gaussian packet's width σ(t) = σ₀ √(1 + (ħt / 2mσ₀²)²) and centre moving at p₀/m; box eigenstates stationary under the solver; the solver's energies of the discretised box approaching the exact E_n as the grid is refined; second-order convergence in the time step and the grid spacing; norm conserved (safeguard 5); reflection from the grid's own boundaries bounded and reported |
 | Stern–Gerlach | Two outcomes along every axis; P(up along θ₂), for a spin prepared up along θ₁, = cos²((θ₂ − θ₁)/2); repeated measurement along the same axis gives the same result; z, then x, then z gives ½; opposite directions in space are orthogonal states; a 2π rotation gives −1 |
+| Harmonic oscillator | Eₙ = (n + ½)ħω with ω = √(k/m); orthonormal Hermite-function states with n nodes; ⟨V⟩ = Eₙ/2; a coherent state equal to its expansion in eigenstates, swinging as ⟨x⟩ = A cos ωt without spreading; the ground state beyond its turning points with probability erfc(1); the Crank–Nicolson solver keeping eigenstates stationary and returning a coherent state after one period |
 | Measurement and uncertainty | For one Gaussian packet σ_k = 1/(2σ) and σ_x σ_p = ħ/2; for every state σ_x σ_p ≥ ħ/2; the momentum density equals the squared Fourier transform of the position amplitude; two packets at ±a give |φ(k)|² ∝ |G(k)|²(1 + cos 2ka), with zeros at ka = π/2 + nπ; sampled histograms converge to the Born-rule densities |
 | Photoelectric effect | K_max = hf − φ; zero emission below threshold f₀ = φ/h; stopping voltage V_s = (hf − φ)/e; the slope of V_s against f equal to h/e; independence of K_max from intensity in the model |
 
@@ -113,6 +114,21 @@ Each prediction is decided by the number of atoms on the screen that tells the c
 | Reversed, 180° | 20 | 100 % |
 
 `predictions.test.ts` requires at least 95 % for each. No empirical value is used. The *Meaning* section describes the 1922 experiment only qualitatively (a beam of silver atoms split in two). Gerlach and Stern's paper stays under candidate sources until its values are used.
+
+### Harmonic oscillator (built)
+
+`src/physics/oscillator.ts` gives, in units of x₀ = √(ħ/mω) and ħω, the energies (n + ½), the states ψₙ by the stable Hermite-function recurrence, the turning points √(2n + 1), the probability beyond them (Simpson's rule), the equal superposition of two levels, and the coherent state released from rest at ξ_A. `oscillator.test.ts` checks:
+
+- orthonormality of ψ₀ to ψ₈ by grid integration, to 10⁻¹⁰;
+- the eigenvalue equation −½ψ″ + ½ξ²ψ = (n + ½)ψ by finite differences, at five points for each level;
+- n nodes in level n, even and odd parity, the spread √(n + ½), and the virial balance ⟨V⟩ = Eₙ/2;
+- the ground state's probability beyond its turning points against erfc(1) = 0.157299… (tabulated value), and every level's against grid integration;
+- the superposition of n = 0 and 1: normalised, ⟨ξ⟩ = cos θ/√2 from the density, and periodic in 2π;
+- the coherent state's density against the sum of 40 eigenstates with cₙ = e^(−|α|²/2) αⁿ/√n!, to 10⁻¹⁰, and its mean energy |α|² + ½.
+
+**Benchmarks for the solver.** As the validation policy requires when the solver meets a new potential, the Crank–Nicolson solver (ħ = m = ω = 1, Δξ = 0.02, 2000 steps per period) keeps ψ₀ and ψ₃ stationary for a full period, with the norm conserved to 10⁻⁸ and the density within 10⁻³. It moves a coherent state with ξ_A = 2 to −2 in half a period and back in a full one, with spread √½ to 10⁻³ and density within 2 × 10⁻³ of the exact one. The page does not run the solver: every curve and number on it is the exact closed form.
+
+The page (`harmonic-oscillator/model.ts`) is for an electron, with ħ²/m from the exact SI constants and the CODATA 2018 electron mass. A stiffness from 0.25 to 4 eV/nm² gives ħω from 0.138 to 0.552 eV. `model.test.ts` checks the unit conversions (k = 1 eV/nm² gives ħω ≈ 0.276 eV and a period of about 15 fs). It also checks that every state's density is normalised, with all but 10⁻⁴ inside the ±4 nm shown, at every stiffness and three times, and that the swinging states return after one period. The predictions are deterministic, decided by one look at the setup (`observedWhen`), as on the particle-in-a-box page; the numbers their explanations quote (0.276 and 0.552 eV, 16 %) are checked against the model. No empirical value is used; the *Meaning* section describes molecular vibration spectra only qualitatively.
 
 ### Measurement and uncertainty (built)
 
@@ -223,6 +239,7 @@ When adding or changing a model, add or update tests for:
 - **Double slit:** far field, monochromatic source, ideal slits and screen, no decoherence unless the which-path control adds it; the classical-particle option is a stated model (the incoherent sum of single-slit patterns), not a prediction of a specific classical theory.
 - **Particle in a box:** infinitely high walls, one dimension, non-relativistic; real confining potentials are finite.
 - **Wave-packet evolution:** one dimension, non-relativistic, no spin; a finite grid and time step; effects of the grid's boundaries are reported.
+- **Harmonic oscillator:** one dimension, an exactly quadratic potential, non-relativistic, no spin; real bonds are quadratic only for small stretches.
 - **Measurement and uncertainty:** one dimension; each state is measured the instant it is prepared, so it does not evolve; the measurements are perfect, so all of the spread comes from the state; results are drawn inside the ranges shown.
 - **Photoelectric effect:** ideal surface with a single work function; contact potentials, thermal emission and the spread of electron energies inside the metal are outside the model and are named in *Meaning*.
 - **Interpretation:** no model in the engine decides between interpretations of quantum mechanics, and nothing in the app says that one does.

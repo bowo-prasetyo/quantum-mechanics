@@ -36,6 +36,8 @@ const ROUTES: readonly { path: string; name: string }[] = [
   { path: '/classical/photoelectric?level=advanced&data=millikan', name: 'photoelectric-millikan' },
   { path: '/systems/tunnelling?level=advanced&energy=3&height=2&width=0.6', name: 'tunnelling-above' },
   { path: '/systems/tunnelling?level=advanced&energy=0.5&height=4&width=1', name: 'tunnelling-tiny' },
+  { path: '/systems/harmonic-oscillator?level=advanced&k=4&state=coherent', name: 'harmonic-oscillator-coherent' },
+  { path: '/systems/harmonic-oscillator?level=advanced&k=0.25&state=mix', name: 'harmonic-oscillator-mix' },
   { path: '/measurement/uncertainty?level=advanced&packets=two&width=0.5&quantity=momentum&seed=7', name: 'measurement-uncertainty-two' },
   { path: '/spin/stern-gerlach?level=advanced&setup=three&angle=60&seed=7', name: 'stern-gerlach-three' },
   { path: '/spin/stern-gerlach?level=advanced&setup=one&seed=7', name: 'stern-gerlach-one' },

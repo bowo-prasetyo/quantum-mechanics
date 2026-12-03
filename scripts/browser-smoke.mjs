@@ -26,6 +26,7 @@ const routes = [
   { path: '/wave-function/wave-packet', experiment: true },
   { path: '/systems/particle-in-a-box', experiment: true },
   { path: '/systems/tunnelling', experiment: true },
+  { path: '/systems/harmonic-oscillator', experiment: true },
   { path: '/measurement/uncertainty', experiment: true },
   { path: '/spin/stern-gerlach', experiment: true },
 ]

@@ -122,9 +122,9 @@ const copy: CopyDictionary = {
     'Setiap atom diperlakukan sebagai spin ½ yang satu-satunya pengaruh pada lintasannya adalah dorongan setiap magnet: ke atas atau ke bawah sepanjang sumbu magnet itu, dengan besar yang sama. Magnetnya sempurna, penghalang menghentikan setiap atom di berkas bawah, dan tidak ada yang hilang di perjalanan. Atom dari tungku tidak terpolarisasi. Ukuran bintik mewakili lebar berkas dan tidak dihitung. Hasil diambil oleh pembangkit bilangan acak semu berbenih dari peluang aturan Born; hasil itu disimulasikan, bukan diukur.',
     '各原子はスピン ½ として扱い、その経路に影響するのは各磁石の押しだけとします。押しはその磁石の軸に沿って上か下に、同じ大きさです。磁石は完全で、ブロックは下側のビームの原子をすべて止め、途中で失われる原子はありません。炉から出る原子は偏極していません。スポットの大きさはビームの幅を表すもので、計算したものではありません。結果はシード付きの疑似乱数生成器がボルンの規則の確率から引いたもので、測定ではなくシミュレーションです。',
   ],
-  'Next on the roadmap: the harmonic oscillator, a particle held by a spring-like force.': [
-    'Berikutnya dalam peta jalan: osilator harmonik, partikel yang ditahan oleh gaya seperti pegas.',
-    'ロードマップの次は調和振動子、ばねのような力で引き留められた粒子です。',
+  'Next on the roadmap: blackbody radiation, the glow of hot objects that classical physics could not explain.': [
+    'Berikutnya dalam peta jalan: radiasi benda hitam, cahaya dari benda panas yang tidak dapat dijelaskan fisika klasik.',
+    'ロードマップの次は黒体放射、古典物理学では説明できなかった高温の物体が放つ光です。',
   ],
   'All modules': ['Semua modul', 'すべてのモジュール'],
   // Hints

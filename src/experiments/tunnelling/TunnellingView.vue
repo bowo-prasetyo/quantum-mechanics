@@ -279,7 +279,7 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
       </section>
     </details>
     <nav class="next card" :aria-label="section('experiment.section.nextSteps')">
-      <p>{{ tx('Next on the roadmap: the harmonic oscillator, a particle held by a spring-like force.') }}</p>
+      <p>{{ tx('Next, hold the particle with a spring-like force instead of walls, and see which energies it can have.') }}</p>
       <span class="nav-links">
         <RouterLink v-if="next" :to="next.path">{{ next.title }}</RouterLink>
         <RouterLink to="/">{{ tx('All modules') }}</RouterLink>
