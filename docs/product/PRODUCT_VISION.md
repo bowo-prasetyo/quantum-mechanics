@@ -135,7 +135,7 @@ Where an experiment needs prerequisites (complex numbers, a classical wave, kine
 
 ## Learning outcomes by module
 
-The outcomes below are curriculum-level targets, not a claim that anything is built. Modules 1 to 4 have the outcomes the first release (roadmap P1) is designed against. Modules 5 to 8 have provisional outcomes, to be ratified when the roadmap ranks their experiments.
+The outcomes below are curriculum-level targets, not a claim that anything is built. Modules 1 to 4 have the outcomes the first release (roadmap P1) is designed against, and Module 6 has the outcomes its Stern–Gerlach experiment is designed against. Modules 5, 7 and 8 have provisional outcomes, to be ratified when the roadmap ranks their experiments.
 
 ### Module 1 — The breakdown of classical physics
 
@@ -176,10 +176,10 @@ The outcomes below are curriculum-level targets, not a claim that anything is bu
 3. Explain the uncertainty relation σ_x σ_p ≥ ħ/2 as a statement about the spreads of measurement results for many identically prepared systems, not about disturbance by clumsy instruments.
 4. Predict the results of sequential measurements of the same and of different observables.
 
-### Module 6 — Angular momentum and spin (provisional)
+### Module 6 — Angular momentum and spin
 
 1. Describe the Stern–Gerlach result and explain why it contradicts a classical continuum of orientations.
-2. Predict the probabilities of spin outcomes along an axis at angle θ to the preparation axis, P = cos²(θ/2), and compare them with measured frequencies.
+2. Predict the probabilities of spin outcomes along an axis at angle θ to the preparation axis, P = cos²(θ/2), and compare them with the frequencies of outcomes over many atoms.
 3. Explain why a measurement along a perpendicular axis destroys the information from an earlier measurement.
 
 ### Module 7 — Composite systems and entanglement (provisional, narrowed)
