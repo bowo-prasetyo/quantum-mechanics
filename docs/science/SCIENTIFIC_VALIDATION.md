@@ -1,6 +1,6 @@
 # Scientific validation policy
 
-> Status: **proposed** (December 2026). It becomes agreed when the product owner merges it. It is written before any engine code, so that the first code is written against it.
+> Status: **agreed** (December 2026), merged by the product owner in [quantum-mechanics#1](https://github.com/bowo-prasetyo/quantum-mechanics/pull/1). It was written before any engine code, so that the first code is written against it.
 
 This document sets what the quantum-mechanics engine must satisfy and how its models, numbers and sources are checked. A passing test suite is evidence that the implementation agrees with specified equations, limits and independent benchmarks under declared assumptions. It is not a substitute for expert review or experimental validation, and it does not establish that an idealised model describes a real system.
 

@@ -1,0 +1,96 @@
+/* Design tokens. Every colour used by components and SVG plots comes from here.
+   Text colours meet WCAG AA contrast (4.5:1) on --bg, --surface and --surface-2
+   in both themes; the browser smoke test runs axe on every page to check. */
+:root {
+  color-scheme: light;
+
+  /* Brand: indigo, violet and amber */
+  --brand-ink: #24204f;
+  --brand-indigo: #3f3fa3;
+  --brand-violet: #6b3fa0;
+  --brand-amber: #ffc857;
+
+  /* Surfaces and typography */
+  --bg: #f7f7fb;
+  --surface: #ffffff;
+  --surface-2: #efeff7;
+  --text: #1b1a33;
+  --text-muted: #55546d;
+  --border: #dcdbe9;
+  --border-strong: #8d8ca8;
+
+  /* Interaction: links, focus and primary controls */
+  --accent: #3f3fa3;
+  --accent-strong: #2f2f80;
+  --accent-soft: #ebebf8;
+  --on-accent: #ffffff;
+  --primary-bg: var(--brand-ink);
+  --on-primary: #ffffff;
+
+  /* Statement kinds and states. Always paired with a label or a line style, never colour alone. */
+  --violet: #6b3fa0;
+  --success: #17794a;
+  --success-soft: #dff3e8;
+  --warn: #8a5a00;
+  --warn-soft: #fff3d6;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgb(16 16 40 / 6%), 0 1px 3px rgb(16 16 40 / 8%);
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --content-width: 1120px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0f0f1c;
+  --surface: #171729;
+  --surface-2: #20203a;
+  --text: #ebeaf5;
+  --text-muted: #b0afc8;
+  --border: #31314d;
+  --border-strong: #6e6d92;
+
+  /* Lightened interaction colours keep their contrast on dark surfaces. */
+  --accent: #b4b6ff;
+  --accent-strong: #d2d3ff;
+  --accent-soft: #27274b;
+  --on-accent: #18173a;
+  --primary-bg: #b4b6ff;
+  --on-primary: #18173a;
+
+  --violet: #d2b6ff;
+  --success: #69d6a0;
+  --success-soft: #15342a;
+  --warn: #ffd477;
+  --warn-soft: #3a301b;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.55; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -0.02em; }
+h2 { font-size: 1.35rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.05rem; }
+p { margin: 0 0 0.8em; }
+a { color: var(--accent); }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.container { width: 100%; max-width: var(--content-width); margin: 0 auto; padding: 0 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+.muted { color: var(--text-muted); }
+.eyebrow { margin: 0 0 6px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.lead { max-width: 68ch; font-size: 1.1rem; color: var(--text-muted); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
+.btn:hover:not(:disabled) { background: var(--surface-2); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--primary-bg); border-color: var(--primary-bg); color: var(--on-primary); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-primary); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

@@ -1,6 +1,6 @@
 # Product vision, principles, audiences and learning outcomes
 
-> Status: **proposed** (December 2026). It becomes agreed when the product owner merges it. Until then, nothing here is a ratified decision.
+> Status: **agreed** (December 2026), merged by the product owner in [quantum-mechanics#1](https://github.com/bowo-prasetyo/quantum-mechanics/pull/1). Its principles are ratified decisions; change them in a pull request of their own.
 
 ## Product vision
 
