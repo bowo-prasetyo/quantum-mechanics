@@ -14,7 +14,7 @@ The engine is framework-free TypeScript: no imports from the interface, browser 
 | Sampling | A seeded pseudo-random generator; sampling outcomes from discrete and continuous distributions | Double slit |
 | Diffraction | Far-field two-slit intensity with finite slit width; incoherent (which-path) sums | Double slit |
 | Grids | One-dimensional grids, normalisation, expectation values, probability in a region | Particle in a box |
-| Bound states | Exact infinite-well states, energies and time evolution of superpositions | Particle in a box |
+| Bound states | Exact infinite-well states, energies and time evolution of superpositions; the finite square well's states and energies, from the roots of its matching conditions | Particle in a box |
 | Wave propagation | The 1D time-dependent Schrödinger equation by Crank–Nicolson; boundary handling | Wave-packet evolution |
 | Photoemission | K_max = hf − φ, stopping voltage, threshold frequency | Photoelectric effect |
 
@@ -55,7 +55,7 @@ If a simulation absorbs probability at the edge of its grid (to imitate an infin
 | Experiment | Exact results and limits to test against |
 |---|---|
 | Double slit | Intensity ∝ cos²(π d sin θ / λ) · sinc²(π a sin θ / λ); one slit closed gives the single-slit pattern; the fringe spacing approaches λL/d at small angles; slit width going to zero gives pure cos² fringes; full which-path information gives the incoherent sum of the two single-slit patterns; the sampled histogram converges to the normalised intensity on the finite screen |
-| Particle in a box | E_n = n²h²/(8mL²); states orthonormal; n − 1 interior nodes; a stationary state's density constant in time; a two-state superposition oscillating with period h/(E₂ − E₁); ⟨x⟩ = L/2 for every stationary state |
+| Particle in a box | E_n = n²h²/(8mL²); states orthonormal; n − 1 interior nodes; a stationary state's density constant in time; a two-state superposition oscillating with period h/(E₂ − E₁); ⟨x⟩ = L/2 for every stationary state. With finite walls: ψ and ψ′ continuous at the walls; ⌈2z₀/π⌉ bound states, at least one; energies matching the eigenvalues of the discretised Hamiltonian, an independent method, and approaching the infinite well's as the walls rise; the probability beyond the walls and ⟨1|ξ|2⟩ against grid integration |
 | Wave-packet evolution | A free Gaussian packet's width σ(t) = σ₀ √(1 + (ħt / 2mσ₀²)²) and centre moving at p₀/m; box eigenstates stationary under the solver; the solver's energies of the discretised box approaching the exact E_n as the grid is refined; second-order convergence in the time step and the grid spacing; norm conserved (safeguard 5); reflection from the grid's own boundaries bounded and reported |
 | Stern–Gerlach | Two outcomes along every axis; P(up along θ₂), for a spin prepared up along θ₁, = cos²((θ₂ − θ₁)/2); repeated measurement along the same axis gives the same result; z, then x, then z gives ½; opposite directions in space are orthogonal states; a 2π rotation gives −1 |
 | Harmonic oscillator | Eₙ = (n + ½)ħω with ω = √(k/m); orthonormal Hermite-function states with n nodes; ⟨V⟩ = Eₙ/2; a coherent state equal to its expansion in eigenstates, swinging as ⟨x⟩ = A cos ωt without spreading; the ground state beyond its turning points with probability erfc(1); the Crank–Nicolson solver keeping eigenstates stationary and returning a coherent state after one period |
@@ -131,7 +131,23 @@ Each prediction is decided by the number of atoms on the screen that tells the c
 
 The page (`harmonic-oscillator/model.ts`) is for an electron, with ħ²/m from the exact SI constants and the CODATA 2018 electron mass. A stiffness from 0.25 to 4 eV/nm² gives ħω from 0.138 to 0.552 eV. `model.test.ts` checks the unit conversions (k = 1 eV/nm² gives ħω ≈ 0.276 eV and a period of about 15 fs). It also checks that every state's density is normalised, with all but 10⁻⁴ inside the ±4 nm shown, at every stiffness and three times, and that the swinging states return after one period. The predictions are deterministic, decided by one look at the setup (`observedWhen`), as on the particle-in-a-box page; the numbers their explanations quote (0.276 and 0.552 eV, 16 %) are checked against the model. No empirical value is used; the *Meaning* section describes molecular vibration spectra only qualitatively.
 
-### Blackbody radiation (built)
+#### Finite well (built)
+
+`src/physics/finite-well.ts` gives the finite square well, V = 0 for |x| < a and V₀ beyond, in units of the half-width a and ħ²/(2ma²), with the well's strength z₀ = a√(2mV₀)/ħ. State n has its z = ka in ((n − 1)π/2, nπ/2), exists only if z₀ is greater than (n − 1)π/2, and solves z sin z = √(z₀² − z²) cos z (even states) or z cos z = −√(z₀² − z²) sin z (odd states), the matching conditions written without the poles of tan z. Each root is found by bisection to machine precision, so the states, energies, the probability beyond the walls and ⟨1|ξ|2⟩ (in closed form) are exact solutions of the model. `finite-well.test.ts` checks:
+
+- the number of bound states, ⌈2z₀/π⌉, at least one however shallow the well;
+- ψ and ψ′ continuous at the wall, for six strengths from z₀ = 0.3 to 20;
+- −ψ″ + Vψ = z²ψ by finite differences inside the well and beyond the walls;
+- orthonormality by grid integration, to 10⁻⁶, alternating parity and n − 1 nodes;
+- the energies against the eigenvalues of the discretised Hamiltonian, found by Sturm-sequence bisection, to 10⁻⁴: an independent method that uses neither the matching conditions nor the roots;
+- every energy below the infinite well's (nπ/2)², and approaching it as z₀ grows, with the gap (nπ/2)/(z₀ + 1) at z₀ = 1000;
+- the probability beyond the walls and ⟨1|ξ|2⟩ against grid integration, to 10⁻⁶, with ⟨1|ξ|2⟩ → 32/(9π²), the infinite well's, as z₀ → ∞.
+
+**Benchmarks for the solver.** As the validation policy requires when the solver meets a new potential, the Crank–Nicolson solver keeps the two lowest states of a well with z₀ = 3.62 stationary for a full period of the ground state, with the norm conserved to 10⁻⁸ and the density within 5 × 10⁻³. The page does not run the solver.
+
+The page (`particle-in-a-box/model.ts`) is for an electron, with ħ²/(2m) = 0.0381 eV nm² from the exact SI constants and the CODATA 2018 electron mass, and a wall height from 0.5 to 10 eV. The states are signed to match the infinite box's, so switching the walls never flips the picture. `model.test.ts` checks that every state and the superposition are normalised in nm with their tails, that ⟨x⟩ agrees with the density and the swing has period h/(E₂ − E₁), and the numbers the explanations quote: 0.229, 0.887 and 1.81 eV with three bound states at 1.0 nm and 2 eV; 2.6, 12 and 43 % inside the walls; 0.444 eV and 79 % for the shallow well of 0.2 nm and 0.5 eV. The predictions about infinitely high walls count only looks with infinite walls, since their explanations quote that model's numbers. No empirical value is used.
+
+## Blackbody radiation (built)
 
 `src/physics/blackbody.ts` gives, in SI units from the exact constants h, c and k: Planck's spectral radiance B_λ, the classical Rayleigh–Jeans radiance 2ckT/λ⁴, the average energy x/(e^x − 1) of a mode in units of kT (x = hf/kT), Wien's peak b/T, the Stefan–Boltzmann exitance σT⁴, and the fraction of the power below a wavelength. `blackbody.test.ts` checks:
 
@@ -253,7 +269,7 @@ When adding or changing a model, add or update tests for:
 ## Model boundaries to keep visible
 
 - **Double slit:** far field, monochromatic source, ideal slits and screen, no decoherence unless the which-path control adds it; the classical-particle option is a stated model (the incoherent sum of single-slit patterns), not a prediction of a specific classical theory.
-- **Particle in a box:** infinitely high walls, one dimension, non-relativistic; real confining potentials are finite.
+- **Particle in a box:** one dimension, non-relativistic, no spin; walls either infinitely high or a sharp step of finite height. Real confining potentials are finite and have no sharp edges, and in a real material the electron's effective mass differs from its mass in vacuum.
 - **Wave-packet evolution:** one dimension, non-relativistic, no spin; a finite grid and time step; effects of the grid's boundaries are reported.
 - **Harmonic oscillator:** one dimension, an exactly quadratic potential, non-relativistic, no spin; real bonds are quadratic only for small stretches.
 - **Measurement and uncertainty:** one dimension; each state is measured the instant it is prepared, so it does not evolve; the measurements are perfect, so all of the spread comes from the state; results are drawn inside the ranges shown.

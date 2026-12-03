@@ -124,6 +124,46 @@ const catalogues: LocalizedCatalogues = {
         },
         explanation: "Keadaan ψ₄ = √(2/L) sin(4πx/L) memuat empat setengah panjang gelombang di antara dinding. Nilainya nol di kedua dinding dan di tiga titik di dalam, x = L/4, L/2, dan 3L/4: secara umum n − 1 simpul. Elektron tidak pernah terdeteksi di simpul, tetapi ditemukan di kedua sisi setiap simpul.",
       },
+      'lower': {
+        question: "Dinding kotak selebar 1,0 nm diturunkan dari setinggi tak hingga menjadi 2 eV. Apa yang terjadi pada energi terendah elektron?",
+        task: "Pilih n = 1 pada 1,0 nm dan baca energinya dengan dinding setinggi tak hingga, lalu dengan dinding terhingga setinggi 2 eV.",
+        options: {
+          'lower': "Turun: elektron mendapat ruang lebih, karena fungsi gelombangnya menjangkau ke dalam dinding",
+          'same': "Tetap sama: dinding masih menahan elektron di antaranya",
+          'higher': "Naik: dinding yang lebih rendah membuat elektron bergerak lebih cepat",
+        },
+        explanation: "Energinya turun dari 0,376 eV menjadi 0,229 eV. Dengan dinding terhingga, fungsi gelombang tidak lagi harus nol di dinding: ia menjangkau ke dalam dinding dan meluruh di sana. Karena muat dalam ruang yang lebih besar, panjang gelombangnya lebih panjang, momentumnya lebih kecil, dan energi kinetiknya lebih rendah. Setiap tingkat turun, yang lebih tinggi paling banyak, karena paling jauh menjangkau ke dalam dinding: n = 2 turun dari 1,50 eV menjadi 0,887 eV.",
+      },
+      'outside': {
+        question: "Dengan dinding setinggi 2 eV, elektron pada keadaan terendah dalam sumur 1,0 nm memiliki energi lebih kecil daripada tinggi dinding. Apakah ia pernah ditemukan di dalam dinding?",
+        task: "Dengan dinding terhingga setinggi 2 eV dan lebar 1,0 nm, pilih n = 1 dan baca peluang berada di dalam dinding.",
+        options: {
+          'sometimes': "Kadang-kadang: ada peluang kecil, yang mengecil makin dalam ke dalam dinding",
+          'never': "Tidak pernah: energinya tidak cukup untuk berada di sana",
+          'half': "Sekitar separuh waktu, karena dinding tidak lagi setinggi tak hingga",
+        },
+        explanation: "Elektron ditemukan di dalam dinding 2,6 % dari waktu. Di sana energi kinetik E − V₀ akan bernilai negatif, yang secara klasik mustahil, tetapi fungsi gelombang hanya meluruh, sebagai e^(−κx), sepanjang sekitar 0,15 nm. Keadaan yang lebih tinggi, yang lebih dekat ke puncak dinding, menjangkau lebih jauh: 12 % untuk n = 2 dan 43 % untuk n = 3. Peluruhan yang sama inilah yang memungkinkan partikel menerobos penghalang tipis.",
+      },
+      'count': {
+        question: "Dengan dinding setinggi tak hingga, ada satu tingkat untuk setiap n. Sumur selebar 1,0 nm kini berdinding setinggi 2 eV. Berapa banyak keadaan yang ditampungnya?",
+        task: "Dengan dinding terhingga setinggi 2 eV dan lebar 1,0 nm, baca berapa banyak keadaan yang terikat.",
+        options: {
+          'few': "Beberapa: hanya yang energinya di bawah puncak dinding",
+          'all': "Tak hingga banyaknya, seperti pada dinding setinggi tak hingga",
+          'one': "Hanya satu, yang terendah: yang lain akan lepas",
+        },
+        explanation: "Sumur ini menampung tiga keadaan, dengan energi 0,229, 0,887, dan 1,81 eV. Keadaan terikat harus meluruh di dalam dinding, yang memerlukan energi di bawah V₀ = 2 eV; di atasnya, elektron bebas pergi. Sumur yang lebih dalam atau lebih lebar menampung lebih banyak: jumlahnya ⌈2z₀/π⌉, dengan z₀ = (L/2)√(2mV₀)/ħ yang bertambah seiring lebar dan tinggi.",
+      },
+      'shallow': {
+        question: "Sumur dibuat hanya selebar 0,2 nm, dengan dinding hanya setinggi 0,5 eV, jauh di bawah energi terendah 9,40 eV kotak sesempit ini dengan dinding tak hingga. Apakah sumur itu masih menahan elektron dalam keadaan terikat?",
+        task: "Dengan dinding terhingga, atur lebar ke 0,2 nm dan tinggi dinding ke 0,5 eV, lalu baca berapa banyak keadaan yang terikat.",
+        options: {
+          'one': "Ya, satu: sumur satu dimensi selalu menampung setidaknya satu keadaan, sedangkal atau sesempit apa pun",
+          'none': "Tidak: dindingnya jauh lebih rendah daripada energi yang diperlukan untuk pengurungan",
+          'zero': "Hanya keadaan berenergi nol, di dasar sumur",
+        },
+        explanation: "Sumur ini menampung satu keadaan, pada 0,444 eV, tepat di bawah puncak dinding. Keadaan itu nyaris tidak tertahan: 79 % waktunya berada di dalam dinding, dan ekornya meluruh sepanjang sekitar 0,82 nm, empat kali lebar sumur. Dalam satu dimensi, syarat penyambungan selalu memiliki penyelesaian untuk keadaan terendah, sekecil apa pun z₀, sehingga setiap sumur mengikat setidaknya satu keadaan. Dalam tiga dimensi hal ini tidak lagi berlaku: sumur harus cukup dalam dan lebar untuk mengikat apa pun.",
+      },
     },
     'wave-packet': {
       'width': {
@@ -575,6 +615,46 @@ const catalogues: LocalizedCatalogues = {
           'none': "どこにもない：箱の中の電子は中のどこでも見つかる",
         },
         explanation: "状態 ψ₄ = √(2/L) sin(4πx/L) は、壁の間に半波長を 4 つ収めます。両方の壁と、中の 3 点 x = L/4、L/2、3L/4 で 0 になります。一般に節は n − 1 個です。電子は節では決して検出されませんが、各節の両側で見つかります。",
+      },
+      'lower': {
+        question: "幅 1.0 nm の箱の壁を、無限に高い状態から 2 eV に下げます。電子の最も低いエネルギーはどうなるでしょうか。",
+        task: "1.0 nm で n = 1 を選び、無限に高い壁でエネルギーを読み、次に高さ 2 eV の有限の壁で読みましょう。",
+        options: {
+          'lower': "下がる：波動関数が壁の中まで入り込むので、電子の居場所が広くなる",
+          'same': "変わらない：壁はまだ電子をその間に閉じ込めている",
+          'higher': "上がる：壁が低いと電子は速く動ける",
+        },
+        explanation: "0.376 eV から 0.229 eV に下がります。有限の壁では、波動関数は壁で 0 になる必要がなく、壁の中に入り込んでそこで減衰します。広い場所に収まるので、波長は長く、運動量は小さく、運動エネルギーは低くなります。どの準位も下がり、壁の奥まで入り込む高い準位ほど大きく下がります。n = 2 は 1.50 eV から 0.887 eV に下がります。",
+      },
+      'outside': {
+        question: "壁の高さが 2 eV のとき、幅 1.0 nm の井戸の最低状態にある電子のエネルギーは壁の高さより小さくなります。電子が壁の中で見つかることはあるでしょうか。",
+        task: "高さ 2 eV の有限の壁と幅 1.0 nm で n = 1 を選び、壁の中にいる確率を読みましょう。",
+        options: {
+          'sometimes': "ときどきある：小さな確率があり、壁の奥へ行くほど小さくなる",
+          'never': "決してない：そこにいるだけのエネルギーがない",
+          'half': "およそ半分の時間：壁がもう無限に高くないから",
+        },
+        explanation: "電子は 2.6 % の割合で壁の中に見つかります。そこでは運動エネルギー E − V₀ が負になり、古典的には不可能ですが、波動関数は e^(−κx) のように約 0.15 nm にわたって減衰するだけです。壁の高さに近い高い状態ほど奥まで入り込み、n = 2 では 12 %、n = 3 では 43 % です。粒子が薄い障壁をトンネルできるのも、これと同じ減衰によるものです。",
+      },
+      'count': {
+        question: "無限に高い壁では、どの n にも準位があります。幅 1.0 nm の井戸の壁を高さ 2 eV にすると、状態はいくつあるでしょうか。",
+        task: "高さ 2 eV の有限の壁と幅 1.0 nm で、束縛状態がいくつあるかを読みましょう。",
+        options: {
+          'few': "いくつか：エネルギーが壁の高さより低いものだけ",
+          'all': "無限個：無限に高い壁と同じ",
+          'one': "最も低い 1 つだけ：ほかは逃げてしまう",
+        },
+        explanation: "状態は 3 つで、エネルギーは 0.229、0.887、1.81 eV です。束縛状態は壁の中で減衰しなければならず、そのためにはエネルギーが V₀ = 2 eV より低い必要があります。それより上では電子は自由に出ていけます。深い井戸や広い井戸ほど多くの状態をもち、その数は ⌈2z₀/π⌉ です。ここで z₀ = (L/2)√(2mV₀)/ħ は幅とも高さとも共に大きくなります。",
+      },
+      'shallow': {
+        question: "井戸の幅をわずか 0.2 nm、壁の高さをわずか 0.5 eV にします。これは、同じ幅で壁が無限に高い箱の最低エネルギー 9.40 eV よりはるかに低い値です。それでも電子は束縛状態にとどまるでしょうか。",
+        task: "有限の壁で、幅を 0.2 nm、壁の高さを 0.5 eV にして、束縛状態がいくつあるかを読みましょう。",
+        options: {
+          'one': "はい、1 つ：1 次元の井戸は、どれほど浅く狭くても必ず少なくとも 1 つの状態をもつ",
+          'none': "いいえ：壁は閉じ込めに必要なエネルギーよりはるかに低い",
+          'zero': "井戸の底にある、エネルギー 0 の状態だけ",
+        },
+        explanation: "状態は 1 つで、エネルギーは壁の高さのすぐ下の 0.444 eV です。この状態はかろうじて束縛されているだけで、79 % の時間を壁の中で過ごし、その裾は井戸の幅の 4 倍にあたる約 0.82 nm にわたって減衰します。1 次元では、z₀ がどれほど小さくても最低状態の接続条件には必ず解があるので、どんな井戸も少なくとも 1 つの状態を束縛します。3 次元ではそうではなく、何かを束縛するには井戸が十分に深く広くなければなりません。",
       },
     },
     'wave-packet': {
