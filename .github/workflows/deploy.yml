@@ -1,8 +1,10 @@
 name: Deploy to GitHub Pages
 
-# Manual until the product owner enables GitHub Pages (Settings → Pages → Source: GitHub Actions)
-# and decides the site should go live. Then add `push: branches: [main]` here.
+# Every merge to main publishes the site. GitHub Pages must be enabled with
+# Settings → Pages → Source: GitHub Actions, or the deploy job fails.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
