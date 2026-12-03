@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Blackbody radiation
+
+- **Blackbody radiation** (Module 1), at `/classical/blackbody`: the spectrum of an ideal blackbody from 300 to 10 000 K, on a logarithmic wavelength axis from 100 nm to 100 μm with the visible band marked. The vertical axis is relative to the peak or a fixed logarithmic scale. A switch shows the classical (Rayleigh–Jeans) prediction beside Planck's law. Intermediate adds a graph of the average energy of one standing wave, kT classically and hf/(e^(hf/kT) − 1) with steps of hf; Advanced adds the fraction of the power that is visible. Every curve is exact, and the page labels it an exact model.
+- Predictions:
+  - Beginner: doubling the temperature halves the peak wavelength; the classical prediction rises without limit at short wavelengths.
+  - Intermediate: doubling the temperature multiplies the total power by 16; a short-wavelength mode holds far less than kT.
+  - Advanced: an object at room temperature emits about 10⁻²³ of its power as visible light.
+
+  Each is decided by one look at the setup that tests it.
+- Engine: `blackbody.ts`, Planck's and the Rayleigh–Jeans laws, a mode's average energy, Wien's peak, σT⁴ and the fraction of the power below a wavelength, all from the exact SI constants.
+- The photoelectric page now leads on to it, and the Stern–Gerlach page points to matter-wave evidence and the finite well as next on the roadmap.
+
 ### Harmonic oscillator
 
 - **Harmonic oscillator** (Module 4), at `/systems/harmonic-oscillator`: an electron held by a spring-like force, V = ½kx², with a slider for the stiffness. The learner chooses a state, n = 0 to 5, the superposition of n = 0 and 1, or a coherent state, and plays time. The page draws the well, its levels and the state's density at its energy, and plots ⟨x⟩ over time. Every curve is exact, and the page labels it an exact model.

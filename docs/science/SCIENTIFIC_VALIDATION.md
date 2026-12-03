@@ -60,6 +60,7 @@ If a simulation absorbs probability at the edge of its grid (to imitate an infin
 | Stern–Gerlach | Two outcomes along every axis; P(up along θ₂), for a spin prepared up along θ₁, = cos²((θ₂ − θ₁)/2); repeated measurement along the same axis gives the same result; z, then x, then z gives ½; opposite directions in space are orthogonal states; a 2π rotation gives −1 |
 | Harmonic oscillator | Eₙ = (n + ½)ħω with ω = √(k/m); orthonormal Hermite-function states with n nodes; ⟨V⟩ = Eₙ/2; a coherent state equal to its expansion in eigenstates, swinging as ⟨x⟩ = A cos ωt without spreading; the ground state beyond its turning points with probability erfc(1); the Crank–Nicolson solver keeping eigenstates stationary and returning a coherent state after one period |
 | Measurement and uncertainty | For one Gaussian packet σ_k = 1/(2σ) and σ_x σ_p = ħ/2; for every state σ_x σ_p ≥ ħ/2; the momentum density equals the squared Fourier transform of the position amplitude; two packets at ±a give |φ(k)|² ∝ |G(k)|²(1 + cos 2ka), with zeros at ka = π/2 + nπ; sampled histograms converge to the Born-rule densities |
+| Blackbody radiation | Planck's law equal to the number of modes, 8π/λ⁴, times the average energy hf/(e^(hf/kT) − 1) of a mode with steps hf, and the Rayleigh–Jeans law equal to the same modes times kT; the two agreeing at long wavelengths; the peak at b/T; π ∫ B_λ dλ = σT⁴; b, σ and c₂ reproducing CODATA from the exact h, c and k |
 | Photoelectric effect | K_max = hf − φ; zero emission below threshold f₀ = φ/h; stopping voltage V_s = (hf − φ)/e; the slope of V_s against f equal to h/e; independence of K_max from intensity in the model |
 
 When the solver is reused (tunnelling, harmonic oscillator), its new benchmarks are added first: the exact rectangular-barrier transmission T = [1 + V₀² sinh²(κa) / (4E(V₀ − E))]⁻¹ for E < V₀, averaged over the packet's momentum distribution for comparison with a packet run; the oscillator's E_n = (n + ½)ħω and the periodic return of a coherent state.
@@ -129,6 +130,20 @@ Each prediction is decided by the number of atoms on the screen that tells the c
 **Benchmarks for the solver.** As the validation policy requires when the solver meets a new potential, the Crank–Nicolson solver (ħ = m = ω = 1, Δξ = 0.02, 2000 steps per period) keeps ψ₀ and ψ₃ stationary for a full period, with the norm conserved to 10⁻⁸ and the density within 10⁻³. It moves a coherent state with ξ_A = 2 to −2 in half a period and back in a full one, with spread √½ to 10⁻³ and density within 2 × 10⁻³ of the exact one. The page does not run the solver: every curve and number on it is the exact closed form.
 
 The page (`harmonic-oscillator/model.ts`) is for an electron, with ħ²/m from the exact SI constants and the CODATA 2018 electron mass. A stiffness from 0.25 to 4 eV/nm² gives ħω from 0.138 to 0.552 eV. `model.test.ts` checks the unit conversions (k = 1 eV/nm² gives ħω ≈ 0.276 eV and a period of about 15 fs). It also checks that every state's density is normalised, with all but 10⁻⁴ inside the ±4 nm shown, at every stiffness and three times, and that the swinging states return after one period. The predictions are deterministic, decided by one look at the setup (`observedWhen`), as on the particle-in-a-box page; the numbers their explanations quote (0.276 and 0.552 eV, 16 %) are checked against the model. No empirical value is used; the *Meaning* section describes molecular vibration spectra only qualitatively.
+
+### Blackbody radiation (built)
+
+`src/physics/blackbody.ts` gives, in SI units from the exact constants h, c and k: Planck's spectral radiance B_λ, the classical Rayleigh–Jeans radiance 2ckT/λ⁴, the average energy x/(e^x − 1) of a mode in units of kT (x = hf/kT), Wien's peak b/T, the Stefan–Boltzmann exitance σT⁴, and the fraction of the power below a wavelength. `blackbody.test.ts` checks:
+
+- c₂ = hc/k, b and σ against their CODATA 2018 values (which follow exactly from h, c and k), to 10⁻⁹; x_peak = 4.965114231744… as the root of x = 5(1 − e^(−x));
+- the peak at b/T at five temperatures, by comparison with neighbouring wavelengths and a zero derivative;
+- π ∫ B_λ dλ = σT⁴ by Simpson's rule on a logarithmic grid, to 10⁻⁶, and P(2T) = 16 P(T);
+- both laws as modes times average energy, to 10⁻¹²; their agreement to 10⁻⁴ where hf = 10⁻⁴ kT; the classical law (e^x − 1)/x times Planck's at the peak, more than 10⁹ times at a fifth of it, and growing as 1/λ⁴;
+- the average energy against the direct Boltzmann sum over steps, to 10⁻¹⁰, tending to kT as hf → 0;
+- the fraction below λ against direct integration, to 10⁻⁶, on both sides of x = 2 where the method changes; 25.0 % below the peak (a known property of Planck's law); monotone from 0 to 1;
+- full relative precision for tiny fractions: visible light at 300 K against the series' leading term, to 10⁻⁶.
+
+The page (`blackbody/model.ts`) uses nm, K, kW/m² and W m⁻² sr⁻¹ nm⁻¹. Visible light is taken as 380 to 750 nm, a convention stated on the page, since the eye's limits are gradual. `model.test.ts` checks the unit conversions (966 nm and 4590 kW/m² at 3000 K), that every peak at 300 to 10 000 K lies on the plotted 100 nm to 100 μm, that the curves stay on the fixed logarithmic axis, and that the classical curve leaves the top of the plot at every temperature. The predictions are deterministic, decided by one look at the setup (`observedWhen`); the numbers their explanations quote (966 and 483 nm, 287 and 4590 kW/m², about 29 times, 9.6 kT and 0.00066 kT, 10⁻²³) are checked against the model. No empirical value is used. The *Meaning* section describes the cavity measurements around 1900 only qualitatively; their papers stay under candidate sources until a value from them is shown.
 
 ### Measurement and uncertainty (built)
 
@@ -203,6 +218,7 @@ Candidate sources for the first release and the *Next* list are listed here so t
 | Single-photon interference | P. Grangier, G. Roger and A. Aspect, Europhysics Letters 1, 173 (1986) |
 | Electron diffraction by a crystal | C. Davisson and L. H. Germer, Physical Review 30, 705 (1927) |
 | Interference of C₆₀ molecules | M. Arndt et al., Nature 401, 680 (1999) |
+| Blackbody spectra and Planck's law | M. Planck, Annalen der Physik 4, 553 (1901); H. Rubens and F. Kurlbaum, Annalen der Physik 4, 649 (1901) |
 | Spin quantisation of silver atoms | W. Gerlach and O. Stern, Zeitschrift für Physik 9, 349 (1922) |
 | Bell inequality violation | A. Aspect, J. Dalibard and G. Roger, Physical Review Letters 49, 1804 (1982); B. Hensen et al., Nature 526, 682 (2015) |
 | Physical constants | CODATA recommended values (version recorded at first use) |
@@ -241,5 +257,6 @@ When adding or changing a model, add or update tests for:
 - **Wave-packet evolution:** one dimension, non-relativistic, no spin; a finite grid and time step; effects of the grid's boundaries are reported.
 - **Harmonic oscillator:** one dimension, an exactly quadratic potential, non-relativistic, no spin; real bonds are quadratic only for small stretches.
 - **Measurement and uncertainty:** one dimension; each state is measured the instant it is prepared, so it does not evolve; the measurements are perfect, so all of the spread comes from the state; results are drawn inside the ranges shown.
+- **Blackbody radiation:** an ideal blackbody in thermal equilibrium (emissivity 1 at every wavelength); real surfaces emit less at some wavelengths, and the visible band's edges are a convention.
 - **Photoelectric effect:** ideal surface with a single work function; contact potentials, thermal emission and the spread of electron energies inside the metal are outside the model and are named in *Meaning*.
 - **Interpretation:** no model in the engine decides between interpretations of quantum mechanics, and nothing in the app says that one does.

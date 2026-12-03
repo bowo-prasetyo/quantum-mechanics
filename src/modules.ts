@@ -36,7 +36,7 @@ export const MODULES: readonly ModuleEntry[] = [
     role: 'Observations that classical physics cannot explain, and the quantised energy that does.',
     experiments: [
       { id: 'photoelectric', title: 'Photoelectric effect', summary: 'Shine light of different colours and brightness on a metal. Which light ejects electrons, and how fast do they leave?', path: '/classical/photoelectric' },
-      { id: 'blackbody', title: 'Blackbody radiation', summary: 'Heat an object and compare the light it gives off with what classical physics predicts.' },
+      { id: 'blackbody', title: 'Blackbody radiation', summary: 'Heat an object and compare the light it gives off with what classical physics predicts.', path: '/classical/blackbody' },
     ],
   },
   {

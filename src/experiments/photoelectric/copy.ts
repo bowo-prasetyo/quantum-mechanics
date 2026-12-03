@@ -86,9 +86,9 @@ const copy: CopyDictionary = {
     'Permukaan ideal dengan satu fungsi kerja, disinari cahaya dengan satu panjang gelombang. Setiap foton yang diserap di atas ambang membebaskan satu elektron dengan peluang yang sama pada setiap frekuensi. Potensial kontak, panas, dan sebaran energi elektron di dalam logam nyata diabaikan, sehingga elektron tercepat memiliki tepat hf − φ. Setiap angka dalam simulasi dihitung secara eksak dari model ini; satu-satunya nilai terukur adalah milik Millikan, dalam panelnya sendiri.',
     '仕事関数が 1 つの理想的な表面に、単一の波長の光を当てます。しきい値を超えて吸収された光子は、どの振動数でも同じ確率で電子を 1 個解放します。接触電位、熱、実際の金属内部での電子のエネルギーのばらつきは除いているので、最も速い電子はちょうど hf − φ をもちます。シミュレーションの数値はすべてこのモデルから厳密に計算したものです。測定値はミリカンのものだけで、専用の欄に示しています。',
   ],
-  'Next, send electrons through two slits, one at a time, and see what pattern they build.': [
-    'Selanjutnya, kirim elektron melalui dua celah satu per satu, dan lihat pola apa yang terbentuk.',
-    '次は、電子を 1 個ずつ 2 本のスリットに通し、どんな模様ができるかを見ましょう。',
+  'Next, heat an object and compare the light it gives off with what classical physics predicts.': [
+    'Selanjutnya, panaskan sebuah benda dan bandingkan cahaya yang dipancarkannya dengan prediksi fisika klasik.',
+    '次は、物体を熱し、放つ光を古典物理学の予測と比べましょう。',
   ],
   'All modules': ['Semua modul', 'すべてのモジュール'],
   // Hints

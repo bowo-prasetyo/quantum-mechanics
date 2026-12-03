@@ -22,6 +22,7 @@ const routes = [
   { path: '/', experiment: false },
   { path: '/template', experiment: true },
   { path: '/classical/photoelectric', experiment: true },
+  { path: '/classical/blackbody', experiment: true },
   { path: '/duality/double-slit', experiment: true },
   { path: '/wave-function/wave-packet', experiment: true },
   { path: '/systems/particle-in-a-box', experiment: true },
