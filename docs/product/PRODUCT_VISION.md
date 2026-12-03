@@ -166,7 +166,7 @@ The outcomes below are curriculum-level targets, not a claim that anything is bu
 2. Use E_n ∝ n²/L² to predict how the allowed energies change with the quantum number and the width of a box.
 3. Describe the shape of the first few stationary states, including the number of nodes, and explain why a stationary state's probability density does not change in time.
 4. Explain why a superposition of two stationary states is not stationary, and relate the period of its motion to the energy difference.
-5. (Provisional, for tunnelling) Predict how the probability of transmission through a barrier depends on its height and width and on the particle's energy, including energies below the barrier height.
+5. Predict how the probability of transmission through a barrier depends on the particle's energy and on the barrier's height and width, including transmission at energies below the barrier height and reflection at energies above it.
 6. (Provisional, for the harmonic oscillator) Explain the equal spacing of the oscillator's energy levels and the non-zero ground-state energy.
 
 ### Module 5 — Measurement and uncertainty (provisional)
