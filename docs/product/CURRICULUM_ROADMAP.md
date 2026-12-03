@@ -25,7 +25,7 @@ These are Physica's, unchanged:
 | 1 · Breakdown of classical physics | Photoelectric effect | Threshold and K_max = hf − φ in Einstein's model; the slope h/e compared with Millikan's 1916 measurements on sodium. No named metals or measured work functions | Blackbody radiation (*Next*) |
 | 2 · Wave–particle duality | Double slit | Single-particle interference and which-path information | Matter-wave evidence (*Next*) |
 | 3 · The wave function | Wave-packet evolution | Free evolution and spreading of a packet | Measurement and uncertainty (*Next*) |
-| 4 · Quantum systems and energy | Particle in a box | Quantised energy, stationary states, superpositions in an infinite well | Tunnelling, harmonic oscillator (*Next*) |
+| 4 · Quantum systems and energy | Particle in a box; Quantum tunnelling | Quantised energy, stationary states, superpositions in an infinite well; transmission through a rectangular barrier below and above its height, its steep dependence on width, and resonance above the barrier | Harmonic oscillator (*Next*); a prediction on the barrier's height, which the slider shows but no prediction yet tests |
 | 5 · Measurement and uncertainty | — | — | Ranked under *Next* |
 | 6 · Angular momentum and spin | — | — | Ranked under *Next* |
 | 7 · Composite systems (narrowed) | — | — | Bell test, under *Later* |
@@ -80,7 +80,7 @@ Ranked by Physica's four weights, in order: the thread's structure (what later m
 
 | Rank | Gap | Module | Why here | Likely form |
 |---|---|---|---|---|
-| 1 | Quantum tunnelling | 4 | Reuses the validated solver directly; exact rectangular-barrier transmission is available as a benchmark; strong misconception (a particle below the barrier height can never be found beyond it) | New experiment on the 1D solver |
+| 1 | Quantum tunnelling (*built*) | 4 | Reuses the validated solver directly; exact rectangular-barrier transmission is available as a benchmark; strong misconception (a particle below the barrier height can never be found beyond it) | New experiment on the 1D solver |
 | 2 | Stern–Gerlach and spin measurement | 6 (and 5) | The cleanest entry to measurement: two outcomes, exact cos²(θ/2) probabilities, sequential devices. Modules 5 and 7 build on it. Clearly different from Glass Qubit's Bloch-sphere lessons, because the question is about a physical apparatus and its outcomes | New experiment; exact two-level model with sampling |
 | 3 | Measurement, expectation values and uncertainty | 5 | Turns the Born rule from a postulate stated in Modules 2–3 into something tested; uncertainty is the most misunderstood idea in the subject (it is not instrument clumsiness) | Probably an extension of Wave-packet evolution (position and momentum distributions of the same state) before a new experiment |
 | 4 | Harmonic oscillator | 4 | Reuses the solver; exact eigenstates and coherent states as benchmarks; links quantised energy to a system learners know classically | New experiment, or an extension of Particle in a box with a different potential |

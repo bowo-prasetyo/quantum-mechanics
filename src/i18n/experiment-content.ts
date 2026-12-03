@@ -13,7 +13,7 @@ type Copy = {
   readonly options: Readonly<Record<string, string>>
   readonly explanation: string
 }
-export type PredictionExperimentId = 'template' | 'double-slit' | 'particle-in-a-box' | 'wave-packet' | 'photoelectric'
+export type PredictionExperimentId = 'template' | 'double-slit' | 'particle-in-a-box' | 'wave-packet' | 'photoelectric' | 'tunnelling'
 type Catalogue = Readonly<Record<string, Copy>>
 type LocalizedCatalogues = Record<Exclude<Locale, 'en'>, Record<PredictionExperimentId, Catalogue>>
 
@@ -199,6 +199,48 @@ const catalogues: LocalizedCatalogues = {
         explanation: "Millikan melaporkan bahwa tidak ada titik yang meleset dari garis lurusnya lebih dari sekitar seperseratus volt, dan kemiringan yang ia tetapkan, 4,128 × 10⁻¹⁵ V s, berselisih kurang dari 0,2 % dari h/e eksak masa kini, 4,1357 × 10⁻¹⁵ V s. Garisnya bergeser dari garis model karena potensialnya mencakup potensial kontak antara natrium dan kolektor tembaganya; itu menggeser garis tetapi tidak mengubah kemiringannya. Dalam makalah yang sama Millikan menyebut hipotesis foton Einstein “nekat”, namun pengukurannya menegaskan persamaan Einstein.",
       },
     },
+    'tunnelling': {
+      'below': {
+        question: "Sebuah elektron dengan energi kinetik 1 eV menghadapi penghalang setinggi 2 eV dan selebar 0,3 nm. Partikel klasik akan selalu terpantul kembali. Apa yang terjadi pada paket gelombang elektron itu?",
+        task: "Pilih energi di bawah tinggi penghalang, misalnya 1 eV terhadap 2 eV dengan penghalang 0,3 nm, lepaskan paketnya dan biarkan perhitungannya selesai.",
+        options: {
+          'part': "Sebagian besar dipantulkan, tetapi sebagian ditemukan di seberang penghalang",
+          'none': "Seluruhnya dipantulkan, seperti partikel klasik",
+          'slowed': "Seluruhnya lolos, tetapi lebih lambat",
+        },
+        explanation: "Di dalam penghalang, fungsi gelombang tidak langsung berhenti: ia meluruh, dan jika penghalangnya cukup tipis, sebagian masih tersisa di sisi seberang lalu terus merambat. Untuk 1 eV terhadap penghalang 2 eV selebar 0,3 nm, sekitar 17 % menembus. Setiap elektron tetap terdeteksi utuh, entah sebelum penghalang atau di seberangnya; 17 % itu adalah peluang menemukannya di seberang. Inilah penerowongan: daerah yang terlarang secara klasik tidak berada di luar jangkauan.",
+      },
+      'width': {
+        question: "Dengan 1 eV terhadap penghalang 2 eV, penghalang dibuat dua kali lebih lebar, dari 0,3 nm menjadi 0,6 nm. Bagaimana peluang untuk menembus berubah?",
+        task: "Dengan energi 1 eV dan penghalang setinggi 2 eV, jalankan paket terhadap penghalang 0,3 nm lalu penghalang 0,6 nm. Bandingkan berapa banyak yang menembus.",
+        options: {
+          'steep': "Turun jauh lebih dari setengahnya: menjadi sekitar seperdua puluh",
+          'half': "Menjadi setengahnya: penghalang dua kali, peluang setengahnya",
+          'same': "Hampir tidak berubah: hanya tingginya yang berpengaruh",
+        },
+        explanation: "Fungsi gelombang meluruh secara eksponensial di dalam penghalang, kira-kira sebagai e^(−κx), sehingga peluangnya turun kira-kira sebagai e^(−2κa). Melipatduakan lebar dari 0,3 nm menjadi 0,6 nm membawa transmisi dari sekitar 17 % menjadi di bawah 1 %: faktor sekitar 19. Ketajaman inilah yang dimanfaatkan mikroskop penerowongan payar untuk merasakan jarak antara ujungnya dan permukaan.",
+      },
+      'above': {
+        question: "Sebuah elektron dengan 3 eV menghadapi penghalang yang hanya setinggi 2 eV dan selebar 0,3 nm. Partikel klasik akan selalu lolos. Apa yang terjadi pada paket gelombangnya?",
+        task: "Atur energi ke 3 eV, penghalang setinggi 2 eV dan selebar 0,3 nm, lepaskan paketnya dan biarkan perhitungannya selesai.",
+        options: {
+          'some': "Sebagian besar lolos, tetapi sebagian dipantulkan",
+          'all': "Seluruhnya lolos, seperti partikel klasik",
+          'half': "Setengah lolos dan setengah dipantulkan, seperti pada penghalang apa pun",
+        },
+        explanation: "Gelombang sebagian dipantulkan di mana pun medium tempatnya merambat berubah secara tiba-tiba, dan tepi-tepi penghalang adalah perubahan semacam itu, bagi gelombang elektron seperti bagi cahaya di kaca jendela. Untuk 3 eV terhadap penghalang 2 eV selebar 0,3 nm, sekitar seperempatnya dipantulkan. Secara klasik, partikel yang energinya lebih besar daripada penghalang selalu lolos; secara kuantum, berada di atas penghalang bukanlah jaminan.",
+      },
+      'resonance': {
+        question: "Dengan 3 eV terhadap penghalang 2 eV, penghalang dilebarkan dari 0,3 nm menjadi 0,6 nm. Bagaimana peluang yang diteruskan berubah?",
+        task: "Dengan energi 3 eV dan penghalang setinggi 2 eV, jalankan paket terhadap penghalang 0,3 nm lalu penghalang 0,6 nm.",
+        options: {
+          'rises': "Naik: hampir semuanya melewati penghalang yang lebih lebar",
+          'falls': "Turun: penghalang yang lebih lebar selalu meneruskan lebih sedikit",
+          'same': "Tetap: di atas penghalang, lebarnya tidak berpengaruh",
+        },
+        explanation: "Di atas penghalang, gelombang di dalamnya berosilasi dengan bilangan gelombang q = √(2m(E − V₀))/ħ. Gelombang yang dipantulkan di kedua tepi saling meniadakan ketika qa adalah kelipatan bulat π, dan saat itu tidak ada yang dipantulkan: T = 1. Untuk 3 eV terhadap 2 eV hal itu terjadi pada a ≈ 0,61 nm, sehingga penghalang 0,6 nm meneruskan sekitar 97 % paket, dibandingkan 75 % untuk 0,3 nm. Sebaran energi paket membuatnya tidak tepat mencapai 100 %.",
+      },
+    },
   },
   ja: {
     template: {
@@ -379,6 +421,48 @@ const catalogues: LocalizedCatalogues = {
           'offset': "直線の上に並ぶが、実際の金属はモデルの理想的な表面ではないので、傾きは h/e から大きくずれる",
         },
         explanation: "ミリカンは、どの点も直線から約 0.01 V 以上は外れていないと報告しており、彼が採用した傾き 4.128 × 10⁻¹⁵ V s は現在の厳密な h/e、4.1357 × 10⁻¹⁵ V s と 0.2 % 以内で一致します。彼の直線がモデルの直線からずれているのは、電位にナトリウムと銅の集電極の間の接触電位が含まれるためです。これは直線をずらしますが、傾きは変えません。ミリカンは同じ論文でアインシュタインの光子仮説を「無謀」と呼びましたが、彼の測定はアインシュタインの式を裏づけました。",
+      },
+    },
+    'tunnelling': {
+      'below': {
+        question: "運動エネルギー 1 eV の電子が、高さ 2 eV、幅 0.3 nm の障壁に出会います。古典的な粒子なら必ず跳ね返されます。電子の波束はどうなるでしょうか。",
+        task: "エネルギーを障壁の高さより低くし（たとえば 2 eV に対して 1 eV、障壁の幅 0.3 nm）、パケットを放って計算を最後まで実行しましょう。",
+        options: {
+          'part': "大部分は反射されるが、一部は障壁の向こう側で見つかる",
+          'none': "古典的な粒子と同じく、すべて反射される",
+          'slowed': "すべて通り抜けるが、遅くなる",
+        },
+        explanation: "障壁の中で波動関数はすぐには消えずに減衰し、障壁が十分薄ければ一部が反対側に残って進み続けます。2 eV、0.3 nm の障壁に対して 1 eV なら、約 17 % が通り抜けます。それでも電子 1 個 1 個は丸ごと、障壁の手前か向こう側のどちらかで検出されます。17 % は向こう側で見つかる確率です。これがトンネル効果です。古典的には入れない領域も、手の届かない場所ではありません。",
+      },
+      'width': {
+        question: "2 eV の障壁に対して 1 eV のまま、障壁の幅を 0.3 nm から 2 倍の 0.6 nm にします。通り抜ける確率はどう変わるでしょうか。",
+        task: "エネルギー 1 eV、障壁の高さ 2 eV で、幅 0.3 nm の障壁と幅 0.6 nm の障壁にパケットを送り、通り抜ける量を比べましょう。",
+        options: {
+          'steep': "半分よりずっと大きく減り、約 20 分の 1 になる",
+          'half': "半分になる：障壁が 2 倍なら確率は半分",
+          'same': "ほとんど変わらない：効くのは高さだけ",
+        },
+        explanation: "障壁の中で波動関数はおおよそ e^(−κx) のように指数関数的に減衰するので、確率はおおよそ e^(−2κa) のように下がります。幅を 0.3 nm から 0.6 nm に 2 倍にすると、透過は約 17 % から 1 % 未満になり、約 19 分の 1 です。この急激さを利用して、走査型トンネル顕微鏡は探針と表面の距離を感じ取ります。",
+      },
+      'above': {
+        question: "3 eV の電子が、高さわずか 2 eV、幅 0.3 nm の障壁に出会います。古典的な粒子なら必ず通り抜けます。波束はどうなるでしょうか。",
+        task: "エネルギーを 3 eV、障壁を高さ 2 eV、幅 0.3 nm にして、パケットを放ち、計算を最後まで実行しましょう。",
+        options: {
+          'some': "大部分は通り抜けるが、一部は反射される",
+          'all': "古典的な粒子と同じく、すべて通り抜ける",
+          'half': "どんな障壁でもそうなるように、半分が通り抜け半分が反射される",
+        },
+        explanation: "波は、進む媒質が急に変わるところでは必ず一部が反射されます。障壁の端はそうした変化で、窓ガラスに当たる光と同じことが電子の波にも起こります。2 eV、0.3 nm の障壁に対して 3 eV なら、約 4 分の 1 が反射されます。古典的には障壁よりエネルギーの高い粒子は必ず通り抜けますが、量子力学では障壁より高いことは保証になりません。",
+      },
+      'resonance': {
+        question: "2 eV の障壁に対して 3 eV のまま、障壁の幅を 0.3 nm から 0.6 nm に広げます。透過する確率はどう変わるでしょうか。",
+        task: "エネルギー 3 eV、障壁の高さ 2 eV で、幅 0.3 nm の障壁と幅 0.6 nm の障壁にパケットを送りましょう。",
+        options: {
+          'rises': "増える：広い障壁ではほとんどすべてが通り抜ける",
+          'falls': "減る：障壁が広いほど、通り抜ける量は必ず少ない",
+          'same': "変わらない：障壁より高ければ幅は関係ない",
+        },
+        explanation: "障壁より高いエネルギーでは、障壁の中の波は波数 q = √(2m(E − V₀))/ħ で振動します。qa が π の整数倍になると両端で反射した波が打ち消し合い、反射はなくなって T = 1 になります。2 eV に対して 3 eV では a ≈ 0.61 nm でそうなるので、0.6 nm の障壁はパケットの約 97 % を通し、0.3 nm では 75 % です。パケットのエネルギーに広がりがあるため、ちょうど 100 % にはなりません。",
       },
     },
   },

@@ -25,6 +25,7 @@ const routes = [
   { path: '/duality/double-slit', experiment: true },
   { path: '/wave-function/wave-packet', experiment: true },
   { path: '/systems/particle-in-a-box', experiment: true },
+  { path: '/systems/tunnelling', experiment: true },
 ]
 const viewports = [{ width: 390, height: 844, label: 'mobile' }, { width: 1365, height: 900, label: 'desktop' }]
 const themes = ['light', 'dark']

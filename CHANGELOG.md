@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Quantum tunnelling
+
+- **Quantum tunnelling** (Module 4), at `/systems/tunnelling`: an electron's wave packet meets a rectangular barrier, with sliders for the energy, the barrier's height and its width. The Crank–Nicolson solver evolves it until it has left the barrier, and the page shows how much was transmitted and reflected, labelled as a numerical model, beside the exact transmission at Intermediate and the exact packet average at Advanced.
+- Predictions: a particle below the barrier's height, and doubling the width (beginner); a particle above it (intermediate); resonance above the barrier (advanced). Each is decided by a complete run at its setting.
+- Engine: `barrier.ts`, the exact rectangular-barrier transmission and its average over a packet, validated against an independent integration. The solver agrees with it within 0.5 % at every prediction setting and within 4.3 % at the sliders' extremes.
+- The particle-in-a-box page now leads on to it.
+
 ### Photoelectric effect: Millikan's measurements
 
 - The photoelectric page shows Millikan's 1916 measurements on sodium, labelled as a published measurement: the slope he adopted, 4.128 × 10⁻¹⁵ V s, against today's exact h/e (0.19 % apart), his six points read from his Fig. 6 with a line of slope h/e through them, and at Advanced the nine slopes of his Table II. A new intermediate prediction asks how his points compare with the model before they are shown; the data appear only when asked for, or from a shared link that shows them.
