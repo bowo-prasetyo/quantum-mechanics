@@ -24,7 +24,7 @@ How the code is organised, and how to add an experiment: [architecture](docs/eng
 ## Experiments
 
 <!-- catalogue:start (generated from src/modules.ts by `npm run docs:catalogue`; do not edit by hand) -->
-Six of the eleven planned experiments built, across eight modules.
+Seven of the eleven planned experiments built, across eight modules.
 
 **Module 1 · The breakdown of classical physics.** Observations that classical physics cannot explain, and the quantised energy that does.
 
@@ -47,7 +47,7 @@ Six of the eleven planned experiments built, across eight modules.
 
 **Module 5 · Measurement and uncertainty.** The Born rule tested: probabilities of outcomes, expectation values and the spreads of results.
 
-- Measurement and uncertainty (planned): Measure position or momentum on many identically prepared particles. How are the spreads of the results related?
+- [Measurement and uncertainty](https://bowo-prasetyo.github.io/quantum-mechanics/#/measurement/uncertainty): Measure position or momentum on many identically prepared particles. How are the spreads of the results related?
 
 **Module 6 · Angular momentum and spin.** Quantised outcomes with no classical counterpart, measured along different axes.
 

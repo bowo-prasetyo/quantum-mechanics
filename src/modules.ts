@@ -70,7 +70,7 @@ export const MODULES: readonly ModuleEntry[] = [
     title: 'Measurement and uncertainty',
     role: 'The Born rule tested: probabilities of outcomes, expectation values and the spreads of results.',
     experiments: [
-      { id: 'measurement-uncertainty', title: 'Measurement and uncertainty', summary: 'Measure position or momentum on many identically prepared particles. How are the spreads of the results related?' },
+      { id: 'measurement-uncertainty', title: 'Measurement and uncertainty', summary: 'Measure position or momentum on many identically prepared particles. How are the spreads of the results related?', path: '/measurement/uncertainty' },
     ],
   },
   {
