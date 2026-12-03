@@ -1,0 +1,140 @@
+# Scientific validation policy
+
+> Status: **proposed** (December 2026). It becomes agreed when the product owner merges it. It is written before any engine code, so that the first code is written against it.
+
+This document sets what the quantum-mechanics engine must satisfy and how its models, numbers and sources are checked. A passing test suite is evidence that the implementation agrees with specified equations, limits and independent benchmarks under declared assumptions. It is not a substitute for expert review or experimental validation, and it does not establish that an idealised model describes a real system.
+
+## Scope of the engine
+
+The engine is framework-free TypeScript: no imports from the interface, browser APIs or rendering, enforced by an architecture test. It grows only as experiments need it. The subsystems planned for the first release (roadmap P0 and P1) are:
+
+| Subsystem | Responsibility | First needed by |
+|---|---|---|
+| Complex linear algebra | Complex numbers, state vectors, inner products, small dense matrices, Hermitian and unitary checks | All |
+| Sampling | A seeded pseudo-random generator; sampling outcomes from discrete and continuous distributions | Double slit |
+| Diffraction | Far-field two-slit intensity with finite slit width; incoherent (which-path) sums | Double slit |
+| Grids | One-dimensional grids, normalisation, expectation values, probability in a region | Particle in a box |
+| Bound states | Exact infinite-well states, energies and time evolution of superpositions | Particle in a box |
+| Wave propagation | The 1D time-dependent Schrödinger equation by Crank–Nicolson; boundary handling | Wave-packet evolution |
+| Photoemission | K_max = hf − φ, stopping voltage, threshold frequency | Photoelectric effect |
+
+Later subsystems (spin and rotations, potentials beyond the box, composite systems, density matrices) are added under this same policy when the roadmap ranks the experiments that need them.
+
+## Validation layers
+
+1. **Domain and units.** Reject inputs outside a model's stated domain (a negative width, a non-normalisable state, a frequency of zero) instead of returning NaN, infinity or a plausible-looking number. Every public function documents its units and sign conventions.
+2. **Analytical limits and exact solutions.** Test exact special cases, and compare every numerical method with an exact solution wherever one exists.
+3. **Independent benchmarks.** Compare against textbook values, published measurements or a separate method, not only against another function sharing the same formula.
+4. **Quantum invariants.** Check the safeguards below on representative and boundary inputs.
+5. **Statistical consistency.** Check that sampled frequencies converge to the model's probabilities.
+6. **Pedagogical claims.** A topic is not covered because a formula or question mentions it; the experiment must let learners predict and observe evidence. Every learner-facing claim about the physics matches what the code does.
+
+## The quantum safeguards
+
+These hold for every model in the engine. Each has a test before the first experiment uses the subsystem.
+
+| # | Safeguard | Requirement | Default tolerance |
+|---|---|---|---|
+| 1 | **Probability normalisation** | Outcome probabilities are non-negative and sum to one; a density integrates to one over its domain | 1 × 10⁻¹² for closed forms; for a grid, the stated quadrature error |
+| 2 | **State normalisation** | Physical states are normalised; functions that build states normalise them or reject inputs that cannot be | 1 × 10⁻¹² |
+| 3 | **Hermitian observables** | Every observable is Hermitian; its eigenvalues are real and its eigenvectors orthonormal | 1 × 10⁻¹² (relative, in the matrix norm) |
+| 4 | **Born-rule consistency** | Sampled frequencies converge to the Born probabilities, tested with fixed seeds and a statistical bound (a chi-squared or binomial test at a stated significance), so tests are deterministic and not flaky | Stated per test |
+| 5 | **Unitary evolution** | Closed-system evolution preserves the norm and inner products; a discrete propagator is unitary to rounding error | Norm drift below 1 × 10⁻¹⁰ over a full run |
+| 6 | **Numerical accuracy** | Numerical solutions agree with exact solutions where available, and show their expected order of convergence when the grid and time step are refined | Stated per benchmark |
+| 7 | **Boundary conditions** | Wave functions (and, where the potential is finite, their derivatives) satisfy the conditions of each potential; the effect of the simulation's own boundaries is measured and bounded | Stated per potential |
+| 8 | **Reproducibility** | Every stochastic result is produced by a named, seeded generator; the same seed gives the same events on every platform; a shared link carries the seed | Exact |
+
+Tolerances are defaults. A test that needs a looser one states why next to the test.
+
+### Probability budget with absorbing boundaries
+
+If a simulation absorbs probability at the edge of its grid (to imitate an infinite domain), evolution in the grid is deliberately not unitary. Then the engine tracks the absorbed probability, and the test is that the probability in the grid plus the probability absorbed stays equal to one within tolerance 5. The interface says that probability left the region shown; it never silently loses it.
+
+## Benchmarks planned for the first release
+
+| Experiment | Exact results and limits to test against |
+|---|---|
+| Double slit | Intensity ∝ cos²(π d sin θ / λ) · sinc²(π a sin θ / λ); one slit closed gives the single-slit pattern; the fringe spacing approaches λL/d at small angles; slit width going to zero gives pure cos² fringes; full which-path information gives the incoherent sum of the two single-slit patterns; the sampled histogram converges to the normalised intensity on the finite screen |
+| Particle in a box | E_n = n²h²/(8mL²); states orthonormal; n − 1 interior nodes; a stationary state's density constant in time; a two-state superposition oscillating with period h/(E₂ − E₁); ⟨x⟩ = L/2 for every stationary state |
+| Wave-packet evolution | A free Gaussian packet's width σ(t) = σ₀ √(1 + (ħt / 2mσ₀²)²) and centre moving at p₀/m; box eigenstates stationary under the solver; the solver's energies of the discretised box approaching the exact E_n as the grid is refined; second-order convergence in the time step and the grid spacing; norm conserved (safeguard 5); reflection from the grid's own boundaries bounded and reported |
+| Photoelectric effect | K_max = hf − φ; zero emission below threshold f₀ = φ/h; stopping voltage V_s = (hf − φ)/e; the slope of V_s against f equal to h/e; independence of K_max from intensity in the model |
+
+When the solver is reused (tunnelling, harmonic oscillator), its new benchmarks are added first: the exact rectangular-barrier transmission T = [1 + V₀² sinh²(κa) / (4E(V₀ − E))]⁻¹ for E < V₀, averaged over the packet's momentum distribution for comparison with a packet run; the oscillator's E_n = (n + ½)ħω and the periodic return of a coherent state.
+
+## Numerical methods
+
+### Crank–Nicolson for the time-dependent Schrödinger equation
+
+The planned scheme is (1 + iHΔt/2ħ) ψⁿ⁺¹ = (1 − iHΔt/2ħ) ψⁿ, with H discretised by second-order finite differences, solved as a tridiagonal system. For a Hermitian discrete H, this propagator is unitary, so the norm is preserved to rounding error, and it is stable for any time step. Stability is not accuracy: a large time step stays stable while getting the phase wrong. The tests therefore check:
+
+- **accuracy** against the exact free Gaussian and exact box evolution, at the grid and time step the experiment actually uses;
+- **convergence order** (second order in Δt and Δx) by refinement;
+- **dispersion**: the experiment's grid resolves the shortest wavelength present, which is stated as a domain rule (for example, a minimum number of grid points per wavelength at the packet's highest significant momentum);
+- **boundary effects**, measured and bounded as in safeguard 7.
+
+Other methods (split-operator with FFT, eigenfunction expansion) may be used where better suited, under the same tests. Each experiment states which method produced its curve.
+
+### Sampling
+
+The generator is a small, documented, seedable algorithm implemented in the engine (not `Math.random`, which cannot be seeded), so results are identical across browsers. Sampling from a continuous density uses a documented method (for example, inverse transform on a tabulated cumulative distribution), with the tabulation error included in the convergence test.
+
+## Kinds of result, and how they are labelled
+
+Every result shown to learners is one of four kinds, and its label says which:
+
+| Kind | Example | What the app communicates |
+|---|---|---|
+| **Published measurement** | Millikan's stopping voltages; single-electron double-slit images | A real laboratory result, with its source and uncertainty |
+| **Exact model** | Particle-in-a-box energies | An exact prediction under stated ideal assumptions |
+| **Numerical model** | Wave-packet evolution | An approximate solution, with its method and limitations |
+| **Simulated sample** | Detections on the double-slit screen | Random outcomes drawn from a model, with their sampling spread |
+
+A simulated sample is never called data or a measurement. Published data are never altered to fit a model; if a data set is binned or reduced, the reduction is documented.
+
+## Units and constants
+
+- **Display units** are those learners meet in the literature for each topic: eV for energies, nm for wavelengths and widths, fs or ps for times, Hz or THz for frequencies. Every displayed number carries its unit.
+- **The engine's public functions** document their units. Numerical solvers may work in dimensionless units internally; the conversion is a tested function, not repeated arithmetic.
+- **Constants** come from the SI definitions and CODATA recommended values, with the version recorded where the constant is defined. The constants fixed exactly by the SI since 2019 are: h = 6.62607015 × 10⁻³⁴ J s, e = 1.602176634 × 10⁻¹⁹ C, c = 299 792 458 m/s and k_B = 1.380649 × 10⁻²³ J/K; ħ = h/2π follows. Measured constants (such as the electron mass) are added with their CODATA version and uncertainty when first used.
+
+## Sources for empirical values
+
+Every empirical value shown to learners (a work function, a measured stopping voltage, a historical result) has a source recorded next to the constant or in the table below, with its version or date and its uncertainty. Work functions depend on the surface and its preparation; the source and the conditions are stated, and the app does not present a single value as universal.
+
+Candidate sources for the first release and the *Next* list are listed here so they can be checked early. **None has been checked against the original for the values the app will use.** A value moves into the "verified" table only after that check.
+
+| Topic | Candidate source |
+|---|---|
+| Photoelectric determination of h | R. A. Millikan, "A direct photoelectric determination of Planck's h", Physical Review 7, 355 (1916) |
+| Single-electron double-slit build-up | A. Tonomura et al., American Journal of Physics 57, 117 (1989); R. Bach et al., New Journal of Physics 15, 033018 (2013) |
+| Electron double-slit interference | C. Jönsson, Zeitschrift für Physik 161, 454 (1961) |
+| Single-photon interference | P. Grangier, G. Roger and A. Aspect, Europhysics Letters 1, 173 (1986) |
+| Electron diffraction by a crystal | C. Davisson and L. H. Germer, Physical Review 30, 705 (1927) |
+| Interference of C₆₀ molecules | M. Arndt et al., Nature 401, 680 (1999) |
+| Spin quantisation of silver atoms | W. Gerlach and O. Stern, Zeitschrift für Physik 9, 349 (1922) |
+| Bell inequality violation | A. Aspect, J. Dalibard and G. Roger, Physical Review Letters 49, 1804 (1982); B. Hensen et al., Nature 526, 682 (2015) |
+| Physical constants | CODATA recommended values (version recorded at first use) |
+
+### Verified
+
+*(Empty. Values move here, with the page or table they were read from, once checked.)*
+
+## Change checklist
+
+When adding or changing a model, add or update tests for:
+
+- valid and invalid input domains, including boundary values;
+- units and sign conventions;
+- at least one exact solution, analytical limit or independent benchmark;
+- the quantum safeguards that apply (normalisation, Hermiticity, unitarity, Born-rule consistency, boundary conditions, reproducibility);
+- numerical convergence or error bounds when a solver, quadrature or fit is involved;
+- the assumptions and limitations shown to learners, and the kind of result each view shows;
+- a source, version and uncertainty for every empirical value.
+
+## Model boundaries to keep visible
+
+- **Double slit:** far field, monochromatic source, ideal slits and screen, no decoherence unless the which-path control adds it; the classical-particle option is a stated model (the incoherent sum of single-slit patterns), not a prediction of a specific classical theory.
+- **Particle in a box:** infinitely high walls, one dimension, non-relativistic; real confining potentials are finite.
+- **Wave-packet evolution:** one dimension, non-relativistic, no spin; a finite grid and time step; effects of the grid's boundaries are reported.
+- **Photoelectric effect:** ideal surface with a single work function; contact potentials, thermal emission and the spread of electron energies inside the metal are outside the model and are named in *Meaning*.
+- **Interpretation:** no model in the engine decides between interpretations of quantum mechanics, and nothing in the app says that one does.
