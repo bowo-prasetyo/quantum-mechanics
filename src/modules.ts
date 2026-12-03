@@ -62,7 +62,7 @@ export const MODULES: readonly ModuleEntry[] = [
     experiments: [
       { id: 'particle-in-a-box', title: 'Particle in a box', summary: 'Trap a particle between two walls. Which energies can it have, and what happens when the box gets narrower?', path: '/systems/particle-in-a-box' },
       { id: 'tunnelling', title: 'Quantum tunnelling', summary: 'Send a particle at a barrier higher than its energy. Can it be found on the other side?', path: '/systems/tunnelling' },
-      { id: 'harmonic-oscillator', title: 'Harmonic oscillator', summary: 'A particle held by a spring-like force: why are its energy levels equally spaced, and why is the lowest one not zero?' },
+      { id: 'harmonic-oscillator', title: 'Harmonic oscillator', summary: 'A particle held by a spring-like force: why are its energy levels equally spaced, and why is the lowest one not zero?', path: '/systems/harmonic-oscillator' },
     ],
   },
   {

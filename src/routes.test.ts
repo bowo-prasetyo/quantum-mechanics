@@ -6,7 +6,7 @@ import { router } from '@/router'
 /** The catalogue and the router agree: every built experiment has a page at its path, and nothing planned has one. */
 describe('routes', () => {
   it('give every built experiment a page at the path modules.ts names', () => {
-    expect(IMPLEMENTED_EXPERIMENTS.map((e) => e.id)).toEqual(['photoelectric', 'double-slit', 'wave-packet', 'particle-in-a-box', 'tunnelling', 'measurement-uncertainty', 'stern-gerlach'])
+    expect(IMPLEMENTED_EXPERIMENTS.map((e) => e.id)).toEqual(['photoelectric', 'double-slit', 'wave-packet', 'particle-in-a-box', 'tunnelling', 'harmonic-oscillator', 'measurement-uncertainty', 'stern-gerlach'])
     for (const experiment of IMPLEMENTED_EXPERIMENTS) {
       const route = router.resolve(experiment.path)
       expect(route.name, experiment.path).toBe(experiment.id)

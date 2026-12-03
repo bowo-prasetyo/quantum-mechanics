@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Harmonic oscillator
+
+- **Harmonic oscillator** (Module 4), at `/systems/harmonic-oscillator`: an electron held by a spring-like force, V = ½kx², with a slider for the stiffness. The learner chooses a state, n = 0 to 5, the superposition of n = 0 and 1, or a coherent state, and plays time. The page draws the well, its levels and the state's density at its energy, and plots ⟨x⟩ over time. Every curve is exact, and the page labels it an exact model.
+- Predictions:
+  - Beginner: equally spaced levels; the lowest energy ½ħω, not zero; four times the stiffness doubles the step.
+  - Intermediate: a coherent state swings like a mass on a spring and keeps its shape.
+  - Advanced: the ground state is found beyond its classical turning points about 16 % of the time.
+
+  Each is decided by one look at the setup that tests it.
+- Engine: `oscillator.ts`, exact energies, Hermite-function states and the coherent state. The Crank–Nicolson solver is benchmarked against them for this potential.
+- The tunnelling page now leads on to it, and the Stern–Gerlach page points to blackbody radiation as next on the roadmap.
+
 ### Measurement and uncertainty
 
 - **Measurement and uncertainty** (Module 5), at `/measurement/uncertainty`: many particles are prepared in one state, one Gaussian packet or two at ±3 nm with a width from 0.5 to 2 nm, and each is measured once, for its position or for its momentum. Each result is drawn from the Born-rule density by a seeded generator, so a shared link replays the sample. Two histograms show the results, with their averages and spreads. Intermediate adds s_x s_p against ħ/2; Advanced adds the exact spreads. The page labels the results a simulated sample.

@@ -91,9 +91,9 @@ const copy: CopyDictionary = {
     'Satu elektron dalam satu dimensi, tanpa spin dan tanpa relativitas, menghadapi penghalang bertepi tajam sempurna. Paket mulai dengan lebar 2 nm, 15 nm sebelum penghalang. Kurva-kurvanya adalah penyelesaian numerik pada kisi dari −60 nm sampai 60 nm dengan dinding keras di kedua ujungnya; perhitungan berhenti jika paket mendekat hingga 2 nm dari dinding itu. Transmisi eksak ditampilkan di samping hasil pemecah numerik agar keduanya dapat dibandingkan.',
     'スピンも相対論もない 1 次元の電子 1 個が、端が完全に鋭い障壁に出会います。パケットは幅 2 nm で、障壁の 15 nm 手前から出発します。曲線は −60 nm から 60 nm までの両端に硬い壁がある格子上の数値解で、パケットが壁から 2 nm 以内に近づくと計算は止まります。比べられるように、厳密な透過を数値計算の値と並べて示しています。',
   ],
-  'Next on the roadmap: the harmonic oscillator, a particle held by a spring-like force.': [
-    'Berikutnya dalam peta jalan: osilator harmonik, partikel yang ditahan oleh gaya seperti pegas.',
-    'ロードマップの次は調和振動子、ばねのような力で引き留められた粒子です。',
+  'Next, hold the particle with a spring-like force instead of walls, and see which energies it can have.': [
+    'Berikutnya, tahan partikel dengan gaya seperti pegas alih-alih dinding, dan lihat energi mana yang dapat dimilikinya.',
+    '次は、壁の代わりにばねのような力で粒子を引き留め、どんなエネルギーをとりうるかを調べましょう。',
   ],
   'All modules': ['Semua modul', 'すべてのモジュール'],
   // Hints

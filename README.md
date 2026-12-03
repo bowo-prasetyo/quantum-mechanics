@@ -24,7 +24,7 @@ How the code is organised, and how to add an experiment: [architecture](docs/eng
 ## Experiments
 
 <!-- catalogue:start (generated from src/modules.ts by `npm run docs:catalogue`; do not edit by hand) -->
-Seven of the eleven planned experiments built, across eight modules.
+Eight of the eleven planned experiments built, across eight modules.
 
 **Module 1 · The breakdown of classical physics.** Observations that classical physics cannot explain, and the quantised energy that does.
 
@@ -43,7 +43,7 @@ Seven of the eleven planned experiments built, across eight modules.
 
 - [Particle in a box](https://bowo-prasetyo.github.io/quantum-mechanics/#/systems/particle-in-a-box): Trap a particle between two walls. Which energies can it have, and what happens when the box gets narrower?
 - [Quantum tunnelling](https://bowo-prasetyo.github.io/quantum-mechanics/#/systems/tunnelling): Send a particle at a barrier higher than its energy. Can it be found on the other side?
-- Harmonic oscillator (planned): A particle held by a spring-like force: why are its energy levels equally spaced, and why is the lowest one not zero?
+- [Harmonic oscillator](https://bowo-prasetyo.github.io/quantum-mechanics/#/systems/harmonic-oscillator): A particle held by a spring-like force: why are its energy levels equally spaced, and why is the lowest one not zero?
 
 **Module 5 · Measurement and uncertainty.** The Born rule tested: probabilities of outcomes, expectation values and the spreads of results.
 

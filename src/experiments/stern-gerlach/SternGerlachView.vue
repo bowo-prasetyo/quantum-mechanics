@@ -255,7 +255,7 @@ const halfAngle = computed(() => angle.value / 2)
       </section>
     </details>
     <nav class="next card" :aria-label="section('experiment.section.nextSteps')">
-      <p>{{ tx('Next on the roadmap: the harmonic oscillator, a particle held by a spring-like force.') }}</p>
+      <p>{{ tx('Next on the roadmap: blackbody radiation, the glow of hot objects that classical physics could not explain.') }}</p>
       <span class="nav-links">
         <RouterLink to="/">{{ tx('All modules') }}</RouterLink>
       </span>
