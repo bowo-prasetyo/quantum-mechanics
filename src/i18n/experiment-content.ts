@@ -13,7 +13,7 @@ type Copy = {
   readonly options: Readonly<Record<string, string>>
   readonly explanation: string
 }
-export type PredictionExperimentId = 'template' | 'double-slit' | 'particle-in-a-box' | 'wave-packet' | 'photoelectric' | 'tunnelling' | 'stern-gerlach'
+export type PredictionExperimentId = 'template' | 'double-slit' | 'particle-in-a-box' | 'wave-packet' | 'photoelectric' | 'tunnelling' | 'stern-gerlach' | 'measurement-uncertainty'
 type Catalogue = Readonly<Record<string, Copy>>
 type LocalizedCatalogues = Record<Exclude<Locale, 'en'>, Record<PredictionExperimentId, Catalogue>>
 
@@ -313,6 +313,58 @@ const catalogues: LocalizedCatalogues = {
         explanation: "Setiap atom mendarat di bintik “bawah” magnet yang terbalik: atas sepanjang z adalah bawah sepanjang −z. Keadaan untuk arah yang berlawanan dalam ruang, |↑θ⟩ dan |↑(θ + 180°)⟩, saling ortogonal, sehingga sebagai vektor keduanya berselisih 90°. Itulah sebabnya amplitudo bergantung pada setengah sudut, |↑θ⟩ = cos(θ/2)|↑z⟩ + sin(θ/2)|↓z⟩, dan mengapa memutar spin satu putaran penuh 360° mengalikan keadaannya dengan −1, sebuah fase global yang tidak dapat dilihat oleh pengukuran apa pun. Matematika dua tingkat yang sama menjelaskan qubit; pelajaran sfer Bloch di Glass Qubit melanjutkannya dari sana.",
       },
     },
+    'measurement-uncertainty': {
+      'repeat': {
+        question: "Banyak partikel disiapkan dengan cara yang persis sama: satu paket selebar 1 nm, berpusat di 0. Posisi setiap partikel diukur satu kali. Seperti apa hasilnya?",
+        task: "Pilih satu paket, atur lebarnya ke 1 nm, ukur posisi, dan ukur partikel sampai buktinya memutuskan.",
+        options: {
+          'spread': "Hasil yang berbeda setiap kali, tersebar di sekitar 0, sebagian besar dalam jarak sekitar 1 nm darinya",
+          'same': "Hasil yang sama setiap kali: partikel-partikel disiapkan secara identik, jadi semuanya berada di tempat yang sama",
+          'even': "Hasil tersebar merata di seluruh rentang: partikel kuantum bisa berada di mana saja",
+        },
+        explanation: "Hasilnya berbeda dari satu partikel ke partikel lain, walaupun setiap partikel disiapkan dalam keadaan yang sama, dan hasil itu mengumpul di sekitar 0: kira-kira dua pertiga mendarat dalam jarak 1 nm darinya. Penyiapan yang identik menetapkan peluang, bukan hasil. Aturan Born memberikan rapat peluang menemukan partikel di x sebagai |ψ(x)|², dan histogram dari banyak hasil mendekatinya. Sebaran hasil, σ_x, adalah milik keadaan: sama untuk setiap kelompok, seberapa pun tepatnya setiap posisi diukur.",
+      },
+      'tradeoff': {
+        question: "Sekarang ukur momentum sebagai gantinya. Bandingkan paket sempit selebar 0,5 nm dengan paket lebar selebar 2 nm. Mana yang memberikan sebaran hasil momentum yang lebih lebar?",
+        task: "Pilih satu paket dan ukur momentum, pertama dengan lebar 0,5 nm, lalu 2 nm, sampai buktinya memutuskan untuk keduanya.",
+        options: {
+          'narrow': "Paket yang sempit: hasil momentumnya tersebar sekitar empat kali lebih lebar",
+          'same': "Tidak keduanya: lebar paket menyatakan di mana partikel berada, bukan bagaimana partikel bergerak",
+          'wide': "Paket yang lebar: partikel yang punya lebih banyak ruang punya lebih banyak cara untuk bergerak",
+        },
+        explanation: "Hasil momentum paket yang sempit tersebar sekitar empat kali lebih lebar daripada hasil paket yang lebar. Membuat sebaran posisi empat kali lebih kecil membuat sebaran momentum empat kali lebih besar: untuk satu paket Gauss σ_x σ_p = ħ/2, nilai terkecil yang diizinkan hubungan ketidakpastian. Tidak ada partikel di sini yang posisinya diukur, jadi tidak ada pengukuran yang mengganggu momentumnya. Pertukaran itu adalah milik keadaan yang disiapkan, bukan akibat alat ukur yang ceroboh.",
+      },
+      'expectation': {
+        question: "Siapkan setiap partikel dalam dua paket sekaligus, masing-masing selebar 0,5 nm, berpusat di −3 nm dan +3 nm. Nilai harap posisi, rata-rata dari banyak pengukuran, adalah 0. Seberapa sering satu pengukuran menemukan partikel dalam jarak 1 nm dari 0?",
+        task: "Pilih dua paket, atur lebarnya ke 0,5 nm, ukur posisi, dan ukur partikel sampai buktinya memutuskan.",
+        options: {
+          'rarely': "Hampir tidak pernah: hasilnya mendarat di dekat −3 nm atau +3 nm, dan rata-ratanya dekat dengan 0",
+          'mostly': "Hampir selalu: nilai harap adalah hasil yang patut diharapkan",
+          'side': "Tidak pernah: partikel yang disiapkan identik semuanya ditemukan di paket yang sama, di satu sisi",
+        },
+        explanation: "Hampir tidak ada hasil yang mendarat di dekat 0. Hasilnya terbagi kira-kira separuh-separuh di antara kedua sisi, secara acak, dan rata-ratanya mendekati 0 seiring bertambahnya hasil. Nilai harap ⟨x⟩ = ∫ x |ψ(x)|² dx adalah rata-rata dari banyak hasil, bukan ramalan untuk satu hasil, dan nilai itu bisa terletak di tempat yang hampir tidak pernah menjadi hasil.",
+      },
+      'product': {
+        question: "Dua paket, masing-masing selebar 0,5 nm, di ±3 nm, memiliki sebaran posisi sekitar enam kali sebaran satu paket. Dibandingkan dengan satu paket selebar 0,5 nm, seberapa lebar hasil momentumnya tersebar?",
+        task: "Ukur momentum dengan lebar 0,5 nm, sekali dengan satu paket dan sekali dengan dua paket, sampai buktinya memutuskan untuk keduanya.",
+        options: {
+          'same': "Kira-kira sama lebar: σ_x σ_p kemudian sekitar enam kali ħ/2",
+          'smaller': "Kira-kira enam kali lebih sempit, sehingga σ_x σ_p tetap ħ/2",
+          'larger': "Kira-kira enam kali lebih lebar: partikel yang letaknya kurang pasti juga kurang pasti dalam segala hal",
+        },
+        explanation: "Hasil momentumnya tersebar kira-kira selebar hasil satu paket, jadi σ_x σ_p sekitar enam kali ħ/2. Hubungan ketidakpastian σ_x σ_p ≥ ħ/2 adalah batas bawah, bukan kesamaan: satu paket Gauss mencapainya, dan sebagian besar keadaan berada di atasnya. Sebaran posisi yang besar mengizinkan sebaran momentum yang kecil tetapi tidak memaksanya. Di sini lebar setiap paket menetapkan sebaran momentum, dan jarak antarpaket justru menambahkan struktur halus.",
+      },
+      'fringes': {
+        question: "Perhatikan bentuk hasil momentum untuk dua paket selebar 0,5 nm di ±3 nm. Bagaimana bentuk itu dibandingkan dengan bentuk untuk satu paket?",
+        task: "Pilih dua paket, atur lebarnya ke 0,5 nm, ukur momentum, dan ukur partikel sampai buktinya memutuskan.",
+        options: {
+          'bands': "Lebar keseluruhan yang sama, terpotong menjadi pita terang dan gelap",
+          'smooth': "Lonceng mulus yang sama seperti satu paket: setiap paket memiliki sebaran momentum yang sama",
+          'narrow': "Lonceng mulus yang sekitar enam kali lebih sempit, sesuai dengan sebaran posisi yang lebih lebar",
+        },
+        explanation: "Hasilnya mempertahankan lebar keseluruhan satu paket tetapi jatuh dalam pita-pita: hampir tidak ada yang mendarat di dekat ±103 eV/c, dan bagian tengahnya dua kali lebih rapat. Amplitudo momentum kedua paket berinterferensi, φ(p) ∝ G(p) cos(pa/ħ), yang bernilai nol ketika pa/ħ = π/2 + nπ; untuk a = 3 nm nol pertama berada di p = πħ/(2a) ≈ 103 eV/c, dan jarak antarnol πħ/a ≈ 207 eV/c. Inilah celah ganda dalam momentum: dua sumber yang terpisah dalam posisi memberikan frinji dalam momentum, dengan jarak yang ditentukan oleh pemisahannya.",
+      },
+    },
   },
   ja: {
     template: {
@@ -607,6 +659,58 @@ const catalogues: LocalizedCatalogues = {
           'half': "およそ半分：磁石の設定が違えば硬貨投げになる",
         },
         explanation: "どの原子も、逆さにした磁石の「下」のスポットに届きます。z に沿った上は −z に沿った下だからです。空間で逆向きの方向に対応する状態 |↑θ⟩ と |↑(θ + 180°)⟩ は直交していて、ベクトルとしては 90° 離れています。振幅が半分の角度に依存して |↑θ⟩ = cos(θ/2)|↑z⟩ + sin(θ/2)|↓z⟩ となるのも、スピンを 360° まるごと回すと状態が −1 倍になるのもそのためです。この −1 はどの測定でも見えない全体位相です。同じ 2 準位の数学が量子ビットを記述します。Glass Qubit のブロッホ球のレッスンがその先を扱います。",
+      },
+    },
+    'measurement-uncertainty': {
+      'repeat': {
+        question: "多数の粒子をまったく同じように準備します。幅 1 nm で 0 を中心とする 1 つの波束です。各粒子の位置を 1 回ずつ測定します。結果はどうなるでしょうか。",
+        task: "波束を 1 つ選び、幅を 1 nm にして位置を測定し、証拠が判定できるまで粒子を測定しましょう。",
+        options: {
+          'spread': "毎回違う結果になり、0 のまわりに散らばる。ほとんどは 0 から約 1 nm 以内",
+          'same': "毎回同じ結果になる。粒子は同じように準備されたので、すべて同じ場所にある",
+          'even': "範囲全体に一様に広がる。量子的な粒子はどこにでもありうる",
+        },
+        explanation: "どの粒子も同じ状態に準備されたのに、結果は粒子ごとに異なり、0 のまわりに集まります。約 3 分の 2 が 0 から 1 nm 以内に入ります。同じ準備で決まるのは確率であって、結果ではありません。ボルンの規則によれば、粒子が x に見つかる確率密度は |ψ(x)|² で、多数の結果のヒストグラムはそれに近づきます。結果の広がり σ_x は状態の性質です。各位置をどれほど精密に測っても、どの回でも同じです。",
+      },
+      'tradeoff': {
+        question: "今度は運動量を測定します。幅 0.5 nm の狭い波束と、幅 2 nm の広い波束を比べます。運動量の結果がより広く広がるのはどちらでしょうか。",
+        task: "波束を 1 つ選んで運動量を測定し、まず幅 0.5 nm、次に 2 nm で、両方について証拠が判定できるまで測定しましょう。",
+        options: {
+          'narrow': "狭い波束。その運動量の結果は約 4 倍広く広がる",
+          'same': "どちらでもない。波束の幅は粒子がどこにあるかを表すもので、どう動くかではない",
+          'wide': "広い波束。広い場所がある粒子ほど、動き方も多い",
+        },
+        explanation: "狭い波束の運動量の結果は、広い波束の約 4 倍広く広がります。位置の広がりを 4 分の 1 にすると、運動量の広がりは 4 倍になります。ガウス型の波束 1 つでは σ_x σ_p = ħ/2 で、不確定性関係が許す最小値です。ここでは位置を測定された粒子は 1 つもないので、測定が運動量を乱したわけではありません。このトレードオフは準備された状態の性質であり、不器用な測定器のせいではありません。",
+      },
+      'expectation': {
+        question: "各粒子を、幅 0.5 nm の 2 つの波束に同時に準備します。中心は −3 nm と +3 nm です。位置の期待値、つまり多数の測定の平均は 0 です。1 回の測定で粒子が 0 から 1 nm 以内に見つかるのは、どのくらいの頻度でしょうか。",
+        task: "波束を 2 つ選び、幅を 0.5 nm にして位置を測定し、証拠が判定できるまで粒子を測定しましょう。",
+        options: {
+          'rarely': "ほとんどない。結果は −3 nm か +3 nm の近くに出て、その平均が 0 に近い",
+          'mostly': "ほとんどいつも。期待値とは、期待すべき結果のことだから",
+          'side': "決してない。同じように準備された粒子はすべて同じ波束、つまり片側に見つかる",
+        },
+        explanation: "0 の近くに出る結果はほとんどありません。結果はランダムに両側へほぼ半々に分かれ、結果が増えるにつれて平均は 0 に近づきます。期待値 ⟨x⟩ = ∫ x |ψ(x)|² dx は多数の結果の平均であって、1 回の結果の予測ではありません。結果がほとんど出ない場所にあることもあります。",
+      },
+      'product': {
+        question: "幅 0.5 nm の波束 2 つを ±3 nm に置くと、位置の広がりは波束 1 つの約 6 倍になります。幅 0.5 nm の波束 1 つと比べて、運動量の結果はどのくらい広く広がるでしょうか。",
+        task: "幅 0.5 nm で、波束 1 つと 2 つの両方について運動量を測定し、両方について証拠が判定できるまで測定しましょう。",
+        options: {
+          'same': "ほぼ同じ広がり。このとき σ_x σ_p は ħ/2 の約 6 倍",
+          'smaller': "約 6 分の 1 の広がり。σ_x σ_p は ħ/2 のまま",
+          'larger': "約 6 倍の広がり。位置が定まらない粒子は、あらゆる点で不確かになる",
+        },
+        explanation: "運動量の結果は波束 1 つとほぼ同じだけ広がるので、σ_x σ_p は ħ/2 の約 6 倍です。不確定性関係 σ_x σ_p ≥ ħ/2 は下限であって、等式ではありません。ガウス型の波束 1 つはその下限に達し、ほとんどの状態はそれより上にあります。位置の広がりが大きければ運動量の広がりは小さくてもかまいませんが、小さくなる必要はありません。ここでは各波束の幅が運動量の広がりを決め、波束どうしの間隔は代わりに細かな構造を加えます。",
+      },
+      'fringes': {
+        question: "±3 nm にある幅 0.5 nm の波束 2 つについて、運動量の結果の形を見てください。波束 1 つの場合と比べてどうでしょうか。",
+        task: "波束を 2 つ選び、幅を 0.5 nm にして運動量を測定し、証拠が判定できるまで粒子を測定しましょう。",
+        options: {
+          'bands': "全体の幅は同じで、明るい帯と暗い帯に切り分けられる",
+          'smooth': "波束 1 つと同じなめらかな釣り鐘形。どちらの波束も同じ運動量分布を持つ",
+          'narrow': "約 6 分の 1 の幅のなめらかな釣り鐘形。広くなった位置の広がりに見合う",
+        },
+        explanation: "結果は波束 1 つと同じ全体の幅を保ちながら、帯状に分かれます。±103 eV/c 付近にはほとんど出ず、中央の密度は 2 倍になります。2 つの波束の運動量振幅が干渉して φ(p) ∝ G(p) cos(pa/ħ) となり、pa/ħ = π/2 + nπ でゼロになります。a = 3 nm では最初のゼロは p = πħ/(2a) ≈ 103 eV/c にあり、ゼロどうしの間隔は πħ/a ≈ 207 eV/c です。これは運動量における二重スリットです。位置で離れた 2 つの源は、運動量に干渉縞を生み、その間隔は源どうしの距離で決まります。",
       },
     },
   },

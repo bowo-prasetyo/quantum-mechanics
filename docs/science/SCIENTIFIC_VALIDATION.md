@@ -58,6 +58,7 @@ If a simulation absorbs probability at the edge of its grid (to imitate an infin
 | Particle in a box | E_n = n²h²/(8mL²); states orthonormal; n − 1 interior nodes; a stationary state's density constant in time; a two-state superposition oscillating with period h/(E₂ − E₁); ⟨x⟩ = L/2 for every stationary state |
 | Wave-packet evolution | A free Gaussian packet's width σ(t) = σ₀ √(1 + (ħt / 2mσ₀²)²) and centre moving at p₀/m; box eigenstates stationary under the solver; the solver's energies of the discretised box approaching the exact E_n as the grid is refined; second-order convergence in the time step and the grid spacing; norm conserved (safeguard 5); reflection from the grid's own boundaries bounded and reported |
 | Stern–Gerlach | Two outcomes along every axis; P(up along θ₂), for a spin prepared up along θ₁, = cos²((θ₂ − θ₁)/2); repeated measurement along the same axis gives the same result; z, then x, then z gives ½; opposite directions in space are orthogonal states; a 2π rotation gives −1 |
+| Measurement and uncertainty | For one Gaussian packet σ_k = 1/(2σ) and σ_x σ_p = ħ/2; for every state σ_x σ_p ≥ ħ/2; the momentum density equals the squared Fourier transform of the position amplitude; two packets at ±a give |φ(k)|² ∝ |G(k)|²(1 + cos 2ka), with zeros at ka = π/2 + nπ; sampled histograms converge to the Born-rule densities |
 | Photoelectric effect | K_max = hf − φ; zero emission below threshold f₀ = φ/h; stopping voltage V_s = (hf − φ)/e; the slope of V_s against f equal to h/e; independence of K_max from intensity in the model |
 
 When the solver is reused (tunnelling, harmonic oscillator), its new benchmarks are added first: the exact rectangular-barrier transmission T = [1 + V₀² sinh²(κa) / (4E(V₀ − E))]⁻¹ for E < V₀, averaged over the packet's momentum distribution for comparison with a packet run; the oscillator's E_n = (n + ½)ħω and the periodic return of a coherent state.
@@ -112,6 +113,29 @@ Each prediction is decided by the number of atoms on the screen that tells the c
 | Reversed, 180° | 20 | 100 % |
 
 `predictions.test.ts` requires at least 95 % for each. No empirical value is used. The *Meaning* section describes the 1922 experiment only qualitatively (a beam of silver atoms split in two). Gerlach and Stern's paper stays under candidate sources until its values are used.
+
+### Measurement and uncertainty (built)
+
+`src/physics/position-momentum.ts` gives, in closed form, the position and momentum densities and the exact spreads of one Gaussian packet or of an equal superposition of two at ±a, at the moment they are prepared. With E = exp(−a²/2σ²) the packets' overlap: σ_x² = σ² + a²/(1 + E) and σ_k² = (1 + E(1 − a²/σ²))/(4σ²(1 + E)). Momentum in eV/c uses ħc from the exact SI constants (197.327 eV nm). `position-momentum.test.ts` checks:
+
+- that both densities are normalised, with zero mean and the closed-form spreads, by grid integration to 10⁻⁹, for seven widths and five separations;
+- that the momentum density equals the squared numerical Fourier transform of the position amplitude, to 10⁻¹⁰, for four states at six wave numbers;
+- that one packet gives σ_k = 1/(2σ) and σ_x σ_k = ½ exactly, and that no state goes below ½;
+- that two packets have momentum zeros at ka = π/2 + nπ and twice one packet's density at k = 0.
+
+The page (`measurement-uncertainty/model.ts`) draws each result from the Born-rule density, by inverse transform on 4001 points, with the seeded generator; each particle gives one result, for position or for momentum. Results lie within ±10 nm and ±800 eV/c, which hold all but less than 10⁻³ of the probability at every setting (`model.test.ts`). A χ² test of the 50-bin histograms (4000 results, bins pooled to at least five expected, three seeds, every width, both states, both quantities) checks the sampled results against the exact bin probabilities at z = 3.719, and sample spreads of 20 000 results approach the exact ones.
+
+Predictions about how widely results spread (narrow against wide packet; two packets against one) compare the ratio of two sample spreads with the ratio each option claims, and need 30 results in each sample. Predictions about where results land compare the fractions in a few regions with each option's (`eventsToDistinguishDistributions`, 95 %), and need at least 30. The reason for 30 is beside it in `predictions.ts`: a sample spread from 30 Gaussian results is typically within 13 % of the exact one, so the factors of four and six between options are unmistakable, and 30 results rule out the options no fraction describes. In 1000 seeded samples of exactly that many results, the most likely option was the correct one in:
+
+| Prediction | Results | Correct |
+|---|---|---|
+| Repeated position measurements (one packet, 1 nm) | 30 | 100 % |
+| Momentum spread, 0.5 nm against 2 nm | 30 in each | 100 % |
+| Expectation value of two packets | 30 | 100 % |
+| Momentum spread, two packets against one | 30 in each | 100 % |
+| Bands in momentum (two packets) | 74 | 99.6 % |
+
+`predictions.test.ts` requires at least 95 % for each. No empirical value is used; the *Meaning* section describes slit diffraction only qualitatively.
 
 ## Numerical methods
 
@@ -199,5 +223,6 @@ When adding or changing a model, add or update tests for:
 - **Double slit:** far field, monochromatic source, ideal slits and screen, no decoherence unless the which-path control adds it; the classical-particle option is a stated model (the incoherent sum of single-slit patterns), not a prediction of a specific classical theory.
 - **Particle in a box:** infinitely high walls, one dimension, non-relativistic; real confining potentials are finite.
 - **Wave-packet evolution:** one dimension, non-relativistic, no spin; a finite grid and time step; effects of the grid's boundaries are reported.
+- **Measurement and uncertainty:** one dimension; each state is measured the instant it is prepared, so it does not evolve; the measurements are perfect, so all of the spread comes from the state; results are drawn inside the ranges shown.
 - **Photoelectric effect:** ideal surface with a single work function; contact potentials, thermal emission and the spread of electron energies inside the metal are outside the model and are named in *Meaning*.
 - **Interpretation:** no model in the engine decides between interpretations of quantum mechanics, and nothing in the app says that one does.

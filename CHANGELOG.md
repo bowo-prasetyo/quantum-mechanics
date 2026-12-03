@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Measurement and uncertainty
+
+- **Measurement and uncertainty** (Module 5), at `/measurement/uncertainty`: many particles are prepared in one state, one Gaussian packet or two at ±3 nm with a width from 0.5 to 2 nm, and each is measured once, for its position or for its momentum. Each result is drawn from the Born-rule density by a seeded generator, so a shared link replays the sample. Two histograms show the results, with their averages and spreads. Intermediate adds s_x s_p against ħ/2; Advanced adds the exact spreads. The page labels the results a simulated sample.
+- Predictions:
+  - Beginner: identically prepared particles give different results; a narrower packet gives wider momentum results, though no particle's position was measured; the expectation value of two packets, where almost no result lands.
+  - Intermediate: two packets keep one packet's momentum spread, so σ_x σ_p is about six times ħ/2.
+  - Advanced: bands in the momentum results of two packets.
+
+  Each needs 30 results in each sample it uses (74 for the bands). Seeded simulation shows each is decided correctly in at least 99.6 % of samples.
+- Engine: `position-momentum.ts`, closed-form position and momentum densities of one or two Gaussian packets, validated against grid integration and a numerical Fourier transform.
+- The Stern–Gerlach page now points to the harmonic oscillator as next on the roadmap.
+
 ### Stern–Gerlach experiment
 
 - **Stern–Gerlach experiment** (Module 6), at `/spin/stern-gerlach`: silver atoms from an oven go through one, two or three magnets, with blocks on the lower beams and the turned magnet's angle on a slider. Each atom's path is drawn from the Born probabilities by a seeded generator, so a shared link replays the sample. The page labels it a simulated sample.
