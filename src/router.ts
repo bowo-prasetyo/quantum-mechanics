@@ -26,6 +26,7 @@ export const router = createRouter({
     { path: '/duality/double-slit', name: 'double-slit', component: () => import('@/experiments/double-slit/DoubleSlitView.vue') },
     { path: '/wave-function/wave-packet', name: 'wave-packet', component: () => import('@/experiments/wave-packet/WavePacketView.vue') },
     { path: '/systems/particle-in-a-box', name: 'particle-in-a-box', component: () => import('@/experiments/particle-in-a-box/ParticleInABoxView.vue') },
+    { path: '/systems/tunnelling', name: 'tunnelling', component: () => import('@/experiments/tunnelling/TunnellingView.vue') },
     ...template,
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],

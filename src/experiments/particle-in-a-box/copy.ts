@@ -84,9 +84,9 @@ const copy: CopyDictionary = {
     'Satu elektron dalam satu dimensi di antara dua dinding yang tingginya tak hingga, tanpa gaya lain dan tanpa spin, dan cukup lambat sehingga relativitas tidak berpengaruh. Setiap kurva dan angka dihitung secara eksak dari model ini; tidak ada yang diambil secara acak atau diukur.',
     '無限に高い 2 枚の壁の間にある 1 次元の電子 1 個で、ほかの力もスピンもなく、相対論が効かないほど遅いとします。曲線と数値はすべてこのモデルから厳密に計算したもので、標本抽出や測定によるものではありません。',
   ],
-  'Next on the roadmap: tunnelling, where the walls are no longer infinitely high.': [
-    'Berikutnya dalam peta jalan: penerowongan, ketika dinding tidak lagi setinggi tak hingga.',
-    'ロードマップの次は、壁が無限に高くないトンネル効果です。',
+  'Next, lower the walls to a finite barrier, and see whether the particle can get through.': [
+    'Berikutnya, turunkan dinding menjadi penghalang yang tingginya terbatas, dan lihat apakah partikel dapat menembusnya.',
+    '次は、壁を有限の高さの障壁に下げて、粒子が通り抜けられるかを見てみましょう。',
   ],
   'All modules': ['Semua modul', 'すべてのモジュール'],
   // Hints

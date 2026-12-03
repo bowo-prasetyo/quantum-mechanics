@@ -30,6 +30,7 @@ Dependencies point one way: pages use components, the engine and i18n; the engin
 | `diffraction.ts` | De Broglie wavelength (relativistic), exact Fraunhofer two-slit intensity with finite slit width, the which-path incoherent sum, screen bin probabilities | Single-slit and cos² limits, fringe spacing λL/d, known wavelengths at 100 eV and 50 keV, bins summing to one |
 | `bound-states.ts` | Infinite well: E_n, eigenfunctions, exact time evolution of superpositions, ⟨x⟩(t) | Orthonormality, n − 1 nodes, stationary densities, the period h/(E₂ − E₁) |
 | `schrodinger.ts` | 1D Crank–Nicolson solver (tridiagonal), Gaussian packets, the exact free-packet width, `MIN_POINTS_PER_WAVELENGTH` | Exact free spreading and drift, box eigenstates stationary, second-order convergence, norm conserved, at the experiment's own resolution |
+| `barrier.ts` | Exact transmission through a rectangular barrier (below, at and above its height), the thick-barrier approximation, and the transmission of a Gaussian packet averaged over its wave numbers | Independent Runge–Kutta integration of the time-independent equation to 10⁻⁸, continuity at E = V₀, limits, resonance at qa = π |
 | `photoemission.ts` | Einstein's relation: photon energy, threshold, K_max, stopping voltage, slope h/e, emission rate | Threshold, slope h/e, K_max independent of intensity |
 
 Tolerances are in `tolerances.ts` and match the [scientific validation policy](../science/SCIENTIFIC_VALIDATION.md).
@@ -61,10 +62,11 @@ The route exists only when `import.meta.env.DEV` or `VITE_TEMPLATE=1` (`src/rout
 | Double slit | `/duality/double-slit` | Simulated sample | Stripes and which-path (beginner), decided by χ² event counts; fringe spacing against energy (intermediate) |
 | Wave-packet evolution | `/wave-function/wave-packet` | Numerical model | Width and the narrow packet (beginner); speed (intermediate) |
 | Particle in a box | `/systems/particle-in-a-box` | Exact model | Width and stationary state (beginner); the swinging superposition (intermediate); nodes (advanced) |
+| Quantum tunnelling | `/systems/tunnelling` | Numerical model, compared with the exact packet transmission | Below the barrier and doubling its width (beginner); above the barrier (intermediate); resonance above the barrier (advanced) |
 
 Each keeps its setup in the link (`useQuerySync`), the double slit also its seed. Shared pieces: `plot.ts` (scales, paths and ticks for the SVG plots), `copy.ts` (`createLocalizer` for a page's dictionary) and the `.lab-*` classes in `styles/lesson.css`. Test helpers end in `.testing.ts` (`copy-check.testing.ts` for dictionary completeness, `mount.testing.ts` for mounting a page and driving its cards, sliders and an animation clock) and are excluded from the app build.
 
-The wave-packet grid keeps at least 30 points per wavelength at the highest energy (`MIN_POINTS_PER_WAVELENGTH`), and a run stops before probability reaches the grid's edges; the page shows how much is there.
+The wave-packet grid keeps at least 30 points per wavelength at the highest energy (`MIN_POINTS_PER_WAVELENGTH`), and a run stops before probability reaches the grid's edges; the page shows how much is there. The tunnelling page uses the same rule on a wider grid (−60 to 60 nm) and ends a run when the packet has left the barrier, so its transmitted and reflected probabilities are final.
 
 ## Adding an experiment
 

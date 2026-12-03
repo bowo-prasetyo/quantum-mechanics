@@ -61,6 +61,23 @@ If a simulation absorbs probability at the edge of its grid (to imitate an infin
 
 When the solver is reused (tunnelling, harmonic oscillator), its new benchmarks are added first: the exact rectangular-barrier transmission T = [1 + V₀² sinh²(κa) / (4E(V₀ − E))]⁻¹ for E < V₀, averaged over the packet's momentum distribution for comparison with a packet run; the oscillator's E_n = (n + ½)ħω and the periodic return of a coherent state.
 
+### Tunnelling (built)
+
+`src/physics/barrier.ts` gives the exact plane-wave transmission below, at and above the barrier's height, written with sinh(x)/x and sin(y)/y so that it stays accurate as E passes V₀, and its average over a Gaussian packet's wave numbers, |φ(k)|² ∝ exp(−2σ²(k − k₀)²), with components moving away (k ≤ 0) counted as not transmitted. `barrier.test.ts` checks it against an independent fourth-order Runge–Kutta integration of the time-independent equation (agreement to 10⁻⁸ below, at and above the barrier), continuity at E = V₀, the limits (no barrier, no energy, the thick-barrier e^(−2κa)), the resonance T = 1 at qa = π, and the packet average approaching the plane wave for a wide packet.
+
+The page evolves a packet of spread 2 nm on a grid from −60 to 60 nm with Δx = 0.02 nm and Δt = 0.01 fs. Domain rule: at least 30 grid points per wavelength at k₀ + 4σₖ, checked at the highest energy (31.8 at 3 eV). Each slider width is a whole number of cells. A run ends when less than 10⁻⁴ of the probability is left within 8 nm of the barrier, and stops early, saying so, if more than 10⁻⁴ comes within 2 nm of the grid's edges; no slider setting reaches that or the step limit. Measured agreement of the solver's transmitted probability with the exact packet average (`tunnelling/model.test.ts`):
+
+| Setting (E, V₀, a) | Solver | Exact packet average | Difference |
+|---|---|---|---|
+| 1 eV, 2 eV, 0.3 nm | 0.17016 | 0.17018 | −0.01 % |
+| 1 eV, 2 eV, 0.6 nm | 8.951 × 10⁻³ | 8.955 × 10⁻³ | −0.04 % |
+| 3 eV, 2 eV, 0.3 nm | 0.7450 | 0.7489 | −0.5 % |
+| 3 eV, 2 eV, 0.6 nm | 0.9729 | 0.9741 | −0.1 % |
+| 0.5 eV, 4 eV, 1 nm (the smallest) | 9.0 × 10⁻⁹ | — | +3.6 % |
+| 3 eV, 4 eV, 1 nm | 1.44 × 10⁻⁴ | — | −4.3 % |
+
+The tests require 1 % at every setting a prediction uses and 5 % at the sliders' extremes, where the decay inside the barrier is resolved less well (κΔx up to 0.2). Transmitted plus reflected equals one, and the norm is conserved, in every case. The page's *Meaning* states the 1 % agreement only where T is above 10⁻³, and the explanations' quoted numbers (17 %, about 19 times less, 75 % and 97 %, resonance at a ≈ 0.61 nm) are checked against the exact formula.
+
 ## Numerical methods
 
 ### Crank–Nicolson for the time-dependent Schrödinger equation
@@ -126,7 +143,7 @@ Values in use, with the page they were read from and how they were checked. They
 | Slope of V against f from Fig. 6: 4.124 × 10⁻¹⁵ V s, uncertainty about 0.5 % | Millikan 1916, p. 374 | Read from a scan of the original. `published.test.ts`: it and Table II's printed mean give the adopted 4.128 | `src/experiments/photoelectric/published.ts` |
 | Table II: nine slopes, 3.98 to 4.24 × 10⁻¹⁵ V s, each 1–4 %; printed mean 4.131 | Millikan 1916, p. 375 | Transcribed from the scan; the nine values reproduce the printed mean (`published.test.ts`), and the product owner confirmed the printed mean against the scan | same |
 | Adopted slope 4.128 × 10⁻¹⁵ V s; h = 6.569 × 10⁻²⁷ erg s with e = 4.774 × 10⁻¹⁰ esu | Millikan 1916, pp. 374–375 | Read from the scan; h = e × slope / 300 reproduces his h to the printed digits (`published.test.ts`) | same |
-| Six sodium points: potential at which the photocurrent stops, −2.05 to +0.52 V, at 546.1, 433.9, 404.7, 365.0, 312.6 and 253.5 nm | Millikan 1916, Fig. 6, p. 373; wavelengths from Table I, p. 372 | **Read from the graph, not printed as numbers.** The page was scanned at 400 dpi; each circle's centre was located against the neighbouring grid lines (1/30 V apart, 0.5 × 10¹³ Hz apart) to about ±0.01 V. The readings' frequencies agree with c/λ to 0.2 %, and a line through them has a slope 1.3 % below the printed 4.124 (`published.test.ts` requires within 2 %). The printed circles lie up to 0.03 V from Millikan's drawn line, although his text says 0.01 V, so the page takes the slope from the printed numbers and uses these points only to show it | same |
+| Six sodium points: potential at which the photocurrent stops, −2.05 to +0.52 V, at 546.1, 433.9, 404.7, 365.0, 312.6 and 253.5 nm | Millikan 1916, Fig. 6, p. 373; wavelengths from Table I, p. 372 | **Read from the graph, not printed as numbers.** The product owner confirmed the six readings against the scan. The page was scanned at 400 dpi; each circle's centre was located against the neighbouring grid lines (1/30 V apart, 0.5 × 10¹³ Hz apart) to about ±0.01 V. The readings' frequencies agree with c/λ to 0.2 %, and a line through them has a slope 1.3 % below the printed 4.124 (`published.test.ts` requires within 2 %). The printed circles lie up to 0.03 V from Millikan's drawn line, although his text says 0.01 V, so the page takes the slope from the printed numbers and uses these points only to show it | same |
 
 Millikan's potentials include the contact potential between the sodium and his copper collector (p. 372), so their offset is not a work function and the page compares only the slope.
 
