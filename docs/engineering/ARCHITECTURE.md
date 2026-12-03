@@ -62,7 +62,7 @@ The route exists only when `import.meta.env.DEV` or `VITE_TEMPLATE=1` (`src/rout
 | Double slit | `/duality/double-slit` | Simulated sample | Stripes and which-path (beginner), decided by χ² event counts; fringe spacing against energy (intermediate) |
 | Wave-packet evolution | `/wave-function/wave-packet` | Numerical model | Width and the narrow packet (beginner); speed (intermediate) |
 | Particle in a box | `/systems/particle-in-a-box` | Exact model | Width and stationary state (beginner); the swinging superposition (intermediate); nodes (advanced) |
-| Quantum tunnelling | `/systems/tunnelling` | Numerical model, compared with the exact packet transmission | Below the barrier and doubling its width (beginner); above the barrier (intermediate); resonance above the barrier (advanced) |
+| Quantum tunnelling | `/systems/tunnelling` | Numerical model, compared with the exact packet transmission | Below the barrier, doubling its width and doubling its height (beginner); above the barrier (intermediate); resonance above the barrier (advanced) |
 
 Each keeps its setup in the link (`useQuerySync`), the double slit also its seed. Shared pieces: `plot.ts` (scales, paths and ticks for the SVG plots), `copy.ts` (`createLocalizer` for a page's dictionary) and the `.lab-*` classes in `styles/lesson.css`. Test helpers end in `.testing.ts` (`copy-check.testing.ts` for dictionary completeness, `mount.testing.ts` for mounting a page and driving its cards, sliders and an animation clock) and are excluded from the app build.
 

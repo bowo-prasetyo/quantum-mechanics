@@ -83,9 +83,9 @@ const copy: CopyDictionary = {
     'Paket adalah superposisi gelombang dengan sebaran bilangan gelombang, sehingga peluang paket menembus adalah T eksak yang dirata-ratakan atas gelombang-gelombang itu. Rata-rata inilah yang dibandingkan dengan pemecah numerik:',
     '波束は波数に広がりをもつ波の重ね合わせなので、通り抜ける確率はそれらで平均した厳密な T になります。数値計算と比べるのはこの平均です。',
   ],
-  'The solver uses Crank–Nicolson steps of {dt} fs on a grid with {dx} nm between points, which keeps it within 1 % of the average wherever T is above 10⁻³. For very small T the decay inside the barrier is the hardest part to resolve, and the difference grows to a few per cent.': [
-    'Pemecah numerik memakai langkah Crank–Nicolson sebesar {dt} fs pada kisi dengan jarak antartitik {dx} nm, yang menjaganya dalam 1 % dari rata-rata itu di mana pun T di atas 10⁻³. Untuk T yang sangat kecil, peluruhan di dalam penghalang adalah bagian yang paling sulit diuraikan, dan selisihnya bertambah hingga beberapa persen.',
-    '数値計算は {dt} fs のクランク・ニコルソン法のステップと、点の間隔 {dx} nm の格子を使い、T が 10⁻³ を超えるところでは平均と 1 % 以内で一致します。T がごく小さいときは障壁の中の減衰を解像するのが最も難しく、差は数 % まで大きくなります。',
+  'The solver uses Crank–Nicolson steps of {dt} fs on a grid with {dx} nm between points, which keeps it within 2 % of the average at every setting on the sliders. The difference is largest when the energy is close to the barrier’s height and the barrier is wide: there the transmission changes fastest with energy, and on a grid each wave carries slightly less energy than it would in continuous space.': [
+    'Pemecah numerik memakai langkah Crank–Nicolson sebesar {dt} fs pada kisi dengan jarak antartitik {dx} nm, yang menjaganya dalam 2 % dari rata-rata itu pada setiap pengaturan penggeser. Selisihnya paling besar ketika energi mendekati tinggi penghalang dan penghalangnya lebar: di sana transmisi berubah paling cepat terhadap energi, dan pada kisi setiap gelombang membawa energi sedikit lebih kecil daripada di ruang kontinu.',
+    '数値計算は {dt} fs のクランク・ニコルソン法のステップと、点の間隔 {dx} nm の格子を使い、スライダーのどの設定でも平均と 2 % 以内で一致します。差が最も大きいのは、エネルギーが障壁の高さに近く、障壁が広いときです。そこでは透過がエネルギーとともに最も速く変わり、格子上の波は連続な空間よりわずかに小さいエネルギーしか持たないためです。',
   ],
   'One electron in one dimension, with no spin and no relativity, meeting a barrier with perfectly sharp edges. The packet starts 2 nm wide and 15 nm before the barrier. The curves are a numerical solution on a grid from −60 nm to 60 nm with hard walls at its ends; a run stops if the packet comes within 2 nm of them. The exact transmission is shown beside the solver’s so the two can be compared.': [
     'Satu elektron dalam satu dimensi, tanpa spin dan tanpa relativitas, menghadapi penghalang bertepi tajam sempurna. Paket mulai dengan lebar 2 nm, 15 nm sebelum penghalang. Kurva-kurvanya adalah penyelesaian numerik pada kisi dari −60 nm sampai 60 nm dengan dinding keras di kedua ujungnya; perhitungan berhenti jika paket mendekat hingga 2 nm dari dinding itu. Transmisi eksak ditampilkan di samping hasil pemecah numerik agar keduanya dapat dibandingkan.',
@@ -101,6 +101,7 @@ const copy: CopyDictionary = {
   'Too little got through to see: try a thinner or lower barrier.': ['Terlalu sedikit yang menembus untuk terlihat: coba penghalang yang lebih tipis atau lebih rendah.', '通り抜けた量が少なすぎて見えません。もっと薄いか低い障壁を試しましょう。'],
   'Now run 1 eV against a 2 eV barrier 0.3 nm wide.': ['Sekarang jalankan 1 eV terhadap penghalang 2 eV selebar 0,3 nm.', '次は 1 eV で、高さ 2 eV、幅 0.3 nm の障壁を試しましょう。'],
   'Now run 1 eV against a 2 eV barrier 0.6 nm wide.': ['Sekarang jalankan 1 eV terhadap penghalang 2 eV selebar 0,6 nm.', '次は 1 eV で、高さ 2 eV、幅 0.6 nm の障壁を試しましょう。'],
+  'Now run 1 eV against a 4 eV barrier 0.3 nm wide.': ['Sekarang jalankan 1 eV terhadap penghalang 4 eV selebar 0,3 nm.', '次は 1 eV で、高さ 4 eV、幅 0.3 nm の障壁を試しましょう。'],
   'Set 3 eV against a 2 eV barrier 0.3 nm wide to test this prediction.': ['Atur 3 eV terhadap penghalang 2 eV selebar 0,3 nm untuk menguji ramalan ini.', 'この予想を確かめるには、3 eV で高さ 2 eV、幅 0.3 nm の障壁にしましょう。'],
   'Now run 3 eV against a 2 eV barrier 0.3 nm wide.': ['Sekarang jalankan 3 eV terhadap penghalang 2 eV selebar 0,3 nm.', '次は 3 eV で、高さ 2 eV、幅 0.3 nm の障壁を試しましょう。'],
   'Now run 3 eV against a 2 eV barrier 0.6 nm wide.': ['Sekarang jalankan 3 eV terhadap penghalang 2 eV selebar 0,6 nm.', '次は 3 eV で、高さ 2 eV、幅 0.6 nm の障壁を試しましょう。'],
@@ -113,9 +114,9 @@ const copy: CopyDictionary = {
     'Penerowongan teramati dalam eksperimen dan perangkat nyata: arus antara ujung mikroskop penerowongan payar dan permukaan berubah tajam terhadap celah di antara keduanya, dan peluruhan alfa inti atom dijelaskan sebagai penerowongan.',
     'トンネル効果は実際の実験や装置で見られます。走査型トンネル顕微鏡の探針と表面の間の電流はそのすき間によって急激に変わり、原子核のアルファ崩壊はトンネル効果として説明されます。',
   ],
-  'The model predicts T = [1 + V₀² sinh²(κa)/(4E(V₀ − E))]⁻¹ below the barrier, falling roughly as e^(−2κa); averaged over the packet’s energies, the solver reproduces it to within 1 % wherever T is above 10⁻³.': [
-    'Model meramalkan T = [1 + V₀² sinh²(κa)/(4E(V₀ − E))]⁻¹ di bawah penghalang, yang turun kira-kira sebagai e^(−2κa); setelah dirata-ratakan atas energi-energi paket, pemecah numerik mereproduksinya dalam 1 % di mana pun T di atas 10⁻³.',
-    'モデルは障壁より低いエネルギーで T = [1 + V₀² sinh²(κa)/(4E(V₀ − E))]⁻¹ を予測し、これはおおよそ e^(−2κa) のように下がります。パケットのエネルギーで平均すると、T が 10⁻³ を超えるところでは数値計算はこれを 1 % 以内で再現します。',
+  'The model predicts T = [1 + V₀² sinh²(κa)/(4E(V₀ − E))]⁻¹ below the barrier, falling roughly as e^(−2κa); averaged over the packet’s energies, the solver reproduces it to within 2 % at every setting on the sliders.': [
+    'Model meramalkan T = [1 + V₀² sinh²(κa)/(4E(V₀ − E))]⁻¹ di bawah penghalang, yang turun kira-kira sebagai e^(−2κa); setelah dirata-ratakan atas energi-energi paket, pemecah numerik mereproduksinya dalam 2 % pada setiap pengaturan penggeser.',
+    'モデルは障壁より低いエネルギーで T = [1 + V₀² sinh²(κa)/(4E(V₀ − E))]⁻¹ を予測し、これはおおよそ e^(−2κa) のように下がります。パケットのエネルギーで平均すると、スライダーのどの設定でも数値計算はこれを 2 % 以内で再現します。',
   ],
   'The wave function evolves by the time-dependent Schrödinger equation with the barrier as a potential, iħ ∂Ψ/∂t = −(ħ²/2m) ∂²Ψ/∂x² + V(x)Ψ.': [
     'Fungsi gelombang berkembang menurut persamaan Schrödinger bergantung waktu dengan penghalang sebagai potensial, iħ ∂Ψ/∂t = −(ħ²/2m) ∂²Ψ/∂x² + V(x)Ψ.',

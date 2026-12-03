@@ -24,8 +24,8 @@ export const DEFAULTS = { energy: 1, height: 2, width: 0.3 } as const
 /** The packet: position spread σ = 2 nm, starting 15 nm before the barrier, which begins at x = 0. */
 export const PACKET_SPREAD = 2
 export const START = -15
-/** The grid: −60 nm to 60 nm in steps of 0.02 nm. */
-export const GRID: Grid = uniformGrid(-60, 60, 6001)
+/** The grid: −60 nm to 60 nm in steps of 0.01 nm. */
+export const GRID: Grid = uniformGrid(-60, 60, 12001)
 export const DX = GRID.x[1]! - GRID.x[0]!
 export const TIME_STEP = 0.01
 /** A run ends when less than ZONE_LIMIT of the probability is left within ZONE nm of the barrier, after the packet has arrived there. */

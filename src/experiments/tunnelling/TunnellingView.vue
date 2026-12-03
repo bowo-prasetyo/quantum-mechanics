@@ -120,7 +120,17 @@ const TINY = '< 10⁻¹²'
 function probability(p: number): string {
   if (p >= 0.001) return `${fixed(p * 100, 1)} %`
   if (p < 1e-12) return TINY
-  return formatNumber(p, { notation: 'scientific', maximumSignificantDigits: 2 })
+  let exponent = Math.floor(Math.log10(p))
+  let mantissa = Math.round((p / 10 ** exponent) * 10) / 10
+  if (mantissa >= 10) {
+    mantissa /= 10
+    exponent += 1
+  }
+  return `${fixed(mantissa, 1)} × 10${superscript(exponent)}`
+}
+const SUPERSCRIPTS = '⁰¹²³⁴⁵⁶⁷⁸⁹'
+function superscript(n: number): string {
+  return (n < 0 ? '⁻' : '') + [...String(Math.abs(n))].map((d) => SUPERSCRIPTS[Number(d)]).join('')
 }
 
 // The density plot: x from −35 to 35 nm, every second grid point, with the barrier and the energy on their own scale.
@@ -255,7 +265,7 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
           <h3>{{ tx('A packet, not a single wave') }}</h3>
           <p>{{ tx('The packet is a superposition of waves with a spread of wave numbers, so the probability that it gets through is the exact T averaged over them. This average is what the solver is compared with:') }}</p>
           <MathFormula display :tex="`T_{\\text{packet}} = \\int_0^\\infty T(k)\\,|\\phi(k)|^2\\,dk, \\qquad |\\phi(k)|^2 \\propto e^{-2\\sigma^2(k - k_0)^2}, \\quad \\sigma = ${texNumber(PACKET_SPREAD, 2)}\\,\\text{nm}`" />
-          <p>{{ txf('The solver uses Crank–Nicolson steps of {dt} fs on a grid with {dx} nm between points, which keeps it within 1 % of the average wherever T is above 10⁻³. For very small T the decay inside the barrier is the hardest part to resolve, and the difference grows to a few per cent.', { dt: fixed(TIME_STEP, 2), dx: fixed(DX, 2) }) }}</p>
+          <p>{{ txf('The solver uses Crank–Nicolson steps of {dt} fs on a grid with {dx} nm between points, which keeps it within 2 % of the average at every setting on the sliders. The difference is largest when the energy is close to the barrier’s height and the barrier is wide: there the transmission changes fastest with energy, and on a grid each wave carries slightly less energy than it would in continuous space.', { dt: fixed(TIME_STEP, 2), dx: fixed(DX, 2) }) }}</p>
         </template>
       </section>
     </details>

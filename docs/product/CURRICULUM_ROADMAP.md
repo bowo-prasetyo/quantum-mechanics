@@ -25,7 +25,7 @@ These are Physica's, unchanged:
 | 1 · Breakdown of classical physics | Photoelectric effect | Threshold and K_max = hf − φ in Einstein's model; the slope h/e compared with Millikan's 1916 measurements on sodium. No named metals or measured work functions | Blackbody radiation (*Next*) |
 | 2 · Wave–particle duality | Double slit | Single-particle interference and which-path information | Matter-wave evidence (*Next*) |
 | 3 · The wave function | Wave-packet evolution | Free evolution and spreading of a packet | Measurement and uncertainty (*Next*) |
-| 4 · Quantum systems and energy | Particle in a box; Quantum tunnelling | Quantised energy, stationary states, superpositions in an infinite well; transmission through a rectangular barrier below and above its height, its steep dependence on width, and resonance above the barrier | Harmonic oscillator (*Next*); a prediction on the barrier's height, which the slider shows but no prediction yet tests |
+| 4 · Quantum systems and energy | Particle in a box; Quantum tunnelling | Quantised energy, stationary states, superpositions in an infinite well; transmission through a rectangular barrier below and above its height, its steep dependence on width and height, and resonance above the barrier | Harmonic oscillator (*Next*) |
 | 5 · Measurement and uncertainty | — | — | Ranked under *Next* |
 | 6 · Angular momentum and spin | — | — | Ranked under *Next* |
 | 7 · Composite systems (narrowed) | — | — | Bell test, under *Later* |

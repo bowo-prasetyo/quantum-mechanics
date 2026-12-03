@@ -9,6 +9,7 @@ import type { BarrierRun } from './model'
  */
 export const SETTINGS = {
   below: { energy: 1, height: 2 },
+  higher: { energy: 1, height: 4 },
   above: { energy: 3, height: 2 },
   thin: 0.3,
   thick: 0.6,
@@ -58,6 +59,26 @@ export const PREDICTIONS: readonly Prediction<BarrierRun>[] = [
       if (!runs.some((r) => r.complete)) return null
       if (!completed(runs, at(SETTINGS.below, SETTINGS.thin))) return 'Now run 1 eV against a 2 eV barrier 0.3 nm wide.'
       if (!completed(runs, at(SETTINGS.below, SETTINGS.thick))) return 'Now run 1 eV against a 2 eV barrier 0.6 nm wide.'
+      return null
+    },
+  },
+  {
+    id: 'height',
+    minLevel: 'beginner',
+    question: 'With 1 eV against a barrier 0.3 nm wide, the barrier is made twice as high, from 2 eV to 4 eV. How does the probability of getting through change?',
+    task: 'With the energy at 1 eV and the barrier 0.3 nm wide, run the packet against a 2 eV barrier and then a 4 eV one. Compare how much gets through.',
+    options: [
+      { id: 'steep', label: 'It falls far more than by half: to about a tenth or less' },
+      { id: 'half', label: 'It halves: twice the height, half the chance' },
+      { id: 'same', label: 'It hardly changes: the barrier was already too high to climb' },
+    ],
+    correct: 'steep',
+    explanation: 'What matters inside the barrier is how far the electron falls short of its height, V₀ − E. The decay rate κ = √(2m(V₀ − E))/ħ grows with the square root of that shortfall, and the probability falls roughly as e^(−2κa). Raising the barrier from 2 eV to 4 eV triples the shortfall, from 1 eV to 3 eV, and takes the transmission from about 17 % to under 2 %: a factor of about 12. Being too high to climb is not the end of the story: how much too high still matters.',
+    evidence: observedWhen((runs) => completed(runs, at(SETTINGS.below, SETTINGS.thin)) && completed(runs, at(SETTINGS.higher, SETTINGS.thin))),
+    hint: (runs) => {
+      if (!runs.some((r) => r.complete)) return null
+      if (!completed(runs, at(SETTINGS.below, SETTINGS.thin))) return 'Now run 1 eV against a 2 eV barrier 0.3 nm wide.'
+      if (!completed(runs, at(SETTINGS.higher, SETTINGS.thin))) return 'Now run 1 eV against a 4 eV barrier 0.3 nm wide.'
       return null
     },
   },
