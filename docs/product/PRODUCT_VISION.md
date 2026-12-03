@@ -135,7 +135,7 @@ Where an experiment needs prerequisites (complex numbers, a classical wave, kine
 
 ## Learning outcomes by module
 
-The outcomes below are curriculum-level targets, not a claim that anything is built. Modules 1 to 4 have the outcomes the first release (roadmap P1) is designed against, and Module 6 has the outcomes its Stern–Gerlach experiment is designed against. Modules 5, 7 and 8 have provisional outcomes, to be ratified when the roadmap ranks their experiments.
+The outcomes below are curriculum-level targets, not a claim that anything is built. Modules 1 to 4 have the outcomes the first release (roadmap P1) is designed against. Module 5 has the outcomes its measurement and uncertainty experiment is designed against, with outcome 4 met by the Stern–Gerlach experiment, and Module 6 has the outcomes the Stern–Gerlach experiment is designed against. Modules 7 and 8 have provisional outcomes, to be ratified when the roadmap ranks their experiments.
 
 ### Module 1 — The breakdown of classical physics
 
@@ -169,9 +169,9 @@ The outcomes below are curriculum-level targets, not a claim that anything is bu
 5. Predict how the probability of transmission through a barrier depends on the particle's energy and on the barrier's height and width, including transmission at energies below the barrier height and reflection at energies above it.
 6. (Provisional, for the harmonic oscillator) Explain the equal spacing of the oscillator's energy levels and the non-zero ground-state energy.
 
-### Module 5 — Measurement and uncertainty (provisional)
+### Module 5 — Measurement and uncertainty
 
-1. Use the Born rule to predict the probabilities of measurement outcomes, and compare them with measured frequencies.
+1. Use the Born rule to predict the probabilities of measurement outcomes, and compare them with the frequencies of outcomes over many identically prepared systems.
 2. Calculate an expectation value and distinguish it from the result of a single measurement.
 3. Explain the uncertainty relation σ_x σ_p ≥ ħ/2 as a statement about the spreads of measurement results for many identically prepared systems, not about disturbance by clumsy instruments.
 4. Predict the results of sequential measurements of the same and of different observables.
