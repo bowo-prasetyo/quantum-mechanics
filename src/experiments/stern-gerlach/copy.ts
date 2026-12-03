@@ -122,9 +122,9 @@ const copy: CopyDictionary = {
     'Setiap atom diperlakukan sebagai spin ½ yang satu-satunya pengaruh pada lintasannya adalah dorongan setiap magnet: ke atas atau ke bawah sepanjang sumbu magnet itu, dengan besar yang sama. Magnetnya sempurna, penghalang menghentikan setiap atom di berkas bawah, dan tidak ada yang hilang di perjalanan. Atom dari tungku tidak terpolarisasi. Ukuran bintik mewakili lebar berkas dan tidak dihitung. Hasil diambil oleh pembangkit bilangan acak semu berbenih dari peluang aturan Born; hasil itu disimulasikan, bukan diukur.',
     '各原子はスピン ½ として扱い、その経路に影響するのは各磁石の押しだけとします。押しはその磁石の軸に沿って上か下に、同じ大きさです。磁石は完全で、ブロックは下側のビームの原子をすべて止め、途中で失われる原子はありません。炉から出る原子は偏極していません。スポットの大きさはビームの幅を表すもので、計算したものではありません。結果はシード付きの疑似乱数生成器がボルンの規則の確率から引いたもので、測定ではなくシミュレーションです。',
   ],
-  'Next on the roadmap: evidence that matter behaves as a wave, and a particle in a well with finite walls.': [
-    'Berikutnya dalam peta jalan: bukti bahwa materi berperilaku sebagai gelombang, dan partikel dalam sumur berdinding terhingga.',
-    'ロードマップの次は、物質が波としてふるまう証拠と、有限の高さの壁をもつ井戸の中の粒子です。',
+  'Next on the roadmap: evidence that matter behaves as a wave.': [
+    'Berikutnya dalam peta jalan: bukti bahwa materi berperilaku sebagai gelombang.',
+    'ロードマップの次は、物質が波としてふるまう証拠です。',
   ],
   'All modules': ['Semua modul', 'すべてのモジュール'],
   // Hints

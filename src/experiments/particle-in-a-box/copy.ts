@@ -24,7 +24,7 @@ const copy: CopyDictionary = {
     'Senar gitar hanya dapat bergetar pada frekuensi tertentu. Apa yang mungkin membatasi energi elektron yang terkurung di antara dua dinding?',
     'ギターの弦は特定の振動数でしか振動できません。2 枚の壁の間にある電子のエネルギーを制限するものは何でしょうか。',
   ],
-  'Lock in a prediction, choose a state, change the width, and play time.': ['Kunci ramalan, pilih keadaan, ubah lebarnya, dan jalankan waktu.', '予想を確定し、状態を選び、幅を変えて、時間を進めましょう。'],
+  'Lock in a prediction, choose a state, change the width or lower the walls, and play time.': ['Kunci ramalan, pilih keadaan, ubah lebarnya atau turunkan dindingnya, dan jalankan waktu.', '予想を確定し、状態を選び、幅を変えるか壁を低くして、時間を進めましょう。'],
   'Why does the lowest energy grow as the box narrows, when nothing pushes the electron?': [
     'Mengapa energi terendah bertambah ketika kotak menyempit, padahal tidak ada yang mendorong elektron?',
     '何も電子を押していないのに、箱が狭くなると最も低いエネルギーが大きくなるのはなぜでしょうか。',
@@ -80,9 +80,9 @@ const copy: CopyDictionary = {
     'Untuk superposisi setara, posisi rata-rata berayun di sekitar pusat dengan periode T:',
     '等しい重ね合わせでは、平均位置は周期 T で中央のまわりを振動します：',
   ],
-  'One electron in one dimension between two infinitely high walls, with no other forces and no spin, and slow enough that relativity does not matter. Every curve and number is calculated exactly from this model; nothing is sampled or measured.': [
-    'Satu elektron dalam satu dimensi di antara dua dinding yang tingginya tak hingga, tanpa gaya lain dan tanpa spin, dan cukup lambat sehingga relativitas tidak berpengaruh. Setiap kurva dan angka dihitung secara eksak dari model ini; tidak ada yang diambil secara acak atau diukur.',
-    '無限に高い 2 枚の壁の間にある 1 次元の電子 1 個で、ほかの力もスピンもなく、相対論が効かないほど遅いとします。曲線と数値はすべてこのモデルから厳密に計算したもので、標本抽出や測定によるものではありません。',
+  'One electron in one dimension between two walls, either infinitely high or of a finite height V₀, with no other forces and no spin, and slow enough that relativity does not matter. Every curve and number is calculated exactly from this model; with finite walls the energies are the roots of the matching conditions, found to machine precision. Nothing is sampled or measured.': [
+    'Satu elektron dalam satu dimensi di antara dua dinding, yang tingginya tak hingga atau setinggi V₀ yang terhingga, tanpa gaya lain dan tanpa spin, dan cukup lambat sehingga relativitas tidak berpengaruh. Setiap kurva dan angka dihitung secara eksak dari model ini; dengan dinding terhingga, energinya adalah akar dari syarat penyambungan, yang dicari hingga ketelitian mesin. Tidak ada yang diambil secara acak atau diukur.',
+    '無限に高いか有限の高さ V₀ をもつ 2 枚の壁の間にある 1 次元の電子 1 個で、ほかの力もスピンもなく、相対論が効かないほど遅いとします。曲線と数値はすべてこのモデルから厳密に計算したものです。有限の壁では、エネルギーは接続条件の根で、計算機の精度まで求めています。標本抽出や測定によるものではありません。',
   ],
   'Next, lower the walls to a finite barrier, and see whether the particle can get through.': [
     'Berikutnya, turunkan dinding menjadi penghalang yang tingginya terbatas, dan lihat apakah partikel dapat menembusnya.',
@@ -117,6 +117,58 @@ const copy: CopyDictionary = {
   'Whether an electron in a stationary state is spread through the box, or is at some definite place that the wave function describes only statistically, is a question of interpretation. The predicted energies and probabilities are the same either way.': [
     'Apakah elektron dalam keadaan stasioner tersebar di seluruh kotak, atau berada di suatu tempat tertentu yang hanya dijelaskan secara statistik oleh fungsi gelombang, adalah soal interpretasi. Energi dan peluang yang diramalkan sama saja dalam kedua pandangan.',
     '定常状態の電子が箱全体に広がっているのか、波動関数が統計的にしか表さないどこか決まった場所にあるのかは、解釈の問題です。予測されるエネルギーと確率はどちらでも同じです。',
+  ],
+  // Finite walls
+  'Probability density across a well {width} nm wide with walls {height} eV high, and half a width into each wall, at t = {time} fs': [
+    'Rapat peluang di seluruh sumur selebar {width} nm dengan dinding setinggi {height} eV, dan setengah lebar ke dalam setiap dinding, pada t = {time} fs',
+    '幅 {width} nm、壁の高さ {height} eV の井戸と、それぞれの壁の中へ幅の半分までの確率密度（t = {time} fs）',
+  ],
+  'Bound energy levels for a well {width} nm wide with walls {height} eV high: {count} in all; the lowest is {energy} eV': [
+    'Tingkat energi terikat untuk sumur selebar {width} nm dengan dinding setinggi {height} eV: seluruhnya {count}; yang terendah {energy} eV',
+    '幅 {width} nm、壁の高さ {height} eV の井戸の束縛エネルギー準位：全部で {count} 個、最も低いものは {energy} eV',
+  ],
+  'Inside the walls, where V = {height} eV': ['Di dalam dinding, tempat V = {height} eV', '壁の中（V = {height} eV）'],
+  'Bound states': ['Keadaan terikat', '束縛状態の数'],
+  'Probability inside the walls': ['Peluang berada di dalam dinding', '壁の中にいる確率'],
+  'Walls': ['Dinding', '壁'],
+  'Infinitely high': ['Tingginya tak hingga', '無限に高い'],
+  'Finite height': ['Tinggi terhingga', '有限の高さ'],
+  'Wall height V₀': ['Tinggi dinding V₀', '壁の高さ V₀'],
+  'This well holds only one state.': ['Sumur ini hanya menampung satu keadaan.', 'この井戸には状態が 1 つしかありません。'],
+  'This well holds only {count} states.': ['Sumur ini hanya menampung {count} keadaan.', 'この井戸には状態が {count} 個しかありません。'],
+  'One more bound state lies above n = 5.': ['Satu keadaan terikat lainnya berada di atas n = 5.', 'n = 5 より上に、さらに 1 個の束縛状態があります。'],
+  '{count} more bound states lie above n = 5.': ['{count} keadaan terikat lainnya berada di atas n = 5.', 'n = 5 より上に、さらに {count} 個の束縛状態があります。'],
+  'With walls of finite height the wave function reaches into the walls, so every energy is lower than these, and only states with energies below the top of the walls stay bound.': [
+    'Dengan dinding yang tingginya terhingga, fungsi gelombang menjangkau ke dalam dinding, sehingga setiap energi lebih rendah daripada nilai-nilai ini, dan hanya keadaan dengan energi di bawah puncak dinding yang tetap terikat.',
+    '壁の高さが有限だと波動関数は壁の中まで入り込むので、どのエネルギーもこれらより低くなり、壁の高さより低いエネルギーの状態だけが束縛されたまま残ります。',
+  ],
+  'Finite walls': ['Dinding terhingga', '有限の壁'],
+  'Inside the walls, where V₀ is greater than E, the wave function decays instead of oscillating. Measured from the centre of the well, of half-width a = L/2, a state with even symmetry is:': [
+    'Di dalam dinding, tempat V₀ lebih besar daripada E, fungsi gelombang meluruh alih-alih berosilasi. Diukur dari pusat sumur yang setengah lebarnya a = L/2, keadaan dengan simetri genap adalah:',
+    'V₀ が E より大きい壁の中では、波動関数は振動せずに減衰します。半幅 a = L/2 の井戸の中心から測ると、偶の対称性をもつ状態は次のとおりです：',
+  ],
+  'The wave function and its slope must match at the walls. That allows only certain energies, the solutions of:': [
+    'Fungsi gelombang dan kemiringannya harus bersambung di dinding. Hal itu hanya mengizinkan energi tertentu, yaitu penyelesaian dari:',
+    '波動関数とその傾きは壁でつながらなければなりません。そのため、次の式の解となる特定のエネルギーだけが許されます：',
+  ],
+  'How many states a finite well holds': ['Berapa banyak keadaan yang ditampung sumur terhingga', '有限の井戸がもつ状態の数'],
+  'With z = ka and the well’s strength z₀ = a√(2mV₀)/ħ, the matching conditions become equations in z alone. State n has its z between (n − 1)π/2 and nπ/2, and exists only if z₀ is greater than (n − 1)π/2:': [
+    'Dengan z = ka dan kekuatan sumur z₀ = a√(2mV₀)/ħ, syarat penyambungan menjadi persamaan dalam z saja. Keadaan n memiliki z di antara (n − 1)π/2 dan nπ/2, dan hanya ada jika z₀ lebih besar daripada (n − 1)π/2:',
+    'z = ka と井戸の強さ z₀ = a√(2mV₀)/ħ を使うと、接続条件は z だけの方程式になります。状態 n の z は (n − 1)π/2 と nπ/2 の間にあり、z₀ が (n − 1)π/2 より大きいときだけ存在します：',
+  ],
+  'However small z₀ is, the first equation has a solution, so a well in one dimension always holds at least one state.': [
+    'Sekecil apa pun z₀, persamaan pertama memiliki penyelesaian, sehingga sumur satu dimensi selalu menampung setidaknya satu keadaan.',
+    'z₀ がどれほど小さくても最初の方程式には解があるので、1 次元の井戸は必ず少なくとも 1 つの状態をもちます。',
+  ],
+  'Set the walls to infinitely high to test this prediction.': ['Atur dinding menjadi setinggi tak hingga untuk menguji ramalan ini.', 'この予想を確かめるには、壁を無限に高くしましょう。'],
+  'Choose finite walls to test this prediction.': ['Pilih dinding terhingga untuk menguji ramalan ini.', 'この予想を確かめるには、有限の高さの壁を選びましょう。'],
+  'With finite walls, set the width to 1.0 nm and the wall height to 2 eV, and choose n = 1.': ['Dengan dinding terhingga, atur lebar ke 1,0 nm dan tinggi dinding ke 2 eV, lalu pilih n = 1.', '有限の壁で、幅を 1.0 nm、壁の高さを 2 eV にして、n = 1 を選びましょう。'],
+  'Now compare with infinitely high walls at the same width.': ['Sekarang bandingkan dengan dinding setinggi tak hingga pada lebar yang sama.', '次に、同じ幅で無限に高い壁と比べましょう。'],
+  'With finite walls, set the width to 1.0 nm and the wall height to 2 eV.': ['Dengan dinding terhingga, atur lebar ke 1,0 nm dan tinggi dinding ke 2 eV.', '有限の壁で、幅を 1.0 nm、壁の高さを 2 eV にしましょう。'],
+  'With finite walls, set the width to 0.2 nm and the wall height to 0.5 eV.': ['Dengan dinding terhingga, atur lebar ke 0,2 nm dan tinggi dinding ke 0,5 eV.', '有限の壁で、幅を 0.2 nm、壁の高さを 0.5 eV にしましょう。'],
+  'With walls of finite height V₀, the model predicts lower energies than with infinitely high walls, only a finite number of bound states but always at least one, and a wave function that reaches into the walls and decays there as e^(−κx).': [
+    'Dengan dinding setinggi V₀ yang terhingga, model meramalkan energi yang lebih rendah daripada dengan dinding setinggi tak hingga, jumlah keadaan terikat yang terbatas tetapi selalu setidaknya satu, dan fungsi gelombang yang menjangkau ke dalam dinding serta meluruh di sana sebagai e^(−κx).',
+    '有限の高さ V₀ の壁では、モデルは、無限に高い壁より低いエネルギー、有限個だが必ず 1 つ以上ある束縛状態、そして壁の中まで入り込み e^(−κx) のように減衰する波動関数を予測します。',
   ],
 }
 

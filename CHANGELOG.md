@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Finite well
+
+- **Finite walls on the particle in a box** (Module 4), at `/systems/particle-in-a-box`: a *Walls* switch between infinitely high and a finite height, with a slider from 0.5 to 10 eV. With finite walls the plot shows half a width into each wall, the wave function reaching into the walls and decaying there, and only the bound states. Readouts add how many states are bound and, at Intermediate, the probability inside the walls. Infinitely high walls stay the default, so existing links open as before. Every curve is exact, and the page still labels it an exact model.
+- Predictions:
+  - Beginner: lowering the walls to 2 eV lowers the lowest energy, from 0.376 to 0.229 eV at 1.0 nm.
+  - Intermediate: the electron is found inside the walls 2.6 % of the time; walls 2 eV high hold three states.
+  - Advanced: a well 0.2 nm wide with walls 0.5 eV high still holds one state.
+
+  Each is decided by one look at the setup that tests it. The earlier predictions, about infinitely high walls, count only looks with infinite walls.
+- Engine: `finite-well.ts`, the bound states of the finite square well from the roots of its matching conditions, checked against the eigenvalues of the discretised Hamiltonian, and the Crank–Nicolson solver benchmarked on it.
+- Mathematics adds the matching conditions at Intermediate and the count of bound states at Advanced, and *Meaning* adds the model's prediction for finite walls.
+
 ### Blackbody radiation
 
 - **Blackbody radiation** (Module 1), at `/classical/blackbody`: the spectrum of an ideal blackbody from 300 to 10 000 K, on a logarithmic wavelength axis from 100 nm to 100 μm with the visible band marked. The vertical axis is relative to the peak or a fixed logarithmic scale. A switch shows the classical (Rayleigh–Jeans) prediction beside Planck's law. Intermediate adds a graph of the average energy of one standing wave, kT classically and hf/(e^(hf/kT) − 1) with steps of hf; Advanced adds the fraction of the power that is visible. Every curve is exact, and the page labels it an exact model.

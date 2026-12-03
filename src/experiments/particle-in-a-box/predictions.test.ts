@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { WIDTH, cycleTime, type BoxStateChoice, type BoxView } from './model'
+import { DEFAULT_HEIGHT, DEFAULT_WIDTH, WIDTH, cycleTime, type BoxStateChoice, type BoxView } from './model'
 import { PREDICTIONS, SETTINGS } from './predictions'
 
 const prediction = (id: string) => PREDICTIONS.find((p) => p.id === id)!
-const view = (width: number, state: BoxStateChoice, played = 0): BoxView => ({ width, state, played })
+const view = (width: number, state: BoxStateChoice, played = 0): BoxView => ({ width, state, played, walls: 'infinite', height: DEFAULT_HEIGHT, intermediate: false })
+const finite = (width: number, height: number, state: BoxStateChoice = 1, intermediate = false): BoxView => ({ width, state, played: 0, walls: 'finite', height, intermediate })
 
 describe('particle-in-a-box predictions', () => {
   it('ask for widths on the slider’s steps', () => {
@@ -39,15 +40,56 @@ describe('particle-in-a-box predictions', () => {
   })
 
   it('show the intermediate and advanced predictions only from their level', () => {
-    expect(PREDICTIONS.filter((p) => p.minLevel === 'beginner')).toHaveLength(2)
+    expect(PREDICTIONS.filter((p) => p.minLevel === 'beginner')).toHaveLength(3)
     expect(prediction('swing').minLevel).toBe('intermediate')
     expect(prediction('nodes').minLevel).toBe('advanced')
+    expect(prediction('lower').minLevel).toBe('beginner')
+    expect(prediction('outside').minLevel).toBe('intermediate')
+    expect(prediction('count').minLevel).toBe('intermediate')
+    expect(prediction('shallow').minLevel).toBe('advanced')
   })
 
   it('name a correct option that exists, with credible wrong options', () => {
     for (const p of PREDICTIONS) {
       expect(p.options.map((o) => o.id), p.id).toContain(p.correct)
       expect(p.options.length, p.id).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it('count only looks with infinitely high walls for the predictions about them', () => {
+    expect(prediction('width').evidence([finite(1, 2), finite(0.5, 2)])).toEqual({ kind: 'none' })
+    expect(prediction('nodes').evidence([finite(1, 10, 4)])).toEqual({ kind: 'none' })
+    expect(prediction('stationary').evidence([{ ...finite(1, 2), played: 100 }])).toEqual({ kind: 'none' })
+    expect(prediction('width').hint?.([view(1, 1), finite(1, 2)])).toBe('Set the walls to infinitely high to test this prediction.')
+    expect(prediction('width').hint?.([finite(1, 2), view(1, 1)])).toMatch(/^Now set the width to 0.5 nm/)
+  })
+
+  it('decide the lower-walls prediction after the ground state is seen with both kinds of wall', () => {
+    const lower = prediction('lower')
+    expect(lower.evidence([finite(1, 2)])).toEqual({ kind: 'none' })
+    expect(lower.evidence([view(1, 1), finite(1, 2.5)])).toEqual({ kind: 'none' })
+    expect(lower.evidence([view(1, 1), finite(1, 2)])).toEqual({ kind: 'decided' })
+    expect(lower.hint?.([view(1, 1), view(1, 2)])).toBe('Choose finite walls to test this prediction.')
+    expect(lower.hint?.([view(1, 1), finite(1, 3)])).toMatch(/^With finite walls, set the width to 1.0 nm/)
+    expect(lower.hint?.([finite(1, 2), finite(1, 2, 2)])).toBe('Now compare with infinitely high walls at the same width.')
+  })
+
+  it('decide the intermediate and advanced finite-wall predictions at the setups they ask for', () => {
+    expect(prediction('outside').evidence([finite(1, 2)])).toEqual({ kind: 'none' })
+    expect(prediction('outside').evidence([finite(1, 2, 2, true)])).toEqual({ kind: 'none' })
+    expect(prediction('outside').evidence([finite(1, 2, 1, true)])).toEqual({ kind: 'decided' })
+    expect(prediction('count').evidence([finite(1, 2.5)])).toEqual({ kind: 'none' })
+    expect(prediction('count').evidence([finite(1, 2, 2)])).toEqual({ kind: 'decided' })
+    expect(prediction('count').hint?.([view(1, 1), finite(1, 5)])).toBe('With finite walls, set the width to 1.0 nm and the wall height to 2 eV.')
+    expect(prediction('shallow').evidence([finite(0.2, 2)])).toEqual({ kind: 'none' })
+    expect(prediction('shallow').evidence([finite(0.2, 0.5)])).toEqual({ kind: 'decided' })
+    expect(prediction('shallow').hint?.([view(1, 1), view(0.2, 1)])).toBe('Choose finite walls to test this prediction.')
+  })
+
+  it('decide nothing as the page opens, at any level', () => {
+    for (const intermediate of [false, true]) {
+      const opening: BoxView = { ...view(DEFAULT_WIDTH, 1), intermediate }
+      for (const p of PREDICTIONS) expect(p.evidence([opening]), p.id).toEqual({ kind: 'none' })
     }
   })
 })
