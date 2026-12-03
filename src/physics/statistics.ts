@@ -65,3 +65,46 @@ export function chiSquareCritical(degreesOfFreedom: number, z: number): number {
   const a = 2 / (9 * degreesOfFreedom)
   return degreesOfFreedom * (1 - a + z * Math.sqrt(a)) ** 3
 }
+
+/** Upper standard-normal quantile for a one-sided 95% bound: the power used by eventsToDistinguishDistributions. */
+export const Z_POWER_95 = 1.6448536269514722
+
+/**
+ * The fewest independent events after which a sample drawn from distribution
+ * p is expected to reject distribution q: Pearson’s χ² of counts drawn from p,
+ * tested against q over k + 1 outcomes, has mean about k + λ and variance
+ * about 2(k + 2λ), with λ = n Σ (pᵢ − qᵢ)²/qᵢ. The answer is the smallest n
+ * whose statistic, 1.645 standard deviations below its mean, still exceeds
+ * q’s 95% critical value: so about 95% of such samples reject q at the 5%
+ * level. Every qᵢ must be positive.
+ *
+ * Both approximations assume most outcomes expect more than a few events.
+ * When many outcomes are sparse, fewer samples than designed reject q: a
+ * caller checks its own use by seeded simulation and adds a margin where
+ * needed (the double-slit page measures and documents one).
+ */
+export function eventsToDistinguishDistributions(p: readonly number[], q: readonly number[]): number {
+  if (p.length !== q.length || p.length < 2) throw new RangeError('Two distributions over the same outcomes, at least two, are needed.')
+  let distance = 0
+  for (let i = 0; i < p.length; i++) {
+    if (!(q[i]! > 0)) throw new RangeError('Every outcome of the rejected distribution needs a positive probability.')
+    distance += (p[i]! - q[i]!) ** 2 / q[i]!
+  }
+  if (!(distance > 0)) throw new RangeError('Identical distributions cannot be told apart by any sample.')
+  const k = p.length - 1
+  const critical = chiSquareCritical(k, Z_POWER_95)
+  const enough = (n: number) => {
+    const lambda = n * distance
+    return k + lambda - Z_POWER_95 * Math.sqrt(2 * (k + 2 * lambda)) >= critical
+  }
+  let hi = 1
+  while (!enough(hi)) hi *= 2
+  let lo = hi / 2
+  if (hi === 1) return 1
+  while (hi - lo > 1) {
+    const mid = Math.floor((lo + hi) / 2)
+    if (enough(mid)) hi = mid
+    else lo = mid
+  }
+  return hi
+}

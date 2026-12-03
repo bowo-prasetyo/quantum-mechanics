@@ -35,7 +35,7 @@ export const MODULES: readonly ModuleEntry[] = [
     title: 'The breakdown of classical physics',
     role: 'Observations that classical physics cannot explain, and the quantised energy that does.',
     experiments: [
-      { id: 'photoelectric', title: 'Photoelectric effect', summary: 'Shine light of different colours and brightness on a metal. Which light ejects electrons, and how fast do they leave?' },
+      { id: 'photoelectric', title: 'Photoelectric effect', summary: 'Shine light of different colours and brightness on a metal. Which light ejects electrons, and how fast do they leave?', path: '/classical/photoelectric' },
       { id: 'blackbody', title: 'Blackbody radiation', summary: 'Heat an object and compare the light it gives off with what classical physics predicts.' },
     ],
   },
@@ -44,7 +44,7 @@ export const MODULES: readonly ModuleEntry[] = [
     title: 'Wave–particle duality',
     role: 'Single detection events that build an interference pattern, for light and for matter.',
     experiments: [
-      { id: 'double-slit', title: 'Double-slit experiment', summary: 'Send electrons through two slits one at a time and watch where each one lands. Does a pattern appear?' },
+      { id: 'double-slit', title: 'Double-slit experiment', summary: 'Send electrons through two slits one at a time and watch where each one lands. Does a pattern appear?', path: '/duality/double-slit' },
     ],
   },
   {
@@ -52,7 +52,7 @@ export const MODULES: readonly ModuleEntry[] = [
     title: 'The wave function',
     role: 'A state that predicts probabilities: amplitude, phase, superposition and the Schrödinger equation.',
     experiments: [
-      { id: 'wave-packet', title: 'Wave-packet evolution', summary: 'Release a quantum particle and follow its wave function. Does it keep the same width as it moves?' },
+      { id: 'wave-packet', title: 'Wave-packet evolution', summary: 'Release a quantum particle and follow its wave function. Does it keep the same width as it moves?', path: '/wave-function/wave-packet' },
     ],
   },
   {
@@ -60,7 +60,7 @@ export const MODULES: readonly ModuleEntry[] = [
     title: 'Quantum systems and energy',
     role: 'What the Schrödinger equation implies: bound states, quantised energies and tunnelling.',
     experiments: [
-      { id: 'particle-in-a-box', title: 'Particle in a box', summary: 'Trap a particle between two walls. Which energies can it have, and what happens when the box gets narrower?' },
+      { id: 'particle-in-a-box', title: 'Particle in a box', summary: 'Trap a particle between two walls. Which energies can it have, and what happens when the box gets narrower?', path: '/systems/particle-in-a-box' },
       { id: 'tunnelling', title: 'Quantum tunnelling', summary: 'Send a particle at a barrier higher than its energy. Can it be found on the other side?' },
       { id: 'harmonic-oscillator', title: 'Harmonic oscillator', summary: 'A particle held by a spring-like force: why are its energy levels equally spaced, and why is the lowest one not zero?' },
     ],

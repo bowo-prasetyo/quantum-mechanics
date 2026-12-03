@@ -71,3 +71,47 @@ export function decidedAfter<Run>(required: number, count: (runs: readonly Run[]
     return events > 0 ? { kind: 'collecting', events, required } : { kind: 'none' }
   }
 }
+
+/** One sample a statistical prediction needs: the events it has and the events that decide it. */
+export interface EvidenceTally {
+  readonly events: number
+  readonly required: number
+}
+
+function checkTally(tally: EvidenceTally): void {
+  if (!Number.isInteger(tally.required) || tally.required < 1) throw new RangeError('A statistical prediction needs a positive whole number of events.')
+}
+
+/**
+ * Evidence that needs several samples, such as one at each of two settings:
+ * decided once every tally reaches its required number. Progress counts only
+ * the events that still help, so extra events at one setting cannot stand in
+ * for missing events at the other.
+ */
+export function decidedWhenAll<Run>(tallies: (runs: readonly Run[]) => readonly EvidenceTally[]): (runs: readonly Run[]) => EvidenceStatus {
+  return (runs) => {
+    const all = tallies(runs)
+    all.forEach(checkTally)
+    if (all.every((t) => t.events >= t.required)) return { kind: 'decided' }
+    const events = all.reduce((sum, t) => sum + Math.min(t.events, t.required), 0)
+    const required = all.reduce((sum, t) => sum + t.required, 0)
+    return events > 0 ? { kind: 'collecting', events, required } : { kind: 'none' }
+  }
+}
+
+/**
+ * Evidence that any one of several samples can decide on its own, such as a
+ * sample at whichever setup the learner chooses, where each setup needs its
+ * own number of events. Decided when one tally reaches its number; until then
+ * the card shows the tally closest to deciding.
+ */
+export function decidedByAny<Run>(tallies: (runs: readonly Run[]) => readonly EvidenceTally[]): (runs: readonly Run[]) => EvidenceStatus {
+  return (runs) => {
+    const all = tallies(runs).filter((t) => t.events > 0)
+    all.forEach(checkTally)
+    if (all.some((t) => t.events >= t.required)) return { kind: 'decided' }
+    if (!all.length) return { kind: 'none' }
+    const best = all.reduce((a, b) => (b.events / b.required > a.events / a.required ? b : a))
+    return { kind: 'collecting', events: best.events, required: best.required }
+  }
+}

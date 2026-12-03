@@ -1,0 +1,128 @@
+import { eventsToDistinguishDistributions, electronWavelength } from '@/physics'
+import { decidedByAny, type EvidenceStatus, type Prediction } from '@/experiments/prediction'
+import { binProbabilities, detectionsToTellPatterns, detectionsWith, setupsWith, type DetectionRun } from './model'
+
+/**
+ * The fewest detections any pattern prediction accepts. The decision rule
+ * (eventsToDistinguishDistributions) rests on the chi-squared approximation,
+ * which needs most of the 100 bins to expect more than a handful of events;
+ * below 100 detections most bins are empty and the rule can promise more
+ * than the sample shows. Where the rule asks for fewer (telling a which-path
+ * sample from the interference pattern can need only a dozen), the floor
+ * decides. predictions.test.ts checks by seeded simulation that samples of
+ * this size reject the wrong pattern.
+ */
+export const MIN_DETECTIONS = 100
+
+/**
+ * A margin on the decision rule. The rule is designed so that about 95 % of
+ * samples of the size it names reject the wrong pattern, but its normal
+ * approximation overstates that when many bins expect only a few events: at
+ * 800 eV and 420 nm only 76 % did, in 200 seeded samples. With the rule’s
+ * number multiplied by 1.25, at least 93 % rejected at every one of 16 setups
+ * spread over the sliders (50 to 800 eV, 150 to 600 nm), for both patterns.
+ */
+export const RULE_MARGIN = 1.25
+
+const withMargin = (events: number) => Math.ceil(RULE_MARGIN * Math.max(MIN_DETECTIONS, events))
+
+/** The energies the spacing prediction compares: four times the energy. */
+export const SPACING_ENERGIES = { low: 200, high: 800 } as const
+
+/** Detections that decide a pattern prediction at one setup. */
+export function requiredFor(energy: number, separation: number, setting: 'both' | 'which-path'): number {
+  return withMargin(detectionsToTellPatterns(energy, separation, setting))
+}
+
+/**
+ * Detections at 800 eV that tell the observed spacing from both wrong
+ * options: the spacing of the 200 eV pattern (unchanged), and a quarter of it
+ * (the wavelength scaling with 1/E instead of 1/√E).
+ */
+export function requiredForSpacing(separation: number): number {
+  const { low, high } = SPACING_ENERGIES
+  const observed = binProbabilities(high, separation, 'both')
+  const unchanged = binProbabilities(high, separation, 'both', electronWavelength(low))
+  const quarter = binProbabilities(high, separation, 'both', electronWavelength(low) / 4)
+  return withMargin(Math.max(eventsToDistinguishDistributions(observed, unchanged), eventsToDistinguishDistributions(observed, quarter)))
+}
+
+const patternEvidence = (setting: 'both' | 'which-path') =>
+  decidedByAny<DetectionRun>((runs) => setupsWith(runs, setting).map((s) => ({ events: s.detections, required: requiredFor(s.energy, s.separation, setting) })))
+
+/** The spacing prediction needs the stripes at 200 eV and enough detections at 800 eV, both at the same slit separation. */
+function spacingEvidence(runs: readonly DetectionRun[]): EvidenceStatus {
+  const { low, high } = SPACING_ENERGIES
+  const separations = [...new Set(runs.filter((r) => r.setting === 'both' && (r.energy === low || r.energy === high)).map((r) => r.separation))]
+  let best: { events: number; required: number } | null = null
+  for (const separation of separations) {
+    const tallies = [
+      { events: detectionsWith(runs, low, separation, 'both'), required: requiredFor(low, separation, 'both') },
+      { events: detectionsWith(runs, high, separation, 'both'), required: requiredForSpacing(separation) },
+    ]
+    if (tallies.every((t) => t.events >= t.required)) return { kind: 'decided' }
+    const progress = { events: tallies.reduce((s, t) => s + Math.min(t.events, t.required), 0), required: tallies.reduce((s, t) => s + t.required, 0) }
+    if (!best || progress.events / progress.required > best.events / best.required) best = progress
+  }
+  return best && best.events > 0 ? { kind: 'collecting', ...best } : { kind: 'none' }
+}
+
+const sentWith = (runs: readonly DetectionRun[], test: (run: DetectionRun) => boolean) => runs.some((run) => run.positions.length > 0 && test(run))
+
+export const PREDICTIONS: readonly Prediction<DetectionRun>[] = [
+  {
+    id: 'stripes',
+    minLevel: 'beginner',
+    question: 'Electrons go through the two open slits one at a time, long after one another. After many have landed, what will the screen show?',
+    task: 'With both slits open, send electrons until the evidence decides. Watch the dots and the histogram.',
+    options: [
+      { id: 'stripes', label: 'Stripes: bands where many electrons land, separated by bands where almost none do' },
+      { id: 'smooth', label: 'One smooth band, brightest in the middle: each electron goes through one slit or the other' },
+      { id: 'two', label: 'Two bands, one behind each slit' },
+    ],
+    correct: 'stripes',
+    explanation: 'Each electron lands at a single point, but the points build up stripes: an interference pattern. With one electron in the apparatus at a time, there is nothing for it to interfere with except its own two possibilities. The model adds an amplitude for each slit and squares the sum; where the two amplitudes cancel, almost no electrons land. The slits are a few hundred nanometres apart, far closer than the width of the pattern, so “two bands, one behind each slit” is not what particles would make here either: without interference the pattern would be one smooth band.',
+    evidence: patternEvidence('both'),
+    hint: (runs) => (runs.length > 0 && !sentWith(runs, (r) => r.setting === 'both') ? 'Open both slits, with no which-path detector, to test this prediction.' : null),
+  },
+  {
+    id: 'which-path',
+    minLevel: 'beginner',
+    question: 'Now a detector at the slits records which slit each electron goes through. What happens to the pattern?',
+    task: 'Turn on the which-path detector and send electrons until the evidence decides.',
+    options: [
+      { id: 'smooth', label: 'The stripes disappear: one smooth band' },
+      { id: 'same', label: 'The same stripes as before: recording the slit does not change where electrons land' },
+      { id: 'sharper', label: 'Sharper stripes, because the electrons’ paths are now known' },
+    ],
+    correct: 'smooth',
+    explanation: 'With the slit recorded, the two possibilities can be told apart, so their amplitudes no longer add: the probabilities do. The pattern becomes the sum of the two single-slit patterns, one smooth band with no stripes. Interference needs possibilities that leave no record of which one happened.',
+    evidence: patternEvidence('which-path'),
+    hint: (runs) => (runs.length > 0 && !sentWith(runs, (r) => r.setting === 'which-path') ? 'Choose “Which-path detector on” to test this prediction.' : null),
+  },
+  {
+    id: 'spacing',
+    minLevel: 'intermediate',
+    question: 'Raise the electrons’ energy from 200 eV to 800 eV, four times as much, keeping the slits the same. What happens to the distance between the stripes?',
+    task: 'With both slits open, collect a pattern at 200 eV and another at 800 eV, with the same slit separation.',
+    options: [
+      { id: 'half', label: 'It halves' },
+      { id: 'quarter', label: 'It shrinks to a quarter' },
+      { id: 'same', label: 'It stays the same: the slits have not moved' },
+    ],
+    correct: 'half',
+    explanation: 'The stripes are λL/d apart, and the electron’s wavelength is λ = h/p. Kinetic energy grows as the square of momentum, p = √(2mK), so four times the energy doubles the momentum and halves the wavelength: the stripes come twice as close. (At 800 eV relativity changes the wavelength by less than 0.1 %.)',
+    evidence: spacingEvidence,
+    hint: (runs) => {
+      const { low, high } = SPACING_ENERGIES
+      const both = runs.filter((r) => r.setting === 'both' && r.positions.length > 0)
+      if (!both.length) return null
+      const atLow = both.some((r) => r.energy === low)
+      const atHigh = both.some((r) => r.energy === high)
+      if (!atLow && !atHigh) return 'Set the energy to 200 eV, then to 800 eV, to test this prediction.'
+      if (atLow !== atHigh) return null
+      if (both.some((a) => a.energy === low && both.some((b) => b.energy === high && b.separation === a.separation))) return null
+      return 'Keep the same slit separation at both energies.'
+    },
+  },
+]

@@ -13,7 +13,7 @@ type Copy = {
   readonly options: Readonly<Record<string, string>>
   readonly explanation: string
 }
-export type PredictionExperimentId = 'template'
+export type PredictionExperimentId = 'template' | 'double-slit' | 'particle-in-a-box' | 'wave-packet' | 'photoelectric'
 type Catalogue = Readonly<Record<string, Copy>>
 type LocalizedCatalogues = Record<Exclude<Locale, 'en'>, Record<PredictionExperimentId, Catalogue>>
 
@@ -51,6 +51,144 @@ const catalogues: LocalizedCatalogues = {
         explanation: 'Aturan Born memberi peluang sebagai kuadrat besar amplitudo: |√0,2|² = 0,2. Amplitudo itu sendiri, sekitar 0,447, bukan peluang; yang berjumlah 1 adalah kuadrat kedua amplitudo, bukan amplitudonya.',
       },
     },
+    'double-slit': {
+      stripes: {
+        question: 'Elektron melewati kedua celah yang terbuka satu per satu, jauh setelah satu sama lain. Setelah banyak yang mendarat, apa yang akan tampak di layar?',
+        task: 'Dengan kedua celah terbuka, kirim elektron sampai bukti dapat memutuskan. Perhatikan titik-titik dan histogramnya.',
+        options: {
+          stripes: 'Pita-pita: daerah tempat banyak elektron mendarat, diselingi daerah yang hampir tidak didarati elektron',
+          smooth: 'Satu pita mulus, paling terang di tengah: setiap elektron melewati salah satu celah',
+          two: 'Dua pita, masing-masing di belakang satu celah',
+        },
+        explanation: 'Setiap elektron mendarat di satu titik, tetapi titik-titik itu membentuk pita: pola interferensi. Dengan hanya satu elektron di dalam alat pada satu waktu, tidak ada yang dapat diajak berinterferensi selain kedua kemungkinannya sendiri. Model menjumlahkan satu amplitudo untuk setiap celah lalu mengkuadratkan jumlahnya; di tempat kedua amplitudo saling meniadakan, hampir tidak ada elektron yang mendarat. Jarak antarcelah hanya beberapa ratus nanometer, jauh lebih kecil daripada lebar pola, jadi “dua pita, masing-masing di belakang satu celah” juga bukan yang akan dibentuk partikel di sini: tanpa interferensi, polanya adalah satu pita mulus.',
+      },
+      'which-path': {
+        question: 'Sekarang sebuah detektor di celah mencatat celah mana yang dilalui setiap elektron. Apa yang terjadi pada polanya?',
+        task: 'Nyalakan detektor jalur dan kirim elektron sampai bukti dapat memutuskan.',
+        options: {
+          smooth: 'Pita-pitanya hilang: tinggal satu pita mulus',
+          same: 'Pita-pita yang sama seperti sebelumnya: mencatat celah tidak mengubah tempat elektron mendarat',
+          sharper: 'Pita-pita yang lebih tajam, karena lintasan elektron kini diketahui',
+        },
+        explanation: 'Jika celahnya dicatat, kedua kemungkinan dapat dibedakan, sehingga yang dijumlahkan bukan lagi amplitudonya, melainkan peluangnya. Polanya menjadi jumlah dua pola celah tunggal, satu pita mulus tanpa pita-pita. Interferensi memerlukan kemungkinan-kemungkinan yang tidak meninggalkan catatan tentang mana yang terjadi.',
+      },
+      spacing: {
+        question: 'Naikkan energi elektron dari 200 eV ke 800 eV, empat kali lipat, dengan celah yang sama. Apa yang terjadi pada jarak antarpita?',
+        task: 'Dengan kedua celah terbuka, kumpulkan pola pada 200 eV dan pola lain pada 800 eV, dengan jarak antarcelah yang sama.',
+        options: {
+          half: 'Menjadi setengahnya',
+          quarter: 'Menyusut menjadi seperempatnya',
+          same: 'Tetap sama: celahnya tidak bergeser',
+        },
+        explanation: 'Jarak antarpita adalah λL/d, dan panjang gelombang elektron adalah λ = h/p. Energi kinetik sebanding dengan kuadrat momentum, p = √(2mK), jadi empat kali energi melipatduakan momentum dan membuat panjang gelombang menjadi setengahnya: pita-pita menjadi dua kali lebih rapat. (Pada 800 eV, relativitas mengubah panjang gelombang kurang dari 0,1 %.)',
+      },
+    },
+    'particle-in-a-box': {
+      'width': {
+        question: "Sebuah elektron berada pada keadaan energi terendah dalam kotak selebar 1,0 nm. Jika kotak dibuat setengahnya, 0,5 nm, apa yang terjadi pada energi terendah itu?",
+        task: "Pilih n = 1 dan baca energinya pada 1,0 nm, lalu pada 0,5 nm.",
+        options: {
+          'four': "Menjadi empat kali lebih besar",
+          'double': "Menjadi dua kali lipat",
+          'same': "Tetap sama: elektronnya tidak berubah",
+        },
+        explanation: "Energinya Eₙ = n²h²/(8mL²): sebanding dengan 1/L², jadi membagi dua lebar mengalikan setiap tingkat dengan empat, dari 0,376 eV menjadi 1,50 eV untuk n = 1. Hanya bilangan bulat setengah panjang gelombang yang muat di antara dinding, jadi kotak yang lebih sempit memaksa panjang gelombang lebih pendek, momentum lebih besar, dan energi kinetik lebih tinggi. Pengurungan saja sudah memerlukan energi.",
+      },
+      'stationary': {
+        question: "Elektron berada pada keadaan energi terendahnya, n = 1. Seiring waktu, apa yang terjadi pada peluang menemukannya di setiap tempat di dalam kotak?",
+        task: "Pilih n = 1 dan jalankan waktu setidaknya selama satu putaran penuh fase fungsi gelombang. Perhatikan rapat yang diarsir.",
+        options: {
+          'still': "Tidak ada: rapat peluangnya tetap persis sama",
+          'slosh': "Bergerak bolak-balik di antara dinding, seperti bola yang memantul",
+          'spread': "Menyebar sampai elektron sama mungkinnya berada di mana saja",
+        },
+        explanation: "Keadaan berenergi tertentu berubah terhadap waktu hanya melalui fase, Ψ = ψₙ(x) e^(−iEₙt/ħ). Bagian riil fungsi gelombang naik dan turun, tetapi |Ψ|² sama pada setiap saat: keadaan seperti ini disebut stasioner. Tidak ada yang bergerak bolak-balik dalam keadaan ini; gerak memerlukan superposisi energi yang berbeda.",
+      },
+      'swing': {
+        question: "Dalam superposisi setara n = 1 dan n = 2, rapatnya berayun dari satu sisi kotak ke sisi lain lalu kembali. Berapa lama satu ayunan penuh?",
+        task: "Pilih superposisi dan jalankan waktu sampai rapatnya berayun pergi dan kembali setidaknya sekali. Baca waktunya dari grafik ⟨x⟩.",
+        options: {
+          'gap': "h/(E₂ − E₁): bergantung pada selisih kedua energi",
+          'sum': "h/(E₁ + E₂): bergantung pada energi totalnya",
+          'ground': "h/E₁: periode keadaan yang lebih rendah",
+        },
+        explanation: "Setiap bagian superposisi memutar fasenya dengan lajunya sendiri, Eₙ/ħ. Rapatnya hanya bergantung pada selisih kedua fase, yang berputar dengan laju (E₂ − E₁)/ħ, sehingga ayunan berulang setiap h/(E₂ − E₁). Dalam kotak 1,0 nm, itu 3,67 fs. Fase keseluruhan, yang ditentukan oleh energinya sendiri, tidak pernah tampak dalam |Ψ|².",
+      },
+      'nodes': {
+        question: "Pada keadaan n = 4, di berapa titik di dalam kotak, tidak termasuk dinding, rapat peluangnya nol?",
+        task: "Pilih n = 4 dan hitung titik-titik tempat rapatnya menyentuh nol.",
+        options: {
+          'three': "Tiga",
+          'four': "Empat",
+          'none': "Tidak ada: elektron di dalam kotak dapat ditemukan di mana saja di dalamnya",
+        },
+        explanation: "Keadaan ψ₄ = √(2/L) sin(4πx/L) memuat empat setengah panjang gelombang di antara dinding. Nilainya nol di kedua dinding dan di tiga titik di dalam, x = L/4, L/2, dan 3L/4: secara umum n − 1 simpul. Elektron tidak pernah terdeteksi di simpul, tetapi ditemukan di kedua sisi setiap simpul.",
+      },
+    },
+    'wave-packet': {
+      'width': {
+        question: "Paket gelombang elektron bebas bergerak tanpa gaya yang bekerja padanya. Apa yang terjadi pada lebarnya seiring waktu?",
+        task: "Lepaskan paket selebar 1,0 nm atau lebih sempit dan biarkan perhitungannya selesai. Bandingkan lebarnya di akhir dengan lebar awalnya.",
+        options: {
+          'grows': "Bertambah: paketnya menyebar",
+          'same': "Tetap sama, seperti bola kecil",
+          'shrinks': "Menyusut ketika paket bergerak",
+        },
+        explanation: "Paket adalah superposisi banyak panjang gelombang. Masing-masing bergerak dengan kelajuan yang ditentukan oleh momentumnya sendiri, sehingga bagian yang lebih cepat mendahului dan bagian yang lebih lambat tertinggal: paketnya menyebar, meskipun tanpa gaya dan tanpa tumbukan. Lebarnya mengikuti σ(t) = σ₀√(1 + (ħt/2mσ₀²)²). Elektronnya tidak menjadi lebih besar; yang melebar adalah rentang tempat elektron mungkin terdeteksi.",
+      },
+      'narrow': {
+        question: "Satu paket mulai dengan lebar 0,5 nm, paket lain 1,5 nm. Mana yang menyebar lebih cepat?",
+        task: "Lepaskan paket selebar 0,5 nm dan paket selebar 1,5 nm, dan biarkan masing-masing selesai. Bandingkan seberapa besar pertambahannya.",
+        options: {
+          'narrow': "Yang lebih sempit",
+          'wide': "Yang lebih lebar: ada lebih banyak bagian yang dapat menyebar",
+          'same': "Keduanya menyebar dengan laju yang sama",
+        },
+        explanation: "Paket yang sempit tersusun dari rentang panjang gelombang yang lebar, sehingga bagian-bagiannya memiliki rentang kelajuan yang lebar dan cepat berpisah. Paket yang lebar hanya memerlukan rentang panjang gelombang yang sempit dan menyebar perlahan: dalam 15 fs, paket 0,5 nm tumbuh menjadi sekitar 3,6 kali lebarnya, paket 1,5 nm hanya sekitar 7 %. Makin dimampatkan posisinya, makin lebar sebaran momentumnya: hubungan ketidakpastian Heisenberg sedang bekerja.",
+      },
+      'speed': {
+        question: "Sebuah paket memiliki energi kinetik 2 eV. Seberapa cepat pusatnya bergerak?",
+        task: "Atur energi ke 2 eV, lepaskan paket, dan biarkan perhitungannya selesai. Baca kelajuan pusatnya.",
+        options: {
+          'group': "Dengan p₀/m, kelajuan yang akan dimiliki elektron klasik dengan energi itu",
+          'phase': "Dengan setengah kelajuan itu: kelajuan puncak-puncak gelombang, ω/k",
+          'still': "Tidak bergerak; hanya lebarnya yang berubah",
+        },
+        explanation: "Pusatnya bergerak dengan kecepatan grup, dω/dk = ħk₀/m = p₀/m, sekitar 0,84 nm/fs pada 2 eV: sama dengan elektron klasik, jadi gerak klasik tetap ada sebagai gerak posisi rata-rata (teorema Ehrenfest). Puncak-puncak di dalam paket bergerak dengan kecepatan fase ω/k = ħk₀/2m, hanya setengahnya, sehingga riak-riaknya tampak meluncur mundur di dalam paket.",
+      },
+    },
+    'photoelectric': {
+      'colour': {
+        question: "Permukaan dengan fungsi kerja 2,3 eV disinari cahaya ungu redup (400 nm, kecerahan 10 %), lalu cahaya merah terang (650 nm, kecerahan 100 %). Cahaya mana yang melepaskan elektron?",
+        task: "Dengan fungsi kerja 2,3 eV, sinarkan cahaya 400 nm dengan kecerahan 10 %, lalu cahaya 650 nm dengan kecerahan 100 %.",
+        options: {
+          'violet': "Hanya cahaya ungu yang redup",
+          'red': "Hanya cahaya merah yang terang: cahaya itu menyalurkan energi lebih banyak setiap detik",
+          'both': "Keduanya, tetapi cahaya merah yang terang melepaskan lebih banyak elektron",
+        },
+        explanation: "Cahaya menyalurkan energinya dalam foton berenergi hf, dan satu elektron menyerap satu foton. Foton 400 nm membawa 3,10 eV, lebih dari 2,3 eV yang diperlukan untuk membebaskan elektron, sehingga cahaya ungu yang redup pun melepaskan sebagian elektron. Foton 650 nm hanya membawa 1,91 eV: berapa pun banyaknya foton yang tiba, tidak ada yang membebaskan elektron. Gelombang klasik akan menyalurkan energi secara terus-menerus, sehingga cahaya merah yang terang seharusnya akhirnya berhasil; ternyata tidak pernah.",
+      },
+      'intensity': {
+        question: "Cahaya ungu (400 nm) melepaskan elektron. Jika kecerahannya dilipatduakan dari 40 % menjadi 80 %, apa yang terjadi?",
+        task: "Pilih permukaan yang memancarkan elektron pada 400 nm. Sinarkan cahaya 400 nm dengan kecerahan 40 %, lalu 80 %, dan bandingkan.",
+        options: {
+          'rate': "Dua kali lebih banyak elektron keluar setiap detik, dengan energi maksimum yang sama",
+          'energy': "Jumlah yang keluar sama, tetapi lebih cepat",
+          'both': "Dua kali lebih banyak yang keluar, dan lebih cepat",
+        },
+        explanation: "Melipatduakan kecerahan melipatduakan jumlah foton yang tiba setiap detik, sehingga dua kali lebih banyak elektron dibebaskan. Setiap foton tetap membawa energi hf yang sama, sehingga elektron tercepat keluar dengan K_max = hf − φ yang sama. Dalam gambaran gelombang klasik, gelombang yang lebih terang akan mengguncang elektron lebih keras dan melepaskannya lebih cepat; eksperimen menunjukkan tidak demikian.",
+      },
+      'slope': {
+        question: "Tegangan henti V_s adalah tegangan yang tepat menghentikan elektron tercepat. Jika digambarkan terhadap frekuensi cahaya untuk dua permukaan yang berbeda, bagaimana kedua garisnya dibandingkan?",
+        task: "Untuk satu permukaan, sinarkan cahaya dengan dua panjang gelombang atau lebih yang melepaskan elektron. Lalu ubah fungsi kerja dan ulangi. Bandingkan titik-titik pada grafik.",
+        options: {
+          'parallel': "Garis sejajar dengan kemiringan yang sama, bergeser ke samping",
+          'steeper': "Permukaan dengan fungsi kerja lebih besar memberi garis yang lebih curam",
+          'same': "Garis yang sama untuk kedua permukaan",
+        },
+        explanation: "V_s = (hf − φ)/e: kemiringan h/e sama untuk setiap permukaan, dan hanya titik awalnya, frekuensi ambang f₀ = φ/h, yang bergantung pada permukaan. Begitulah Millikan mengukur konstanta Planck dari kemiringannya, tanpa bergantung pada logamnya.",
+      },
+    },
   },
   ja: {
     template: {
@@ -83,6 +221,144 @@ const catalogues: LocalizedCatalogues = {
           other: '約 0.80：大きいほうの振幅は下のものなので、下が勝つ',
         },
         explanation: 'ボルンの規則では、確率は振幅の絶対値の 2 乗です：|√0.2|² = 0.2。振幅そのもの（約 0.447）は確率ではありません。合計が 1 になるのは 2 つの振幅の 2 乗であって、振幅そのものではありません。',
+      },
+    },
+    'double-slit': {
+      stripes: {
+        question: '電子が 1 個ずつ、十分に時間をあけて、開いた 2 本のスリットを通ります。多くの電子が当たった後、スクリーンには何が見えるでしょうか。',
+        task: '両方のスリットを開いたまま、証拠で判断できるまで電子を送りましょう。点とヒストグラムに注目してください。',
+        options: {
+          stripes: '縞模様：多くの電子が当たる帯と、ほとんど当たらない帯が交互に並ぶ',
+          smooth: '中央がいちばん明るいなめらかな帯が 1 つ：各電子はどちらか一方のスリットを通る',
+          two: '各スリットの後ろに 1 本ずつ、帯が 2 本',
+        },
+        explanation: '各電子は 1 点に当たりますが、点が集まると縞、つまり干渉模様ができます。装置の中に電子が 1 個しかないときに干渉する相手は、その電子自身の 2 つの可能性だけです。モデルは各スリットの振幅を足し、その和を 2 乗します。2 つの振幅が打ち消し合う場所には、電子はほとんど当たりません。スリットの間隔は数百ナノメートルで、模様の幅よりはるかに狭いので、粒子でもここで「各スリットの後ろに 1 本ずつ帯が 2 本」にはなりません。干渉がなければ、模様はなめらかな帯 1 つになります。',
+      },
+      'which-path': {
+        question: '今度は、スリットのところにある検出器が、各電子がどちらのスリットを通ったかを記録します。模様はどうなるでしょうか。',
+        task: '経路検出器をオンにして、証拠で判断できるまで電子を送りましょう。',
+        options: {
+          smooth: '縞が消えて、なめらかな帯が 1 つになる',
+          same: '前と同じ縞：スリットを記録しても電子の当たる場所は変わらない',
+          sharper: '電子の経路がわかったので、縞がよりくっきりする',
+        },
+        explanation: 'スリットが記録されると 2 つの可能性は区別できるので、足し合わされるのは振幅ではなく確率になります。模様は 2 つの単スリット模様の和、つまり縞のないなめらかな帯 1 つになります。干渉には、どちらが起きたかの記録を残さない可能性が必要です。',
+      },
+      spacing: {
+        question: 'スリットはそのままで、電子のエネルギーを 200 eV から 4 倍の 800 eV に上げます。縞の間隔はどうなるでしょうか。',
+        task: '両方のスリットを開き、同じスリット間隔で、200 eV の模様と 800 eV の模様を集めましょう。',
+        options: {
+          half: '半分になる',
+          quarter: '4 分の 1 になる',
+          same: '変わらない：スリットは動いていない',
+        },
+        explanation: '縞の間隔は λL/d で、電子の波長は λ = h/p です。運動エネルギーは運動量の 2 乗に比例し、p = √(2mK) なので、エネルギーが 4 倍になると運動量は 2 倍になり、波長は半分になります。縞の間隔は半分に詰まります。（800 eV では、相対論による波長の変化は 0.1 % 未満です。）',
+      },
+    },
+    'particle-in-a-box': {
+      'width': {
+        question: "幅 1.0 nm の箱の中で、電子が最もエネルギーの低い状態にあります。箱の幅を半分の 0.5 nm にすると、その最低エネルギーはどうなるでしょうか。",
+        task: "n = 1 を選び、1.0 nm でのエネルギーを読み、次に 0.5 nm で読みましょう。",
+        options: {
+          'four': "4 倍になる",
+          'double': "2 倍になる",
+          'same': "変わらない：電子は変わっていない",
+        },
+        explanation: "エネルギーは Eₙ = n²h²/(8mL²) で、1/L² に比例します。幅を半分にするとどの準位も 4 倍になり、n = 1 では 0.376 eV から 1.50 eV になります。壁の間に収まるのは半波長の整数倍だけなので、箱が狭いほど波長は短く、運動量は大きく、運動エネルギーは高くなります。閉じ込めるだけでエネルギーが必要なのです。",
+      },
+      'stationary': {
+        question: "電子は最もエネルギーの低い状態 n = 1 にあります。時間がたつと、箱の各場所で電子が見つかる確率はどうなるでしょうか。",
+        task: "n = 1 を選び、波動関数の位相が少なくとも 1 回転するまで時間を進めましょう。塗りつぶされた密度に注目してください。",
+        options: {
+          'still': "何も変わらない：確率密度はまったく同じまま",
+          'slosh': "跳ねるボールのように、壁の間を行ったり来たりする",
+          'spread': "広がっていき、どこでも同じ確率で見つかるようになる",
+        },
+        explanation: "エネルギーが確定した状態は、時間とともに位相だけが変わります：Ψ = ψₙ(x) e^(−iEₙt/ħ)。波動関数の実部は増えたり減ったりしますが、|Ψ|² はどの瞬間でも同じです。このような状態を定常状態といいます。この状態では何も行ったり来たりしません。運動には、異なるエネルギーの重ね合わせが必要です。",
+      },
+      'swing': {
+        question: "n = 1 と n = 2 の等しい重ね合わせでは、密度が箱の片側から反対側へ振れて戻ってきます。1 往復にかかる時間はどれだけでしょうか。",
+        task: "重ね合わせを選び、密度が少なくとも 1 往復するまで時間を進めましょう。時間は ⟨x⟩ のグラフから読み取ります。",
+        options: {
+          'gap': "h/(E₂ − E₁)：2 つのエネルギーの差で決まる",
+          'sum': "h/(E₁ + E₂)：エネルギーの合計で決まる",
+          'ground': "h/E₁：低いほうの状態の周期",
+        },
+        explanation: "重ね合わせの各部分は、それぞれの速さ Eₙ/ħ で位相を回します。密度は 2 つの位相の差だけで決まり、その差は (E₂ − E₁)/ħ の速さで回るので、振動は h/(E₂ − E₁) ごとに繰り返します。幅 1.0 nm の箱では 3.67 fs です。エネルギーそのもので決まる全体の位相は、|Ψ|² には決して現れません。",
+      },
+      'nodes': {
+        question: "n = 4 の状態では、壁を除いて箱の中の何か所で確率密度が 0 になるでしょうか。",
+        task: "n = 4 を選び、密度が 0 に触れる点を数えましょう。",
+        options: {
+          'three': "3 か所",
+          'four': "4 か所",
+          'none': "どこにもない：箱の中の電子は中のどこでも見つかる",
+        },
+        explanation: "状態 ψ₄ = √(2/L) sin(4πx/L) は、壁の間に半波長を 4 つ収めます。両方の壁と、中の 3 点 x = L/4、L/2、3L/4 で 0 になります。一般に節は n − 1 個です。電子は節では決して検出されませんが、各節の両側で見つかります。",
+      },
+    },
+    'wave-packet': {
+      'width': {
+        question: "自由電子の波束が、力を受けずに動いていきます。時間がたつと、その幅はどうなるでしょうか。",
+        task: "幅 1.0 nm 以下のパケットを放ち、計算を最後まで実行しましょう。最後の幅を最初の幅と比べてください。",
+        options: {
+          'grows': "大きくなる：パケットは広がる",
+          'same': "小さなボールのように変わらない",
+          'shrinks': "動くにつれて小さくなる",
+        },
+        explanation: "パケットは多くの波長の重ね合わせです。それぞれが自分の運動量で決まる速さで進むので、速い部分は先へ、遅い部分は後ろへずれていきます。力も衝突もなくても、パケットは広がるのです。幅は σ(t) = σ₀√(1 + (ħt/2mσ₀²)²) に従います。電子が大きくなるのではなく、電子が検出されうる場所の範囲が広がるのです。",
+      },
+      'narrow': {
+        question: "一方のパケットは幅 0.5 nm、もう一方は幅 1.5 nm から始まります。速く広がるのはどちらでしょうか。",
+        task: "幅 0.5 nm と幅 1.5 nm のパケットを放ち、それぞれ最後まで計算しましょう。どれだけ大きくなったかを比べてください。",
+        options: {
+          'narrow': "狭いほう",
+          'wide': "広いほう：広がる部分が多いから",
+          'same': "どちらも同じ速さで広がる",
+        },
+        explanation: "狭いパケットは広い範囲の波長からできているので、各部分の速さの範囲も広く、すぐに離れていきます。広いパケットに必要な波長の範囲は狭く、ゆっくり広がります。15 fs で、0.5 nm のパケットは幅が約 3.6 倍になり、1.5 nm のパケットは約 7 % しか増えません。位置を狭く絞るほど運動量のばらつきは大きくなります。ハイゼンベルクの不確定性関係が働いているのです。",
+      },
+      'speed': {
+        question: "パケットの運動エネルギーは 2 eV です。その中心はどれだけの速さで動くでしょうか。",
+        task: "エネルギーを 2 eV にしてパケットを放ち、計算を最後まで実行しましょう。中心の速さを読み取ってください。",
+        options: {
+          'group': "p₀/m：同じエネルギーの古典的な電子の速さ",
+          'phase': "その半分：波の山の速さ ω/k",
+          'still': "動かない。幅が変わるだけ",
+        },
+        explanation: "中心は群速度 dω/dk = ħk₀/m = p₀/m で動き、2 eV では約 0.84 nm/fs です。これは古典的な電子と同じで、古典的な運動は平均位置の運動として残ります（エーレンフェストの定理）。パケットの中の山は位相速度 ω/k = ħk₀/2m、つまり半分の速さで動くので、さざ波はパケットの中を後ろへ滑っていくように見えます。",
+      },
+    },
+    'photoelectric': {
+      'colour': {
+        question: "仕事関数 2.3 eV の表面に、暗い紫の光（400 nm、明るさ 10 %）を当て、次に明るい赤の光（650 nm、明るさ 100 %）を当てます。電子を飛び出させるのはどちらの光でしょうか。",
+        task: "仕事関数を 2.3 eV にして、400 nm の光を明るさ 10 % で当て、次に 650 nm の光を明るさ 100 % で当てましょう。",
+        options: {
+          'violet': "暗い紫の光だけ",
+          'red': "明るい赤の光だけ：毎秒多くのエネルギーを届けるから",
+          'both': "両方。ただし明るい赤の光のほうが多くの電子を飛び出させる",
+        },
+        explanation: "光はエネルギー hf の光子としてエネルギーを届け、電子 1 個は光子 1 個を吸収します。400 nm の光子は 3.10 eV をもち、電子の解放に必要な 2.3 eV を超えるので、暗い紫の光でもいくらかの電子が飛び出します。650 nm の光子は 1.91 eV しかもたないので、いくつ届いても電子は解放されません。古典的な波ならエネルギーを連続的に届けるので、明るい赤い光でもいずれは電子が飛び出すはずですが、決してそうはなりません。",
+      },
+      'intensity': {
+        question: "紫の光（400 nm）は電子を飛び出させます。明るさを 40 % から 2 倍の 80 % にすると、どうなるでしょうか。",
+        task: "400 nm で電子が飛び出す表面を選びましょう。400 nm の光を明るさ 40 % で当て、次に 80 % で当てて比べます。",
+        options: {
+          'rate': "毎秒飛び出す電子の数が 2 倍になり、最大エネルギーは変わらない",
+          'energy': "飛び出す数は同じで、速くなる",
+          'both': "飛び出す数が 2 倍になり、速くもなる",
+        },
+        explanation: "明るさを 2 倍にすると、毎秒届く光子の数が 2 倍になるので、解放される電子も 2 倍になります。光子 1 個のエネルギー hf は変わらないので、最も速い電子は同じ K_max = hf − φ で飛び出します。古典的な波の考えでは、明るい波ほど電子を強く揺さぶって速く飛び出させるはずですが、実験はそうならないことを示しています。",
+      },
+      'slope': {
+        question: "阻止電圧 V_s は、最も速い電子をちょうど止める電圧です。2 種類の表面について、光の振動数に対して V_s をグラフにすると、2 本の直線はどう違うでしょうか。",
+        task: "1 つの表面で、電子を飛び出させる 2 つ以上の波長の光を当てましょう。次に仕事関数を変えて同じことをします。グラフの点を比べてください。",
+        options: {
+          'parallel': "傾きの同じ平行な直線で、横にずれている",
+          'steeper': "仕事関数の大きい表面ほど傾きが急になる",
+          'same': "どちらの表面でも同じ直線になる",
+        },
+        explanation: "V_s = (hf − φ)/e なので、傾き h/e はどの表面でも同じで、表面によって変わるのは出発点であるしきい振動数 f₀ = φ/h だけです。ミリカンはこうして、金属の種類によらずに傾きからプランク定数を測りました。",
       },
     },
   },

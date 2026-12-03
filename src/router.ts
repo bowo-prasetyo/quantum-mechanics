@@ -22,6 +22,10 @@ export const router = createRouter({
   routes: [
     { path: '/', name: 'home', component: HomeView },
     // Each built experiment adds its route here, at the path modules.ts gives it.
+    { path: '/classical/photoelectric', name: 'photoelectric', component: () => import('@/experiments/photoelectric/PhotoelectricView.vue') },
+    { path: '/duality/double-slit', name: 'double-slit', component: () => import('@/experiments/double-slit/DoubleSlitView.vue') },
+    { path: '/wave-function/wave-packet', name: 'wave-packet', component: () => import('@/experiments/wave-packet/WavePacketView.vue') },
+    { path: '/systems/particle-in-a-box', name: 'particle-in-a-box', component: () => import('@/experiments/particle-in-a-box/ParticleInABoxView.vue') },
     ...template,
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],

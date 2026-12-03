@@ -27,6 +27,12 @@ const ROUTES: readonly { path: string; name: string }[] = [
     { path: `${page.path}?level=advanced`, name: `${page.id}-advanced` },
   ]),
   { path: '/template?level=advanced&p=0.7&seed=1', name: 'template-shared-link' },
+  // Shared links that open other states of each page: other settings, the readouts shown only for them, and their notes.
+  { path: '/duality/double-slit?level=advanced&energy=800&separation=600&slits=which-path&seed=1', name: 'double-slit-shared-link' },
+  { path: '/systems/particle-in-a-box?level=advanced&width=0.5&state=mix', name: 'particle-in-a-box-shared-link' },
+  { path: '/wave-function/wave-packet?level=advanced&energy=5&width=1.5', name: 'wave-packet-shared-link' },
+  { path: '/classical/photoelectric?level=advanced&wavelength=250&brightness=40&phi=4.5', name: 'photoelectric-shared-link' },
+  { path: '/classical/photoelectric?level=advanced&wavelength=700&brightness=0&phi=2', name: 'photoelectric-no-emission' },
 ]
 
 /** Names that stay the same in every language. */

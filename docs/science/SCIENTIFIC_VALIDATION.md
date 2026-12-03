@@ -95,7 +95,7 @@ A simulated sample is never called data or a measurement. Published data are nev
 
 - **Display units** are those learners meet in the literature for each topic: eV for energies, nm for wavelengths and widths, fs or ps for times, Hz or THz for frequencies. Every displayed number carries its unit.
 - **The engine's public functions** document their units. Numerical solvers may work in dimensionless units internally; the conversion is a tested function, not repeated arithmetic.
-- **Constants** come from the SI definitions and CODATA recommended values, with the version recorded where the constant is defined. The constants fixed exactly by the SI since 2019 are: h = 6.62607015 × 10⁻³⁴ J s, e = 1.602176634 × 10⁻¹⁹ C, c = 299 792 458 m/s and k_B = 1.380649 × 10⁻²³ J/K; ħ = h/2π follows. Measured constants (such as the electron mass) are added with their CODATA version and uncertainty when first used.
+- **Constants** come from the SI definitions and CODATA recommended values, with the version recorded where the constant is defined. The constants fixed exactly by the SI since 2019 are: h = 6.62607015 × 10⁻³⁴ J s, e = 1.602176634 × 10⁻¹⁹ C, c = 299 792 458 m/s and k_B = 1.380649 × 10⁻²³ J/K; ħ = h/2π follows. Measured constants are added with their CODATA version and uncertainty when first used. In use: the electron mass, m_e = 9.1093837015(28) × 10⁻³¹ kg (CODATA 2018), in `constants.ts`.
 
 ## Sources for empirical values
 
@@ -114,6 +114,8 @@ Candidate sources for the first release and the *Next* list are listed here so t
 | Spin quantisation of silver atoms | W. Gerlach and O. Stern, Zeitschrift für Physik 9, 349 (1922) |
 | Bell inequality violation | A. Aspect, J. Dalibard and G. Roger, Physical Review Letters 49, 1804 (1982); B. Hensen et al., Nature 526, 682 (2015) |
 | Physical constants | CODATA recommended values (version recorded at first use) |
+
+The photoelectric page built in P1 shows no empirical value: its work function is an adjustable model parameter, not a named metal, and it presents no measured stopping voltages. Published data join it only after the check above.
 
 ### Verified
 
