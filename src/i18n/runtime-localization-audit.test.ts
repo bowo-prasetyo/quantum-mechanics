@@ -33,6 +33,7 @@ const ROUTES: readonly { path: string; name: string }[] = [
   { path: '/wave-function/wave-packet?level=advanced&energy=5&width=1.5', name: 'wave-packet-shared-link' },
   { path: '/classical/photoelectric?level=advanced&wavelength=250&brightness=40&phi=4.5', name: 'photoelectric-shared-link' },
   { path: '/classical/photoelectric?level=advanced&wavelength=700&brightness=0&phi=2', name: 'photoelectric-no-emission' },
+  { path: '/classical/photoelectric?level=advanced&data=millikan', name: 'photoelectric-millikan' },
 ]
 
 /** Names that stay the same in every language. */

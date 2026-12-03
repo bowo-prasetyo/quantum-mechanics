@@ -3,8 +3,8 @@
  * Browser smoke test: every page in a real browser, at phone and desktop
  * widths, in both themes. It checks the page structure, horizontal overflow,
  * accessible names and keyboard focus, runs axe (WCAG 2.1 A and AA) with every
- * disclosure open, and plays the template and the double-slit experiments
- * through to an unlocked explanation. It expects a production preview with the template built in:
+ * disclosure open, and plays the template, the double-slit and the
+ * photoelectric experiments through to an unlocked explanation. It expects a production preview with the template built in:
  *
  *   VITE_TEMPLATE=1 npm run build && npm run preview -- --port 4173 &
  *   npm run test:browser
@@ -78,6 +78,18 @@ try {
       await page.getByRole('button', { name: 'Send 1000 electrons' }).click()
       await page.waitForFunction(() => document.querySelector('article.prediction')?.getAttribute('data-stage') === 'explain', null, { timeout: 3000 })
       assert.equal(await page.locator('.screen-dot').count(), 1010, `${label}: every electron drawn`)
+    }
+
+    if (route.path === '/classical/photoelectric') {
+      // Predict, then show Millikan's measurements: the explanation unlocks and the data are drawn.
+      await page.goto(`${baseUrl}#/classical/photoelectric?level=advanced`)
+      const card = page.locator('article.prediction').nth(3)
+      await card.waitFor()
+      await card.locator('input[value="line"]').check()
+      await card.locator('button[type="submit"]').click()
+      await page.getByRole('button', { name: 'Show Millikan’s measurements' }).click()
+      await page.waitForFunction(() => document.querySelectorAll('article.prediction')[3]?.getAttribute('data-stage') === 'explain', null, { timeout: 3000 })
+      assert.equal(await page.locator('.data-table tbody tr').count(), 6, `${label}: Millikan's six points listed`)
     }
 
     // Open every disclosure so axe checks the mathematics and meaning too.

@@ -57,7 +57,7 @@ The route exists only when `import.meta.env.DEV` or `VITE_TEMPLATE=1` (`src/rout
 
 | Page | Path | Result kind | Predictions (level) |
 |---|---|---|---|
-| Photoelectric effect | `/classical/photoelectric` | Exact model | Colour and intensity (beginner); slope of V_s against f (intermediate) |
+| Photoelectric effect | `/classical/photoelectric` | Exact model; published measurement (Millikan 1916, in `published.ts`) | Colour and intensity (beginner); slope of V_s against f, and Millikan's points against h/e (intermediate) |
 | Double slit | `/duality/double-slit` | Simulated sample | Stripes and which-path (beginner), decided by χ² event counts; fringe spacing against energy (intermediate) |
 | Wave-packet evolution | `/wave-function/wave-packet` | Numerical model | Width and the narrow packet (beginner); speed (intermediate) |
 | Particle in a box | `/systems/particle-in-a-box` | Exact model | Width and stationary state (beginner); the swinging superposition (intermediate); nodes (advanced) |

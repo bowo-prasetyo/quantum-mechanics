@@ -4,9 +4,8 @@ import { frequencyFromWavelength, maxKineticEnergyEv, photonEnergyEv, relativeEm
  * The photoelectric page’s model: light of one wavelength falls on an ideal
  * surface with a single work function, in Einstein’s model
  * (src/physics/photoemission.ts). The surface is not a named metal: work
- * functions depend on the surface and its preparation, and no measured value
- * has been checked against its source yet (docs/science/SCIENTIFIC_VALIDATION.md),
- * so the learner chooses one.
+ * functions depend on the surface and its preparation, so the learner chooses
+ * one. The page’s only measured values are Millikan’s, in published.ts.
  */
 export const WAVELENGTH = { min: 200, max: 700, step: 10 } as const
 /** Brightness: photons arriving per second, as a percentage of the lamp’s maximum. */
@@ -20,6 +19,16 @@ export interface LightView {
   readonly brightness: number
   readonly workFunction: number
 }
+
+/** The learner showed Millikan’s published measurements. */
+export interface PublishedLook {
+  readonly published: true
+}
+
+/** Everything the learner has looked at: setups of the model, and the published data. */
+export type Look = LightView | PublishedLook
+
+export const isLight = (look: Look): look is LightView => !('published' in look)
 
 export interface Emission {
   readonly frequency: number

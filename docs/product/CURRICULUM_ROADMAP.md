@@ -22,7 +22,7 @@ These are Physica's, unchanged:
 
 | Module | Experiments | Covered | Planned next |
 |---|---|---|---|
-| 1 · Breakdown of classical physics | Photoelectric effect | Partially: threshold and K_max = hf − φ in Einstein's model; no comparison with published data yet | Published data for the photoelectric effect; blackbody radiation (*Next*) |
+| 1 · Breakdown of classical physics | Photoelectric effect | Threshold and K_max = hf − φ in Einstein's model; the slope h/e compared with Millikan's 1916 measurements on sodium. No named metals or measured work functions | Blackbody radiation (*Next*) |
 | 2 · Wave–particle duality | Double slit | Single-particle interference and which-path information | Matter-wave evidence (*Next*) |
 | 3 · The wave function | Wave-packet evolution | Free evolution and spreading of a packet | Measurement and uncertainty (*Next*) |
 | 4 · Quantum systems and energy | Particle in a box | Quantised energy, stationary states, superpositions in an infinite well | Tunnelling, harmonic oscillator (*Next*) |
@@ -72,7 +72,7 @@ The learning path follows the catalogue (photoelectric effect first). The build 
 | Wave-packet evolution | A free particle's packet is released. Does its width stay the same as it moves? | A quantum particle is a small ball with a definite position that merely moves |
 | Photoelectric effect | Dim violet light and bright red light shine on the same metal. Which ejects electrons? | Brighter light always delivers more energy to each electron |
 
-*Built:* all four, in that order. One gap remains: the photoelectric page uses Einstein's model with an adjustable work function and compares nothing with published data yet, because Millikan's measurements and sourced work functions have not been checked against the originals (see the [scientific validation policy](../science/SCIENTIFIC_VALIDATION.md#sources-for-empirical-values)). The [architecture](../engineering/ARCHITECTURE.md#the-p1-experiments) lists the pages and their predictions.
+*Built:* all four, in that order. The photoelectric page compares the model's slope h/e with Millikan's published slopes and shows his six sodium points read from his Fig. 6; its work function stays an adjustable model parameter, because measured work functions depend on the surface and none has been checked against a source (see the [scientific validation policy](../science/SCIENTIFIC_VALIDATION.md#sources-for-empirical-values)). The [architecture](../engineering/ARCHITECTURE.md#the-p1-experiments) lists the pages and their predictions.
 
 ## Next — ranked
 

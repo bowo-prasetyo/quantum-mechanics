@@ -1,11 +1,12 @@
 import { observedWhen, type Prediction } from '@/experiments/prediction'
-import { emissionFor, type LightView } from './model'
+import { emissionFor, isLight, type LightView, type Look } from './model'
 
 /**
  * The photoelectric model is exact and deterministic, so one look at the
  * right setups decides each prediction (observedWhen). The settings lie on
  * the sliders’ steps. With φ = 2.3 eV the threshold is 539 nm: 400 nm violet
- * photons carry 3.10 eV, 650 nm red ones 1.91 eV.
+ * photons carry 3.10 eV, 650 nm red ones 1.91 eV. The Millikan prediction is
+ * decided by showing his published measurements, which do not change.
  */
 export const SETTINGS = {
   surface: 2.3,
@@ -19,15 +20,16 @@ export const SETTINGS = {
 } as const
 
 const same = (a: number, b: number) => Math.abs(a - b) < 1e-9
-const seen = (views: readonly LightView[], test: (view: LightView) => boolean) => views.some(test)
+const lights = (looks: readonly Look[]) => looks.filter(isLight)
+const seen = (looks: readonly Look[], test: (view: LightView) => boolean) => lights(looks).some(test)
 const emits = (view: LightView) => emissionFor(view).maxKinetic !== null
 const dimViolet = (v: LightView) => same(v.workFunction, SETTINGS.surface) && v.wavelength === SETTINGS.violet && v.brightness === SETTINGS.dim
 const brightRed = (v: LightView) => same(v.workFunction, SETTINGS.surface) && v.wavelength === SETTINGS.red && v.brightness === SETTINGS.bright
 
 /** Surfaces for which emitting setups were seen at two or more frequencies. */
-function surfacesWithTwoFrequencies(views: readonly LightView[]): number {
+function surfacesWithTwoFrequencies(looks: readonly Look[]): number {
   const frequencies = new Map<string, Set<number>>()
-  for (const view of views.filter(emits)) {
+  for (const view of lights(looks).filter(emits)) {
     const key = view.workFunction.toFixed(1)
     frequencies.set(key, (frequencies.get(key) ?? new Set()).add(view.wavelength))
   }
@@ -35,10 +37,12 @@ function surfacesWithTwoFrequencies(views: readonly LightView[]): number {
 }
 
 /** The same surface and wavelength, with electrons leaving, at both brightnesses. */
-const doubledBrightness = (views: readonly LightView[]) =>
-  views.some((a) => a.wavelength === SETTINGS.violet && a.brightness === SETTINGS.before && emits(a) && views.some((b) => b.wavelength === SETTINGS.violet && b.brightness === SETTINGS.after && same(b.workFunction, a.workFunction)))
+const doubledBrightness = (looks: readonly Look[]) => {
+  const views = lights(looks)
+  return views.some((a) => a.wavelength === SETTINGS.violet && a.brightness === SETTINGS.before && emits(a) && views.some((b) => b.wavelength === SETTINGS.violet && b.brightness === SETTINGS.after && same(b.workFunction, a.workFunction)))
+}
 
-export const PREDICTIONS: readonly Prediction<LightView>[] = [
+export const PREDICTIONS: readonly Prediction<Look>[] = [
   {
     id: 'colour',
     minLevel: 'beginner',
@@ -53,7 +57,7 @@ export const PREDICTIONS: readonly Prediction<LightView>[] = [
     explanation: 'Light delivers its energy in photons of energy hf, and one electron absorbs one photon. A 400 nm photon carries 3.10 eV, more than the 2.3 eV needed to free an electron, so even dim violet light ejects some. A 650 nm photon carries only 1.91 eV: however many arrive, none frees an electron. A classical wave would deliver energy continuously, so bright red light should eventually work; it never does.',
     evidence: observedWhen((views) => seen(views, dimViolet) && seen(views, brightRed)),
     hint: (views) => {
-      if (views.length < 2) return null
+      if (lights(views).length < 2) return null
       if (!seen(views, (v) => same(v.workFunction, SETTINGS.surface))) return 'Set the work function to 2.3 eV to test this prediction.'
       if (!seen(views, dimViolet)) return 'Now try 400 nm at 10 % brightness.'
       if (!seen(views, brightRed)) return 'Now try 650 nm at 100 % brightness.'
@@ -73,7 +77,7 @@ export const PREDICTIONS: readonly Prediction<LightView>[] = [
     correct: 'rate',
     explanation: 'Doubling the brightness doubles the number of photons arriving each second, so twice as many electrons are freed. Each photon still carries the same energy hf, so the fastest electrons leave with the same K_max = hf − φ. In a classical wave picture, a brighter wave would shake the electrons harder and eject them faster; experiments show it does not.',
     evidence: observedWhen(doubledBrightness),
-    hint: (views) => (views.some((v) => v.wavelength === SETTINGS.violet && !emits(v)) ? 'At 400 nm no electrons leave this surface: lower the work function below 3.1 eV.' : null),
+    hint: (views) => (seen(views, (v) => v.wavelength === SETTINGS.violet && !emits(v)) ? 'At 400 nm no electrons leave this surface: lower the work function below 3.1 eV.' : null),
   },
   {
     id: 'slope',
@@ -89,5 +93,19 @@ export const PREDICTIONS: readonly Prediction<LightView>[] = [
     explanation: 'V_s = (hf − φ)/e: the slope h/e is the same for every surface, and only the starting point, the threshold frequency f₀ = φ/h, depends on the surface. That is how Millikan measured Planck’s constant from the slope, independent of the metal.',
     evidence: observedWhen((views) => surfacesWithTwoFrequencies(views) >= 2),
     hint: (views) => (surfacesWithTwoFrequencies(views) === 1 ? 'Now change the work function and try two wavelengths again.' : null),
+  },
+  {
+    id: 'millikan',
+    minLevel: 'intermediate',
+    question: 'In 1916 Millikan measured, for sodium, the potential at which the photocurrent stops, using light of six frequencies. How do you expect his points to compare with Einstein’s V_s = (h/e) f − φ/e?',
+    task: 'Show Millikan’s measurements below the simulation and compare his points with a line of slope h/e.',
+    options: [
+      { id: 'line', label: 'On a straight line whose slope matches h/e within his uncertainty of 0.5 %' },
+      { id: 'curve', label: 'On a curve that bends upward: higher frequencies give the electrons disproportionately more energy' },
+      { id: 'offset', label: 'On a straight line, but with a slope well away from h/e, because a real metal is not the model’s ideal surface' },
+    ],
+    correct: 'line',
+    explanation: 'Millikan reports that no point misses his straight line by more than about a hundredth of a volt, and the slope he adopted, 4.128 × 10⁻¹⁵ V s, is within 0.2 % of today’s exact h/e, 4.1357 × 10⁻¹⁵ V s. His line sits away from the model’s because his potentials include the contact potential between the sodium and his copper collector; that shifts the line but leaves its slope unchanged. In the same paper Millikan called Einstein’s photon hypothesis “reckless”, yet his measurements confirmed Einstein’s equation.',
+    evidence: observedWhen((looks) => looks.some((look) => !isLight(look))),
   },
 ]
