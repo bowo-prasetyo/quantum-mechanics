@@ -27,6 +27,7 @@ export const router = createRouter({
     { path: '/wave-function/wave-packet', name: 'wave-packet', component: () => import('@/experiments/wave-packet/WavePacketView.vue') },
     { path: '/systems/particle-in-a-box', name: 'particle-in-a-box', component: () => import('@/experiments/particle-in-a-box/ParticleInABoxView.vue') },
     { path: '/systems/tunnelling', name: 'tunnelling', component: () => import('@/experiments/tunnelling/TunnellingView.vue') },
+    { path: '/classical/blackbody', name: 'blackbody', component: () => import('@/experiments/blackbody/BlackbodyView.vue') },
     { path: '/systems/harmonic-oscillator', name: 'harmonic-oscillator', component: () => import('@/experiments/harmonic-oscillator/HarmonicOscillatorView.vue') },
     { path: '/measurement/uncertainty', name: 'measurement-uncertainty', component: () => import('@/experiments/measurement-uncertainty/MeasurementUncertaintyView.vue') },
     { path: '/spin/stern-gerlach', name: 'stern-gerlach', component: () => import('@/experiments/stern-gerlach/SternGerlachView.vue') },

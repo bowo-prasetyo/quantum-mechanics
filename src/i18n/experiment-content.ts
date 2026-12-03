@@ -13,7 +13,7 @@ type Copy = {
   readonly options: Readonly<Record<string, string>>
   readonly explanation: string
 }
-export type PredictionExperimentId = 'template' | 'double-slit' | 'particle-in-a-box' | 'wave-packet' | 'photoelectric' | 'tunnelling' | 'stern-gerlach' | 'measurement-uncertainty' | 'harmonic-oscillator'
+export type PredictionExperimentId = 'template' | 'double-slit' | 'particle-in-a-box' | 'wave-packet' | 'photoelectric' | 'tunnelling' | 'stern-gerlach' | 'measurement-uncertainty' | 'harmonic-oscillator' | 'blackbody'
 type Catalogue = Readonly<Record<string, Copy>>
 type LocalizedCatalogues = Record<Exclude<Locale, 'en'>, Record<PredictionExperimentId, Catalogue>>
 
@@ -417,6 +417,58 @@ const catalogues: LocalizedCatalogues = {
         explanation: "Sekitar 16 % dari waktu: peluang di luar ξ = ±1 adalah erfc(1) ≈ 0,157. Di sana energi kinetik E − V akan bernilai negatif, yang secara klasik mustahil, tetapi fungsi gelombangnya hanya meluruh di sana, seperti di dalam penghalang. Setiap tingkat sedikit merembes ke luar titik baliknya; rembesan itu turun perlahan seiring bertambahnya n, dan rapat peluang menumpuk di dekat titik balik, tempat partikel klasik bergerak paling lambat.",
       },
     },
+    blackbody: {
+      'peak': {
+        question: "Sebuah benda berpijar dipanaskan dari 3000 K ke 6000 K. Apa yang terjadi pada panjang gelombang tempat benda itu berpijar paling terang?",
+        task: "Atur suhu ke 3000 K, lalu ke 6000 K, dan baca panjang gelombang puncaknya setiap kali.",
+        options: {
+          'halves': "Menjadi separuhnya: puncak bergeser ke panjang gelombang lebih pendek, ke arah biru",
+          'same': "Tetap sama: benda itu hanya menjadi lebih terang",
+          'longer': "Bergeser ke panjang gelombang lebih panjang, ke arah merah",
+        },
+        explanation: "Puncaknya bergeser dari 966 nm, di daerah inframerah, ke 483 nm, di tengah daerah cahaya tampak: menggandakan suhu membuat panjang gelombang puncak menjadi separuhnya. Inilah hukum pergeseran Wien, λₘₐₓT = 2,898 mm K, dan hukum ini mengikuti dari hukum Planck: benda yang lebih panas mampu menyediakan langkah energi hf yang lebih besar, sehingga cahaya paling terangnya berfrekuensi lebih tinggi. Itulah sebabnya logam yang dipanaskan mula-mula berpijar merah redup, lalu jingga, lalu putih.",
+      },
+      'classical': {
+        question: "Fisika klasik memberi setiap gelombang berdiri cahaya di dalam rongga panas energi rata-rata yang sama, kT. Gelombang semacam itu makin banyak pada panjang gelombang yang lebih pendek. Apa yang diramalkan fisika klasik pada panjang gelombang pendek?",
+        task: "Tampilkan prediksi klasik di samping kurva Planck dan bandingkan keduanya di seluruh rentang.",
+        options: {
+          'diverges': "Radiansinya naik tanpa batas, sehingga daya totalnya tak hingga",
+          'falls': "Radiansinya turun ke nol, seperti kurva Planck",
+          'everywhere': "Kurva yang sama dengan kurva Planck pada setiap panjang gelombang: fisika klasik hanya gagal untuk atom tunggal",
+        },
+        explanation: "Kurva klasik, 2ckT/λ⁴, naik tanpa batas ketika panjang gelombang mengecil, sehingga daya total yang diramalkannya tak hingga: “bencana ultraungu”. Banyaknya gelombang berdiri per satuan panjang gelombang tumbuh sebanding dengan 1/λ⁴, dan fisika klasik memberi masing-masing kT yang sama. Pada panjang gelombang panjang kedua kurva cocok, tetapi di dekat puncak kurva klasik sudah sekitar 29 kali terlalu tinggi, dan pancaran nyata turun menuju nol pada panjang gelombang pendek. Hukum Planck menghilangkan divergensi itu dengan membiarkan setiap gelombang memperoleh atau melepaskan energi hanya dalam langkah hf.",
+      },
+      'power': {
+        question: "Suhu menjadi dua kali lipat, dari 1500 K ke 3000 K. Bagaimana daya total yang dipancarkan setiap meter persegi permukaan berubah?",
+        task: "Atur suhu ke 1500 K, lalu ke 3000 K, dan baca daya totalnya setiap kali.",
+        options: {
+          'sixteen': "Menjadi 16 kali lebih besar",
+          'double': "Menjadi dua kali lipat, seperti suhunya",
+          'four': "Menjadi 4 kali lebih besar",
+        },
+        explanation: "Dayanya naik dari 287 kW/m² ke 4590 kW/m², 16 kali lipat. Daya total adalah luas di bawah kurva Planck, dan luas itu tumbuh sebanding dengan T⁴, hukum Stefan–Boltzmann P = σT⁴: puncaknya bergeser ke separuh panjang gelombang dan menjadi 32 kali lebih tinggi, sehingga luasnya tumbuh 2⁵/2 = 16 kali. Secara klasik luasnya tak hingga pada setiap suhu.",
+      },
+      'steps': {
+        question: "Dalam model Planck, gelombang berdiri berfrekuensi f hanya dapat memperoleh atau melepaskan energi dalam langkah bulat hf. Pada panjang gelombang pendek, ketika satu langkah hf jauh lebih besar daripada kT, berapa energi rata-rata gelombang semacam itu?",
+        task: "Tampilkan prediksi klasik, dan bandingkan kedua kurva pada grafik energi rata-rata sebuah gelombang.",
+        options: {
+          'tiny': "Jauh lebih kecil daripada kT: gelombang itu hampir tidak pernah tereksitasi sama sekali",
+          'kT': "kT, sama seperti secara klasik: hanya cara menghitungnya yang berubah",
+          'step': "Setidaknya satu langkah, hf, yang lebih besar daripada kT",
+        },
+        explanation: "Jauh lebih kecil daripada kT. Gelombang dengan langkah hf tereksitasi dengan peluang relatif e^(−hf/kT) per langkah, sehingga energi rata-ratanya hf/(e^(hf/kT) − 1). Pada 3000 K, gelombang 500 nm memiliki langkah 9,6 kali kT dan energi rata-rata hanya 0,00066 kT. Gelombang pendek “membeku”, dan inilah yang menghilangkan bencana ultraungu. Pada panjang gelombang panjang, ketika hf jauh lebih kecil daripada kT, langkahnya terlalu kecil untuk berpengaruh dan rata-ratanya kembali ke kT klasik.",
+      },
+      'room': {
+        question: "Semua benda pada suhu ruang, 300 K, memancarkan radiasi. Berapa bagian dari daya itu yang berupa cahaya tampak?",
+        task: "Atur suhu ke 300 K dan baca bagian daya yang berupa cahaya tampak.",
+        options: {
+          'none': "Praktis tidak ada: jauh kurang dari sepersemiliar",
+          'tenth': "Sekitar sepersepuluh, terlalu redup untuk diperhatikan di siang hari",
+          'half': "Sekitar separuh, tetapi terlalu redup untuk terlihat",
+        },
+        explanation: "Sekitar 10⁻²³ bagian, praktis tidak ada: benda bersuhu ruang memancarkan 0,46 kW/m², tetapi hampir semuanya pada panjang gelombang sekitar 10 μm, di daerah inframerah. Cahaya tampak pada 750 nm memerlukan langkah hf sekitar 64 kali kT, dan peluang mengeksitasinya turun sebanding dengan e^(−hf/kT). Itulah sebabnya benda di sekitar kita tidak berpijar, sedangkan kamera termal, yang melihat inframerah, menampilkannya dengan jelas.",
+      },
+    },
   },
   ja: {
     template: {
@@ -815,6 +867,58 @@ const catalogues: LocalizedCatalogues = {
           'half': "およそ半分。折り返し点は平均にすぎない",
         },
         explanation: "およそ 16 % です。ξ = ±1 の外側にある確率は erfc(1) ≈ 0.157 です。そこでは運動エネルギー E − V が負になり、古典的にはありえませんが、波動関数は障壁の中と同じように減衰するだけです。どの準位も折り返し点の外側にわずかにしみ出します。そのしみ出しは n が大きくなるにつれてゆっくり減り、確率密度は古典的な粒子がいちばんゆっくり動く折り返し点の近くに集まります。",
+      },
+    },
+    blackbody: {
+      'peak': {
+        question: "光っている物体を 3000 K から 6000 K に熱します。いちばん明るく光る波長はどうなるでしょうか。",
+        task: "温度を 3000 K、次に 6000 K にして、そのたびにピークの波長を読み取りましょう。",
+        options: {
+          'halves': "半分になる。ピークは短い波長、つまり青の側へ移る",
+          'same': "変わらない。物体が明るくなるだけ",
+          'longer': "長い波長、つまり赤の側へ移る",
+        },
+        explanation: "ピークは赤外線の 966 nm から、可視光の中ほどの 483 nm へ移ります。温度を 2 倍にすると、ピーク波長は半分になります。これはウィーンの変位則 λₘₐₓT = 2.898 mm K で、プランクの法則から導かれます。熱い物体ほど大きなエネルギーの段差 hf をまかなえるので、いちばん明るい光の振動数が高くなります。熱した金属が、まず暗い赤に、次にオレンジに、そして白く光るのはこのためです。",
+      },
+      'classical': {
+        question: "古典物理学は、熱い空洞の中の光の定在波のどれにも同じ平均エネルギー kT を与えます。そのような波は、波長が短いほど多くなります。古典物理学は短い波長で何を予測するでしょうか。",
+        task: "プランクの曲線の横に古典的な予測を表示し、範囲全体で 2 つを比べましょう。",
+        options: {
+          'diverges': "放射輝度は限りなく増え、全放射パワーは無限大になる",
+          'falls': "プランクの曲線と同じように、放射輝度はゼロに向かって下がる",
+          'everywhere': "どの波長でもプランクと同じ曲線。古典物理学が破綻するのは個々の原子だけ",
+        },
+        explanation: "古典的な曲線 2ckT/λ⁴ は波長が短くなるにつれて限りなく増え、予測される全放射パワーは無限大になります。これが「紫外破局」です。単位波長あたりの定在波の数は 1/λ⁴ に比例して増え、古典物理学はそのどれにも同じ kT を与えます。長い波長では 2 つの曲線は一致しますが、ピーク付近ですでに古典的な曲線は約 29 倍も高く、実際の放射は短い波長でゼロに向かって下がります。プランクの法則は、各波がエネルギーを hf の段差でしか得たり失ったりできないとすることで、この発散を取り除きます。",
+      },
+      'power': {
+        question: "温度を 1500 K から 3000 K へ 2 倍にします。表面 1 平方メートルあたりの全放射パワーはどう変わるでしょうか。",
+        task: "温度を 1500 K、次に 3000 K にして、そのたびに全放射パワーを読み取りましょう。",
+        options: {
+          'sixteen': "16 倍になる",
+          'double': "温度と同じく 2 倍になる",
+          'four': "4 倍になる",
+        },
+        explanation: "パワーは 287 kW/m² から 4590 kW/m² へ、16 倍に増えます。全放射パワーはプランクの曲線の下の面積で、T⁴ に比例して増えます。これがシュテファン＝ボルツマンの法則 P = σT⁴ です。ピークは半分の波長へ移って 32 倍の高さになるので、面積は 2⁵/2 = 16 倍になります。古典的には、どの温度でも面積は無限大です。",
+      },
+      'steps': {
+        question: "プランクのモデルでは、振動数 f の定在波は hf の整数倍の段差でしかエネルギーを得たり失ったりできません。段差 1 つ分の hf が kT よりずっと大きい短い波長では、そのような波の平均エネルギーはいくらでしょうか。",
+        task: "古典的な予測を表示し、波の平均エネルギーのグラフで 2 つの曲線を比べましょう。",
+        options: {
+          'tiny': "kT よりずっと小さい。ほとんど一度も励起されない",
+          'kT': "古典的な場合と同じ kT。数え方が変わるだけ",
+          'step': "少なくとも段差 1 つ分の hf で、kT より大きい",
+        },
+        explanation: "kT よりずっと小さくなります。段差 hf の波は、1 段ごとに相対確率 e^(−hf/kT) で励起されるので、平均エネルギーは hf/(e^(hf/kT) − 1) です。3000 K では、500 nm の波の段差は kT の 9.6 倍で、平均エネルギーはわずか 0.00066 kT です。短い波は「凍結」され、これが紫外破局を取り除きます。hf が kT よりずっと小さい長い波長では、段差は小さすぎて効かず、平均は古典的な kT に戻ります。",
+      },
+      'room': {
+        question: "室温 300 K のものはすべて放射を出しています。そのパワーのうち、可視光はどれだけの割合でしょうか。",
+        task: "温度を 300 K にして、パワーのうち可視光の割合を読み取りましょう。",
+        options: {
+          'none': "実質ゼロ。10 億分の 1 よりはるかに小さい",
+          'tenth': "約 10 分の 1。昼間は暗すぎて気づかない",
+          'half': "約半分。ただし暗すぎて見えない",
+        },
+        explanation: "約 10⁻²³ で、実質ゼロです。室温の物体は 0.46 kW/m² を放射しますが、ほぼすべてが赤外線の 10 μm 付近の波長です。750 nm の可視光には kT の約 64 倍の段差 hf が必要で、それを励起する確率は e^(−hf/kT) に比例して小さくなります。身の回りの物が光って見えないのに、赤外線を見るサーモグラフィーカメラにははっきり写るのはこのためです。",
       },
     },
   },

@@ -24,12 +24,12 @@ How the code is organised, and how to add an experiment: [architecture](docs/eng
 ## Experiments
 
 <!-- catalogue:start (generated from src/modules.ts by `npm run docs:catalogue`; do not edit by hand) -->
-Eight of the eleven planned experiments built, across eight modules.
+Nine of the eleven planned experiments built, across eight modules.
 
 **Module 1 · The breakdown of classical physics.** Observations that classical physics cannot explain, and the quantised energy that does.
 
 - [Photoelectric effect](https://bowo-prasetyo.github.io/quantum-mechanics/#/classical/photoelectric): Shine light of different colours and brightness on a metal. Which light ejects electrons, and how fast do they leave?
-- Blackbody radiation (planned): Heat an object and compare the light it gives off with what classical physics predicts.
+- [Blackbody radiation](https://bowo-prasetyo.github.io/quantum-mechanics/#/classical/blackbody): Heat an object and compare the light it gives off with what classical physics predicts.
 
 **Module 2 · Wave–particle duality.** Single detection events that build an interference pattern, for light and for matter.
 

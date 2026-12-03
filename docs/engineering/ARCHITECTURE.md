@@ -34,6 +34,7 @@ Dependencies point one way: pages use components, the engine and i18n; the engin
 | `spin.ts` | Spin ½ along an axis in the x–z plane: up and down states, σθ, the rotation exp(−iασy/2), cos²((θ₂ − θ₁)/2), the unpolarised beam | Orthonormal eigenstates of a Hermitian σθ, Born probabilities against the closed form at every angle, orthogonal opposite directions, −1 after a full turn, z–x–z gives ½ |
 | `oscillator.ts` | The harmonic oscillator in units of x₀ and ħω: energies, Hermite-function states, turning points and the probability beyond them, a two-level superposition, the coherent state | Orthonormality, the eigenvalue equation, nodes, virial balance, erfc(1), the coherent state against its expansion, and the Crank–Nicolson solver against all of these |
 | `position-momentum.ts` | One or two Gaussian packets at the moment they are prepared: position and momentum densities, exact spreads, σ_x σ_p, ħc in eV nm | Grid moments, a numerical Fourier transform, σ_x σ_k = ½ for one packet and never below it, momentum zeros of two packets |
+| `blackbody.ts` | Planck's law and the classical Rayleigh–Jeans law, the average energy of a mode with steps hf, Wien's peak, σT⁴, the fraction of the power below a wavelength | CODATA b, σ and c₂ from the exact constants, the peak, π∫B_λ dλ = σT⁴, modes times average energy, the Boltzmann sum, direct integration of the fraction |
 | `photoemission.ts` | Einstein's relation: photon energy, threshold, K_max, stopping voltage, slope h/e, emission rate | Threshold, slope h/e, K_max independent of intensity |
 
 Tolerances are in `tolerances.ts` and match the [scientific validation policy](../science/SCIENTIFIC_VALIDATION.md).
@@ -62,6 +63,7 @@ The route exists only when `import.meta.env.DEV` or `VITE_TEMPLATE=1` (`src/rout
 | Page | Path | Result kind | Predictions (level) |
 |---|---|---|---|
 | Photoelectric effect | `/classical/photoelectric` | Exact model; published measurement (Millikan 1916, in `published.ts`) | Colour and intensity (beginner); slope of V_s against f, and Millikan's points against h/e (intermediate) |
+| Blackbody radiation | `/classical/blackbody` | Exact model | The peak at 3000 and 6000 K, and the classical prediction at short wavelengths (beginner); total power at 1500 and 3000 K, and a mode's average energy (intermediate); visible light at room temperature (advanced) |
 | Double slit | `/duality/double-slit` | Simulated sample | Stripes and which-path (beginner), decided by χ² event counts; fringe spacing against energy (intermediate) |
 | Wave-packet evolution | `/wave-function/wave-packet` | Numerical model | Width and the narrow packet (beginner); speed (intermediate) |
 | Particle in a box | `/systems/particle-in-a-box` | Exact model | Width and stationary state (beginner); the swinging superposition (intermediate); nodes (advanced) |

@@ -34,6 +34,8 @@ const ROUTES: readonly { path: string; name: string }[] = [
   { path: '/classical/photoelectric?level=advanced&wavelength=250&brightness=40&phi=4.5', name: 'photoelectric-shared-link' },
   { path: '/classical/photoelectric?level=advanced&wavelength=700&brightness=0&phi=2', name: 'photoelectric-no-emission' },
   { path: '/classical/photoelectric?level=advanced&data=millikan', name: 'photoelectric-millikan' },
+  { path: '/classical/blackbody?level=advanced&T=300&classical=1&scale=log', name: 'blackbody-room' },
+  { path: '/classical/blackbody?level=advanced&T=6000&classical=1&scale=relative', name: 'blackbody-hot' },
   { path: '/systems/tunnelling?level=advanced&energy=3&height=2&width=0.6', name: 'tunnelling-above' },
   { path: '/systems/tunnelling?level=advanced&energy=0.5&height=4&width=1', name: 'tunnelling-tiny' },
   { path: '/systems/harmonic-oscillator?level=advanced&k=4&state=coherent', name: 'harmonic-oscillator-coherent' },
