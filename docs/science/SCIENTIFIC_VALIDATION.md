@@ -57,6 +57,7 @@ If a simulation absorbs probability at the edge of its grid (to imitate an infin
 | Double slit | Intensity ∝ cos²(π d sin θ / λ) · sinc²(π a sin θ / λ); one slit closed gives the single-slit pattern; the fringe spacing approaches λL/d at small angles; slit width going to zero gives pure cos² fringes; full which-path information gives the incoherent sum of the two single-slit patterns; the sampled histogram converges to the normalised intensity on the finite screen |
 | Particle in a box | E_n = n²h²/(8mL²); states orthonormal; n − 1 interior nodes; a stationary state's density constant in time; a two-state superposition oscillating with period h/(E₂ − E₁); ⟨x⟩ = L/2 for every stationary state |
 | Wave-packet evolution | A free Gaussian packet's width σ(t) = σ₀ √(1 + (ħt / 2mσ₀²)²) and centre moving at p₀/m; box eigenstates stationary under the solver; the solver's energies of the discretised box approaching the exact E_n as the grid is refined; second-order convergence in the time step and the grid spacing; norm conserved (safeguard 5); reflection from the grid's own boundaries bounded and reported |
+| Stern–Gerlach | Two outcomes along every axis; P(up along θ₂), for a spin prepared up along θ₁, = cos²((θ₂ − θ₁)/2); repeated measurement along the same axis gives the same result; z, then x, then z gives ½; opposite directions in space are orthogonal states; a 2π rotation gives −1 |
 | Photoelectric effect | K_max = hf − φ; zero emission below threshold f₀ = φ/h; stopping voltage V_s = (hf − φ)/e; the slope of V_s against f equal to h/e; independence of K_max from intensity in the model |
 
 When the solver is reused (tunnelling, harmonic oscillator), its new benchmarks are added first: the exact rectangular-barrier transmission T = [1 + V₀² sinh²(κa) / (4E(V₀ − E))]⁻¹ for E < V₀, averaged over the packet's momentum distribution for comparison with a packet run; the oscillator's E_n = (n + ½)ħω and the periodic return of a coherent state.
@@ -85,6 +86,32 @@ The largest differences, up to 1.75 %, are where the energy is close to the barr
 | 0.5 eV, 4 eV, 1 nm (the smallest T) | 8.70 × 10⁻⁹ | +0.90 % |
 
 The page's Mathematics and *Meaning* promise 2 % at every setting. The explanations' quoted numbers (17 %, about 19 times less for twice the width, about 12 times less for twice the height, 75 % and 97 %, resonance at a ≈ 0.61 nm) are checked against the exact formula.
+
+### Stern–Gerlach (built)
+
+`src/physics/spin.ts` gives the states up and down along an axis at θ from z, the spin component σθ = cos θ σz + sin θ σx (in units of ħ/2), the rotation exp(−iασy/2), and the closed form cos²((θ₂ − θ₁)/2). `spin.test.ts` checks:
+
+- that the states are an orthonormal basis of eigenstates of a Hermitian σθ, with eigenvalues ±1 and σθ² = I;
+- that the Born probability from `measurement.ts` equals the closed form and (1 + cos(θ₂ − θ₁))/2 at every pair of the slider's angles, and that ⟨σθ⟩ equals P(up) − P(down);
+- that opposite directions in space give orthogonal states;
+- that the rotation is unitary, turns up along θ into up along θ + α, gives −I after a full turn and I after two, and that this global phase changes no probability;
+- that measuring along z, then x, then z gives ½;
+- that an equal mixture of up and down along z gives ½ along every axis, the unpolarised beam.
+
+The page (`stern-gerlach/model.ts`) draws every atom's path from the Born probabilities with the seeded generator. The oven's atoms enter as up or down along z with probability ½ each. A χ² test of up, down and blocked counts (4000 atoms, three seeds, every angle on the slider, all three setups) checks the sampled frequencies against the exact ones at z = 3.719. Outcomes the model forbids, such as down at 0° or up at 180°, never occur.
+
+Each prediction is decided by the number of atoms on the screen that tells the correct fraction of up from the nearest wrong option's fraction (`eventsToDistinguish`, 95 %), and never fewer than 20. The wrong options that are not fractions (a smear, a middle spot, one spot half way) are ruled out by where atoms land, and 20 atoms make a run of one outcome from a coin toss unmistakable (2 × 0.5²⁰ ≈ 2 × 10⁻⁶). In 1000 seeded samples of exactly that many atoms, the observed fraction was closer to the correct option than to every wrong one in:
+
+| Prediction | Atoms | Correct |
+|---|---|---|
+| Two spots (one magnet) | 20 | 100 % |
+| Repeat along z | 20 | 100 % |
+| Perpendicular, 90° | 20 | 98.3 % |
+| Erasure, z then x then z | 54 | 96.7 % |
+| 60°, three quarters against a half | 54 | 98.0 % |
+| Reversed, 180° | 20 | 100 % |
+
+`predictions.test.ts` requires at least 95 % for each. No empirical value is used. The *Meaning* section describes the 1922 experiment only qualitatively (a beam of silver atoms split in two). Gerlach and Stern's paper stays under candidate sources until its values are used.
 
 ## Numerical methods
 

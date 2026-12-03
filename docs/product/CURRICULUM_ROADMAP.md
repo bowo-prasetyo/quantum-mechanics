@@ -27,7 +27,7 @@ These are Physica's, unchanged:
 | 3 · The wave function | Wave-packet evolution | Free evolution and spreading of a packet | Measurement and uncertainty (*Next*) |
 | 4 · Quantum systems and energy | Particle in a box; Quantum tunnelling | Quantised energy, stationary states, superpositions in an infinite well; transmission through a rectangular barrier below and above its height, its steep dependence on width and height, and resonance above the barrier | Harmonic oscillator (*Next*) |
 | 5 · Measurement and uncertainty | — | — | Ranked under *Next* |
-| 6 · Angular momentum and spin | — | — | Ranked under *Next* |
+| 6 · Angular momentum and spin | Stern–Gerlach experiment | Two outcomes along every axis, against the classical smear; repeated and perpendicular measurements; erasure of an earlier result (z, x, z); P(up) = cos²(θ/2) at 60°; reversed magnet and the half angle | Bell test, under *Later* (Module 7) |
 | 7 · Composite systems (narrowed) | — | — | Bell test, under *Later* |
 | 8 · Atoms and applications | — | — | Under *Later* |
 
@@ -81,7 +81,7 @@ Ranked by Physica's four weights, in order: the thread's structure (what later m
 | Rank | Gap | Module | Why here | Likely form |
 |---|---|---|---|---|
 | 1 | Quantum tunnelling (*built*) | 4 | Reuses the validated solver directly; exact rectangular-barrier transmission is available as a benchmark; strong misconception (a particle below the barrier height can never be found beyond it) | New experiment on the 1D solver |
-| 2 | Stern–Gerlach and spin measurement | 6 (and 5) | The cleanest entry to measurement: two outcomes, exact cos²(θ/2) probabilities, sequential devices. Modules 5 and 7 build on it. Clearly different from Glass Qubit's Bloch-sphere lessons, because the question is about a physical apparatus and its outcomes | New experiment; exact two-level model with sampling |
+| 2 | Stern–Gerlach and spin measurement (*built*) | 6 (and 5) | The cleanest entry to measurement: two outcomes, exact cos²(θ/2) probabilities, sequential devices. Modules 5 and 7 build on it. Clearly different from Glass Qubit's Bloch-sphere lessons, because the question is about a physical apparatus and its outcomes | New experiment; exact two-level model with sampling |
 | 3 | Measurement, expectation values and uncertainty | 5 | Turns the Born rule from a postulate stated in Modules 2–3 into something tested; uncertainty is the most misunderstood idea in the subject (it is not instrument clumsiness) | Probably an extension of Wave-packet evolution (position and momentum distributions of the same state) before a new experiment |
 | 4 | Harmonic oscillator | 4 | Reuses the solver; exact eigenstates and coherent states as benchmarks; links quantised energy to a system learners know classically | New experiment, or an extension of Particle in a box with a different potential |
 | 5 | Blackbody radiation | 1 | Historically first, but a harder phenomenon to make predictable and testable in a run than the photoelectric effect; needs a careful classical comparison that diverges | New experiment |
