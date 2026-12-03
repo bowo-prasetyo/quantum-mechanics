@@ -88,9 +88,9 @@ const copy: CopyDictionary = {
     'Sampel N deteksi dengan cacah N_b pada setiap kelas dibandingkan dengan pola calon q_b melalui statistik khi-kuadrat. Kartu ramalan menunggu sampai pola yang benar akan memberi statistik di atas nilai kritis 95 % pada sekitar 95 % sampel:',
     '各区間の数が N_b である N 個の検出の標本を、カイ 2 乗統計量で候補の模様 q_b と比べます。予想カードは、正しい模様なら標本のおよそ 95 % で統計量が 95 % 臨界値を超える数になるまで待ちます：',
   ],
-  'A far-field model: the screen is 1 m from the slits, every electron has the same energy, and each slit is 60 nm wide with perfect edges. The which-path detector records the slit perfectly and changes nothing else. Each detection is drawn by a seeded pseudo-random generator from the model’s probabilities: the dots are simulated, not measured.': [
-    'Model medan jauh: layar berjarak 1 m dari celah, setiap elektron memiliki energi yang sama, dan setiap celah selebar 60 nm dengan tepi sempurna. Detektor jalur mencatat celah dengan sempurna dan tidak mengubah apa pun selainnya. Setiap deteksi diambil oleh pembangkit bilangan acak semu berbenih dari peluang model: titik-titiknya disimulasikan, bukan diukur.',
-    '遠方場のモデルです。スクリーンはスリットから 1 m 離れ、電子のエネルギーはすべて同じで、各スリットは幅 60 nm で縁は完全です。経路検出器はスリットを完全に記録し、ほかには何も変えません。各検出は、モデルの確率からシード付きの擬似乱数生成器で引き出したものです。点は測定ではなくシミュレーションです。',
+  'A far-field model: the screen is 1 m from the slits, every electron has the same energy, and each slit is 60 nm wide with perfect edges. The which-path detector records the slit perfectly and changes nothing else. Each detection is drawn by a seeded pseudo-random generator from the model’s probabilities: the dots are simulated, not measured. The only measured values on this page are Davisson and Germer’s, in their own panel.': [
+    'Model medan jauh: layar berjarak 1 m dari celah, setiap elektron memiliki energi yang sama, dan setiap celah selebar 60 nm dengan tepi sempurna. Detektor jalur mencatat celah dengan sempurna dan tidak mengubah apa pun selainnya. Setiap deteksi diambil oleh pembangkit bilangan acak semu berbenih dari peluang model: titik-titiknya disimulasikan, bukan diukur. Satu-satunya nilai terukur di halaman ini adalah milik Davisson dan Germer, di panelnya sendiri.',
+    '遠方場のモデルです。スクリーンはスリットから 1 m 離れ、電子のエネルギーはすべて同じで、各スリットは幅 60 nm で縁は完全です。経路検出器はスリットを完全に記録し、ほかには何も変えません。各検出は、モデルの確率からシード付きの擬似乱数生成器で引き出したものです。点は測定ではなくシミュレーションです。このページで測定値は、専用の欄にある Davisson と Germer のものだけです。',
   ],
   'Next, follow a single electron’s wave function in time, and see what happens to its width.': [
     'Selanjutnya, ikuti fungsi gelombang satu elektron dari waktu ke waktu, dan lihat apa yang terjadi pada lebarnya.',
@@ -132,6 +132,67 @@ const copy: CopyDictionary = {
   'Whether each electron goes through both slits, follows one path guided by a wave, or has no path at all until it is detected is a question of interpretation. Every standard interpretation predicts the same pattern.': [
     'Apakah setiap elektron melewati kedua celah, mengikuti satu lintasan yang dipandu gelombang, atau tidak memiliki lintasan sama sekali sampai terdeteksi adalah soal interpretasi. Semua interpretasi baku meramalkan pola yang sama.',
     '各電子が両方のスリットを通るのか、波に導かれて 1 本の経路をたどるのか、検出されるまで経路をもたないのかは、解釈の問題です。標準的な解釈はどれも同じ模様を予測します。',
+  ],
+  // Davisson and Germer
+  'Wavelengths from the angles of {count} beams against h/p from their voltages, with the line where the two are equal; {within} lie within 3 % of it': [
+    'Panjang gelombang dari sudut {count} berkas terhadap h/p dari tegangannya, dengan garis tempat keduanya sama; {within} berada dalam 3 % darinya',
+    '{count} 本のビームの角度から求めた波長と、その電圧から求めた h/p との比較、および両者が等しくなる線。{within} 本がその線から 3 % 以内にあります',
+  ],
+  'Published measurements: Davisson and Germer, 1927, a nickel crystal': ['Pengukuran terbitan: Davisson dan Germer, 1927, kristal nikel', '公表された測定値：Davisson と Germer、1927 年、ニッケルの結晶'],
+  'Davisson and Germer aimed electrons of a known energy at a crystal of nickel and measured the angles at which beams of them came off. Predict how the wavelengths those angles give compare with h/p before you look.': [
+    'Davisson dan Germer menembakkan elektron berenergi tertentu ke kristal nikel dan mengukur sudut tempat berkas-berkas elektron keluar. Ramalkan bagaimana panjang gelombang dari sudut-sudut itu dibandingkan dengan h/p sebelum Anda melihatnya.',
+    'Davisson と Germer は、決まったエネルギーの電子をニッケルの結晶に当て、電子のビームが出てくる角度を測りました。見る前に、その角度から求まる波長が h/p とどう比べられるかを予想しましょう。',
+  ],
+  'Show Davisson and Germer’s measurements': ['Tampilkan pengukuran Davisson dan Germer', 'Davisson と Germer の測定値を表示'],
+  'Wavelength from each beam’s angle, against h/p from its voltage': ['Panjang gelombang dari sudut setiap berkas, terhadap h/p dari tegangannya', '各ビームの角度から求めた波長と、その電圧から求めた h/p'],
+  'h/p from the voltage (Å); the vertical axis is d sin θ from the angle (Å)': ['h/p dari tegangan (Å); sumbu tegak adalah d sin θ dari sudut (Å)', '電圧から求めた h/p (Å)。縦軸は角度から求めた d sin θ (Å)'],
+  'Rows of atoms {spacing} Å apart': ['Baris atom berjarak {spacing} Å', '間隔 {spacing} Å の原子の列'],
+  'The 54-volt beam': ['Berkas 54 volt', '54 ボルトのビーム'],
+  'Where the two wavelengths are equal': ['Tempat kedua panjang gelombang sama', '2 つの波長が等しくなるところ'],
+  'Beams compared (Table II)': ['Berkas yang dibandingkan (Tabel II)', '比べたビーム（表 II）'],
+  'Within 3 % of h/p': ['Dalam 3 % dari h/p', 'h/p から 3 % 以内'],
+  '{count} of {total}': ['{count} dari {total}', '{total} 本中 {count} 本'],
+  'Farthest from h/p': ['Terjauh dari h/p', 'h/p から最も離れたもの'],
+  '{percent} % short': ['{percent} % lebih pendek', '{percent} % 短い'],
+  'The 54-volt beam: {spacing} Å × sin {angle}°': ['Berkas 54 volt: {spacing} Å × sin {angle}°', '54 ボルトのビーム：{spacing} Å × sin {angle}°'],
+  'h/p at {potential} V': ['h/p pada {potential} V', '{potential} V での h/p'],
+  'Davisson and Germer’s Table II, with the wavelengths it gives': ['Tabel II Davisson dan Germer, dengan panjang gelombang yang diberikannya', 'Davisson と Germer の表 II と、そこから求まる波長'],
+  'Direction': ['Arah', '方向'],
+  'Voltage (V)': ['Tegangan (V)', '電圧 (V)'],
+  'Angle θ': ['Sudut θ', '角度 θ'],
+  'V^½ sin θ, as printed': ['V^½ sin θ, seperti tercetak', 'V^½ sin θ（論文の値）'],
+  'From the angle, d sin θ (Å)': ['Dari sudut, d sin θ (Å)', '角度から、d sin θ (Å)'],
+  'From the voltage, h/p (Å)': ['Dari tegangan, h/p (Å)', '電圧から、h/p (Å)'],
+  'Each angle is where a beam was strongest, measured from the incoming electrons, after the authors corrected it for a slight tilt of the crystal. Rows of atoms {wide} Å apart give the beams in the {100} and {111} directions, and rows {narrow} Å apart those in the {110} directions.': [
+    'Setiap sudut adalah tempat berkas paling kuat, diukur dari arah elektron yang datang, setelah para penulis mengoreksinya untuk kemiringan kecil kristal. Baris atom berjarak {wide} Å menghasilkan berkas pada arah {100} dan {111}, dan baris berjarak {narrow} Å menghasilkan berkas pada arah {110}.',
+    '各角度は、入射する電子の向きから測った、ビームが最も強くなる角度で、結晶のわずかな傾きについて著者が補正したものです。間隔 {wide} Å の原子の列が {100} と {111} の方向のビームを、間隔 {narrow} Å の列が {110} の方向のビームを生みます。',
+  ],
+  'These beams come mostly from the top layer of atoms, so they test d sin θ = λ directly. The crystal’s other beams, from deeper layers, lie off this simple rule by up to about 4°, which the authors provisionally put down to their apparatus; they are not plotted.': [
+    'Berkas-berkas ini terutama berasal dari lapisan atom teratas, sehingga langsung menguji d sin θ = λ. Berkas lain dari kristal, dari lapisan yang lebih dalam, menyimpang dari aturan sederhana ini hingga sekitar 4°, yang untuk sementara dikaitkan para penulis dengan peralatan mereka; berkas-berkas itu tidak digambarkan.',
+    'これらのビームは主に最上層の原子から来るので、d sin θ = λ を直接確かめられます。より深い層から来る結晶のほかのビームは、この単純な規則から最大でおよそ 4° ずれており、著者はそれを暫定的に装置のせいだとしました。それらは描いていません。',
+  ],
+  'Their Table I gives a wavelength of 1.67 Å for the 54-volt beam, but that column is calculated from the voltage, not measured.': [
+    'Tabel I mereka memberikan panjang gelombang 1,67 Å untuk berkas 54 volt, tetapi kolom itu dihitung dari tegangan, bukan diukur.',
+    '彼らの表 I には 54 ボルトのビームの波長として 1.67 Å とありますが、その列は電圧から計算したもので、測定値ではありません。',
+  ],
+  'Source: C. Davisson and L. H. Germer, “Diffraction of electrons by a crystal of nickel”, Physical Review 30, 705 (1927): Table II, p. 725; the 54-volt beam, pp. 716–717.': [
+    'Sumber: C. Davisson dan L. H. Germer, “Diffraction of electrons by a crystal of nickel”, Physical Review 30, 705 (1927): Tabel II, hlm. 725; berkas 54 volt, hlm. 716–717.',
+    '出典：C. Davisson、L. H. Germer「Diffraction of electrons by a crystal of nickel」Physical Review 30, 705 (1927)：表 II は 725 ページ、54 ボルトのビームは 716〜717 ページ。',
+  ],
+  'Electrons scattered by a crystal': ['Elektron yang dihamburkan kristal', '結晶で散乱される電子'],
+  'Electrons that meet a crystal head on are scattered by its rows of atoms. A beam leaves wherever the waves from neighbouring rows, d apart, differ in path by one wavelength: the rule that also places the stripes. For Davisson and Germer’s 54-volt beam:': [
+    'Elektron yang menumbuk kristal tegak lurus dihamburkan oleh baris-baris atomnya. Berkas keluar di mana pun gelombang dari baris-baris yang bersebelahan, berjarak d, berbeda lintasan satu panjang gelombang: aturan yang juga menentukan letak garis-garis terang. Untuk berkas 54 volt Davisson dan Germer:',
+    '結晶に正面から当たった電子は、その原子の列で散乱されます。間隔 d の隣り合う列からの波の経路差がちょうど 1 波長になる方向に、ビームが出ていきます。縞の位置を決めるのと同じ規則です。Davisson と Germer の 54 ボルトのビームでは：',
+  ],
+  'De Broglie’s wavelength in 1927': ['Panjang gelombang de Broglie pada 1927', '1927 年のド・ブロイ波長'],
+  'Davisson and Germer wrote de Broglie’s wavelength as λ = (150/V)^½ Å. Today’s exact constants give a wavelength {percent} % longer, too little to change the comparison:': [
+    'Davisson dan Germer menuliskan panjang gelombang de Broglie sebagai λ = (150/V)^½ Å. Konstanta eksak masa kini memberikan panjang gelombang {percent} % lebih panjang, terlalu kecil untuk mengubah perbandingannya:',
+    'Davisson と Germer はド・ブロイ波長を λ = (150/V)^½ Å と書きました。今日の厳密な定数では波長が {percent} % 長くなりますが、比較を変えるほどではありません：',
+  ],
+  'Show Davisson and Germer’s measurements to test this prediction.': ['Tampilkan pengukuran Davisson dan Germer untuk menguji ramalan ini.', 'この予想を確かめるには、Davisson と Germer の測定値を表示しましょう。'],
+  'Davisson and Germer’s 1927 laboratory measurements, shown on this page, give wavelengths from the angles of electron beams scattered by a nickel crystal that agree with λ = h/p within 3 % for 15 of 16 beams.': [
+    'Pengukuran laboratorium Davisson dan Germer pada 1927, yang ditampilkan di halaman ini, memberikan panjang gelombang dari sudut berkas elektron yang dihamburkan kristal nikel yang sesuai dengan λ = h/p dalam 3 % untuk 15 dari 16 berkas.',
+    'このページに示した Davisson と Germer の 1927 年の実験室での測定では、ニッケルの結晶で散乱された電子ビームの角度から求めた波長が、16 本中 15 本で λ = h/p と 3 % 以内で一致します。',
   ],
 }
 

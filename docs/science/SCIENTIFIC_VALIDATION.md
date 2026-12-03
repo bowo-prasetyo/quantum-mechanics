@@ -131,7 +131,7 @@ Each prediction is decided by the number of atoms on the screen that tells the c
 
 The page (`harmonic-oscillator/model.ts`) is for an electron, with ħ²/m from the exact SI constants and the CODATA 2018 electron mass. A stiffness from 0.25 to 4 eV/nm² gives ħω from 0.138 to 0.552 eV. `model.test.ts` checks the unit conversions (k = 1 eV/nm² gives ħω ≈ 0.276 eV and a period of about 15 fs). It also checks that every state's density is normalised, with all but 10⁻⁴ inside the ±4 nm shown, at every stiffness and three times, and that the swinging states return after one period. The predictions are deterministic, decided by one look at the setup (`observedWhen`), as on the particle-in-a-box page; the numbers their explanations quote (0.276 and 0.552 eV, 16 %) are checked against the model. No empirical value is used; the *Meaning* section describes molecular vibration spectra only qualitatively.
 
-#### Finite well (built)
+### Finite well (built)
 
 `src/physics/finite-well.ts` gives the finite square well, V = 0 for |x| < a and V₀ beyond, in units of the half-width a and ħ²/(2ma²), with the well's strength z₀ = a√(2mV₀)/ħ. State n has its z = ka in ((n − 1)π/2, nπ/2), exists only if z₀ is greater than (n − 1)π/2, and solves z sin z = √(z₀² − z²) cos z (even states) or z cos z = −√(z₀² − z²) sin z (odd states), the matching conditions written without the poles of tan z. Each root is found by bisection to machine precision, so the states, energies, the probability beyond the walls and ⟨1|ξ|2⟩ (in closed form) are exact solutions of the model. `finite-well.test.ts` checks:
 
@@ -147,7 +147,7 @@ The page (`harmonic-oscillator/model.ts`) is for an electron, with ħ²/m from t
 
 The page (`particle-in-a-box/model.ts`) is for an electron, with ħ²/(2m) = 0.0381 eV nm² from the exact SI constants and the CODATA 2018 electron mass, and a wall height from 0.5 to 10 eV. The states are signed to match the infinite box's, so switching the walls never flips the picture. `model.test.ts` checks that every state and the superposition are normalised in nm with their tails, that ⟨x⟩ agrees with the density and the swing has period h/(E₂ − E₁), and the numbers the explanations quote: 0.229, 0.887 and 1.81 eV with three bound states at 1.0 nm and 2 eV; 2.6, 12 and 43 % inside the walls; 0.444 eV and 79 % for the shallow well of 0.2 nm and 0.5 eV. The predictions about infinitely high walls count only looks with infinite walls, since their explanations quote that model's numbers. No empirical value is used.
 
-## Blackbody radiation (built)
+### Blackbody radiation (built)
 
 `src/physics/blackbody.ts` gives, in SI units from the exact constants h, c and k: Planck's spectral radiance B_λ, the classical Rayleigh–Jeans radiance 2ckT/λ⁴, the average energy x/(e^x − 1) of a mode in units of kT (x = hf/kT), Wien's peak b/T, the Stefan–Boltzmann exitance σT⁴, and the fraction of the power below a wavelength. `blackbody.test.ts` checks:
 
@@ -184,6 +184,16 @@ Predictions about how widely results spread (narrow against wide packet; two pac
 
 `predictions.test.ts` requires at least 95 % for each. No empirical value is used; the *Meaning* section describes slit diffraction only qualitatively.
 
+### Davisson and Germer's measurements (built)
+
+The double-slit page shows, in its own panel labelled as a published measurement, the electron beams that C. Davisson and L. H. Germer measured from a nickel crystal (Physical Review 30, 705 (1927)), compared with λ = h/p. The values are transcribed in `src/experiments/double-slit/published.ts` with their pages, from a copy of the original paper supplied by the product owner, and are listed under *Verified* below.
+
+- **What is compared.** Table II (p. 725) gives sixteen "plane grating" beams: the voltage V and the colatitude θ at which each was strongest, and V^½ sin θ. These beams come mostly from the top layer of atoms near grazing (p. 724), so they obey the grating formula d sin θ = λ at normal incidence, with rows d₁ = √3·s/2 = 2.15 Å apart in the {100} and {111} azimuths and d₂ = s/2 = 1.24 Å in the {110} azimuths, from the atom spacing s = 2.48 Å (pp. 724, 726). The page plots d sin θ against h/p from each voltage, computed with the engine's `electronWavelength` and today's exact constants.
+- **Result.** 15 of the 16 wavelengths lie within 3 % of h/p; the farthest, in a {111} azimuth at 65° and 35.0 V, is 6 % short. The 54 volt beam (pp. 716–717) gives 2.15 Å × sin 50° = 1.65 Å against h/p = 1.67 Å.
+- **Checks** (`published.test.ts`): every printed V^½ sin θ is reproduced from its V and θ to within 0.01 (the angles are printed to whole degrees); d₁ and d₂ follow from s; the authors' expected constants 5.70 and 9.88 follow from λ = (150/V)^½; today's h/p is within 0.15 % of their (150/V)^½; and the numbers the prediction's explanation quotes (15 of 16 within 3 %, 6 %, 1.12 to 2.14 Å, 1.65 and 1.67 Å) are computed from the transcribed values.
+- **What is not shown, and why.** The space lattice beams of Table I come from several layers, and most lie off the grating lines by corrections "ranging from zero to about four degrees" (p. 730), which the authors provisionally put down to their apparatus while discussing a refractive index; they are described on the page but not plotted. Table I's wavelength column is calculated from (150/V)^½, not measured, and the page says so. The angles are as printed, after the authors' correction for a tilt of the crystal (p. 718).
+- **The prediction** is decided when the learner shows the measurements (`observedWhen`), as with Millikan's; the simulation's predictions read only runs of electrons.
+
 ## Numerical methods
 
 ### Crank–Nicolson for the time-dependent Schrödinger equation
@@ -207,7 +217,7 @@ Every result shown to learners is one of four kinds, and its label says which:
 
 | Kind | Example | What the app communicates |
 |---|---|---|
-| **Published measurement** | Millikan's stopping voltages; single-electron double-slit images | A real laboratory result, with its source and uncertainty |
+| **Published measurement** | Millikan's stopping voltages; Davisson and Germer's electron beams; single-electron double-slit images | A real laboratory result, with its source and uncertainty |
 | **Exact model** | Particle-in-a-box energies | An exact prediction under stated ideal assumptions |
 | **Numerical model** | Wave-packet evolution | An approximate solution, with its method and limitations |
 | **Simulated sample** | Detections on the double-slit screen | Random outcomes drawn from a model, with their sampling spread |
@@ -232,7 +242,6 @@ Candidate sources for the first release and the *Next* list are listed here so t
 | Single-electron double-slit build-up | A. Tonomura et al., American Journal of Physics 57, 117 (1989); R. Bach et al., New Journal of Physics 15, 033018 (2013) |
 | Electron double-slit interference | C. Jönsson, Zeitschrift für Physik 161, 454 (1961) |
 | Single-photon interference | P. Grangier, G. Roger and A. Aspect, Europhysics Letters 1, 173 (1986) |
-| Electron diffraction by a crystal | C. Davisson and L. H. Germer, Physical Review 30, 705 (1927) |
 | Interference of C₆₀ molecules | M. Arndt et al., Nature 401, 680 (1999) |
 | Blackbody spectra and Planck's law | M. Planck, Annalen der Physik 4, 553 (1901); H. Rubens and F. Kurlbaum, Annalen der Physik 4, 649 (1901) |
 | Spin quantisation of silver atoms | W. Gerlach and O. Stern, Zeitschrift für Physik 9, 349 (1922) |
@@ -252,6 +261,11 @@ Values in use, with the page they were read from and how they were checked. They
 | Adopted slope 4.128 × 10⁻¹⁵ V s; h = 6.569 × 10⁻²⁷ erg s with e = 4.774 × 10⁻¹⁰ esu | Millikan 1916, pp. 374–375 | Read from the scan; h = e × slope / 300 reproduces his h to the printed digits (`published.test.ts`) | same |
 | Six sodium points: potential at which the photocurrent stops, −2.05 to +0.52 V, at 546.1, 433.9, 404.7, 365.0, 312.6 and 253.5 nm | Millikan 1916, Fig. 6, p. 373; wavelengths from Table I, p. 372 | **Read from the graph, not printed as numbers.** The product owner confirmed the six readings against the scan. The page was scanned at 400 dpi; each circle's centre was located against the neighbouring grid lines (1/30 V apart, 0.5 × 10¹³ Hz apart) to about ±0.01 V. The readings' frequencies agree with c/λ to 0.2 %, and a line through them has a slope 1.3 % below the printed 4.124 (`published.test.ts` requires within 2 %). The printed circles lie up to 0.03 V from Millikan's drawn line, although his text says 0.01 V, so the page takes the slope from the printed numbers and uses these points only to show it | same |
 
+| Atom spacing s = 2.48 Å in a {111} plane of nickel; row spacings d₁ = √3·s/2 = 2.15 Å (as printed) and d₂ = s/2 | Davisson and Germer 1927, pp. 724, 726 | Read from the copy of the paper supplied by the product owner; `published.test.ts` checks d₁ from s | `src/experiments/double-slit/published.ts` |
+| Table II: sixteen plane grating beams, V from 32.0 to 112.5 V at colatitudes 60° to 85°, with V^½ sin θ printed | Davisson and Germer 1927, p. 725 | Transcribed from the copy; every printed V^½ sin θ is reproduced from its V and θ to within 0.01 (`published.test.ts`) | same |
+| The 54 volt beam at colatitude 50° in a {111} azimuth; Table I's 1.67 Å for it, computed from (150/V)^½ | Davisson and Germer 1927, pp. 716–717, 722, 724 | Read from the copy; (150/54)^½ reproduces the printed 1.67 Å (`published.test.ts`) | same |
+| Space lattice beams off the grating lines by corrections of zero to about 4° | Davisson and Germer 1927, p. 730 | Read from the copy; quoted on the page, not plotted | same |
+
 Millikan's potentials include the contact potential between the sodium and his copper collector (p. 372), so their offset is not a work function and the page compares only the slope.
 
 ## Change checklist
@@ -268,7 +282,7 @@ When adding or changing a model, add or update tests for:
 
 ## Model boundaries to keep visible
 
-- **Double slit:** far field, monochromatic source, ideal slits and screen, no decoherence unless the which-path control adds it; the classical-particle option is a stated model (the incoherent sum of single-slit patterns), not a prediction of a specific classical theory.
+- **Double slit:** far field, monochromatic source, ideal slits and screen, no decoherence unless the which-path control adds it; the classical-particle option is a stated model (the incoherent sum of single-slit patterns), not a prediction of a specific classical theory. Davisson and Germer's beams are compared only with the grating formula for the top layer of atoms at normal incidence; scattering from deeper layers, the electrons' wavelength inside the metal and the width of the beams are outside the comparison.
 - **Particle in a box:** one dimension, non-relativistic, no spin; walls either infinitely high or a sharp step of finite height. Real confining potentials are finite and have no sharp edges, and in a real material the electron's effective mass differs from its mass in vacuum.
 - **Wave-packet evolution:** one dimension, non-relativistic, no spin; a finite grid and time step; effects of the grid's boundaries are reported.
 - **Harmonic oscillator:** one dimension, an exactly quadratic potential, non-relativistic, no spin; real bonds are quadratic only for small stretches.

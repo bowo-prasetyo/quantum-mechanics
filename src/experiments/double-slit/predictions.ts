@@ -1,6 +1,6 @@
 import { eventsToDistinguishDistributions, electronWavelength } from '@/physics'
-import { decidedByAny, type EvidenceStatus, type Prediction } from '@/experiments/prediction'
-import { binProbabilities, detectionsToTellPatterns, detectionsWith, setupsWith, type DetectionRun } from './model'
+import { decidedByAny, observedWhen, type EvidenceStatus, type Prediction } from '@/experiments/prediction'
+import { binProbabilities, detectionsToTellPatterns, detectionsWith, isRun, setupsWith, type DetectionRun, type Look } from './model'
 
 /**
  * The fewest detections any pattern prediction accepts. The decision rule
@@ -69,7 +69,18 @@ function spacingEvidence(runs: readonly DetectionRun[]): EvidenceStatus {
 
 const sentWith = (runs: readonly DetectionRun[], test: (run: DetectionRun) => boolean) => runs.some((run) => run.positions.length > 0 && test(run))
 
-export const PREDICTIONS: readonly Prediction<DetectionRun>[] = [
+/** The simulation’s predictions read only the runs of electrons, not a look at the published data. */
+function onRuns(prediction: Prediction<DetectionRun>): Prediction<Look> {
+  const runs = (looks: readonly Look[]) => looks.filter(isRun)
+  const { hint, ...rest } = prediction
+  return {
+    ...rest,
+    evidence: (looks) => prediction.evidence(runs(looks)),
+    ...(hint ? { hint: (looks: readonly Look[]) => hint(runs(looks)) } : {}),
+  }
+}
+
+const SIMULATION: readonly Prediction<DetectionRun>[] = [
   {
     id: 'stripes',
     minLevel: 'beginner',
@@ -124,5 +135,24 @@ export const PREDICTIONS: readonly Prediction<DetectionRun>[] = [
       if (both.some((a) => a.energy === low && both.some((b) => b.energy === high && b.separation === a.separation))) return null
       return 'Keep the same slit separation at both energies.'
     },
+  },
+]
+
+export const PREDICTIONS: readonly Prediction<Look>[] = [
+  ...SIMULATION.map(onRuns),
+  {
+    id: 'davisson-germer',
+    minLevel: 'intermediate',
+    question: 'In 1927 Davisson and Germer aimed electrons of a known energy at a nickel crystal. The rows of atoms on its surface, 2.15 Å apart, act like a grating, so a beam leaves at an angle where 2.15 Å × sin θ is one wavelength. How do you expect the wavelengths measured this way to compare with λ = h/p, calculated from each electron’s energy?',
+    task: 'Show Davisson and Germer’s measurements below the simulation and compare each measured wavelength with h/p.',
+    options: [
+      { id: 'agree', label: 'They agree within a few per cent, and both get shorter as the energy rises' },
+      { id: 'fixed', label: 'They are the same at every energy: the angles are set by the crystal’s atoms, not by the electrons' },
+      { id: 'longer', label: 'They get longer as the energy rises, because faster electrons carry longer waves' },
+    ],
+    correct: 'agree',
+    explanation: 'For 15 of the 16 beams in their Table II the measured wavelength is within 3 % of h/p, from 1.12 Å at 112.5 V to 2.14 Å at 32 V; the farthest is 6 % short. As the voltage rises, each beam moves up towards the incoming electrons: a shorter wavelength needs a smaller angle. Their famous 54-volt beam at 50° gives 2.15 Å × sin 50° = 1.65 Å, against h/p = 1.67 Å. Electrons scattered by a crystal behave as waves with de Broglie’s wavelength, the same wavelength that sets the spacing of the stripes in the simulation above.',
+    evidence: observedWhen((looks) => looks.some((look) => !isRun(look))),
+    hint: (looks) => (looks.some(isRun) && !looks.some((look) => !isRun(look)) ? 'Show Davisson and Germer’s measurements to test this prediction.' : null),
   },
 ]

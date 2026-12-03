@@ -47,8 +47,30 @@ describe('double-slit page (P1 acceptance)', () => {
     expect(dots(again)).toBe(recorded)
   })
 
-  it('adds the spacing prediction from Intermediate without hiding the beginner ones', async () => {
+  it('adds the spacing and Davisson–Germer predictions from Intermediate without hiding the beginner ones', async () => {
     expect((await mount('/duality/double-slit?level=beginner')).querySelectorAll('article.prediction')).toHaveLength(2)
-    expect((await mount('/duality/double-slit?level=intermediate')).querySelectorAll('article.prediction')).toHaveLength(3)
+    expect((await mount('/duality/double-slit?level=intermediate')).querySelectorAll('article.prediction')).toHaveLength(4)
+  })
+
+  it.each<Locale>(['en', 'id', 'ja'])('shows Davisson and Germer’s measurements and unlocks their prediction, in %s', async (locale) => {
+    setLocale(locale)
+    const root = await mount('/duality/double-slit?level=intermediate')
+    const davisson = localizePredictions('double-slit', PREDICTIONS, locale).find((p) => p.id === 'davisson-germer')!
+    const target = card(root, PREDICTIONS.findIndex((p) => p.id === 'davisson-germer'))
+    expect(target.textContent).toContain(davisson.question)
+    await lockIn(target, 'agree')
+    expect(target.dataset.stage).toBe('observe')
+    expect(root.querySelector('.data-table')).toBeNull()
+    await click(button(root, localizeDoubleSlitText('Show Davisson and Germer’s measurements', locale)))
+    expect(target.dataset.stage).toBe('explain')
+    expect(target.querySelector('.verdict.right')).not.toBeNull()
+    expect(root.querySelectorAll('.data-table tbody tr')).toHaveLength(16)
+    expect(root.querySelector('.published svg')!.getAttribute('aria-label')).toBe(localizeDoubleSlitText('Wavelengths from the angles of {count} beams against h/p from their voltages, with the line where the two are equal; {within} lie within 3 % of it', locale).replace('{count}', formatNumber(16)).replace('{within}', formatNumber(15)))
+  })
+
+  it('opens with the measurements shown from a shared link', async () => {
+    const root = await mount('/duality/double-slit?level=advanced&data=davisson-germer')
+    expect(root.querySelectorAll('.data-table tbody tr')).toHaveLength(16)
+    expect(root.querySelector('.published .ring')).not.toBeNull()
   })
 })

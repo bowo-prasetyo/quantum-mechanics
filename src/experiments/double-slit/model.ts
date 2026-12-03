@@ -7,6 +7,7 @@ import {
  * The double-slit page’s model: electrons of a chosen energy pass two slits
  * 60 nm wide and land on a screen 1 m away, in the far-field model of
  * src/physics/diffraction.ts. Lengths are in metres unless a name says otherwise.
+ * The page’s only measured values are Davisson and Germer’s, in published.ts.
  */
 export const SLIT_WIDTH = 60e-9
 export const SCREEN_DISTANCE = 1
@@ -33,6 +34,16 @@ export interface DetectionRun {
   /** Where each dot is drawn up the screen, 0 to 1: drawn from the same seeded generator, for display only. */
   readonly heights: readonly number[]
 }
+
+/** The learner showed Davisson and Germer’s published measurements. */
+export interface PublishedLook {
+  readonly published: true
+}
+
+/** Everything the learner has done: runs of the simulation, and a look at the published data. */
+export type Look = DetectionRun | PublishedLook
+
+export const isRun = (look: Look): look is DetectionRun => !('published' in look)
 
 export function setupFor(energy: number, separationNm: number): TwoSlitSetup {
   return { wavelength: electronWavelength(energy), separation: separationNm * 1e-9, width: SLIT_WIDTH, screenDistance: SCREEN_DISTANCE }

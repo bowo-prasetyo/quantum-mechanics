@@ -89,4 +89,19 @@ describe('double-slit predictions', () => {
       expect(p.options.length, p.id).toBeGreaterThanOrEqual(3)
     }
   })
+
+  it('decide the Davisson–Germer prediction when the published measurements are shown, and no simulation run decides it', () => {
+    const davisson = prediction('davisson-germer')
+    expect(davisson.minLevel).toBe('intermediate')
+    expect(davisson.evidence([])).toEqual({ kind: 'none' })
+    expect(davisson.evidence([run('both', 2000)])).toEqual({ kind: 'none' })
+    expect(davisson.evidence([run('both', 10), { published: true }])).toEqual({ kind: 'decided' })
+    expect(davisson.hint?.([run('both', 10)])).toBe('Show Davisson and Germer’s measurements to test this prediction.')
+    expect(davisson.hint?.([])).toBeNull()
+  })
+
+  it('leave the simulation’s predictions to the runs: a look at the published data decides none of them', () => {
+    for (const p of PREDICTIONS.filter((q) => q.id !== 'davisson-germer')) expect(p.evidence([{ published: true }]), p.id).toEqual({ kind: 'none' })
+    expect(prediction('stripes').evidence([{ published: true }, run('both', 3000)])).toEqual(prediction('stripes').evidence([run('both', 3000)]))
+  })
 })
