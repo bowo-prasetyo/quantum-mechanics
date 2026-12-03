@@ -13,7 +13,7 @@ type Copy = {
   readonly options: Readonly<Record<string, string>>
   readonly explanation: string
 }
-export type PredictionExperimentId = 'template' | 'double-slit' | 'particle-in-a-box' | 'wave-packet' | 'photoelectric' | 'tunnelling'
+export type PredictionExperimentId = 'template' | 'double-slit' | 'particle-in-a-box' | 'wave-packet' | 'photoelectric' | 'tunnelling' | 'stern-gerlach'
 type Catalogue = Readonly<Record<string, Copy>>
 type LocalizedCatalogues = Record<Exclude<Locale, 'en'>, Record<PredictionExperimentId, Catalogue>>
 
@@ -251,6 +251,68 @@ const catalogues: LocalizedCatalogues = {
         explanation: "Di atas penghalang, gelombang di dalamnya berosilasi dengan bilangan gelombang q = √(2m(E − V₀))/ħ. Gelombang yang dipantulkan di kedua tepi saling meniadakan ketika qa adalah kelipatan bulat π, dan saat itu tidak ada yang dipantulkan: T = 1. Untuk 3 eV terhadap 2 eV hal itu terjadi pada a ≈ 0,61 nm, sehingga penghalang 0,6 nm meneruskan sekitar 97 % paket, dibandingkan 75 % untuk 0,3 nm. Sebaran energi paket membuatnya tidak tepat mencapai 100 %.",
       },
     },
+    'stern-gerlach': {
+      'spots': {
+        question: "Atom dari tungku panas, dengan momen magnet yang mengarah ke segala arah, melewati satu per satu sebuah magnet yang mendorongnya ke atas atau ke bawah menurut kemiringan momennya. Apa yang akan terbentuk di layar?",
+        task: "Pilih satu magnet dan kirim atom sampai buktinya memutuskan. Amati di mana setiap atom mendarat.",
+        options: {
+          'two': "Dua bintik terpisah, satu di atas dan satu di bawah, tanpa apa pun di antaranya",
+          'smear': "Satu coretan panjang dari atas ke bawah: setiap atom didorong sebesar yang bergantung pada kemiringannya",
+          'middle': "Satu bintik di tengah: kemiringan yang acak saling meniadakan",
+        },
+        explanation: "Setiap atom mendarat di salah satu dari dua bintik, tidak pernah di antaranya, dan kira-kira separuhnya mendarat di masing-masing bintik. Momen magnet klasik dapat mengarah ke sudut mana pun, sehingga dorongannya akan menyebarkan atom menjadi coretan yang bersambung; itulah yang ingin dibuktikan atau dibantah oleh Gerlach dan Stern. Dua bintik berarti komponen spin sepanjang sumbu magnet hanya dapat bernilai dua, +ħ/2 atau −ħ/2, ke mana pun momen atom itu “mengarah” sebelumnya.",
+      },
+      'repeat': {
+        question: "Magnet pertama sepanjang z memilah atom, dan sebuah penghalang menghentikan berkas bawahnya. Berkas atas masuk ke magnet kedua, juga sepanjang z. Berapa fraksi atom yang mencapai layar mendarat di bintik atasnya?",
+        task: "Pilih dua magnet, putar magnet kedua ke 0°, dan kirim atom sampai buktinya memutuskan.",
+        options: {
+          'all': "Semuanya: atom-atom itu sudah ditemukan atas sepanjang z",
+          'half': "Kira-kira separuh: setiap magnet memilah atom dari awal lagi",
+          'most': "Kira-kira tiga perempat: pemilahan pertama tidak sempurna, dan sebagian bergeser kembali",
+        },
+        explanation: "Setiap atom mendarat di bintik atas. Atom yang keluar dari berkas atas magnet pertama memberikan jawaban yang sama ketika pertanyaan yang sama diajukan lagi: mengukur komponen yang sama dua kali berturut-turut memberikan hasil yang sama. Dalam model, pengukuran pertama meninggalkan atom dalam keadaan atas sepanjang z, dan magnet sepanjang z menemukan atas dengan peluang 1.",
+      },
+      'perpendicular': {
+        question: "Atom keluar dari berkas atas magnet pertama, jadi atom itu atas sepanjang z. Magnet kedua diputar ke 90°, sepanjang x. Di mana atom-atom itu mendarat?",
+        task: "Pilih dua magnet, putar magnet kedua ke 90°, dan kirim atom sampai buktinya memutuskan.",
+        options: {
+          'half': "Kira-kira separuh di setiap bintik, dalam urutan acak",
+          'up': "Semuanya di bintik atas: atom-atom itu sudah dipilah",
+          'straight': "Di satu bintik di tengah: atom yang mengarah sepanjang z tidak memiliki spin sepanjang x, jadi tidak didorong",
+        },
+        explanation: "Atom-atom terbelah lagi menjadi dua bintik, kira-kira separuh masing-masing, dalam urutan yang tidak dapat diramalkan. Mengetahui spin sepanjang z tidak memberi tahu apa pun tentang ke mana spin itu akan ditemukan sepanjang x. Jawabannya juga bukan nol: pengukuran sepanjang x, seperti sepanjang sumbu mana pun, selalu memberikan +ħ/2 atau −ħ/2. Dalam model, atas sepanjang z adalah superposisi setara dari atas dan bawah sepanjang x, sehingga setiap hasil berpeluang ½.",
+      },
+      'erase': {
+        question: "Tiga magnet: sepanjang z, lalu sepanjang x, lalu sepanjang z lagi. Penghalang menghentikan berkas bawah dua magnet pertama. Atom yang mencapai magnet ketiga ditemukan atas sepanjang z, lalu atas sepanjang x. Berapa fraksi yang mendarat di bintik atasnya?",
+        task: "Pilih tiga magnet, putar magnet tengah ke 90°, dan kirim atom sampai buktinya memutuskan.",
+        options: {
+          'half': "Kira-kira separuh: pengukuran sepanjang x menghapus jawaban sebelumnya sepanjang z",
+          'up': "Semuanya: atom-atom itu ditemukan atas sepanjang z, dan sejak itu tidak ada yang mengubahnya",
+          'most': "Kira-kira tiga perempat: pengukuran sepanjang x hanya mengaburkan jawaban sebelumnya",
+        },
+        explanation: "Kira-kira separuh mendarat di masing-masing bintik, persis seolah-olah magnet pertama tidak pernah ada. Pengukuran sepanjang x meninggalkan atom dalam keadaan atas sepanjang x, yang merupakan superposisi setara dari atas dan bawah sepanjang z, sehingga hasil sebelumnya sepanjang z hilang. Tidak ada cara untuk mengetahui spin sepanjang z dan sepanjang x sekaligus: mengajukan satu pertanyaan menghapus jawaban pertanyaan yang lain.",
+      },
+      'angle': {
+        question: "Atom yang atas sepanjang z masuk ke magnet kedua yang diputar 60°. Berapa fraksi yang mendarat di bintik atasnya?",
+        task: "Pilih dua magnet, putar magnet kedua ke 60°, dan kirim atom sampai buktinya memutuskan.",
+        options: {
+          'three': "Kira-kira tiga perempat: cos²(30°) = 0,75",
+          'half': "Kira-kira separuh: magnet mana pun yang tidak sejajar dengan yang pertama memberikan lempar koin",
+          'between': "Semuanya di satu bintik di tengah ketinggian: setiap atom didorong menurut komponennya sepanjang magnet, cos 60° = ½",
+        },
+        explanation: "Kira-kira tiga perempat mendarat di bintik atas, dan setiap atom berada di salah satu dari dua bintik. Peluang atas sepanjang sumbu yang membentuk sudut θ terhadap penyiapan adalah cos²(θ/2): 1 pada 0°, ½ pada 90°, 0 pada 180°, dan cos²(30°) = 0,75 pada 60°. Rata-rata hasilnya, +1 untuk atas dan −1 untuk bawah, adalah 0,75 − 0,25 = ½ = cos 60°: komponen klasik hanya muncul sebagai rata-rata atas banyak atom, tidak pernah pada satu atom.",
+      },
+      'opposite': {
+        question: "Atom yang atas sepanjang z masuk ke magnet kedua yang diputar 180°, terbalik. Bintik “atas”-nya adalah bintik untuk spin atas sepanjang sumbunya sendiri yang terbalik. Berapa fraksi yang mendarat di sana?",
+        task: "Pilih dua magnet, putar magnet kedua ke 180°, dan kirim atom sampai buktinya memutuskan.",
+        options: {
+          'down': "Tidak ada: setiap atom mendarat di bintik “bawah”-nya",
+          'up': "Semuanya: magnet itu mengukur sepanjang garis yang sama dengan magnet pertama",
+          'half': "Kira-kira separuh: pengaturan magnet yang berbeda memberikan lempar koin",
+        },
+        explanation: "Setiap atom mendarat di bintik “bawah” magnet yang terbalik: atas sepanjang z adalah bawah sepanjang −z. Keadaan untuk arah yang berlawanan dalam ruang, |↑θ⟩ dan |↑(θ + 180°)⟩, saling ortogonal, sehingga sebagai vektor keduanya berselisih 90°. Itulah sebabnya amplitudo bergantung pada setengah sudut, |↑θ⟩ = cos(θ/2)|↑z⟩ + sin(θ/2)|↓z⟩, dan mengapa memutar spin satu putaran penuh 360° mengalikan keadaannya dengan −1, sebuah fase global yang tidak dapat dilihat oleh pengukuran apa pun. Matematika dua tingkat yang sama menjelaskan qubit; pelajaran sfer Bloch di Glass Qubit melanjutkannya dari sana.",
+      },
+    },
   },
   ja: {
     template: {
@@ -483,6 +545,68 @@ const catalogues: LocalizedCatalogues = {
           'same': "変わらない：障壁より高ければ幅は関係ない",
         },
         explanation: "障壁より高いエネルギーでは、障壁の中の波は波数 q = √(2m(E − V₀))/ħ で振動します。qa が π の整数倍になると両端で反射した波が打ち消し合い、反射はなくなって T = 1 になります。2 eV に対して 3 eV では a ≈ 0.61 nm でそうなるので、0.6 nm の障壁はパケットの約 97 % を通し、0.3 nm では 75 % です。パケットのエネルギーに広がりがあるため、ちょうど 100 % にはなりません。",
+      },
+    },
+    'stern-gerlach': {
+      'spots': {
+        question: "熱い炉から出た原子は、磁気モーメントがあらゆる向きを向いています。原子は 1 個ずつ磁石を通り、モーメントの傾きに応じて上か下に押されます。スクリーンには何ができるでしょうか。",
+        task: "磁石 1 個を選び、証拠が決着するまで原子を送りましょう。それぞれの原子がどこに届くかを見ます。",
+        options: {
+          'two': "上と下に 1 つずつ、離れた 2 つのスポットができ、その間には何もない",
+          'smear': "上から下まで 1 本の長い帯：原子は傾きに応じた量だけ押される",
+          'middle': "真ん中に 1 つのスポット：ばらばらな傾きが打ち消し合う",
+        },
+        explanation: "どの原子も 2 つのスポットのどちらかに届き、その間には決して届きません。それぞれのスポットにおよそ半数ずつです。古典的な磁気モーメントはどの角度でも向けるので、その押しによって原子は連続した帯に広がるはずでした。ゲルラッハとシュテルンが確かめようとしたのはそこです。スポットが 2 つということは、磁石の軸に沿ったスピン成分が、原子のモーメントがそれまでどちらを「向いて」いたかにかかわらず、+ħ/2 か −ħ/2 の 2 つの値しかとれないことを意味します。",
+      },
+      'repeat': {
+        question: "z 軸方向の 1 番目の磁石が原子を振り分け、ブロックが下側のビームを止めます。上側のビームは、同じく z 軸方向の 2 番目の磁石に入ります。スクリーンに届いた原子のうち、上のスポットに入る割合はどれだけでしょうか。",
+        task: "磁石 2 個を選び、2 番目を 0° にして、証拠が決着するまで原子を送りましょう。",
+        options: {
+          'all': "すべて：これらの原子は z に沿って上とすでにわかっている",
+          'half': "およそ半分：磁石はそのたびに原子を新たに振り分ける",
+          'most': "およそ 4 分の 3：最初の振り分けは完全ではなく、一部は戻ってしまう",
+        },
+        explanation: "すべての原子が上のスポットに届きます。1 番目の磁石の上側のビームから出た原子は、同じ問いをもう一度されると同じ答えを返します。同じ成分を続けて 2 回測ると、同じ結果になるのです。モデルでは、最初の測定で原子は z に沿って上の状態になり、z 軸方向の磁石は確率 1 で上を見いだします。",
+      },
+      'perpendicular': {
+        question: "原子は 1 番目の磁石の上側のビームから出てくるので、z に沿って上です。2 番目の磁石は 90° 回して x 軸方向にします。原子はどこに届くでしょうか。",
+        task: "磁石 2 個を選び、2 番目を 90° にして、証拠が決着するまで原子を送りましょう。",
+        options: {
+          'half': "それぞれのスポットにおよそ半分ずつ、ランダムな順序で",
+          'up': "すべて上のスポット：すでに振り分けられている",
+          'straight': "真ん中の 1 つのスポット：z を向いた原子には x 方向のスピンがないので、押されない",
+        },
+        explanation: "原子は再び 2 つのスポットにおよそ半分ずつ、予測できない順序で分かれます。z に沿ったスピンがわかっていても、x に沿ってどちらに見つかるかは何もわかりません。答えがゼロになることもありません。x に沿った測定も、どの軸に沿った測定とも同じく、必ず +ħ/2 か −ħ/2 を与えます。モデルでは、z に沿った上は x に沿った上と下の等しい重ね合わせなので、どちらの結果も確率 ½ です。",
+      },
+      'erase': {
+        question: "磁石を 3 個、z 方向、x 方向、再び z 方向の順に並べます。最初の 2 個ではブロックが下側のビームを止めます。3 番目の磁石に届く原子は、z に沿って上、次に x に沿って上と測定されています。その上のスポットに入る割合はどれだけでしょうか。",
+        task: "磁石 3 個を選び、真ん中を 90° にして、証拠が決着するまで原子を送りましょう。",
+        options: {
+          'half': "およそ半分：x に沿った測定が、z に沿った以前の答えを消した",
+          'up': "すべて：z に沿って上と測定されており、その後それを変えるものは何もない",
+          'most': "およそ 4 分の 3：x に沿った測定は以前の答えをぼかしただけ",
+        },
+        explanation: "それぞれのスポットにおよそ半分ずつ届きます。まるで 1 番目の磁石が最初からなかったかのようです。x に沿って測ると原子は x に沿って上の状態になり、それは z に沿った上と下の等しい重ね合わせなので、z に沿った以前の結果は失われます。z に沿ったスピンと x に沿ったスピンを同時に知る方法はありません。一方の問いを発すると、もう一方の答えが消えるのです。",
+      },
+      'angle': {
+        question: "z に沿って上の原子が、60° 回した 2 番目の磁石に入ります。その上のスポットに入る割合はどれだけでしょうか。",
+        task: "磁石 2 個を選び、2 番目を 60° にして、証拠が決着するまで原子を送りましょう。",
+        options: {
+          'three': "およそ 4 分の 3：cos²(30°) = 0.75",
+          'half': "およそ半分：1 番目とそろっていない磁石では、どれも硬貨投げになる",
+          'between': "すべて中間の高さの 1 つのスポット：原子は磁石に沿った成分 cos 60° = ½ に応じて押される",
+        },
+        explanation: "およそ 4 分の 3 が上のスポットに届き、どの原子も 2 つのスポットのどちらかにあります。準備した向きから角度 θ の軸に沿って上になる確率は cos²(θ/2) で、0° で 1、90° で ½、180° で 0、60° で cos²(30°) = 0.75 です。上を +1、下を −1 とした結果の平均は 0.75 − 0.25 = ½ = cos 60° です。古典的な成分は多数の原子にわたる平均としてだけ現れ、1 個の原子に現れることはありません。",
+      },
+      'opposite': {
+        question: "z に沿って上の原子が、180° 回して上下逆さにした 2 番目の磁石に入ります。この磁石の「上」のスポットは、逆向きになったその磁石自身の軸に沿って上のスピンのためのものです。そこに入る割合はどれだけでしょうか。",
+        task: "磁石 2 個を選び、2 番目を 180° にして、証拠が決着するまで原子を送りましょう。",
+        options: {
+          'down': "ゼロ：どの原子もその磁石の「下」のスポットに届く",
+          'up': "すべて：この磁石は 1 番目と同じ直線に沿って測る",
+          'half': "およそ半分：磁石の設定が違えば硬貨投げになる",
+        },
+        explanation: "どの原子も、逆さにした磁石の「下」のスポットに届きます。z に沿った上は −z に沿った下だからです。空間で逆向きの方向に対応する状態 |↑θ⟩ と |↑(θ + 180°)⟩ は直交していて、ベクトルとしては 90° 離れています。振幅が半分の角度に依存して |↑θ⟩ = cos(θ/2)|↑z⟩ + sin(θ/2)|↓z⟩ となるのも、スピンを 360° まるごと回すと状態が −1 倍になるのもそのためです。この −1 はどの測定でも見えない全体位相です。同じ 2 準位の数学が量子ビットを記述します。Glass Qubit のブロッホ球のレッスンがその先を扱います。",
       },
     },
   },

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Stern–Gerlach experiment
+
+- **Stern–Gerlach experiment** (Module 6), at `/spin/stern-gerlach`: silver atoms from an oven go through one, two or three magnets, with blocks on the lower beams and the turned magnet's angle on a slider. Each atom's path is drawn from the Born probabilities by a seeded generator, so a shared link replays the sample. The page labels it a simulated sample.
+- Predictions:
+  - Beginner: two spots, not a smear; the same answer along the same axis; half and half at 90°; a measurement along x erasing the answer along z.
+  - Intermediate: three quarters at 60°, not a coin toss.
+  - Advanced: the reversed magnet and the half angle.
+
+  Each is decided by enough atoms to tell the correct fraction from the nearest wrong one (20 or 54). Seeded simulation shows each is decided correctly in at least 96 % of samples.
+- Engine: `spin.ts`, spin ½ along an axis, validated against the Born rule, the eigenvalue equation and the rotation's −1 after a full turn.
+
 ### Quantum tunnelling: barrier height, and accuracy at every setting
 
 - A new beginner prediction asks what happens when the barrier is made twice as high, from 2 eV to 4 eV, with 1 eV against 0.3 nm. Transmission falls about twelvefold. The page now has a prediction for each of energy, width and height.

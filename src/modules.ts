@@ -78,7 +78,7 @@ export const MODULES: readonly ModuleEntry[] = [
     title: 'Angular momentum and spin',
     role: 'Quantised outcomes with no classical counterpart, measured along different axes.',
     experiments: [
-      { id: 'stern-gerlach', title: 'Stern–Gerlach experiment', summary: 'Send atoms through a magnet and measure their spin along different axes. How many outcomes appear?' },
+      { id: 'stern-gerlach', title: 'Stern–Gerlach experiment', summary: 'Send atoms through a magnet and measure their spin along different axes. How many outcomes appear?', path: '/spin/stern-gerlach' },
     ],
   },
   {

@@ -31,6 +31,7 @@ Dependencies point one way: pages use components, the engine and i18n; the engin
 | `bound-states.ts` | Infinite well: E_n, eigenfunctions, exact time evolution of superpositions, ⟨x⟩(t) | Orthonormality, n − 1 nodes, stationary densities, the period h/(E₂ − E₁) |
 | `schrodinger.ts` | 1D Crank–Nicolson solver (tridiagonal), Gaussian packets, the exact free-packet width, `MIN_POINTS_PER_WAVELENGTH` | Exact free spreading and drift, box eigenstates stationary, second-order convergence, norm conserved, at the experiment's own resolution |
 | `barrier.ts` | Exact transmission through a rectangular barrier (below, at and above its height), the thick-barrier approximation, and the transmission of a Gaussian packet averaged over its wave numbers | Independent Runge–Kutta integration of the time-independent equation to 10⁻⁸, continuity at E = V₀, limits, resonance at qa = π |
+| `spin.ts` | Spin ½ along an axis in the x–z plane: up and down states, σθ, the rotation exp(−iασy/2), cos²((θ₂ − θ₁)/2), the unpolarised beam | Orthonormal eigenstates of a Hermitian σθ, Born probabilities against the closed form at every angle, orthogonal opposite directions, −1 after a full turn, z–x–z gives ½ |
 | `photoemission.ts` | Einstein's relation: photon energy, threshold, K_max, stopping voltage, slope h/e, emission rate | Threshold, slope h/e, K_max independent of intensity |
 
 Tolerances are in `tolerances.ts` and match the [scientific validation policy](../science/SCIENTIFIC_VALIDATION.md).
@@ -62,6 +63,7 @@ The route exists only when `import.meta.env.DEV` or `VITE_TEMPLATE=1` (`src/rout
 | Double slit | `/duality/double-slit` | Simulated sample | Stripes and which-path (beginner), decided by χ² event counts; fringe spacing against energy (intermediate) |
 | Wave-packet evolution | `/wave-function/wave-packet` | Numerical model | Width and the narrow packet (beginner); speed (intermediate) |
 | Particle in a box | `/systems/particle-in-a-box` | Exact model | Width and stationary state (beginner); the swinging superposition (intermediate); nodes (advanced) |
+| Stern–Gerlach experiment | `/spin/stern-gerlach` | Simulated sample | Two spots, repeat along z, perpendicular, and erasure with three magnets (beginner); three quarters at 60° (intermediate); the reversed magnet (advanced) |
 | Quantum tunnelling | `/systems/tunnelling` | Numerical model, compared with the exact packet transmission | Below the barrier, doubling its width and doubling its height (beginner); above the barrier (intermediate); resonance above the barrier (advanced) |
 
 Each keeps its setup in the link (`useQuerySync`), the double slit also its seed. Shared pieces: `plot.ts` (scales, paths and ticks for the SVG plots), `copy.ts` (`createLocalizer` for a page's dictionary) and the `.lab-*` classes in `styles/lesson.css`. Test helpers end in `.testing.ts` (`copy-check.testing.ts` for dictionary completeness, `mount.testing.ts` for mounting a page and driving its cards, sliders and an animation clock) and are excluded from the app build.

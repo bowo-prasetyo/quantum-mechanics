@@ -24,7 +24,7 @@ How the code is organised, and how to add an experiment: [architecture](docs/eng
 ## Experiments
 
 <!-- catalogue:start (generated from src/modules.ts by `npm run docs:catalogue`; do not edit by hand) -->
-Five of the eleven planned experiments built, across eight modules.
+Six of the eleven planned experiments built, across eight modules.
 
 **Module 1 · The breakdown of classical physics.** Observations that classical physics cannot explain, and the quantised energy that does.
 
@@ -51,7 +51,7 @@ Five of the eleven planned experiments built, across eight modules.
 
 **Module 6 · Angular momentum and spin.** Quantised outcomes with no classical counterpart, measured along different axes.
 
-- Stern–Gerlach experiment (planned): Send atoms through a magnet and measure their spin along different axes. How many outcomes appear?
+- [Stern–Gerlach experiment](https://bowo-prasetyo.github.io/quantum-mechanics/#/spin/stern-gerlach): Send atoms through a magnet and measure their spin along different axes. How many outcomes appear?
 
 **Module 7 · Composite systems and entanglement.** Correlations between two particles that no properties fixed in advance can produce.
 

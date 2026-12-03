@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'vitest'
+import { createRandom } from '@/physics'
+import { ANGLE, sendAtoms, type AtomRun, type Hit } from './model'
+import { CORRECT, MIN_ATOMS, OPTION_FRACTIONS, PREDICTIONS, REQUIRED, SETTINGS, atomsAt } from './predictions'
+
+const prediction = (id: string) => PREDICTIONS.find((p) => p.id === id)!
+const runWith = (setup: AtomRun['setup'], angle: number, ups: number, downs = 0): AtomRun => ({
+  setup, angle, sent: ups + downs, blocked: 0,
+  hits: [...Array<Hit>(ups).fill({ outcome: 0, x: 0, y: 1 }), ...Array<Hit>(downs).fill({ outcome: 1, x: 0, y: -1 })],
+})
+
+/** The first `count` atoms to reach the screen with a prediction’s apparatus, from one seed. */
+function sample(id: keyof typeof SETTINGS, count: number, seed: number): Hit[] {
+  const random = createRandom(seed)
+  const { setup, angle } = SETTINGS[id]
+  const hits: Hit[] = []
+  while (hits.length < count) hits.push(...sendAtoms(setup, angle, 10, random).hits)
+  return hits.slice(0, count)
+}
+
+describe('Stern–Gerlach predictions', () => {
+  it('ask for angles on the slider’s steps', () => {
+    for (const { angle } of Object.values(SETTINGS)) expect((angle - ANGLE.min) % ANGLE.step).toBe(0)
+  })
+
+  it('need 20 atoms where a few rule out every wrong option, and 54 to tell three quarters from a half', () => {
+    expect(REQUIRED).toEqual({ spots: MIN_ATOMS, repeat: 20, perpendicular: 20, erase: 54, angle: 54, opposite: 20 })
+  })
+
+  it('count only atoms on the screen with the apparatus they ask for; with one magnet the angle does not matter', () => {
+    expect(atomsAt([runWith('one', 120, 5, 5)], 'spots')).toBe(10)
+    expect(atomsAt([runWith('two', 90, 5, 5), runWith('two', 60, 3)], 'perpendicular')).toBe(10)
+    expect(atomsAt([runWith('three', 90, 5)], 'perpendicular')).toBe(0)
+  })
+
+  it('collect, then decide, only at the setting they ask for, and hint when the learner is elsewhere', () => {
+    const erase = prediction('erase')
+    expect(erase.evidence([])).toEqual({ kind: 'none' })
+    expect(erase.evidence([runWith('two', 90, 30, 30)])).toEqual({ kind: 'none' })
+    expect(erase.hint?.([runWith('two', 90, 30, 30)])).toBe('Choose three magnets and turn the middle one to 90° to test this prediction.')
+    expect(erase.evidence([runWith('three', 90, 20, 20)])).toEqual({ kind: 'collecting', events: 40, required: 54 })
+    expect(erase.hint?.([runWith('three', 90, 20, 20)])).toBeNull()
+    expect(erase.evidence([runWith('three', 90, 27, 27)])).toEqual({ kind: 'decided' })
+    expect(prediction('spots').evidence([runWith('one', 0, 10, 10)])).toEqual({ kind: 'decided' })
+    for (const p of PREDICTIONS) expect(p.hint?.([]) ?? null, p.id).toBeNull()
+  })
+
+  // At the number of atoms that decides it, the observed fraction of up must be closer to the correct option’s than to every
+  // wrong option’s in at least 95 % of samples (1000 seeds), and no atom may land where a wrong option’s spot would be.
+  it.each(Object.keys(SETTINGS) as (keyof typeof SETTINGS)[])('decide %s correctly in at least 95 %% of seeded samples', (id) => {
+    const fractions = OPTION_FRACTIONS[id]
+    const right = fractions[CORRECT[id]]!
+    const wrong = Object.entries(fractions).filter(([key, f]) => key !== CORRECT[id] && f !== null).map(([, f]) => f!)
+    let correct = 0
+    for (let seed = 1; seed <= 1000; seed++) {
+      const hits = sample(id, REQUIRED[id], seed)
+      for (const hit of hits) expect(Math.abs(hit.y)).toBeGreaterThan(0.5)
+      const fraction = hits.filter((h) => h.outcome === 0).length / hits.length
+      if (wrong.every((w) => Math.abs(fraction - right) < Math.abs(fraction - w))) correct += 1
+    }
+    expect(correct / 1000).toBeGreaterThanOrEqual(0.95)
+  })
+
+  it('name a correct option that exists, with fractions for every option, and credible wrong options', () => {
+    for (const p of PREDICTIONS) {
+      expect(p.options.map((o) => o.id), p.id).toContain(p.correct)
+      expect(p.correct).toBe(CORRECT[p.id as keyof typeof CORRECT])
+      expect(Object.keys(OPTION_FRACTIONS[p.id as keyof typeof OPTION_FRACTIONS]).sort(), p.id).toEqual(p.options.map((o) => o.id).sort())
+      expect(p.options.length, p.id).toBeGreaterThanOrEqual(3)
+    }
+  })
+})
