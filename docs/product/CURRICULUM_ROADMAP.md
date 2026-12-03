@@ -1,6 +1,6 @@
 # Curriculum roadmap
 
-> Status: **proposed** (December 2026). It becomes agreed when the product owner merges it.
+> Status: **agreed** (December 2026), merged by the product owner in [quantum-mechanics#1](https://github.com/bowo-prasetyo/quantum-mechanics/pull/1). Change it in a pull request of its own.
 
 ## Purpose
 
@@ -45,6 +45,8 @@ Before any experiment, in this order:
 5. **The four-kinds marking for *Meaning*** (vision principle 6) in the experiment copy format, with its test.
 
 P0 adds no experiment. Its test is that a placeholder experiment page can be built from the catalogue, in all three languages, with a seeded statistical prediction that unlocks correctly.
+
+*Built:* the template experiment (`src/experiments/template/`, development and CI only) is that placeholder; its test is `TemplateView.test.ts`. See the [architecture](../engineering/ARCHITECTURE.md).
 
 ## P1 — The first learning journey: four experiments
 

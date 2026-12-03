@@ -1,0 +1,19 @@
+import type { Locale } from '@/i18n/locales'
+
+/**
+ * The sister apps (docs/product/FAMILY.md). Links to them are plain: no
+ * tracking parameters. Glass Qubit reads a `lang` parameter, so its link opens
+ * in the language the learner is already reading; Physica does not read one,
+ * so its link has none.
+ */
+export const SISTER_APPS = {
+  physica: { name: 'Physica', url: 'https://bowo-prasetyo.github.io/physics-lab/', readsLanguage: false },
+  glassQubit: { name: 'Glass Qubit', url: 'https://bowo-prasetyo.github.io/quantum-lab/', readsLanguage: true },
+} as const
+
+export type SisterApp = keyof typeof SISTER_APPS
+
+export function sisterAppUrl(app: SisterApp, locale: Locale): string {
+  const { url, readsLanguage } = SISTER_APPS[app]
+  return readsLanguage ? `${url}?lang=${locale}` : url
+}

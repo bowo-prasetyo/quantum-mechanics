@@ -1,0 +1,31 @@
+/* Layout shared by every experiment page (see src/experiments/layout.test.ts). */
+.lesson { display: flex; flex-direction: column; gap: 28px; padding-top: 28px; padding-bottom: 48px; }
+.lesson h2 { display: flex; align-items: center; gap: 10px; }
+.step-no { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 0.9rem; }
+.prediction-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; align-items: start; }
+.prose p, .prose li { max-width: 75ch; }
+.next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.next p { margin: 0; }
+
+/* Mathematics and Meaning start collapsed so the page leads with the phenomenon. */
+.lesson-disclosure { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: clip; }
+.lesson-disclosure > summary { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 16px; color: var(--accent); font-weight: 700; cursor: pointer; list-style-position: inside; }
+.lesson-disclosure[open] > summary { border-bottom: 1px solid var(--border); background: var(--surface-2); }
+.lesson-disclosure > section { padding: 18px; }
+.lesson-disclosure > section > h2 { margin-top: 0; }
+.lesson-disclosure > summary:focus-visible { outline-offset: -3px; }
+
+.lesson input[type='range'] { min-height: 36px; touch-action: pan-y; cursor: pointer; }
+.lesson .table-scroll { max-width: 100%; overflow-x: auto; }
+.lesson table { border-collapse: collapse; }
+.lesson th, .lesson td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+@media (max-width: 640px) {
+  .lesson { gap: 22px; padding-top: 20px; }
+  .lesson .card { padding: 14px; }
+  .prediction-grid { grid-template-columns: minmax(0, 1fr); }
+  .lesson .nav-links { flex-wrap: wrap; gap: 10px 16px; }
+  .lesson input[type='range'] { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson * { scroll-behavior: auto !important; }
+}
