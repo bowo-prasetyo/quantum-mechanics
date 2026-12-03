@@ -10,7 +10,7 @@ const onStep = (value: number, range: { min: number; step: number }) => Math.abs
 
 describe('tunnelling predictions', () => {
   it('ask for settings on the sliders’ steps', () => {
-    for (const s of [SETTINGS.below, SETTINGS.above]) {
+    for (const s of [SETTINGS.below, SETTINGS.higher, SETTINGS.above]) {
       expect(onStep(s.energy, ENERGY)).toBe(true)
       expect(onStep(s.height, HEIGHT)).toBe(true)
     }
@@ -31,6 +31,13 @@ describe('tunnelling predictions', () => {
     expect(width.evidence([run(1, 2, 0.3, 0.17)])).toEqual({ kind: 'none' })
     expect(width.hint?.([run(1, 2, 0.3, 0.17)])).toBe('Now run 1 eV against a 2 eV barrier 0.6 nm wide.')
     expect(width.evidence([run(1, 2, 0.3, 0.17), run(1, 2, 0.6, 0.009)])).toEqual({ kind: 'decided' })
+
+    const height = prediction('height')
+    expect(height.evidence([run(1, 4, 0.3, 0.015)])).toEqual({ kind: 'none' })
+    expect(height.hint?.([run(1, 4, 0.3, 0.015)])).toBe('Now run 1 eV against a 2 eV barrier 0.3 nm wide.')
+    expect(height.hint?.([run(1, 2, 0.3, 0.17)])).toBe('Now run 1 eV against a 4 eV barrier 0.3 nm wide.')
+    expect(height.evidence([run(1, 2, 0.3, 0.17), run(1, 4, 0.6, 0.0002)])).toEqual({ kind: 'none' })
+    expect(height.evidence([run(1, 2, 0.3, 0.17), run(1, 4, 0.3, 0.015)])).toEqual({ kind: 'decided' })
 
     expect(prediction('above').evidence([run(3, 2, 0.6, 0.97)])).toEqual({ kind: 'none' })
     expect(prediction('above').evidence([run(3, 2, 0.3, 0.75)])).toEqual({ kind: 'decided' })

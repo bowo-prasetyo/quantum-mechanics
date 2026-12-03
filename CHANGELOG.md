@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Quantum tunnelling: barrier height, and accuracy at every setting
+
+- A new beginner prediction asks what happens when the barrier is made twice as high, from 2 eV to 4 eV, with 1 eV against 0.3 nm. Transmission falls about twelvefold. The page now has a prediction for each of energy, width and height.
+- The page's grid is twice as fine (0.01 nm). A run of every one of the 880 slider settings showed the first grid differing from the exact result by up to 6.8 % near E = V₀, although the page promised 1 % wherever T was above 10⁻³. Now every setting is within 2 %, and the page says so.
+
 ### Quantum tunnelling
 
 - **Quantum tunnelling** (Module 4), at `/systems/tunnelling`: an electron's wave packet meets a rectangular barrier, with sliders for the energy, the barrier's height and its width. The Crank–Nicolson solver evolves it until it has left the barrier, and the page shows how much was transmitted and reflected, labelled as a numerical model, beside the exact transmission at Intermediate and the exact packet average at Advanced.

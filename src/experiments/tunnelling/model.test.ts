@@ -31,10 +31,11 @@ describe('tunnelling model: domain rules', () => {
 })
 
 describe('tunnelling model against the exact transmission', () => {
-  // Measured: within 0.5 % at every prediction setting (docs/science/SCIENTIFIC_VALIDATION.md).
+  // Measured: within 0.3 % at every prediction setting (docs/science/SCIENTIFIC_VALIDATION.md).
   it.each([
     [SETTINGS.below, SETTINGS.thin],
     [SETTINGS.below, SETTINGS.thick],
+    [SETTINGS.higher, SETTINGS.thin],
     [SETTINGS.above, SETTINGS.thin],
     [SETTINGS.above, SETTINGS.thick],
   ])('agrees within 1 %% at the prediction setting %o, a = %s nm, conserving probability', ({ energy, height }, width) => {
@@ -46,16 +47,19 @@ describe('tunnelling model against the exact transmission', () => {
     expect(Math.abs(evolution.latest.total - 1)).toBeLessThan(1e-9)
   })
 
-  // At the extremes the decay inside the barrier is resolved less well (κΔx up to 0.2): measured within 4.3 %.
+  // A sweep of all 880 slider settings measured at most 1.75 %, at 2.75 eV against 3 eV and 1 nm. Near E = V₀ a wide
+  // barrier's transmission changes fastest with energy, and the grid gives each wave slightly less energy than the
+  // continuum (a fraction of about (kΔx)²/12). These are that worst case and the sliders' extremes; the page promises 2 %.
   it.each([
+    [2.75, 3, 1],
     [0.5, 4, 1],
     [3, 4, 1],
     [0.5, 4, 0.1],
-  ])('agrees within 5 %% at the sliders’ extreme E = %s eV, V₀ = %s eV, a = %s nm, finishing in time', (energy, height, width) => {
+  ])('agrees within 2 %% at the hard setting E = %s eV, V₀ = %s eV, a = %s nm, finishing in time', (energy, height, width) => {
     const { evolution, run } = finish(energy, height, width)
     expect(run.complete).toBe(true)
     expect(evolution.steps).toBeLessThan(MAX_STEPS)
-    expect(relative(run.transmitted, exactPacketTransmission(energy, height, width))).toBeLessThan(0.05)
+    expect(relative(run.transmitted, exactPacketTransmission(energy, height, width))).toBeLessThan(0.02)
   })
 
   it('passes everything with no barrier', () => {
@@ -73,6 +77,12 @@ describe('the numbers the explanations quote', () => {
     expect(Math.round(below(SETTINGS.thin) * 100)).toBe(17)
     expect(below(SETTINGS.thick)).toBeLessThan(0.01)
     expect(Math.round(below(SETTINGS.thin) / below(SETTINGS.thick))).toBe(19)
+  })
+
+  it('under 2 %, about 12 times less, when the barrier is twice as high', () => {
+    const higher = exactPacketTransmission(SETTINGS.higher.energy, SETTINGS.higher.height, SETTINGS.thin)
+    expect(higher).toBeLessThan(0.02)
+    expect(Math.round(below(SETTINGS.thin) / higher)).toBe(12)
   })
 
   it('about a quarter reflected above the barrier, 75 % rising to about 97 %, resonance near 0.61 nm', () => {

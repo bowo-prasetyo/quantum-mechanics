@@ -220,6 +220,16 @@ const catalogues: LocalizedCatalogues = {
         },
         explanation: "Fungsi gelombang meluruh secara eksponensial di dalam penghalang, kira-kira sebagai e^(−κx), sehingga peluangnya turun kira-kira sebagai e^(−2κa). Melipatduakan lebar dari 0,3 nm menjadi 0,6 nm membawa transmisi dari sekitar 17 % menjadi di bawah 1 %: faktor sekitar 19. Ketajaman inilah yang dimanfaatkan mikroskop penerowongan payar untuk merasakan jarak antara ujungnya dan permukaan.",
       },
+      'height': {
+        question: "Dengan 1 eV terhadap penghalang selebar 0,3 nm, penghalang dibuat dua kali lebih tinggi, dari 2 eV menjadi 4 eV. Bagaimana peluang untuk menembus berubah?",
+        task: "Dengan energi 1 eV dan penghalang selebar 0,3 nm, jalankan paket terhadap penghalang 2 eV lalu penghalang 4 eV. Bandingkan berapa banyak yang menembus.",
+        options: {
+          'steep': "Turun jauh lebih dari setengahnya: menjadi sekitar sepersepuluh atau kurang",
+          'half': "Menjadi setengahnya: dua kali lebih tinggi, peluang setengahnya",
+          'same': "Hampir tidak berubah: penghalangnya memang sudah terlalu tinggi untuk didaki",
+        },
+        explanation: "Yang menentukan di dalam penghalang adalah seberapa jauh energi elektron kurang dari tingginya, V₀ − E. Laju peluruhan κ = √(2m(V₀ − E))/ħ tumbuh sebagai akar kekurangan itu, dan peluangnya turun kira-kira sebagai e^(−2κa). Menaikkan penghalang dari 2 eV menjadi 4 eV melipattigakan kekurangannya, dari 1 eV menjadi 3 eV, dan membawa transmisi dari sekitar 17 % menjadi di bawah 2 %: faktor sekitar 12. Terlalu tinggi untuk didaki bukanlah akhir cerita: seberapa jauh terlalu tingginya tetap berpengaruh.",
+      },
       'above': {
         question: "Sebuah elektron dengan 3 eV menghadapi penghalang yang hanya setinggi 2 eV dan selebar 0,3 nm. Partikel klasik akan selalu lolos. Apa yang terjadi pada paket gelombangnya?",
         task: "Atur energi ke 3 eV, penghalang setinggi 2 eV dan selebar 0,3 nm, lepaskan paketnya dan biarkan perhitungannya selesai.",
@@ -443,6 +453,16 @@ const catalogues: LocalizedCatalogues = {
           'same': "ほとんど変わらない：効くのは高さだけ",
         },
         explanation: "障壁の中で波動関数はおおよそ e^(−κx) のように指数関数的に減衰するので、確率はおおよそ e^(−2κa) のように下がります。幅を 0.3 nm から 0.6 nm に 2 倍にすると、透過は約 17 % から 1 % 未満になり、約 19 分の 1 です。この急激さを利用して、走査型トンネル顕微鏡は探針と表面の距離を感じ取ります。",
+      },
+      'height': {
+        question: "幅 0.3 nm の障壁に対して 1 eV のまま、障壁の高さを 2 eV から 2 倍の 4 eV にします。通り抜ける確率はどう変わるでしょうか。",
+        task: "エネルギー 1 eV、障壁の幅 0.3 nm で、高さ 2 eV の障壁と高さ 4 eV の障壁にパケットを送り、通り抜ける量を比べましょう。",
+        options: {
+          'steep': "半分よりずっと大きく減り、約 10 分の 1 以下になる",
+          'half': "半分になる：高さが 2 倍なら確率は半分",
+          'same': "ほとんど変わらない：もともと越えられないほど高かった",
+        },
+        explanation: "障壁の中で効くのは、電子のエネルギーが障壁の高さにどれだけ足りないか、つまり V₀ − E です。減衰の速さ κ = √(2m(V₀ − E))/ħ はその不足分の平方根に比例して大きくなり、確率はおおよそ e^(−2κa) のように下がります。障壁を 2 eV から 4 eV に上げると不足分は 1 eV から 3 eV へと 3 倍になり、透過は約 17 % から 2 % 未満、約 12 分の 1 になります。越えられないほど高いことで話は終わりません。どれだけ高すぎるかが、やはり効いてくるのです。",
       },
       'above': {
         question: "3 eV の電子が、高さわずか 2 eV、幅 0.3 nm の障壁に出会います。古典的な粒子なら必ず通り抜けます。波束はどうなるでしょうか。",

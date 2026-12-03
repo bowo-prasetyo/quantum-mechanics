@@ -65,18 +65,26 @@ When the solver is reused (tunnelling, harmonic oscillator), its new benchmarks 
 
 `src/physics/barrier.ts` gives the exact plane-wave transmission below, at and above the barrier's height, written with sinh(x)/x and sin(y)/y so that it stays accurate as E passes V₀, and its average over a Gaussian packet's wave numbers, |φ(k)|² ∝ exp(−2σ²(k − k₀)²), with components moving away (k ≤ 0) counted as not transmitted. `barrier.test.ts` checks it against an independent fourth-order Runge–Kutta integration of the time-independent equation (agreement to 10⁻⁸ below, at and above the barrier), continuity at E = V₀, the limits (no barrier, no energy, the thick-barrier e^(−2κa)), the resonance T = 1 at qa = π, and the packet average approaching the plane wave for a wide packet.
 
-The page evolves a packet of spread 2 nm on a grid from −60 to 60 nm with Δx = 0.02 nm and Δt = 0.01 fs. Domain rule: at least 30 grid points per wavelength at k₀ + 4σₖ, checked at the highest energy (31.8 at 3 eV). Each slider width is a whole number of cells. A run ends when less than 10⁻⁴ of the probability is left within 8 nm of the barrier, and stops early, saying so, if more than 10⁻⁴ comes within 2 nm of the grid's edges; no slider setting reaches that or the step limit. Measured agreement of the solver's transmitted probability with the exact packet average (`tunnelling/model.test.ts`):
+The page evolves a packet of spread 2 nm on a grid from −60 to 60 nm with Δx = 0.01 nm and Δt = 0.01 fs. Domain rule: at least 30 grid points per wavelength at k₀ + 4σₖ, checked at the highest energy (about 64 at 3 eV). Each slider width is a whole number of cells. A run ends when less than 10⁻⁴ of the probability is left within 8 nm of the barrier, and stops early, saying so, if more than 10⁻⁴ comes within 2 nm of the grid's edges.
 
-| Setting (E, V₀, a) | Solver | Exact packet average | Difference |
-|---|---|---|---|
-| 1 eV, 2 eV, 0.3 nm | 0.17016 | 0.17018 | −0.01 % |
-| 1 eV, 2 eV, 0.6 nm | 8.951 × 10⁻³ | 8.955 × 10⁻³ | −0.04 % |
-| 3 eV, 2 eV, 0.3 nm | 0.7450 | 0.7489 | −0.5 % |
-| 3 eV, 2 eV, 0.6 nm | 0.9729 | 0.9741 | −0.1 % |
-| 0.5 eV, 4 eV, 1 nm (the smallest) | 9.0 × 10⁻⁹ | — | +3.6 % |
-| 3 eV, 4 eV, 1 nm | 1.44 × 10⁻⁴ | — | −4.3 % |
+**Measured over every setting.** All 880 combinations the sliders allow (11 energies, 8 non-zero heights, 10 widths) were run to completion and compared with the exact packet average. None reached the grid's edges or the step limit (the most steps was 8550, about 2.4 s in Node). R + T differs from one by at most 3 × 10⁻⁶. The solver's transmitted probability is within 2 % of the exact average at every setting: within 1 % at 864 of them, and within 0.5 % at 794.
 
-The tests require 1 % at every setting a prediction uses and 5 % at the sliders' extremes, where the decay inside the barrier is resolved less well (κΔx up to 0.2). Transmitted plus reflected equals one, and the norm is conserved, in every case. The page's *Meaning* states the 1 % agreement only where T is above 10⁻³, and the explanations' quoted numbers (17 %, about 19 times less, 75 % and 97 %, resonance at a ≈ 0.61 nm) are checked against the exact formula.
+The largest differences, up to 1.75 %, are where the energy is close to the barrier's height and the barrier is wide (2.75 eV against 3 eV and 1 nm). There the transmission changes fastest with energy, and on the grid a wave of wave number k carries less energy than in continuous space, by a fraction of about (kΔx)²/12. The first version used Δx = 0.02 nm. A sweep then found differences up to 6.8 %, more than the 4.3 % that a few selected settings had suggested. Halving Δx reduced them about fourfold, as the (kΔx)² scaling predicts.
+
+`tunnelling/model.test.ts` requires 1 % at every setting a prediction uses, and 2 % at the worst case and the sliders' extremes:
+
+| Setting (E, V₀, a) | Exact packet average | Solver difference |
+|---|---|---|
+| 1 eV, 2 eV, 0.3 nm | 0.1702 | −0.00 % |
+| 1 eV, 2 eV, 0.6 nm | 8.955 × 10⁻³ | −0.01 % |
+| 1 eV, 4 eV, 0.3 nm | 1.47 × 10⁻² | +0.26 % |
+| 3 eV, 2 eV, 0.3 nm | 0.7489 | −0.13 % |
+| 3 eV, 2 eV, 0.6 nm | 0.9741 | −0.03 % |
+| 2.75 eV, 3 eV, 1 nm (the worst) | 1.76 × 10⁻² | −1.75 % |
+| 3 eV, 4 eV, 1 nm | 1.50 × 10⁻⁴ | −1.09 % |
+| 0.5 eV, 4 eV, 1 nm (the smallest T) | 8.70 × 10⁻⁹ | +0.90 % |
+
+The page's Mathematics and *Meaning* promise 2 % at every setting. The explanations' quoted numbers (17 %, about 19 times less for twice the width, about 12 times less for twice the height, 75 % and 97 %, resonance at a ≈ 0.61 nm) are checked against the exact formula.
 
 ## Numerical methods
 
