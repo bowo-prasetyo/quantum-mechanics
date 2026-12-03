@@ -82,9 +82,9 @@ const copy: CopyDictionary = {
     'Setiap permukaan memberi garis dengan kemiringan yang sama, jadi kemiringan itu mengukur h/e tanpa perlu mengetahui fungsi kerjanya:',
     'どの表面でも傾きの同じ直線になるので、仕事関数を知らなくても傾きから h/e を測れます：',
   ],
-  'An ideal surface with one work function, lit by light of a single wavelength. Every absorbed photon above the threshold frees one electron with the same probability at every frequency. Contact potentials, heat, and the spread of electron energies inside a real metal are left out, so the fastest electrons have exactly hf − φ. Every number is calculated exactly from this model; none is measured.': [
-    'Permukaan ideal dengan satu fungsi kerja, disinari cahaya dengan satu panjang gelombang. Setiap foton yang diserap di atas ambang membebaskan satu elektron dengan peluang yang sama pada setiap frekuensi. Potensial kontak, panas, dan sebaran energi elektron di dalam logam nyata diabaikan, sehingga elektron tercepat memiliki tepat hf − φ. Setiap angka dihitung secara eksak dari model ini; tidak ada yang diukur.',
-    '仕事関数が 1 つの理想的な表面に、単一の波長の光を当てます。しきい値を超えて吸収された光子は、どの振動数でも同じ確率で電子を 1 個解放します。接触電位、熱、実際の金属内部での電子のエネルギーのばらつきは除いているので、最も速い電子はちょうど hf − φ をもちます。数値はすべてこのモデルから厳密に計算したもので、測定値ではありません。',
+  'An ideal surface with one work function, lit by light of a single wavelength. Every absorbed photon above the threshold frees one electron with the same probability at every frequency. Contact potentials, heat, and the spread of electron energies inside a real metal are left out, so the fastest electrons have exactly hf − φ. Every number in the simulation is calculated exactly from this model; the only measured values are Millikan’s, in their own panel.': [
+    'Permukaan ideal dengan satu fungsi kerja, disinari cahaya dengan satu panjang gelombang. Setiap foton yang diserap di atas ambang membebaskan satu elektron dengan peluang yang sama pada setiap frekuensi. Potensial kontak, panas, dan sebaran energi elektron di dalam logam nyata diabaikan, sehingga elektron tercepat memiliki tepat hf − φ. Setiap angka dalam simulasi dihitung secara eksak dari model ini; satu-satunya nilai terukur adalah milik Millikan, dalam panelnya sendiri.',
+    '仕事関数が 1 つの理想的な表面に、単一の波長の光を当てます。しきい値を超えて吸収された光子は、どの振動数でも同じ確率で電子を 1 個解放します。接触電位、熱、実際の金属内部での電子のエネルギーのばらつきは除いているので、最も速い電子はちょうど hf − φ をもちます。シミュレーションの数値はすべてこのモデルから厳密に計算したものです。測定値はミリカンのものだけで、専用の欄に示しています。',
   ],
   'Next, send electrons through two slits, one at a time, and see what pattern they build.': [
     'Selanjutnya, kirim elektron melalui dua celah satu per satu, dan lihat pola apa yang terbentuk.',
@@ -105,9 +105,9 @@ const copy: CopyDictionary = {
     'Dalam simulasi ini, cahaya di bawah frekuensi ambang tidak melepaskan elektron pada kecerahan berapa pun, sedangkan cahaya di atasnya melepaskan elektron pada kecerahan berapa pun.',
     'このシミュレーションでは、しきい振動数より低い光はどんな明るさでも電子を飛び出させず、それより高い光はどんな明るさでもいくらかの電子を飛び出させます。',
   ],
-  'Real laboratory measurements of the photoelectric effect showed the same pattern, and the stopping voltage rising in a straight line with frequency; this page does not yet show those published data.': [
-    'Pengukuran laboratorium nyata atas efek fotolistrik menunjukkan pola yang sama, dan tegangan henti yang naik secara garis lurus terhadap frekuensi; halaman ini belum menampilkan data terbitan tersebut.',
-    '光電効果の実際の実験室での測定でも同じ傾向が見られ、阻止電圧は振動数とともに直線的に増えました。このページではまだその公表データを示していません。',
+  'Millikan’s 1916 laboratory measurements on sodium, shown on this page, rise in a straight line with frequency, and the slope he adopted, 4.128 × 10⁻¹⁵ V s, is within 0.2 % of h/e.': [
+    'Pengukuran laboratorium Millikan tahun 1916 pada natrium, yang ditampilkan di halaman ini, naik secara garis lurus terhadap frekuensi, dan kemiringan yang ia tetapkan, 4,128 × 10⁻¹⁵ V s, berselisih kurang dari 0,2 % dari h/e.',
+    'このページに示すミリカンの 1916 年のナトリウムの実験室での測定値は振動数とともに直線的に増え、彼が採用した傾き 4.128 × 10⁻¹⁵ V s は h/e と 0.2 % 以内で一致します。',
   ],
   'The model predicts K_max = hf − φ, no emission below f₀ = φ/h, and a stopping voltage whose slope against frequency is h/e for every surface.': [
     'Model meramalkan K_max = hf − φ, tidak ada pancaran di bawah f₀ = φ/h, dan tegangan henti yang kemiringannya terhadap frekuensi adalah h/e untuk setiap permukaan.',
@@ -121,6 +121,53 @@ const copy: CopyDictionary = {
   'Whether photons are particles travelling through space, or only the way light’s energy is exchanged with matter, is a question of interpretation. The photoelectric effect alone does not settle it.': [
     'Apakah foton adalah partikel yang bergerak melalui ruang, atau hanya cara energi cahaya dipertukarkan dengan materi, adalah soal interpretasi. Efek fotolistrik saja tidak memutuskannya.',
     '光子が空間を飛ぶ粒子なのか、光のエネルギーが物質とやり取りされるしかたにすぎないのかは、解釈の問題です。光電効果だけではそれは決まりません。',
+  ],
+  'Millikan’s six measured potentials against frequency, with a line of slope h/e through them; the farthest point is {distance} V from the line': [
+    'Enam potensial terukur Millikan terhadap frekuensi, dengan garis berkemiringan h/e melaluinya; titik terjauh berjarak {distance} V dari garis',
+    'ミリカンが測定した 6 つの電位と振動数の関係、およびそれらを通る傾き h/e の直線。直線から最も離れた点は {distance} V',
+  ],
+  'Nine slopes from Table II, from {min} to {max} × 10⁻¹⁵ V s, with mean {mean}; today’s h/e is {modern}': [
+    'Sembilan kemiringan dari Tabel II, dari {min} sampai {max} × 10⁻¹⁵ V s, dengan rata-rata {mean}; h/e masa kini adalah {modern}',
+    '表 II の 9 つの傾き：{min} から {max} × 10⁻¹⁵ V s、平均 {mean}。現在の h/e は {modern}',
+  ],
+  'Published measurements: Millikan, 1916, sodium': ['Pengukuran terbitan: Millikan, 1916, natrium', '公表された測定値：ミリカン、1916 年、ナトリウム'],
+  'Millikan measured the potential at which the photocurrent from a freshly cut sodium surface stopped, for light of six frequencies. Predict how his points compare with the model before you look.': [
+    'Millikan mengukur potensial yang menghentikan arus foto dari permukaan natrium yang baru dipotong, untuk cahaya dengan enam frekuensi. Ramalkan bagaimana titik-titiknya dibandingkan dengan model sebelum Anda melihatnya.',
+    'ミリカンは、切り出したばかりのナトリウム表面からの光電流が止まる電位を、6 つの振動数の光について測定しました。見る前に、彼の測定点がモデルとどう比べられるかを予想しましょう。',
+  ],
+  'Show Millikan’s measurements': ['Tampilkan pengukuran Millikan', 'ミリカンの測定値を表示'],
+  'Potential at which the photocurrent stopped, against frequency': ['Potensial saat arus foto berhenti, terhadap frekuensi', '光電流が止まった電位と振動数の関係'],
+  'Frequency (10¹⁴ Hz); the vertical axis is the potential in volts': ['Frekuensi (10¹⁴ Hz); sumbu tegak adalah potensial dalam volt', '振動数（10¹⁴ Hz）。縦軸は電位（ボルト）'],
+  'Millikan’s points, read from his Fig. 6, ±0.01 V': ['Titik-titik Millikan, dibaca dari Gbr. 6-nya, ±0,01 V', 'ミリカンの測定点（図 6 から読み取り、±0.01 V）'],
+  'A line of slope h/e, placed through the points': ['Garis berkemiringan h/e, ditempatkan melalui titik-titik', '測定点を通るように置いた傾き h/e の直線'],
+  'Slope Millikan adopted (p. 375)': ['Kemiringan yang ditetapkan Millikan (hlm. 375)', 'ミリカンが採用した傾き（375 ページ）'],
+  'h/e today (exact)': ['h/e masa kini (eksak)', '現在の h/e（厳密値）'],
+  'Difference': ['Selisih', '差'],
+  'Nine more slopes, each measured on a different day (Table II)': ['Sembilan kemiringan lagi, masing-masing diukur pada hari yang berbeda (Tabel II)', 'さらに 9 つの傾き（それぞれ別の日に測定、表 II）'],
+  'Their mean is {mean} × 10⁻¹⁵ V s; each had an estimated uncertainty of 1 to 4 %. The dashed mark is today’s h/e.': [
+    'Rata-ratanya {mean} × 10⁻¹⁵ V s; masing-masing memiliki perkiraan ketidakpastian 1 sampai 4 %. Tanda putus-putus adalah h/e masa kini.',
+    '平均は {mean} × 10⁻¹⁵ V s で、それぞれの推定不確かさは 1 から 4 % です。破線の印は現在の h/e です。',
+  ],
+  'Millikan’s points, read from his Fig. 6': ['Titik-titik Millikan, dibaca dari Gbr. 6-nya', 'ミリカンの測定点（図 6 から読み取り）'],
+  'Wavelength (nm)': ['Panjang gelombang (nm)', '波長（nm）'],
+  'Frequency (10¹⁴ Hz)': ['Frekuensi (10¹⁴ Hz)', '振動数（10¹⁴ Hz）'],
+  'Potential (V)': ['Potensial (V)', '電位（V）'],
+  'Millikan’s potentials include the contact potential between the sodium and his copper collector, so the line’s position does not give sodium’s work function: only its slope is compared with the model.': [
+    'Potensial Millikan mencakup potensial kontak antara natrium dan kolektor tembaganya, sehingga letak garis tidak memberikan fungsi kerja natrium: hanya kemiringannya yang dibandingkan dengan model.',
+    'ミリカンの電位にはナトリウムと銅の集電極の間の接触電位が含まれるので、直線の位置からナトリウムの仕事関数は求まりません。モデルと比べるのは傾きだけです。',
+  ],
+  'The paper prints the slopes, not these six potentials: they were read from its Fig. 6, to about ±0.01 V. The printed points lie up to 0.03 V from the line Millikan drew, although his text says 0.01 V, so the slopes above come from the numbers he printed.': [
+    'Makalahnya mencetak kemiringan, bukan keenam potensial ini: potensial dibaca dari Gbr. 6-nya, dengan ketelitian sekitar ±0,01 V. Titik-titik yang tercetak berjarak hingga 0,03 V dari garis yang digambar Millikan, walaupun teksnya menyebut 0,01 V, sehingga kemiringan di atas diambil dari angka yang ia cetak.',
+    '論文に数値として載っているのは傾きで、この 6 つの電位ではありません。電位は図 6 から約 ±0.01 V の精度で読み取りました。印刷された点はミリカンが引いた直線から最大 0.03 V 離れていますが、本文では 0.01 V とされています。そのため上の傾きは、彼が数値として載せたものを使っています。',
+  ],
+  'Source: R. A. Millikan, “A direct photoelectric determination of Planck’s h”, Physical Review 7, 355 (1916).': [
+    'Sumber: R. A. Millikan, “A direct photoelectric determination of Planck’s h”, Physical Review 7, 355 (1916).',
+    '出典：R. A. Millikan, “A direct photoelectric determination of Planck’s h”, Physical Review 7, 355 (1916)。',
+  ],
+  'Millikan’s value of h': ['Nilai h menurut Millikan', 'ミリカンの h の値'],
+  'Millikan multiplied his slope by his own value of the electron’s charge. His slope is within 0.2 % of today’s h/e, but his charge was about 0.6 % low, so his h came out about 0.9 % low:': [
+    'Millikan mengalikan kemiringannya dengan nilai muatan elektron miliknya sendiri. Kemiringannya berselisih kurang dari 0,2 % dari h/e masa kini, tetapi muatannya sekitar 0,6 % terlalu kecil, sehingga h-nya sekitar 0,9 % terlalu kecil:',
+    'ミリカンは傾きに自分で測った電子の電荷を掛けました。傾きは現在の h/e と 0.2 % 以内で一致しますが、電荷が約 0.6 % 小さかったため、h は約 0.9 % 小さくなりました。',
   ],
 }
 

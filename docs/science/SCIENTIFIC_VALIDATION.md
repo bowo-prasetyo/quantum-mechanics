@@ -101,7 +101,7 @@ A simulated sample is never called data or a measurement. Published data are nev
 
 Every empirical value shown to learners (a work function, a measured stopping voltage, a historical result) has a source recorded next to the constant or in the table below, with its version or date and its uncertainty. Work functions depend on the surface and its preparation; the source and the conditions are stated, and the app does not present a single value as universal.
 
-Candidate sources for the first release and the *Next* list are listed here so they can be checked early. **None has been checked against the original for the values the app will use.** A value moves into the "verified" table only after that check.
+Candidate sources for the first release and the *Next* list are listed here so they can be checked early. A value moves into the "verified" table only after it has been checked against the original.
 
 | Topic | Candidate source |
 |---|---|
@@ -115,11 +115,20 @@ Candidate sources for the first release and the *Next* list are listed here so t
 | Bell inequality violation | A. Aspect, J. Dalibard and G. Roger, Physical Review Letters 49, 1804 (1982); B. Hensen et al., Nature 526, 682 (2015) |
 | Physical constants | CODATA recommended values (version recorded at first use) |
 
-The photoelectric page built in P1 shows no empirical value: its work function is an adjustable model parameter, not a named metal, and it presents no measured stopping voltages. Published data join it only after the check above.
+The photoelectric page's work function stays an adjustable model parameter, not a named metal: no measured work function has been checked against a source.
 
 ### Verified
 
-*(Empty. Values move here, with the page or table they were read from, once checked.)*
+Values in use, with the page they were read from and how they were checked. They are defined, with the same pages, in the file named.
+
+| Value | Source and page | Check | In |
+|---|---|---|---|
+| Slope of V against f from Fig. 6: 4.124 × 10⁻¹⁵ V s, uncertainty about 0.5 % | Millikan 1916, p. 374 | Read from a scan of the original. `published.test.ts`: it and Table II's printed mean give the adopted 4.128 | `src/experiments/photoelectric/published.ts` |
+| Table II: nine slopes, 3.98 to 4.24 × 10⁻¹⁵ V s, each 1–4 %; printed mean 4.131 | Millikan 1916, p. 375 | Transcribed from the scan; the nine values reproduce the printed mean (`published.test.ts`), and the product owner confirmed the printed mean against the scan | same |
+| Adopted slope 4.128 × 10⁻¹⁵ V s; h = 6.569 × 10⁻²⁷ erg s with e = 4.774 × 10⁻¹⁰ esu | Millikan 1916, pp. 374–375 | Read from the scan; h = e × slope / 300 reproduces his h to the printed digits (`published.test.ts`) | same |
+| Six sodium points: potential at which the photocurrent stops, −2.05 to +0.52 V, at 546.1, 433.9, 404.7, 365.0, 312.6 and 253.5 nm | Millikan 1916, Fig. 6, p. 373; wavelengths from Table I, p. 372 | **Read from the graph, not printed as numbers.** The page was scanned at 400 dpi; each circle's centre was located against the neighbouring grid lines (1/30 V apart, 0.5 × 10¹³ Hz apart) to about ±0.01 V. The readings' frequencies agree with c/λ to 0.2 %, and a line through them has a slope 1.3 % below the printed 4.124 (`published.test.ts` requires within 2 %). The printed circles lie up to 0.03 V from Millikan's drawn line, although his text says 0.01 V, so the page takes the slope from the printed numbers and uses these points only to show it | same |
+
+Millikan's potentials include the contact potential between the sodium and his copper collector (p. 372), so their offset is not a work function and the page compares only the slope.
 
 ## Change checklist
 

@@ -2,9 +2,15 @@
 
 ## Unreleased
 
+### Photoelectric effect: Millikan's measurements
+
+- The photoelectric page shows Millikan's 1916 measurements on sodium, labelled as a published measurement: the slope he adopted, 4.128 × 10⁻¹⁵ V s, against today's exact h/e (0.19 % apart), his six points read from his Fig. 6 with a line of slope h/e through them, and at Advanced the nine slopes of his Table II. A new intermediate prediction asks how his points compare with the model before they are shown; the data appear only when asked for, or from a shared link that shows them.
+- The Mathematics section at Advanced explains why his h came out 0.9 % low while his slope agrees within 0.2 %.
+- The values, their pages and how they were checked are recorded in the scientific validation policy.
+
 ### P1: the first four experiments
 
-- **Photoelectric effect** (Module 1): wavelength, brightness and an abstract work function; Einstein's exact model. Predictions on colour against brightness and on the slope h/e. It uses no published measurements yet: the sources could not be checked from the build environment, so the page compares nothing with data and says so.
+- **Photoelectric effect** (Module 1): wavelength, brightness and an abstract work function; Einstein's exact model. Predictions on colour against brightness and on the slope h/e. At first it used no published measurements, because the sources could not be checked from the build environment.
 - **Double slit** (Module 2): electrons detected one at a time from the exact Fraunhofer pattern, with a seeded generator; both slits or which-path. Statistical predictions decided by χ² event counts with a measured margin; fringe spacing against energy.
 - **Wave-packet evolution** (Module 3): a free Gaussian packet evolved by a Crank–Nicolson solver validated against the exact free spreading and the box's stationary states.
 - **Particle in a box** (Module 4): exact stationary states and an animated two-state superposition; predictions on width, stationary densities, the swing and nodes.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BRIGHTNESS, WAVELENGTH, WORK_FUNCTION, displayColour, emissionFor, type LightView } from './model'
+import { BRIGHTNESS, WAVELENGTH, WORK_FUNCTION, displayColour, emissionFor, type LightView, type Look } from './model'
 import { PREDICTIONS, SETTINGS } from './predictions'
 
 const prediction = (id: string) => PREDICTIONS.find((p) => p.id === id)!
@@ -48,6 +48,17 @@ describe('photoelectric predictions', () => {
     expect(slope.evidence([view(300, 50), view(400, 50), view(300, 50, 3), view(350, 50, 3)])).toEqual({ kind: 'decided' })
     // A frequency below threshold is not a point on the line.
     expect(slope.evidence([view(300, 50), view(400, 50), view(300, 50, 3), view(700, 50, 3)])).toEqual({ kind: 'none' })
+  })
+
+  it('decide the Millikan prediction only when his measurements are shown, and leave the others to the model', () => {
+    const millikan = prediction('millikan')
+    const shown: Look = { published: true }
+    expect(millikan.minLevel).toBe('intermediate')
+    expect(millikan.evidence([view(400, 10), view(650, 100)])).toEqual({ kind: 'none' })
+    expect(millikan.evidence([view(400, 10), shown])).toEqual({ kind: 'decided' })
+    expect(prediction('colour').evidence([shown])).toEqual({ kind: 'none' })
+    expect(prediction('slope').evidence([shown, view(300, 50), view(400, 50)])).toEqual({ kind: 'none' })
+    expect(prediction('colour').hint?.([shown, view(650, 100)])).toBeNull()
   })
 
   it('colour the lamp only for visible light', () => {

@@ -188,6 +188,16 @@ const catalogues: LocalizedCatalogues = {
         },
         explanation: "V_s = (hf − φ)/e: kemiringan h/e sama untuk setiap permukaan, dan hanya titik awalnya, frekuensi ambang f₀ = φ/h, yang bergantung pada permukaan. Begitulah Millikan mengukur konstanta Planck dari kemiringannya, tanpa bergantung pada logamnya.",
       },
+      'millikan': {
+        question: "Pada tahun 1916 Millikan mengukur, untuk natrium, potensial yang menghentikan arus foto, dengan cahaya enam frekuensi. Bagaimana menurut Anda titik-titiknya dibandingkan dengan persamaan Einstein V_s = (h/e) f − φ/e?",
+        task: "Tampilkan pengukuran Millikan di bawah simulasi dan bandingkan titik-titiknya dengan garis berkemiringan h/e.",
+        options: {
+          'line': "Pada garis lurus yang kemiringannya cocok dengan h/e dalam batas ketidakpastiannya, 0,5 %",
+          'curve': "Pada kurva yang melengkung ke atas: frekuensi yang lebih tinggi memberi elektron energi yang jauh lebih besar dari sebanding",
+          'offset': "Pada garis lurus, tetapi dengan kemiringan yang jauh dari h/e, karena logam nyata bukan permukaan ideal model",
+        },
+        explanation: "Millikan melaporkan bahwa tidak ada titik yang meleset dari garis lurusnya lebih dari sekitar seperseratus volt, dan kemiringan yang ia tetapkan, 4,128 × 10⁻¹⁵ V s, berselisih kurang dari 0,2 % dari h/e eksak masa kini, 4,1357 × 10⁻¹⁵ V s. Garisnya bergeser dari garis model karena potensialnya mencakup potensial kontak antara natrium dan kolektor tembaganya; itu menggeser garis tetapi tidak mengubah kemiringannya. Dalam makalah yang sama Millikan menyebut hipotesis foton Einstein “nekat”, namun pengukurannya menegaskan persamaan Einstein.",
+      },
     },
   },
   ja: {
@@ -359,6 +369,16 @@ const catalogues: LocalizedCatalogues = {
           'same': "どちらの表面でも同じ直線になる",
         },
         explanation: "V_s = (hf − φ)/e なので、傾き h/e はどの表面でも同じで、表面によって変わるのは出発点であるしきい振動数 f₀ = φ/h だけです。ミリカンはこうして、金属の種類によらずに傾きからプランク定数を測りました。",
+      },
+      'millikan': {
+        question: "1916 年、ミリカンはナトリウムについて、光電流が止まる電位を 6 つの振動数の光で測定しました。彼の測定点はアインシュタインの V_s = (h/e) f − φ/e とどう比べられると思いますか。",
+        task: "シミュレーションの下にあるミリカンの測定値を表示し、測定点を傾き h/e の直線と比べましょう。",
+        options: {
+          'line': "傾きが彼の不確かさ 0.5 % の範囲で h/e と一致する直線の上に並ぶ",
+          'curve': "上に曲がる曲線の上に並ぶ：振動数が高いほど電子は不釣り合いに大きなエネルギーを得る",
+          'offset': "直線の上に並ぶが、実際の金属はモデルの理想的な表面ではないので、傾きは h/e から大きくずれる",
+        },
+        explanation: "ミリカンは、どの点も直線から約 0.01 V 以上は外れていないと報告しており、彼が採用した傾き 4.128 × 10⁻¹⁵ V s は現在の厳密な h/e、4.1357 × 10⁻¹⁵ V s と 0.2 % 以内で一致します。彼の直線がモデルの直線からずれているのは、電位にナトリウムと銅の集電極の間の接触電位が含まれるためです。これは直線をずらしますが、傾きは変えません。ミリカンは同じ論文でアインシュタインの光子仮説を「無謀」と呼びましたが、彼の測定はアインシュタインの式を裏づけました。",
       },
     },
   },
