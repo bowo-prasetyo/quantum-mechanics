@@ -135,7 +135,7 @@ Where an experiment needs prerequisites (complex numbers, a classical wave, kine
 
 ## Learning outcomes by module
 
-The outcomes below are curriculum-level targets, not a claim that anything is built. Modules 1 to 4 have the outcomes the first release (roadmap P1) is designed against, with Module 4's outcome 6 met by the harmonic oscillator experiment. Module 5 has the outcomes its measurement and uncertainty experiment is designed against, with outcome 4 met by the Stern–Gerlach experiment, and Module 6 has the outcomes the Stern–Gerlach experiment is designed against. Modules 7 and 8 have provisional outcomes, to be ratified when the roadmap ranks their experiments.
+The outcomes below are curriculum-level targets, not a claim that anything is built. Modules 1 to 4 have the outcomes the first release (roadmap P1) is designed against, with Module 1's outcome 5 met by the blackbody radiation experiment and Module 4's outcome 6 by the harmonic oscillator experiment. Module 5 has the outcomes its measurement and uncertainty experiment is designed against, with outcome 4 met by the Stern–Gerlach experiment, and Module 6 has the outcomes the Stern–Gerlach experiment is designed against. Modules 7 and 8 have provisional outcomes, to be ratified when the roadmap ranks their experiments.
 
 ### Module 1 — The breakdown of classical physics
 
@@ -143,7 +143,7 @@ The outcomes below are curriculum-level targets, not a claim that anything is bu
 2. Use E = hf and K_max = hf − φ to predict the maximum kinetic energy of photoelectrons, and identify the threshold frequency.
 3. Distinguish what changes with light intensity (the number of electrons) from what changes with frequency (their maximum energy).
 4. Describe how Millikan's measurements of stopping voltage against frequency give Planck's constant from a slope, and what that measurement assumed.
-5. (Provisional, for a blackbody experiment) Explain how the classical prediction for thermal radiation diverges at high frequency and how quantised energy exchange removes the divergence.
+5. Explain how the classical prediction for thermal radiation diverges at high frequency and how quantised energy exchange removes the divergence.
 
 ### Module 2 — Wave–particle duality
 
