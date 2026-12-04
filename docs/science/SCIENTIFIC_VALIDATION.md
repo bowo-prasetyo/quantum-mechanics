@@ -58,6 +58,7 @@ If a simulation absorbs probability at the edge of its grid (to imitate an infin
 | Particle in a box | E_n = n²h²/(8mL²); states orthonormal; n − 1 interior nodes; a stationary state's density constant in time; a two-state superposition oscillating with period h/(E₂ − E₁); ⟨x⟩ = L/2 for every stationary state. With finite walls: ψ and ψ′ continuous at the walls; ⌈2z₀/π⌉ bound states, at least one; energies matching the eigenvalues of the discretised Hamiltonian, an independent method, and approaching the infinite well's as the walls rise; the probability beyond the walls and ⟨1|ξ|2⟩ against grid integration |
 | Wave-packet evolution | A free Gaussian packet's width σ(t) = σ₀ √(1 + (ħt / 2mσ₀²)²) and centre moving at p₀/m; box eigenstates stationary under the solver; the solver's energies of the discretised box approaching the exact E_n as the grid is refined; second-order convergence in the time step and the grid spacing; norm conserved (safeguard 5); reflection from the grid's own boundaries bounded and reported |
 | Stern–Gerlach | Two outcomes along every axis; P(up along θ₂), for a spin prepared up along θ₁, = cos²((θ₂ − θ₁)/2); repeated measurement along the same axis gives the same result; z, then x, then z gives ½; opposite directions in space are orthogonal states; a 2π rotation gives −1 |
+| Bell test | The singlet's joint probabilities P(x, y) = (1 − xy cos(a − b))/4 from the Born rule; E(a, b) = ⟨σa ⊗ σb⟩ = −cos(a − b); each side's marginal ½ at every angle (no signalling); |S| ≤ 2√2 on a grid of angles, with equality at 0°, 90°, 45°, 135°; every deterministic answer card gives |S| = 2; the hidden-direction model gives E = −1 + 2θ/π and |S| ≤ 2; sampled frequencies converge to the exact ones |
 | Harmonic oscillator | Eₙ = (n + ½)ħω with ω = √(k/m); orthonormal Hermite-function states with n nodes; ⟨V⟩ = Eₙ/2; a coherent state equal to its expansion in eigenstates, swinging as ⟨x⟩ = A cos ωt without spreading; the ground state beyond its turning points with probability erfc(1); the Crank–Nicolson solver keeping eigenstates stationary and returning a coherent state after one period |
 | Measurement and uncertainty | For one Gaussian packet σ_k = 1/(2σ) and σ_x σ_p = ħ/2; for every state σ_x σ_p ≥ ħ/2; the momentum density equals the squared Fourier transform of the position amplitude; two packets at ±a give |φ(k)|² ∝ |G(k)|²(1 + cos 2ka), with zeros at ka = π/2 + nπ; sampled histograms converge to the Born-rule densities |
 | Blackbody radiation | Planck's law equal to the number of modes, 8π/λ⁴, times the average energy hf/(e^(hf/kT) − 1) of a mode with steps hf, and the Rayleigh–Jeans law equal to the same modes times kT; the two agreeing at long wavelengths; the peak at b/T; π ∫ B_λ dλ = σT⁴; b, σ and c₂ reproducing CODATA from the exact h, c and k |
@@ -204,6 +205,39 @@ The double-slit page shows, in a second panel labelled as a published measuremen
 - **Mass.** The page uses 720 u, the mass of ¹²C₆₀, which the authors use in λ = h/Mv. About half the molecules contain one or two ¹³C atoms (p. 681); a natural-abundance mean mass is about 0.1 % higher, which changes no quoted digit.
 - **The predictions** (Beginner: what was recorded; Intermediate: the wavelength against the molecule and the slits) are decided when the learner shows the measurements (`observedWhen`): the published values are fixed, not random, so one look decides them. The simulation's predictions read only runs of electrons, and neither published data set decides the other's predictions.
 
+### Bell test (built)
+
+`src/physics/bell.ts` builds the singlet as a two-spin ket from the tensor product of `spin.ts`'s states and takes its joint probabilities from `bornProbabilities`, so the page's correlations come from the Born rule rather than from the closed form. `bell.test.ts` checks:
+
+- the joint probabilities against (1 − xy cos(a − b))/4 at every pair of the slider's angles, and the correlation against ⟨σa ⊗ σb⟩ computed independently with a Kronecker product;
+- no signalling: each side's probability of up is ½ at every angle, whatever the other side's;
+- Tsirelson's bound: |S| ≤ 2√2 on a grid of angles, reached at 0°, 90°, 45° and 135°;
+- the hidden-direction model (a shared random direction λ, Alice's answer sign(cos(a − λ)), Bob's the opposite) against numerical integration over λ, E = −1 + 2θ/π, and |S| ≤ 2 on the grid;
+- that all 16 deterministic answer cards give |S| = 2 exactly;
+- that sampled outcomes converge to the exact joint probabilities.
+
+The page (`bell-test/model.ts`) picks each side's setting at random for every pair, as in a real Bell test, and draws the outcomes from the singlet, the hidden-direction model or the learner's answer card. The card source flips both answers together at random for each pair, so each side alone sees a fair coin while the products, and so the correlations, are unchanged.
+
+The two predictions about S wait for n pairs in every combination of settings at the best angles, where each correlation from n pairs has variance (1 − E²)/n: n = ⌈1.25 Σ(1 − E²) (2 × 1.645 / Δ)²⌉, with Δ the gap between the correct |S| and the nearest wrong option. The single-side prediction needs the observed fraction to land within half the 0.354 gap of ½, two-sided: ⌈1.25 (1.96 × 0.5 / 0.177)²⌉. The margin of 1.25 is there because counts are whole numbers and the normal approximation is rough at these sizes. "Always opposite" at equal angles is decided after 20 pairs, which rule out a coin (0.5²⁰ ≈ 10⁻⁶); the card prediction after two different cards measured with every combination, since a card's |S| is exactly 2, not a statistic. In 1000 seeded samples of exactly that many pairs, the measured value was closer to the correct option than to every wrong one in:
+
+| Prediction | Pairs | Correct |
+|---|---|---|
+| S for entangled pairs, 2√2 against 2 and 4 | 40 per combination | 96.3 % |
+| S for the hidden direction, 2 against 2√2 and 0 | 60 per combination | 97.2 % |
+| Alice alone at 0° with Bob at 45°, ½ against 0.85 and 0.15 | 39 | 97.6 % |
+
+`predictions.test.ts` requires at least 95 % for each, over 400 seeds.
+
+### The loophole-free Bell test (built)
+
+The Bell test page shows, in its own panel labelled as a published measurement, the loophole-free test of B. Hensen et al. (Nature 526, 682 (2015)). The values are transcribed in `src/experiments/bell-test/published.ts` with their pages, from the authors' preprint (arXiv:1508.05949v1), supplied by the product owner, and are listed under *Verified* below.
+
+- **Printed numbers only.** The counts for each combination of settings are printed only in a figure (Fig. 4a), so the page uses none of them. Everything it quotes is printed in the text.
+- **Checks** (`published.test.ts`): the authors' I = 8(k/n − ½) with k = 196 of n = 245 gives 2.4, within one standard deviation of the printed S = 2.42; 1280 m / c reproduces the printed 4.27 µs; for 245 trials near S = 2.42, √(Σ(1 − E²)/n) reproduces the printed 0.20; S lies 2.1 standard deviations above 2, below 2√2 and within one standard deviation of the 2.30 expected from the state; the one-sided Gaussian tail beyond 2.1 σ agrees with the conventional analysis's p = 0.019 to the printed digits. The prediction's explanation quotes only these values, and a test checks that it does.
+- **Sign convention.** The paper writes S with the minus sign on a different term; |S| and the bound are the same, and the page states its own convention.
+- **What the page says about loopholes.** The event-ready signal and the counting of every heralded trial (pp. 2–3), and the space-like separation of each side's setting choice and readout (p. 3), are described in words. The simulation has no losses or delays, and the page says so.
+- **The prediction** (Beginner) is decided when the learner shows the measurement (`observedWhen`); the simulation's predictions read only runs of pairs.
+
 ## Numerical methods
 
 ### Crank–Nicolson for the time-dependent Schrödinger equation
@@ -227,7 +261,7 @@ Every result shown to learners is one of four kinds, and its label says which:
 
 | Kind | Example | What the app communicates |
 |---|---|---|
-| **Published measurement** | Millikan's stopping voltages; Davisson and Germer's electron beams; Arndt and colleagues' C₆₀ interference; single-electron double-slit images | A real laboratory result, with its source and uncertainty |
+| **Published measurement** | Millikan's stopping voltages; Davisson and Germer's electron beams; Arndt and colleagues' C₆₀ interference; Hensen and colleagues' loophole-free Bell test; single-electron double-slit images | A real laboratory result, with its source and uncertainty |
 | **Exact model** | Particle-in-a-box energies | An exact prediction under stated ideal assumptions |
 | **Numerical model** | Wave-packet evolution | An approximate solution, with its method and limitations |
 | **Simulated sample** | Detections on the double-slit screen | Random outcomes drawn from a model, with their sampling spread |
@@ -254,7 +288,7 @@ Candidate sources for the first release and the *Next* list are listed here so t
 | Single-photon interference | P. Grangier, G. Roger and A. Aspect, Europhysics Letters 1, 173 (1986) |
 | Blackbody spectra and Planck's law | M. Planck, Annalen der Physik 4, 553 (1901); H. Rubens and F. Kurlbaum, Annalen der Physik 4, 649 (1901) |
 | Spin quantisation of silver atoms | W. Gerlach and O. Stern, Zeitschrift für Physik 9, 349 (1922) |
-| Bell inequality violation | A. Aspect, J. Dalibard and G. Roger, Physical Review Letters 49, 1804 (1982); B. Hensen et al., Nature 526, 682 (2015) |
+| Bell inequality violation with time-varying analysers | A. Aspect, J. Dalibard and G. Roger, Physical Review Letters 49, 1804 (1982) |
 | Physical constants | CODATA recommended values (version recorded at first use) |
 
 The photoelectric page's work function stays an adjustable model parameter, not a named metal: no measured work function has been checked against a source.
@@ -279,6 +313,11 @@ Values in use, with the page they were read from and how they were checked. They
 | Best-fit mean open slit 38 nm against the manufacturer's 55 ± 5 nm; on average 2–3 infrared photons of 7–19 µm per molecule in flight | Arndt et al. 1999, p. 681 | Read from the copy; quoted on the page | same |
 | Wavelength smaller than the molecule's diameter by "a factor of almost 400" | Arndt et al. 1999, p. 682 | Read from the copy; quoted on the page | same |
 | The measured pattern (Fig. 2a) and the beam without the grating (Fig. 2b) | Arndt et al. 1999, p. 681 | **Described, not read:** the page gives the authors' description and no value from the figure | same |
+| S = 2.42 ± 0.20 (conventional analysis); 245 trials in 220 hours; p = 0.039 (complete analysis) and 0.019 (conventional) | Hensen et al. 2015, preprint arXiv:1508.05949v1, pp. 1, 6 | Read from the preprint supplied by the product owner; the standard deviation is reproduced from S and n, and p = 0.019 from the Gaussian tail (`published.test.ts`) | `src/experiments/bell-test/published.ts` |
+| k = 196 trials meeting the CHSH winning condition, I = 8(k/n − ½) | Hensen et al. 2015, preprint, Fig. 4 caption, p. 6 | Read from the preprint; gives I = 2.4 (`published.test.ts`) | same |
+| Laboratories 1280 m apart; events space-like separated within 4.27 µs | Hensen et al. 2015, preprint, p. 3 | Read from the preprint; 1280 m / c reproduces 4.27 µs (`published.test.ts`) | same |
+| State fidelity 0.92 ± 0.03; expected S = 2.30 ± 0.07 | Hensen et al. 2015, preprint, p. 5 | Read from the preprint; the measured S lies within one standard deviation of it (`published.test.ts`) | same |
+| Counts for each combination of settings (Fig. 4a) | Hensen et al. 2015, preprint, p. 6 | **Not used:** printed only in a figure | same |
 
 Millikan's potentials include the contact potential between the sodium and his copper collector (p. 372), so their offset is not a work function and the page compares only the slope.
 

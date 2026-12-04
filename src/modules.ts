@@ -86,7 +86,7 @@ export const MODULES: readonly ModuleEntry[] = [
     title: 'Composite systems and entanglement',
     role: 'Correlations between two particles that no properties fixed in advance can produce.',
     experiments: [
-      { id: 'bell-test', title: 'Bell test', summary: 'Measure pairs of particles at angles you choose. Can properties fixed in advance explain the correlations?' },
+      { id: 'bell-test', title: 'Bell test', summary: 'Measure pairs of particles at angles you choose. Can properties fixed in advance explain the correlations?', path: '/entanglement/bell-test' },
     ],
   },
   {

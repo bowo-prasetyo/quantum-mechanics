@@ -31,6 +31,7 @@ export const router = createRouter({
     { path: '/systems/harmonic-oscillator', name: 'harmonic-oscillator', component: () => import('@/experiments/harmonic-oscillator/HarmonicOscillatorView.vue') },
     { path: '/measurement/uncertainty', name: 'measurement-uncertainty', component: () => import('@/experiments/measurement-uncertainty/MeasurementUncertaintyView.vue') },
     { path: '/spin/stern-gerlach', name: 'stern-gerlach', component: () => import('@/experiments/stern-gerlach/SternGerlachView.vue') },
+    { path: '/entanglement/bell-test', name: 'bell-test', component: () => import('@/experiments/bell-test/BellTestView.vue') },
     ...template,
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
