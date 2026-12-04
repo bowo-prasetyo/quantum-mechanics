@@ -17,7 +17,7 @@ const mark = `${import.meta.env.BASE_URL}favicon.svg`
     <div class="container header-inner">
       <RouterLink to="/" class="brand" :aria-label="t('app.brand.homeLabel')">
         <img :src="mark" alt="" width="32" height="32" />
-        <span class="brand-name">Quantum Mechanics</span>
+        <span class="brand-name">Quantica</span>
       </RouterLink>
       <nav class="header-tools" :aria-label="t('app.navigation.main')">
         <LevelSwitcher />
@@ -32,7 +32,7 @@ const mark = `${import.meta.env.BASE_URL}favicon.svg`
   </main>
   <footer class="app-footer">
     <div class="container muted">
-      Quantum Mechanics · {{ t('app.footer.tagline') }} · MIT License
+      Quantica · {{ t('app.footer.tagline') }} · MIT License
       <span class="sister-apps">
         · {{ t('app.footer.sisters') }}
         <a :href="sisterAppUrl('physica', locale)">{{ format(locale, 'app.footer.physica', { name: SISTER_APPS.physica.name }) }}</a>

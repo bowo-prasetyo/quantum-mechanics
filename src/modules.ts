@@ -1,7 +1,7 @@
 /**
  * Catalogue of learning modules and their experiments.
  *
- * Quantum Mechanics follows one thread: from the failure of classical
+ * Quantica follows one thread: from the failure of classical
  * predictions to the quantum description of a physical system
  * (docs/product/PRODUCT_VISION.md). Each module's `role` says where it sits on
  * that thread. The experiments listed are the ones the roadmap plans; an

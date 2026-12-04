@@ -12,7 +12,7 @@ const REVIEWABLE_ATTRIBUTES = new Set([
   'label', 'placeholder', 'summary', 'title',
 ])
 const IGNORED_ELEMENTS = new Set(['code', 'pre', 'script', 'style'])
-const INTENTIONALLY_SHARED_COPY = new Set(['Quantum Mechanics', 'Quantum Mechanics ·', '· MIT License'])
+const INTENTIONALLY_SHARED_COPY = new Set(['Quantica', 'Quantica ·', '· MIT License'])
 
 /** Return true for literal Latin-language copy worth a human localization review. */
 export function isReviewableCopy(value) {

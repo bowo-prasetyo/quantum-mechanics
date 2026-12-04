@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### The name: Quantica
+
+- The app is named **Quantica**, replacing the working name *Quantum Mechanics*: in the top bar, footer, browser-tab titles, the home link's accessible label in every language, the README and the product documents. The repository and the site's address keep the name `quantum-mechanics`. The family document says so in all three sister apps.
+
 ### Bell test
 
 - **Bell test** (Module 7), at `/entanglement/bell-test`: a source sends pairs of spin-½ particles to Alice and Bob, who each measure theirs at one of two angles, chosen at random for every pair, on four sliders. Three sources: entangled pairs in the singlet, a local model in which each pair shares a hidden direction, and answer cards the learner writes. Every outcome comes from a seeded generator, so a shared link replays the sample. The page labels it a simulated sample.
