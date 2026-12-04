@@ -27,6 +27,13 @@ export const BOLTZMANN = 1.380649e-23
  */
 export const ELECTRON_MASS = 9.1093837015e-31
 
+/**
+ * Atomic mass constant m_u = m(¹²C)/12, kg. Measured, not exact: CODATA 2018
+ * recommended value 1.66053906660(50) × 10⁻²⁷ kg, relative standard
+ * uncertainty 3.0 × 10⁻¹⁰.
+ */
+export const ATOMIC_MASS_CONSTANT = 1.6605390666e-27
+
 /** Energy in joules for an energy in electronvolts. */
 export function electronvoltsToJoules(eV: number): number {
   return eV * ELEMENTARY_CHARGE

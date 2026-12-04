@@ -194,6 +194,16 @@ The double-slit page shows, in its own panel labelled as a published measurement
 - **What is not shown, and why.** The space lattice beams of Table I come from several layers, and most lie off the grating lines by corrections "ranging from zero to about four degrees" (p. 730), which the authors provisionally put down to their apparatus while discussing a refractive index; they are described on the page but not plotted. Table I's wavelength column is calculated from (150/V)^½, not measured, and the page says so. The angles are as printed, after the authors' correction for a tilt of the crystal (p. 718).
 - **The prediction** is decided when the learner shows the measurements (`observedWhen`), as with Millikan's; the simulation's predictions read only runs of electrons.
 
+### Interference of C₆₀ molecules (built)
+
+The double-slit page shows, in a second panel labelled as a published measurement, the interference of C₆₀ molecules reported by M. Arndt, O. Nairz, J. Vos-Andreae, C. Keller, G. van der Zouw and A. Zeilinger (Nature 401, 680 (1999)). The values are transcribed in `src/experiments/double-slit/c60.ts` with their pages, from a copy of the original paper supplied by the product owner, and are listed under *Verified* below.
+
+- **Printed numbers only.** The measured pattern is printed only as a graph (Fig. 2, p. 681). The page describes it in the authors' words (a central peak, first-order peaks on each side, well-developed minima between them; a single narrow peak without the grating) and reads no value from it. Everything the page quotes as a number is printed in the text.
+- **What is calculated.** From the printed most probable speed, 220 m/s, and the whole mass of a ¹²C₆₀ molecule, 720 u, the engine's new `deBroglieWavelength` gives λ = h/(Mv) = 2.519 pm (printed: 2.5 pm). The first-order angle is λ/d = 25.19 µrad for the 100 nm grating (printed: about 25 µrad), and the first-order peaks lie 31.49 µm either side of the straight-through beam, 1.25 m behind the grating. A drawing shows where the first-order peaks fall for the speeds at which the authors' fit f(v) = v³ exp(−(v − v₀)²/vₘ²), v₀ = 166 m/s, vₘ = 92 m/s, is above half its maximum (156 to 293 m/s): from 23.7 to 44.3 µm. The page says the drawing is calculated, not measured.
+- **Checks** (`c60.test.ts`): h/(Mv) reproduces the printed 2.5 pm, and λ/d the printed 25 µrad. The fit's peak, (v₀ + √(v₀² + 6vₘ²))/2 = 222.9 m/s, is within 2 % of the printed 220 m/s. Its width at half maximum, 61 %, is within 2 points of the printed 60 %. The printed ratio of almost 400 between diameter and wavelength implies a molecule about 1 nm across. The thermal photons' 7–19 µm are more than 50 times the slit spacing. Every number the page and the explanations quote is computed from the transcribed values.
+- **Mass.** The page uses 720 u, the mass of ¹²C₆₀, which the authors use in λ = h/Mv. About half the molecules contain one or two ¹³C atoms (p. 681); a natural-abundance mean mass is about 0.1 % higher, which changes no quoted digit.
+- **The predictions** (Beginner: what was recorded; Intermediate: the wavelength against the molecule and the slits) are decided when the learner shows the measurements (`observedWhen`): the published values are fixed, not random, so one look decides them. The simulation's predictions read only runs of electrons, and neither published data set decides the other's predictions.
+
 ## Numerical methods
 
 ### Crank–Nicolson for the time-dependent Schrödinger equation
@@ -217,7 +227,7 @@ Every result shown to learners is one of four kinds, and its label says which:
 
 | Kind | Example | What the app communicates |
 |---|---|---|
-| **Published measurement** | Millikan's stopping voltages; Davisson and Germer's electron beams; single-electron double-slit images | A real laboratory result, with its source and uncertainty |
+| **Published measurement** | Millikan's stopping voltages; Davisson and Germer's electron beams; Arndt and colleagues' C₆₀ interference; single-electron double-slit images | A real laboratory result, with its source and uncertainty |
 | **Exact model** | Particle-in-a-box energies | An exact prediction under stated ideal assumptions |
 | **Numerical model** | Wave-packet evolution | An approximate solution, with its method and limitations |
 | **Simulated sample** | Detections on the double-slit screen | Random outcomes drawn from a model, with their sampling spread |
@@ -228,7 +238,7 @@ A simulated sample is never called data or a measurement. Published data are nev
 
 - **Display units** are those learners meet in the literature for each topic: eV for energies, nm for wavelengths and widths, fs or ps for times, Hz or THz for frequencies. Every displayed number carries its unit.
 - **The engine's public functions** document their units. Numerical solvers may work in dimensionless units internally; the conversion is a tested function, not repeated arithmetic.
-- **Constants** come from the SI definitions and CODATA recommended values, with the version recorded where the constant is defined. The constants fixed exactly by the SI since 2019 are: h = 6.62607015 × 10⁻³⁴ J s, e = 1.602176634 × 10⁻¹⁹ C, c = 299 792 458 m/s and k_B = 1.380649 × 10⁻²³ J/K; ħ = h/2π follows. Measured constants are added with their CODATA version and uncertainty when first used. In use: the electron mass, m_e = 9.1093837015(28) × 10⁻³¹ kg (CODATA 2018), in `constants.ts`.
+- **Constants** come from the SI definitions and CODATA recommended values, with the version recorded where the constant is defined. The constants fixed exactly by the SI since 2019 are: h = 6.62607015 × 10⁻³⁴ J s, e = 1.602176634 × 10⁻¹⁹ C, c = 299 792 458 m/s and k_B = 1.380649 × 10⁻²³ J/K; ħ = h/2π follows. Measured constants are added with their CODATA version and uncertainty when first used. In use: the electron mass, m_e = 9.1093837015(28) × 10⁻³¹ kg, and the atomic mass constant, m_u = 1.66053906660(50) × 10⁻²⁷ kg (both CODATA 2018), in `constants.ts`.
 
 ## Sources for empirical values
 
@@ -242,7 +252,6 @@ Candidate sources for the first release and the *Next* list are listed here so t
 | Single-electron double-slit build-up | A. Tonomura et al., American Journal of Physics 57, 117 (1989); R. Bach et al., New Journal of Physics 15, 033018 (2013) |
 | Electron double-slit interference | C. Jönsson, Zeitschrift für Physik 161, 454 (1961) |
 | Single-photon interference | P. Grangier, G. Roger and A. Aspect, Europhysics Letters 1, 173 (1986) |
-| Interference of C₆₀ molecules | M. Arndt et al., Nature 401, 680 (1999) |
 | Blackbody spectra and Planck's law | M. Planck, Annalen der Physik 4, 553 (1901); H. Rubens and F. Kurlbaum, Annalen der Physik 4, 649 (1901) |
 | Spin quantisation of silver atoms | W. Gerlach and O. Stern, Zeitschrift für Physik 9, 349 (1922) |
 | Bell inequality violation | A. Aspect, J. Dalibard and G. Roger, Physical Review Letters 49, 1804 (1982); B. Hensen et al., Nature 526, 682 (2015) |
@@ -265,6 +274,11 @@ Values in use, with the page they were read from and how they were checked. They
 | Table II: sixteen plane grating beams, V from 32.0 to 112.5 V at colatitudes 60° to 85°, with V^½ sin θ printed | Davisson and Germer 1927, p. 725 | Transcribed from the copy; every printed V^½ sin θ is reproduced from its V and θ to within 0.01 (`published.test.ts`) | same |
 | The 54 volt beam at colatitude 50° in a {111} azimuth; Table I's 1.67 Å for it, computed from (150/V)^½ | Davisson and Germer 1927, pp. 716–717, 722, 724 | Read from the copy; (150/54)^½ reproduces the printed 1.67 Å (`published.test.ts`) | same |
 | Space lattice beams off the grating lines by corrections of zero to about 4° | Davisson and Germer 1927, p. 730 | Read from the copy; quoted on the page, not plotted | same |
+| Most probable speed 220 m/s and de Broglie wavelength 2.5 pm; speeds 60 % wide at half maximum; the fit f(v) = v³ exp(−(v − v₀)²/vₘ²), v₀ = 166 m/s, vₘ = 92 m/s | Arndt et al. 1999, p. 680 | Read from the copy of the paper supplied by the product owner; h/(Mv) at 720 u gives 2.519 pm, and the fit peaks at 222.9 m/s and is 61 % wide (`c60.test.ts`) | `src/experiments/double-slit/c60.ts` |
+| Grating period 100 nm (slits nominally 50 nm); 1.25 m from grating to detector; a typical first-order angle of 25 µrad; oven at 900 to 1,000 K | Arndt et al. 1999, p. 680 | Read from the copy; λ/d reproduces the 25 µrad (`c60.test.ts`) | same |
+| Best-fit mean open slit 38 nm against the manufacturer's 55 ± 5 nm; on average 2–3 infrared photons of 7–19 µm per molecule in flight | Arndt et al. 1999, p. 681 | Read from the copy; quoted on the page | same |
+| Wavelength smaller than the molecule's diameter by "a factor of almost 400" | Arndt et al. 1999, p. 682 | Read from the copy; quoted on the page | same |
+| The measured pattern (Fig. 2a) and the beam without the grating (Fig. 2b) | Arndt et al. 1999, p. 681 | **Described, not read:** the page gives the authors' description and no value from the figure | same |
 
 Millikan's potentials include the contact potential between the sodium and his copper collector (p. 372), so their offset is not a work function and the page compares only the slope.
 
@@ -282,7 +296,7 @@ When adding or changing a model, add or update tests for:
 
 ## Model boundaries to keep visible
 
-- **Double slit:** far field, monochromatic source, ideal slits and screen, no decoherence unless the which-path control adds it; the classical-particle option is a stated model (the incoherent sum of single-slit patterns), not a prediction of a specific classical theory. Davisson and Germer's beams are compared only with the grating formula for the top layer of atoms at normal incidence; scattering from deeper layers, the electrons' wavelength inside the metal and the width of the beams are outside the comparison.
+- **Double slit:** far field, monochromatic source, ideal slits and screen, no decoherence unless the which-path control adds it; the classical-particle option is a stated model (the incoherent sum of single-slit patterns), not a prediction of a specific classical theory. Davisson and Germer's beams are compared only with the grating formula for the top layer of atoms at normal incidence; scattering from deeper layers, the electrons' wavelength inside the metal and the width of the beams are outside the comparison. For C₆₀, the page calculates only the wavelength, the first-order angle and where the first-order peaks fall for the measured speeds; the shape of the measured pattern, the grating's van der Waals interaction and the molecules' internal states are described, not modelled.
 - **Particle in a box:** one dimension, non-relativistic, no spin; walls either infinitely high or a sharp step of finite height. Real confining potentials are finite and have no sharp edges, and in a real material the electron's effective mass differs from its mass in vacuum.
 - **Wave-packet evolution:** one dimension, non-relativistic, no spin; a finite grid and time step; effects of the grid's boundaries are reported.
 - **Harmonic oscillator:** one dimension, an exactly quadratic potential, non-relativistic, no spin; real bonds are quadratic only for small stretches.

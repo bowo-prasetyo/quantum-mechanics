@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { createRandom } from './random'
 import { sampleCounts } from './sampling'
 import { chiSquare, chiSquareCritical, eventsToDistinguishDistributions } from './statistics'
+import { ATOMIC_MASS_CONSTANT, ELECTRON_MASS, ELEMENTARY_CHARGE } from './constants'
 import {
-  binnedDetectionProbabilities, electronWavelength, envelopeHalfWidth, fringeSpacing, sinc, twoSlitIntensity, type TwoSlitSetup,
+  binnedDetectionProbabilities, deBroglieWavelength, electronWavelength, envelopeHalfWidth, fringeSpacing, sinc, twoSlitIntensity, type TwoSlitSetup,
 } from './diffraction'
 
 const setup: TwoSlitSetup = { wavelength: 50e-12, separation: 270e-9, width: 60e-9, screenDistance: 1 }
@@ -87,6 +88,17 @@ describe('electron wavelength', () => {
     // At 50 keV: 5.4847 pm non-relativistic, divided by √(1 + 50 keV / 1021.998 keV) gives 5.3553 pm.
     expect(electronWavelength(50000) * 1e12).toBeCloseTo(5.3553, 3)
     expect(() => electronWavelength(0)).toThrow(RangeError)
+  })
+
+  it('gives h/(Mv) for a whole body, and agrees with the electron’s wavelength at low speed', () => {
+    // An electron of 100 eV moves at 5.931 × 10⁶ m/s; h/(m v) is the non-relativistic 0.122643 nm.
+    const v = Math.sqrt((2 * 100 * ELEMENTARY_CHARGE) / ELECTRON_MASS)
+    expect(deBroglieWavelength(ELECTRON_MASS, v) * 1e9).toBeCloseTo(0.122643, 6)
+    // A C₆₀ molecule of 720 u at 220 m/s: 2.519 pm, the 2.5 pm of Arndt et al. (1999).
+    expect(deBroglieWavelength(720 * ATOMIC_MASS_CONSTANT, 220) * 1e12).toBeCloseTo(2.519, 3)
+    expect(() => deBroglieWavelength(0, 220)).toThrow(RangeError)
+    expect(() => deBroglieWavelength(1e-24, 0)).toThrow(RangeError)
+    expect(() => deBroglieWavelength(1e-24, 2e7)).toThrow(RangeError)
   })
 })
 

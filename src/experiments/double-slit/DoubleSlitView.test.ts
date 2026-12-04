@@ -3,8 +3,9 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { setLocale, type Locale } from '@/i18n'
 import { useLevel } from '@/composables/useLevel'
 import { localizePredictions } from '@/i18n/experiment-content'
-import { formatNumber } from '@/i18n/formatters'
+import { fixed, formatNumber } from '@/i18n/formatters'
 import { button, card, click, lockIn, mount, unmount } from '@/experiments/mount.testing'
+import { router } from '@/router'
 import { localizeDoubleSlitText } from './copy'
 import { PREDICTIONS, requiredFor } from './predictions'
 
@@ -47,9 +48,9 @@ describe('double-slit page (P1 acceptance)', () => {
     expect(dots(again)).toBe(recorded)
   })
 
-  it('adds the spacing and Davisson–Germer predictions from Intermediate without hiding the beginner ones', async () => {
-    expect((await mount('/duality/double-slit?level=beginner')).querySelectorAll('article.prediction')).toHaveLength(2)
-    expect((await mount('/duality/double-slit?level=intermediate')).querySelectorAll('article.prediction')).toHaveLength(4)
+  it('adds the spacing, Davisson–Germer and C₆₀ wavelength predictions from Intermediate without hiding the beginner ones', async () => {
+    expect((await mount('/duality/double-slit?level=beginner')).querySelectorAll('article.prediction')).toHaveLength(3)
+    expect((await mount('/duality/double-slit?level=intermediate')).querySelectorAll('article.prediction')).toHaveLength(6)
   })
 
   it.each<Locale>(['en', 'id', 'ja'])('shows Davisson and Germer’s measurements and unlocks their prediction, in %s', async (locale) => {
@@ -72,5 +73,34 @@ describe('double-slit page (P1 acceptance)', () => {
     const root = await mount('/duality/double-slit?level=advanced&data=davisson-germer')
     expect(root.querySelectorAll('.data-table tbody tr')).toHaveLength(16)
     expect(root.querySelector('.published .ring')).not.toBeNull()
+    expect(root.querySelector('.published .band')).toBeNull()
+  })
+
+  it.each<Locale>(['en', 'id', 'ja'])('shows the C₆₀ measurements and unlocks the beginner C₆₀ prediction, in %s', async (locale) => {
+    setLocale(locale)
+    const root = await mount('/duality/double-slit?level=beginner')
+    const visible = PREDICTIONS.filter((p) => p.minLevel === 'beginner')
+    const c60 = localizePredictions('double-slit', PREDICTIONS, locale).find((p) => p.id === 'c60')!
+    const target = card(root, visible.findIndex((p) => p.id === 'c60'))
+    expect(target.textContent).toContain(c60.question)
+    await lockIn(target, 'one-peak')
+    expect(target.dataset.stage).toBe('observe')
+    expect(root.querySelector('.published .band')).toBeNull()
+    await click(button(root, localizeDoubleSlitText('Show the C₆₀ measurements', locale)))
+    expect(target.dataset.stage).toBe('explain')
+    expect(target.querySelector('.verdict.wrong')).not.toBeNull()
+    expect(root.querySelectorAll('.published .band')).toHaveLength(2)
+    expect(root.querySelector('.data-table')).toBeNull()
+    const label = localizeDoubleSlitText('Where the measured speeds put the first-order peaks: {offset} µm either side of the straight-through beam at the most probable speed, spread from {near} to {far} µm by the range of speeds', locale)
+      .replace('{offset}', fixed(31.49, 1)).replace('{near}', fixed(23.68, 1)).replace('{far}', fixed(44.32, 1))
+    expect(Array.from(root.querySelectorAll('.published svg')).map((svg) => svg.getAttribute('aria-label'))).toContain(label)
+  })
+
+  it('opens with both data sets shown from a shared link, and writes both back into it', async () => {
+    const root = await mount('/duality/double-slit?level=intermediate&data=davisson-germer,c60')
+    expect(root.querySelectorAll('.data-table tbody tr')).toHaveLength(16)
+    expect(root.querySelectorAll('.published .band')).toHaveLength(2)
+    for (const id of ['davisson-germer', 'c60', 'c60-wavelength']) expect(card(root, PREDICTIONS.findIndex((p) => p.id === id)).textContent).toBeTruthy()
+    expect(String(router.currentRoute.value.query.data)).toBe('davisson-germer,c60')
   })
 })

@@ -23,10 +23,15 @@ import { localizeDoubleSlitText } from './copy'
 import { MEANING } from './meaning'
 import {
   BINS, DEFAULTS, ENERGY, SCREEN_DISTANCE, SCREEN_HALF_WIDTH, SEPARATION, SLIT_SETTINGS, SLIT_WIDTH, binProbabilities, detectionTable, histogram, setupFor, spacing,
-  type DetectionRun, type Look, type SlitSetting,
+  DATASETS, type Dataset, type DetectionRun, type Look, type SlitSetting,
 } from './model'
 import { PREDICTIONS, requiredFor } from './predictions'
 import { COMPARED, COMPARED_54_VOLT, ROW_SPACING_NARROW, ROW_SPACING_WIDE, BEAM_54_VOLT, deBroglieAngstrom } from './published'
+import {
+  C60_MASS, C60_MASS_U, FIRST_ORDER_ANGLE, FIRST_ORDER_BAND, FIRST_ORDER_OFFSET, FITTED_PEAK_SPEED, FITTED_SPEED_SPREAD, FITTED_SLIT_WIDTH_NM, GRATING_PERIOD, GRATING_TO_DETECTOR,
+  HALF_MAXIMUM_SPEEDS, MASS_IN_ELECTRON_MASSES, MOST_PROBABLE_SPEED, OVEN_TEMPERATURE, PERIOD_IN_WAVELENGTHS, PRINTED_SPEED_SPREAD, PRINTED_WAVELENGTH_PM, SIZE_RATIO,
+  SPECIFIED_SLIT_WIDTH_NM, SPEED_FIT, THERMAL_PHOTONS, WAVELENGTH as C60_WAVELENGTH,
+} from './c60'
 
 /** Electrons sent through two slits one at a time: each lands at one point, and the points build the pattern. */
 const route = useRoute()
@@ -44,9 +49,14 @@ const separation = ref(snapToRange(route.query.separation, SEPARATION, DEFAULTS.
 const setting = ref<SlitSetting>(readSetting(route.query.slits) ?? 'both')
 const seed = ref(readSeed(route.query.seed) ?? freshSeed())
 const showModel = ref(false)
-// Whether Davisson and Germer’s measurements are shown is part of what a shared link shows.
-const published = ref(route.query.data === 'davisson-germer')
+// Which published data sets are shown is part of what a shared link shows: data=davisson-germer, data=c60, or both, comma-separated.
+const readData = (value: unknown): Dataset[] => (typeof value === 'string' ? DATASETS.filter((d) => value.split(',').includes(d)) : [])
+const initialData = readData(route.query.data)
+const published = ref(initialData.includes('davisson-germer'))
+const molecules = ref(initialData.includes('c60'))
 if (isLevel(route.query.level)) level.value = route.query.level
+
+const shownData = computed<Dataset[]>(() => DATASETS.filter((d) => (d === 'c60' ? molecules.value : published.value)))
 
 let random = createRandom(seed.value)
 const runs = shallowRef<DetectionRun[]>([])
@@ -56,14 +66,16 @@ function startAgain(next: number): void {
   runs.value = []
 }
 useQuerySync({
-  sources: [energy, separation, setting, seed, level, published],
+  sources: [energy, separation, setting, seed, level, published, molecules],
   write: () => ({
     level: level.value, energy: queryNumber(energy.value), separation: queryNumber(separation.value), slits: setting.value, seed: String(seed.value),
-    ...(published.value ? { data: 'davisson-germer' } : {}),
+    ...(shownData.value.length ? { data: shownData.value.join(',') } : {}),
   }),
   read: (query) => {
     if (isLevel(query.level)) level.value = query.level
-    if (query.data === 'davisson-germer') published.value = true
+    const data = readData(query.data)
+    if (data.includes('davisson-germer')) published.value = true
+    if (data.includes('c60')) molecules.value = true
     energy.value = snapToRange(query.energy, ENERGY, energy.value)
     separation.value = snapToRange(query.separation, SEPARATION, separation.value)
     setting.value = readSetting(query.slits) ?? setting.value
@@ -85,7 +97,7 @@ function send(count: number): void {
 
 const predictions = computed(() => localizePredictions('double-slit', PREDICTIONS, locale.value).filter((p) => atLeast(level.value, p.minLevel)))
 // Everything the predictions can see: the runs of electrons, and whether the published measurements were shown.
-const looks = computed<Look[]>(() => (published.value ? [...runs.value, { published: true }] : runs.value))
+const looks = computed<Look[]>(() => [...runs.value, ...shownData.value.map((dataset) => ({ published: dataset }))])
 const evidence = computed(() => Object.fromEntries(PREDICTIONS.map((p) => [p.id, p.evidence(looks.value)])))
 const hints = computed(() => Object.fromEntries(PREDICTIONS.map((p) => {
   const hint = p.hint?.(looks.value) ?? null
@@ -140,6 +152,14 @@ const within = COMPARED.filter((c) => Math.abs(c.ratio - 1) < 0.03).length
 const farthest = COMPARED.reduce((a, b) => (Math.abs(b.ratio - 1) > Math.abs(a.ratio - 1) ? b : a))
 const dataLabel = computed(() => txf('Wavelengths from the angles of {count} beams against h/p from their voltages, with the line where the two are equal; {within} lie within 3 % of it', {
   count: formatNumber(COMPARED.length), within: formatNumber(within),
+}))
+// C₆₀: where the printed speeds put the first-order peaks, in µm from the straight-through beam.
+const molX = linearScale([-60, 60], [24, W - 24])
+const molTicks = [-60, -40, -20, 0, 20, 40, 60]
+const offsetUm = FIRST_ORDER_OFFSET * 1e6
+const band = { near: FIRST_ORDER_BAND.near * 1e6, far: FIRST_ORDER_BAND.far * 1e6 }
+const moleculeLabel = computed(() => txf('Where the measured speeds put the first-order peaks: {offset} µm either side of the straight-through beam at the most probable speed, spread from {near} to {far} µm by the range of speeds', {
+  offset: fixed(offsetUm, 1), near: fixed(band.near, 1), far: fixed(band.far, 1),
 }))
 const unitConstant = deBroglieAngstrom(1)
 const unitDifference = (unitConstant / Math.sqrt(150) - 1) * 100
@@ -281,6 +301,52 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
           <p class="small muted">{{ tx('Source: C. Davisson and L. H. Germer, “Diffraction of electrons by a crystal of nickel”, Physical Review 30, 705 (1927): Table II, p. 725; the 54-volt beam, pp. 716–717.') }}</p>
         </template>
       </div>
+      <div class="card published">
+        <h3 id="c60-title">{{ tx('Published measurements: Arndt and colleagues, 1999, C₆₀ molecules') }}</h3>
+        <ResultKind kind="published" />
+        <p>{{ tx('Arndt and colleagues sent C₆₀ molecules, balls of 60 carbon atoms, through a grating with slits 100 nm apart and counted where they arrived. Predict what they recorded before you look.') }}</p>
+        <button v-if="!molecules" type="button" class="btn btn-primary" @click="molecules = true">{{ tx('Show the C₆₀ measurements') }}</button>
+        <template v-else>
+          <div class="readouts">
+            <div><span>{{ tx('Mass of one molecule, M') }}</span><strong>{{ formatNumber(C60_MASS_U) }} u</strong></div>
+            <div><span>{{ tx('Mass in electron masses') }}</span><strong>{{ formatNumber(Math.round(MASS_IN_ELECTRON_MASSES / 1e4) * 1e4) }}</strong></div>
+            <div><span>{{ tx('Most probable speed, measured') }}</span><strong>{{ formatNumber(MOST_PROBABLE_SPEED) }} m/s</strong></div>
+            <div><span>{{ tx('Spread of speeds, measured') }}</span><strong>{{ txf('about {percent} %', { percent: formatNumber(Math.round(PRINTED_SPEED_SPREAD * 100)) }) }}</strong></div>
+            <div><span>{{ tx('Wavelength h/(Mv)') }}</span><strong>{{ fixed(C60_WAVELENGTH * 1e12, 2) }} pm</strong></div>
+            <div><span>{{ tx('Printed in the paper') }}</span><strong>{{ fixed(PRINTED_WAVELENGTH_PM, 1) }} pm</strong></div>
+            <div><span>{{ tx('Grating period d') }}</span><strong>{{ formatNumber(GRATING_PERIOD * 1e9) }} nm</strong></div>
+            <div><span>{{ tx('First-order angle λ/d, in millionths of a radian (µrad)') }}</span><strong>{{ fixed(FIRST_ORDER_ANGLE * 1e6, 1) }}</strong></div>
+            <div class="wide"><span>{{ txf('First-order peaks, {distance} m behind the grating', { distance: fixed(GRATING_TO_DETECTOR, 2) }) }}</span><strong>{{ txf('{offset} µm either side', { offset: fixed(offsetUm, 1) }) }}</strong></div>
+          </div>
+          <strong>{{ tx('Where the measured speeds put the first-order peaks') }}</strong>
+          <svg class="lab-plot" :viewBox="`0 0 ${W} 132`" role="img" :aria-label="moleculeLabel">
+            <rect v-for="side in [-1, 1]" :key="`b${side}`" class="band" :x="molX(side < 0 ? -band.far : band.near)" y="14" :width="molX(band.far) - molX(band.near)" height="74" />
+            <line v-for="side in [-1, 1]" :key="`o${side}`" class="curve-dashed" :x1="molX(side * offsetUm)" y1="14" :x2="molX(side * offsetUm)" y2="88" />
+            <line class="centre" :x1="molX(0)" y1="14" :x2="molX(0)" y2="88" />
+            <line class="axis" :x1="molX(-60)" y1="88" :x2="molX(60)" y2="88" />
+            <text v-for="t in molTicks" :key="t" class="tick" :x="molX(t)" y="106" text-anchor="middle">{{ formatNumber(t) }}</text>
+            <text class="axis-title" :x="molX(0)" y="126" text-anchor="middle">{{ tx('Position across the detector (µm)') }}</text>
+          </svg>
+          <p class="lab-legend">
+            <span><i class="key-centre"></i>{{ tx('Straight through the grating') }}</span>
+            <span><i class="dashed"></i>{{ txf('First order at {speed} m/s', { speed: formatNumber(MOST_PROBABLE_SPEED) }) }}</span>
+            <span><i class="key-band"></i>{{ txf('First order for speeds from {slow} to {fast} m/s', { slow: formatNumber(Math.round(HALF_MAXIMUM_SPEEDS.slow)), fast: formatNumber(Math.round(HALF_MAXIMUM_SPEEDS.fast)) }) }}</span>
+          </p>
+          <p class="small muted">{{ tx('This drawing is calculated from the printed speeds, not measured. The measured pattern is printed only as a graph, their Figure 2a, so this page describes it and reads no values from it.') }}</p>
+          <p>{{ tx('What they recorded: their Figure 2a shows a central peak and a first-order peak on each side, with well-developed dips between them, which the authors attribute to destructive interference of C₆₀ waves passing through neighbouring slits. Without the grating, the beam (their Figure 2b) has a single narrow peak.') }}</p>
+          <p class="small muted">{{ txf('Diffraction theory with the measured speeds reproduces the whole pattern when the open slits are taken to vary around {fitted} nm, narrower than the manufacturer’s {specified} ± {uncertainty} nm; the authors put this down to the molecules’ attraction to the grating’s walls.', {
+            fitted: formatNumber(FITTED_SLIT_WIDTH_NM), specified: formatNumber(SPECIFIED_SLIT_WIDTH_NM.value), uncertainty: formatNumber(SPECIFIED_SLIT_WIDTH_NM.uncertainty),
+          }) }}</p>
+          <p class="small muted">{{ txf('The molecules leave an oven at {from} to {to} K, and on the way each gives off on average {few} to {many} infrared photons with wavelengths of {short} to {long} µm. Those are far longer than the 100 nm between neighbouring slits, so they cannot record which slit a molecule passed, and the pattern survives. Compare the which-path detector in the simulation above.', {
+            from: formatNumber(OVEN_TEMPERATURE.from), to: formatNumber(OVEN_TEMPERATURE.to), few: formatNumber(THERMAL_PHOTONS.count.from), many: formatNumber(THERMAL_PHOTONS.count.to),
+            short: formatNumber(THERMAL_PHOTONS.wavelengthUm.from), long: formatNumber(THERMAL_PHOTONS.wavelengthUm.to),
+          }) }}</p>
+          <p class="small muted">{{ txf('The speeds were measured by time of flight. The authors fit them with f(v) = v³ exp(−(v − v₀)²/vₘ²), v₀ = {v0} m/s and vₘ = {vm} m/s, which peaks at {peak} m/s and is {width} % wide at half its maximum, close to the printed {speed} m/s and 60 %.', {
+            v0: formatNumber(SPEED_FIT.v0), vm: formatNumber(SPEED_FIT.vm), peak: formatNumber(Math.round(FITTED_PEAK_SPEED)), width: formatNumber(Math.round(FITTED_SPEED_SPREAD * 100)), speed: formatNumber(MOST_PROBABLE_SPEED),
+          }) }}</p>
+          <p class="small muted">{{ tx('Source: M. Arndt, O. Nairz, J. Vos-Andreae, C. Keller, G. van der Zouw and A. Zeilinger, “Wave–particle duality of C₆₀ molecules”, Nature 401, 680 (1999): the set-up, speeds and wavelength, p. 680; the pattern and its fit, Figure 2 and p. 681; the photons, p. 681; the size of the molecule, p. 682.') }}</p>
+        </template>
+      </div>
     </section>
     <details class="lesson-disclosure">
       <summary>{{ section('experiment.section.mathematicsDisclosure') }}</summary>
@@ -298,6 +364,10 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
           <h3>{{ tx('Electrons scattered by a crystal') }}</h3>
           <p>{{ tx('Electrons that meet a crystal head on are scattered by its rows of atoms. A beam leaves wherever the waves from neighbouring rows, d apart, differ in path by one wavelength: the rule that also places the stripes. For Davisson and Germer’s 54-volt beam:') }}</p>
           <MathFormula display :tex="`d\\sin\\theta = \\lambda = \\frac{h}{\\sqrt{2meV}}, \\qquad ${texNumber(ROW_SPACING_WIDE, 3)}\\,\\text{\\AA} \\times \\sin ${texNumber(BEAM_54_VOLT.colatitude, 2)}^{\\circ} = ${texNumber(COMPARED_54_VOLT.measured, 3)}\\,\\text{\\AA}, \\qquad \\frac{h}{\\sqrt{2me \\cdot ${texNumber(BEAM_54_VOLT.potential, 2)}\\,\\text{V}}} = ${texNumber(COMPARED_54_VOLT.predicted, 3)}\\,\\text{\\AA}`" />
+          <h3>{{ tx('A whole molecule’s wavelength') }}</h3>
+          <p>{{ tx('A molecule moves as one body, so its wavelength comes from its whole mass M. The grating sends a first-order peak where d sin θ = λ, a distance L tan θ from the straight-through beam. For C₆₀ at its most probable speed:') }}</p>
+          <MathFormula display :tex="`\\lambda = \\frac{h}{Mv} = \\frac{6.626 \\times 10^{-34}\\,\\text{J s}}{${texNumber(C60_MASS * 1e24, 4)} \\times 10^{-24}\\,\\text{kg} \\times ${texNumber(MOST_PROBABLE_SPEED, 3)}\\,\\text{m/s}} = ${texNumber(C60_WAVELENGTH * 1e12, 3)}\\,\\text{pm}, \\qquad \\theta_1 \\approx \\frac{\\lambda}{d} = ${texNumber(FIRST_ORDER_ANGLE * 1e6, 3)}\\,\\mu\\text{rad}, \\qquad x_1 \\approx L\\theta_1 = ${texNumber(offsetUm, 3)}\\,\\mu\\text{m}`" />
+          <p>{{ txf('That wavelength is almost {ratio} times smaller than the molecule and about {count} times smaller than the gap between neighbouring slits.', { ratio: formatNumber(SIZE_RATIO), count: formatNumber(Math.round(PERIOD_IN_WAVELENGTHS / 1000) * 1000) }) }}</p>
         </template>
         <template v-if="advanced">
           <h3>{{ tx('The full pattern, and when the sample decides') }}</h3>
@@ -308,6 +378,11 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
           <h3>{{ tx('De Broglie’s wavelength in 1927') }}</h3>
           <p>{{ txf('Davisson and Germer wrote de Broglie’s wavelength as λ = (150/V)^½ Å. Today’s exact constants give a wavelength {percent} % longer, too little to change the comparison:', { percent: fixed(unitDifference, 2) }) }}</p>
           <MathFormula display :tex="`\\lambda = \\frac{h}{\\sqrt{2meV}} = \\frac{${texNumber(unitConstant, 4)}}{\\sqrt{V/\\text{volt}}}\\,\\text{\\AA}, \\qquad \\sqrt{150} = ${texNumber(Math.sqrt(150), 4)}`" />
+          <h3>{{ tx('A spread of speeds blurs the side peaks') }}</h3>
+          <p>{{ txf('A first-order peak lands at a distance inversely proportional to the speed, while the straight-through peak does not depend on it. Speeds from {slow} to {fast} m/s, where the authors’ fit is above half its maximum, spread the first-order peaks from {near} to {far} µm, so the side peaks are smeared and the central one is not:', {
+            slow: formatNumber(Math.round(HALF_MAXIMUM_SPEEDS.slow)), fast: formatNumber(Math.round(HALF_MAXIMUM_SPEEDS.fast)), near: fixed(band.near, 1), far: fixed(band.far, 1),
+          }) }}</p>
+          <MathFormula display :tex="`x_1 \\approx \\frac{L h}{M v d}, \\qquad x_1(${texNumber(Math.round(HALF_MAXIMUM_SPEEDS.fast), 3)}\\,\\text{m/s}) = ${texNumber(band.near, 3)}\\,\\mu\\text{m}, \\qquad x_1(${texNumber(Math.round(HALF_MAXIMUM_SPEEDS.slow), 3)}\\,\\text{m/s}) = ${texNumber(band.far, 3)}\\,\\mu\\text{m}`" />
         </template>
       </section>
     </details>
@@ -317,7 +392,7 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
         <h2 id="meaning-title"><span class="step-no">4</span> {{ section('experiment.section.meaning') }}</h2>
         <MeaningStatements :statements="MEANING" :translate="tx" />
         <h3 id="assumptions-title">{{ section('experiment.section.assumptions') }}</h3>
-        <p>{{ tx('A far-field model: the screen is 1 m from the slits, every electron has the same energy, and each slit is 60 nm wide with perfect edges. The which-path detector records the slit perfectly and changes nothing else. Each detection is drawn by a seeded pseudo-random generator from the model’s probabilities: the dots are simulated, not measured. The only measured values on this page are Davisson and Germer’s, in their own panel.') }}</p>
+        <p>{{ tx('A far-field model: the screen is 1 m from the slits, every electron has the same energy, and each slit is 60 nm wide with perfect edges. The which-path detector records the slit perfectly and changes nothing else. Each detection is drawn by a seeded pseudo-random generator from the model’s probabilities: the dots are simulated, not measured. The only measured values on this page are Davisson and Germer’s and Arndt and colleagues’, each in its own panel.') }}</p>
       </section>
     </details>
     <nav class="next card" :aria-label="section('experiment.section.nextSteps')">
@@ -349,4 +424,8 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
 .lab-legend i.key-dot { border-radius: 50%; background: var(--accent); }
 .lab-legend i.key-square { background: var(--warn); }
 .lab-legend i.key-ring { border-radius: 50%; border: 2px solid var(--text); width: 12px; height: 12px; }
+.lab-plot .band { fill: var(--accent); opacity: .25; }
+.lab-plot .centre { stroke: var(--text); stroke-width: 3; }
+.lab-legend i.key-band { width: 14px; height: 10px; border: none; background: var(--accent); opacity: .4; vertical-align: middle; }
+.lab-legend i.key-centre { width: 3px; height: 12px; border: none; background: var(--text); vertical-align: middle; }
 </style>

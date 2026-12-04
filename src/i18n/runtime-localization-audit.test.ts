@@ -30,6 +30,7 @@ const ROUTES: readonly { path: string; name: string }[] = [
   // Shared links that open other states of each page: other settings, the readouts shown only for them, and their notes.
   { path: '/duality/double-slit?level=advanced&energy=800&separation=600&slits=which-path&seed=1', name: 'double-slit-shared-link' },
   { path: '/duality/double-slit?level=advanced&data=davisson-germer', name: 'double-slit-davisson-germer' },
+  { path: '/duality/double-slit?level=advanced&data=c60', name: 'double-slit-c60' },
   { path: '/systems/particle-in-a-box?level=advanced&width=0.5&state=mix', name: 'particle-in-a-box-shared-link' },
   { path: '/wave-function/wave-packet?level=advanced&energy=5&width=1.5', name: 'wave-packet-shared-link' },
   { path: '/classical/photoelectric?level=advanced&wavelength=250&brightness=40&phi=4.5', name: 'photoelectric-shared-link' },
