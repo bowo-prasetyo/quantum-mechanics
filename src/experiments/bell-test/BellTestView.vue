@@ -17,7 +17,7 @@ import { getLocalizedExperiment } from '@/i18n/home-catalog'
 import { translate } from '@/i18n/messages'
 import { atLeast, isLevel } from '@/levels'
 import { IMPLEMENTED_EXPERIMENTS } from '@/modules'
-import { SISTER_APPS, sisterAppUrl } from '@/family'
+import { SISTER_APPS, glassQubitLessonUrl } from '@/family'
 import { LOCAL_BOUND, TSIRELSON_BOUND, chsh, createRandom, freshSeed, isSeed, type AnswerCard, type Sign } from '@/physics'
 import { linePath, linearScale } from '@/experiments/plot'
 import { localizeBellTestText } from './copy'
@@ -45,6 +45,9 @@ const id = useId()
 const tx = (value: string) => localizeBellTestText(value, locale.value)
 /** A translated sentence with {name} slots, filled with values already formatted for the learner’s language. */
 const txf = (template: string, values: Record<string, string>) => tx(template).replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? `{${key}}`)
+// The sister app's lessons where entangled pairs continue as qubits (docs/product/FAMILY.md)
+const bellPairLessonUrl = computed(() => glassQubitLessonUrl('bell-pair', locale.value))
+const correlationLessonUrl = computed(() => glassQubitLessonUrl('correlation-vs-entanglement', locale.value))
 
 const source = ref<Source>(isSource(route.query.source) ? route.query.source : DEFAULTS.source)
 const aliceA = ref(snapToRange(route.query.a, ANGLE, DEFAULTS.angles.alice[0]))
@@ -416,12 +419,17 @@ const firstRow = computed(() => rows.value[0]!)
         <MeaningStatements :statements="MEANING" :translate="tx" />
         <h3 id="assumptions-title">{{ section('experiment.section.assumptions') }}</h3>
         <p>{{ tx('Each pair is two spin-½ particles. The entangled pairs are in the singlet; the analysers are perfect, nothing is lost, and each side picks its setting with a fair coin of its own. The hidden-direction and answer-card sources are local models: every answer is fixed when the pair leaves the source and does not depend on the other side’s setting. Outcomes are drawn by a seeded pseudo-random generator from the Born-rule probabilities or from the model’s rule; they are simulated, not measured.') }}</p>
+        <h3>{{ tx('Beyond this module: entangled pairs as qubits') }}</h3>
+        <p>{{ tx('The singlet is one of the four Bell states, the simplest entangled states of two qubits. Quantica leaves the general treatment of two-particle systems to its sister app, which builds a Bell pair from two gates in a quantum circuit and shows why results that always match do not, on their own, prove entanglement:') }}</p>
+        <ul class="bridge-links">
+          <li><a :href="bellPairLessonUrl">{{ txf('{name} · Bell pair', { name: SISTER_APPS.glassQubit.name }) }}</a></li>
+          <li><a :href="correlationLessonUrl">{{ txf('{name} · Correlation is not entanglement', { name: SISTER_APPS.glassQubit.name }) }}</a></li>
+        </ul>
       </section>
     </details>
     <nav class="next card" :aria-label="section('experiment.section.nextSteps')">
-      <p>{{ tx('Next on the roadmap: the energy levels and orbitals of atoms. For the same entangled pairs as qubits in a quantum circuit, Glass Qubit takes it from here.') }}</p>
+      <p>{{ tx('Next on the roadmap: the energy levels and orbitals of atoms.') }}</p>
       <span class="nav-links">
-        <a :href="sisterAppUrl('glassQubit', locale)">{{ txf('Entangled pairs as a quantum circuit, in {name}', { name: SISTER_APPS.glassQubit.name }) }}</a>
         <RouterLink to="/">{{ tx('All modules') }}</RouterLink>
       </span>
     </nav>

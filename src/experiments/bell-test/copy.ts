@@ -193,11 +193,17 @@ const copy: CopyDictionary = {
     'Setiap pasangan terdiri atas dua partikel spin ½. Pasangan terbelit berada dalam singlet; penganalisisnya sempurna, tidak ada yang hilang, dan setiap sisi memilih pengaturannya dengan koin adil miliknya sendiri. Sumber arah tersembunyi dan kartu jawaban adalah model lokal: setiap jawaban ditetapkan ketika pasangan meninggalkan sumber dan tidak bergantung pada pengaturan sisi lainnya. Hasil diundi oleh pembangkit bilangan acak semu berbenih dari peluang aturan Born atau dari aturan model; hasil itu disimulasikan, bukan diukur.',
     '各対は 2 個のスピン ½ の粒子です。もつれた対は一重項にあり、検出器は完全で、何も失われず、各側は自分専用の公平なコインで設定を選びます。隠れた方向と回答カードの源は局所的なモデルです。どの答えも対が源を離れるときに決まり、反対側の設定にはよりません。結果は、シード付きの擬似乱数発生器がボルンの規則の確率またはモデルの規則から引いたもので、測定ではなくシミュレーションです。',
   ],
-  'Next on the roadmap: the energy levels and orbitals of atoms. For the same entangled pairs as qubits in a quantum circuit, Glass Qubit takes it from here.': [
-    'Berikutnya dalam peta jalan: tingkat energi dan orbital atom. Untuk pasangan terbelit yang sama sebagai qubit dalam rangkaian kuantum, Glass Qubit melanjutkannya dari sini.',
-    'ロードマップの次の項目：原子のエネルギー準位と軌道。同じもつれた対を量子回路の量子ビットとして扱う話は、Glass Qubit に続きます。',
+  'Next on the roadmap: the energy levels and orbitals of atoms.': [
+    'Berikutnya dalam peta jalan: tingkat energi dan orbital atom.',
+    'ロードマップの次の項目：原子のエネルギー準位と軌道。',
   ],
-  'Entangled pairs as a quantum circuit, in {name}': ['Pasangan terbelit sebagai rangkaian kuantum, di {name}', '{name} で、もつれた対を量子回路として見る'],
+  'Beyond this module: entangled pairs as qubits': ['Di luar modul ini: pasangan terbelit sebagai qubit', 'このモジュールの先へ：量子ビットとしてのもつれた対'],
+  'The singlet is one of the four Bell states, the simplest entangled states of two qubits. Quantica leaves the general treatment of two-particle systems to its sister app, which builds a Bell pair from two gates in a quantum circuit and shows why results that always match do not, on their own, prove entanglement:': [
+    'Singlet adalah salah satu dari empat keadaan Bell, keadaan terbelit paling sederhana dari dua qubit. Quantica menyerahkan pembahasan umum sistem dua partikel kepada aplikasi saudaranya, yang membangun pasangan Bell dari dua gerbang dalam rangkaian kuantum dan menunjukkan mengapa hasil yang selalu cocok tidak, dengan sendirinya, membuktikan keterbelitan:',
+    '一重項は 4 つのベル状態の一つで、ベル状態は 2 つの量子ビットのもっとも単純なもつれた状態です。Quantica は 2 粒子系の一般的な扱いを姉妹アプリに任せています。そこでは量子回路の 2 つのゲートでベルペアを作り、結果がいつも一致するだけではもつれの証明にならない理由を示します：',
+  ],
+  '{name} · Bell pair': ['{name} · Pasangan Bell', '{name} · ベルペア'],
+  '{name} · Correlation is not entanglement': ['{name} · Korelasi bukan keterbelitan', '{name} · 相関はもつれではない'],
   'All modules': ['Semua modul', 'すべてのモジュール'],
 
   // Hints from the predictions.

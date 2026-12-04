@@ -157,7 +157,7 @@ export const PREDICTIONS: readonly Prediction<AtomRun>[] = [
       { id: 'half', label: 'About half: a different magnet setting gives a coin toss' },
     ],
     correct: CORRECT.opposite,
-    explanation: 'Every atom lands in the reversed magnet’s “down” spot: up along z is down along −z. The states for opposite directions in space, |↑θ⟩ and |↑(θ + 180°)⟩, are orthogonal, so they are 90° apart as vectors. That is why the amplitudes depend on half the angle, |↑θ⟩ = cos(θ/2)|↑z⟩ + sin(θ/2)|↓z⟩, and why turning a spin through a full 360° multiplies its state by −1, a global phase that no measurement can see. The same two-level mathematics describes a qubit; Glass Qubit’s Bloch-sphere lesson takes it from there.',
+    explanation: 'Every atom lands in the reversed magnet’s “down” spot: up along z is down along −z. The states for opposite directions in space, |↑θ⟩ and |↑(θ + 180°)⟩, are orthogonal, so they are 90° apart as vectors. That is why the amplitudes depend on half the angle, |↑θ⟩ = cos(θ/2)|↑z⟩ + sin(θ/2)|↓z⟩, and why turning a spin through a full 360° multiplies its state by −1, a global phase that no measurement can see. The same two-level mathematics describes a qubit.',
     evidence: evidenceFor('opposite'),
     hint: (runs) => (needsHint(runs, 'opposite') ? 'Choose two magnets and turn the second to 180° to test this prediction.' : null),
   },

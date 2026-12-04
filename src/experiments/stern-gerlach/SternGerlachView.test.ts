@@ -64,4 +64,13 @@ describe('Stern–Gerlach page', () => {
     await click(button(again, 'Send 100 atoms'))
     expect(hits(again)).toBe(recorded)
   })
+
+  it('points once to the Glass Qubit lesson where the spin continues as a qubit, in the learner’s language', async () => {
+    setLocale('id')
+    const root = await mount('/spin/stern-gerlach')
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('a[href^="https://bowo-prasetyo.github.io/quantum-lab/"]'))
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['https://bowo-prasetyo.github.io/quantum-lab/?lang=id#/lessons/bloch-sphere'])
+    expect(links[0]!.textContent).toBe('Glass Qubit · Membaca bola Bloch')
+    expect(links[0]!.closest('section')!.getAttribute('aria-labelledby')).toBe('meaning-title')
+  })
 })
