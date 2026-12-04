@@ -135,7 +135,7 @@ Where an experiment needs prerequisites (complex numbers, a classical wave, kine
 
 ## Learning outcomes by module
 
-The outcomes below are curriculum-level targets, not a claim that anything is built. Modules 1 to 4 have the outcomes the first release (roadmap P1) is designed against, with Module 1's outcome 5 met by the blackbody radiation experiment and Module 4's outcome 6 by the harmonic oscillator experiment. Module 5 has the outcomes its measurement and uncertainty experiment is designed against, with outcome 4 met by the Stern–Gerlach experiment, and Module 6 has the outcomes the Stern–Gerlach experiment is designed against. Modules 7 and 8 have provisional outcomes, to be ratified when the roadmap ranks their experiments.
+The outcomes below are curriculum-level targets, not a claim that anything is built. Modules 1 to 4 have the outcomes the first release (roadmap P1) is designed against, with Module 1's outcome 5 met by the blackbody radiation experiment and Module 4's outcome 6 by the harmonic oscillator experiment. Module 5 has the outcomes its measurement and uncertainty experiment is designed against, with outcome 4 met by the Stern–Gerlach experiment, and Module 6 has the outcomes the Stern–Gerlach experiment is designed against. Module 7 has the outcomes its Bell test experiment is designed against. Module 8 has provisional outcomes, to be ratified when the roadmap ranks its experiments.
 
 ### Module 1 — The breakdown of classical physics
 
@@ -182,10 +182,10 @@ The outcomes below are curriculum-level targets, not a claim that anything is bu
 2. Predict the probabilities of spin outcomes along an axis at angle θ to the preparation axis, P = cos²(θ/2), and compare them with the frequencies of outcomes over many atoms.
 3. Explain why a measurement along a perpendicular axis destroys the information from an earlier measurement.
 
-### Module 7 — Composite systems and entanglement (provisional, narrowed)
+### Module 7 — Composite systems and entanglement (narrowed)
 
 1. Distinguish correlations that could be explained by properties fixed in advance from correlations that cannot, using a Bell (CHSH) inequality.
-2. Compare the CHSH bound for local hidden-variable models (2) with the quantum prediction (up to 2√2) and with published loophole-free measurements.
+2. Compare the CHSH bound for local hidden-variable models (2) with the quantum prediction (up to 2√2), with the value built from many pairs, and with a published loophole-free measurement.
 3. State what a Bell test rules out and what it does not, including that it does not allow faster-than-light signalling.
 
 ### Module 8 — Atoms and applications (later)
