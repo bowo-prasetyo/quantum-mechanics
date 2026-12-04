@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Logo, favicon and colour theme
+
+- **The Quantica symbol:** a Q drawn as a detector screen seen face-on. Inside it, single detections build interference fringes, and one amber point marks the latest detection: the family's shared "thing to watch". It replaces the provisional wave-and-dot favicon in the browser tab and the top bar. The favicon is a simplified form for 16–32 px. A home-screen icon for phones and tablets is new.
+- **Logo files:** horizontal and stacked logos for light and dark backgrounds, a 512 px symbol and a GitHub social preview card, in `docs/brand/`. The README opens with the stacked logo.
+- **Colour theme:** the palette is named and set: Deep Indigo `#24204F`, Indigo `#3F3FA3`, Violet `#6B3FA0`, Lavender `#B4B6FF`, Mist `#EEEEFF` and Detection amber `#FFC44D`. The app's accent, primary and postulate colours now come from these brand tokens. Their values are unchanged, so every page looks as before apart from the new symbol. New tokens: `--brand-lavender`, `--brand-mist` and `--brand-amber-ink`. `--brand-amber` changes from Physica's `#FFC857` to Quantica's own amber (no page used it yet).
+- [Brand identity](docs/brand/BRAND_IDENTITY.md) records the concept, palette, contrast ratios, theme tokens and usage rules. `scripts/brand/make-brand.py` and `make-png.mjs` regenerate every file. `src/brand.test.ts` checks that the palette agrees in the generator, the CSS and the document, that the symbol uses amber exactly once, and that every listed file exists.
+
 ### The name: Quantica
 
 - The app is named **Quantica**, replacing the working name *Quantum Mechanics*: in the top bar, footer, browser-tab titles, the home link's accessible label in every language, the README and the product documents. The repository and the site's address keep the name `quantum-mechanics`. The family document says so in all three sister apps.

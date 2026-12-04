@@ -8,7 +8,8 @@ import { format } from '@/i18n/messages'
 import { SISTER_APPS, sisterAppUrl } from '@/family'
 
 const { t, locale } = useLocale()
-// Provisional mark: a wave with a single detected event. The name is text, so it follows the theme.
+// The symbol in its simplified favicon form, drawn for 16–32 px (docs/brand/BRAND_IDENTITY.md).
+// The name stays text, so it follows the theme and is read by screen readers.
 const mark = `${import.meta.env.BASE_URL}favicon.svg`
 </script>
 
