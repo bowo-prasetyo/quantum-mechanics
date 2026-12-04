@@ -1,6 +1,6 @@
-# Quantum Mechanics
+# Quantica
 
-*Explore the quantum world through experiments.* (Working name; see the product vision.)
+*Explore the quantum world through experiments.*
 
 An interactive learning app for the foundations of quantum physics: why classical predictions fail, single events that build interference patterns, wave functions and probabilities, measurement and spin. Learners predict what an experiment will show, run it, and then discover the mathematics that explains the evidence.
 

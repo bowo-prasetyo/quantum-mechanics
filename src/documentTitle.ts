@@ -2,7 +2,7 @@ import { getLocalizedExperiment } from '@/i18n/home-catalog'
 import type { Locale } from '@/i18n/locales'
 import { experimentPages } from '@/modules'
 
-const BRAND = 'Quantum Mechanics'
+const BRAND = 'Quantica'
 
 /**
  * The browser-tab title for a path in one language. Experiment pages use their

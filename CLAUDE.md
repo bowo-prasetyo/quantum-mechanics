@@ -1,6 +1,6 @@
-# Quantum Mechanics: house rules
+# Quantica: house rules
 
-Quantum Mechanics is an interactive learning app for the foundations of quantum physics (Vue 3, TypeScript, Vite) on one thread: from the failures of classical physics to the quantum description. Read [the product vision](docs/product/PRODUCT_VISION.md) before adding a feature and [the roadmap](docs/product/CURRICULUM_ROADMAP.md) before choosing one. [The architecture](docs/engineering/ARCHITECTURE.md) says where code goes and how to add an experiment. The rules below are the ones changes most often break; most are enforced by tests.
+Quantica is an interactive learning app for the foundations of quantum physics (Vue 3, TypeScript, Vite) on one thread: from the failures of classical physics to the quantum description. Read [the product vision](docs/product/PRODUCT_VISION.md) before adding a feature and [the roadmap](docs/product/CURRICULUM_ROADMAP.md) before choosing one. [The architecture](docs/engineering/ARCHITECTURE.md) says where code goes and how to add an experiment. The rules below are the ones changes most often break; most are enforced by tests.
 
 ## Before you push
 

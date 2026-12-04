@@ -102,7 +102,7 @@ As in Physica, and only once there are experiments to support: concept, graph, s
 
 ## Building ahead of evidence
 
-Quantum Mechanics starts, as Physica did, without learners to observe. Building comes before measuring, with Physica's conditions:
+Quantica starts, as Physica did, without learners to observe. Building comes before measuring, with Physica's conditions:
 
 1. **Build only on the thread,** from the top of *Next*, past the decision rules.
 2. **Keep everything measurable:** every experiment ships with predictions that unlock after the decisive run, so it can enter a pilot without rework.

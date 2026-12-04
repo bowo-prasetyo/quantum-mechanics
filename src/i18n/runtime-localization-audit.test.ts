@@ -53,7 +53,7 @@ const ROUTES: readonly { path: string; name: string }[] = [
 ]
 
 /** Names that stay the same in every language. */
-const INTENTIONALLY_SHARED_COPY = new Set(['Quantum Mechanics', 'Physica', 'Glass Qubit', 'MIT License', 'English', 'Bahasa Indonesia'])
+const INTENTIONALLY_SHARED_COPY = new Set(['Quantica', 'Physica', 'Glass Qubit', 'MIT License', 'English', 'Bahasa Indonesia'])
 
 const REVIEWED_ATTRIBUTES = ['aria-label', 'aria-description', 'aria-valuetext', 'alt', 'title', 'placeholder'] as const
 

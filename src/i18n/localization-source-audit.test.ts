@@ -20,7 +20,7 @@ describe('localization source audit', () => {
   })
 
   it('ignores intentional brand names', () => {
-    for (const value of ['Quantum Mechanics', 'Quantum Mechanics ·', '· MIT License']) {
+    for (const value of ['Quantica', 'Quantica ·', '· MIT License']) {
       expect(isReviewableCopy(value), value).toBe(false)
     }
     expect(isReviewableCopy('Learning effectiveness guidance')).toBe(true)

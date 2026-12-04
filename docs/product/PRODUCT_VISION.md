@@ -4,7 +4,7 @@
 
 ## Product vision
 
-**Quantum Mechanics helps learners understand the quantum world by investigating what nature does, predicting what an experiment will show, and discovering the mathematical structure behind the evidence.**
+**Quantica helps learners understand the quantum world by investigating what nature does, predicting what an experiment will show, and discovering the mathematical structure behind the evidence.**
 
 It teaches the physical theory itself: how quantum systems behave, what experiments reveal, how the formalism describes them, and where physical interpretation must stay careful. It is an interactive learning environment, not a general-purpose quantum simulator, not a quantum-computing course and not a digital textbook with animations.
 
@@ -16,9 +16,9 @@ Its defining experience is the same guided cycle of inquiry as its sister app Ph
 4. **Mathematics:** explain the observation with the formalism appropriate to the level: amplitudes, wave functions, operators, matrices, differential equations.
 5. **Meaning:** say what the evidence establishes, what the model assumes, which postulates it uses, and which interpretations remain open.
 
-> **Working name.** "Quantum Mechanics" names a subject, which makes the product hard to search for and sets it apart from its sisters' brand names (Physica, Glass Qubit). The repository keeps the name `quantum-mechanics`; a product name is an open decision for the product owner, to be settled before the first public release.
+> **The name.** "Quantica" was chosen by the product owner in December 2026, replacing the working name "Quantum Mechanics", which named a subject: hard to search for, and unlike its sisters' brand names (Physica, Glass Qubit). It pairs with Physica as one Latin-sounding word, and reads the same in English, Bahasa Indonesia and Japanese (クアンティカ). The repository keeps the name `quantum-mechanics`.
 
-## What Quantum Mechanics is about: one thread
+## What Quantica is about: one thread
 
 The thread is **from the failure of classical predictions to the quantum description of a physical system**: what is observed, how a quantum state predicts it, and what measurement gives. A learner should discover why classical ideas fail before meeting a wave function, and meet the Schrödinger equation as the answer to a question the evidence has raised.
 
@@ -37,8 +37,8 @@ The curriculum map has eight modules. The map is a direction, not a commitment t
 
 Consequences for product decisions:
 
-- **One thread, held narrowly.** The thread is about understanding a quantum system from evidence. Modules 1 to 6 are on it. Module 7 is on it only as far as the Bell test; the general formalism of composite systems (tensor products as a toolkit, reduced states, density matrices of many qubits) is taught by Glass Qubit, and Quantum Mechanics links to it instead of repeating it. Module 8 is the thread's natural end, but each of its topics is costly to model and validate, so it waits until Modules 1 to 6 exist.
-- **Quantum computing is a sister app's subject.** How quantum properties are used to compute is taught by Glass Qubit. Quantum Mechanics never teaches gates, circuits or algorithms, and never counts a Glass Qubit lesson towards its own coverage. See [the family document](FAMILY.md).
+- **One thread, held narrowly.** The thread is about understanding a quantum system from evidence. Modules 1 to 6 are on it. Module 7 is on it only as far as the Bell test; the general formalism of composite systems (tensor products as a toolkit, reduced states, density matrices of many qubits) is taught by Glass Qubit, and Quantica links to it instead of repeating it. Module 8 is the thread's natural end, but each of its topics is costly to model and validate, so it waits until Modules 1 to 6 exist.
+- **Quantum computing is a sister app's subject.** How quantum properties are used to compute is taught by Glass Qubit. Quantica never teaches gates, circuits or algorithms, and never counts a Glass Qubit lesson towards its own coverage. See [the family document](FAMILY.md).
 - **Space, time and motion is a sister app's subject.** Physica teaches classical mechanics, relativity and cosmology. Where an experiment needs a classical idea (momentum, energy, a wave), it states it as a prerequisite and may link to Physica; it does not teach it again.
 - **One learning path, built from the catalogue.** The learning path walks the thread chapter by chapter: its chapters are the modules and its steps are the experiments, in catalogue order. A single curriculum catalogue in the code is the source for navigation, the learning path, translations and the README; nothing keeps a second list.
 - **Practice follows the method,** as in Physica: practice for a step unlocks only after the learner has tested a prediction in that experiment, asks for transfer rather than recall, and is never scored. Its types, budget and rules are set in the roadmap when practice is first built (P4); until then, every experiment still ships with its predictions.
@@ -203,4 +203,4 @@ Outcomes to be written when the roadmap ranks an atomic experiment.
 
 - [Curriculum roadmap](CURRICULUM_ROADMAP.md): what is built next, and the decision rules every experiment must pass.
 - [Scientific validation policy](../science/SCIENTIFIC_VALIDATION.md): what the engine must satisfy, and how models and sources are checked.
-- [Sister apps](FAMILY.md): what Quantum Mechanics shares with Physica and Glass Qubit, and where it differs on purpose.
+- [Sister apps](FAMILY.md): what Quantica shares with Physica and Glass Qubit, and where it differs on purpose.
