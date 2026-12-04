@@ -24,7 +24,7 @@ How the code is organised, and how to add an experiment: [architecture](docs/eng
 ## Experiments
 
 <!-- catalogue:start (generated from src/modules.ts by `npm run docs:catalogue`; do not edit by hand) -->
-Nine of the eleven planned experiments built, across eight modules.
+Ten of the eleven planned experiments built, across eight modules.
 
 **Module 1 · The breakdown of classical physics.** Observations that classical physics cannot explain, and the quantised energy that does.
 
@@ -55,7 +55,7 @@ Nine of the eleven planned experiments built, across eight modules.
 
 **Module 7 · Composite systems and entanglement.** Correlations between two particles that no properties fixed in advance can produce.
 
-- Bell test (planned): Measure pairs of particles at angles you choose. Can properties fixed in advance explain the correlations?
+- [Bell test](https://bowo-prasetyo.github.io/quantum-mechanics/#/entanglement/bell-test): Measure pairs of particles at angles you choose. Can properties fixed in advance explain the correlations?
 
 **Module 8 · Atoms.** The theory explaining real matter: the energy levels and orbitals of atoms.
 

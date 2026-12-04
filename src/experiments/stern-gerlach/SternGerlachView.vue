@@ -10,7 +10,7 @@ import ShareExperiment from '@/components/ShareExperiment.vue'
 import { useLevel } from '@/composables/useLevel'
 import { useLocale } from '@/composables/useLocale'
 import { queryNumber, snapToRange, useQuerySync } from '@/composables/useQuerySync'
-import { experimentEyebrow } from '@/i18n/experiment-metadata'
+import { experimentEyebrow, nextExperiment } from '@/i18n/experiment-metadata'
 import { localizePredictions } from '@/i18n/experiment-content'
 import { fixed, formatNumber, texNumber } from '@/i18n/formatters'
 import { getLocalizedExperiment } from '@/i18n/home-catalog'
@@ -118,6 +118,7 @@ const screenLabel = computed(() =>
 )
 
 const title = computed(() => getLocalizedExperiment(EXPERIMENT, locale.value).title)
+const next = computed(() => nextExperiment(EXPERIMENT.path, locale.value))
 const seedText = computed(() => formatNumber(seed.value, { useGrouping: false }))
 const section = (key: Parameters<typeof translate>[1]) => translate(locale.value, key)
 const halfAngle = computed(() => angle.value / 2)
@@ -255,8 +256,9 @@ const halfAngle = computed(() => angle.value / 2)
       </section>
     </details>
     <nav class="next card" :aria-label="section('experiment.section.nextSteps')">
-      <p>{{ tx('Next on the roadmap: evidence that matter behaves as a wave.') }}</p>
+      <p>{{ tx('Next, measure pairs of particles at angles you choose, and test whether answers fixed in advance can explain how their results agree.') }}</p>
       <span class="nav-links">
+        <RouterLink v-if="next" :to="next.path">{{ next.title }}</RouterLink>
         <RouterLink to="/">{{ tx('All modules') }}</RouterLink>
       </span>
     </nav>

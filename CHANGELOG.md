@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Bell test
+
+- **Bell test** (Module 7), at `/entanglement/bell-test`: a source sends pairs of spin-½ particles to Alice and Bob, who each measure theirs at one of two angles, chosen at random for every pair, on four sliders. Three sources: entangled pairs in the singlet, a local model in which each pair shares a hidden direction, and answer cards the learner writes. Every outcome comes from a seeded generator, so a shared link replays the sample. The page labels it a simulated sample.
+- A table gives each combination's pairs, same results, correlation E and Alice's fraction of up. Readouts give the score S and its size, the local limit 2 and each side's fraction of up. A plot shows the correlation against the angle between the analysers, with the quantum curve −cos(a − b), the hidden-direction line and the measured points. The latest pairs are listed. Intermediate adds the model's E and S and the expected spread of S; Advanced adds 2√2 and the pairs that decide the score.
+- A panel labelled as a published measurement shows the loophole-free test of Hensen and colleagues (2015): S = 2.42 ± 0.20 from 245 trials, the 1.3 km separation, the p-values and the S expected from the state, on a line beside 2 and 2√2. Values are printed numbers from the authors' preprint; the counts for each combination appear only in a figure and are not used. A shared link can open with it shown (`data=hensen`).
+- Predictions: always opposite at equal angles, S for entangled pairs at the best angles, and Hensen and colleagues' S (Beginner); each side alone, and S for the hidden-direction model (Intermediate); whether any answer card can exceed 2 (Advanced). The predictions about S wait for 40 or 60 pairs in every combination, as the validation policy documents.
+- Mathematics: correlations and the score (Beginner); the singlet, its probabilities, no signalling and the spread of S (Intermediate); the CHSH proof, Tsirelson's bound and the decision rule (Advanced). *Meaning* keeps every interpretation of the violation open.
+- Engine: `bell.ts`, the singlet as a tensor product of spin states, with its correlations, the hidden-direction model, answer cards and the CHSH score.
+- The Stern–Gerlach page now leads on to it, and it links to Glass Qubit for entangled pairs as a quantum circuit.
+
 ### Interference of C₆₀ molecules
 
 - **Published measurements on the double slit** (Module 2), at `/duality/double-slit`: a second panel shows the 1999 experiment by Arndt and colleagues, who sent C₆₀ molecules through a grating with slits 100 nm apart. Readouts give the printed speed and set-up, and λ = h/(Mv) = 2.52 pm for the whole molecule (printed: 2.5 pm), the first-order angle and where the first-order peaks land. A drawing, labelled as calculated, shows how the measured spread of speeds spreads those peaks. The measured pattern is printed only as a graph, so the page describes it in the authors' words and reads no value from it. Notes explain why the molecules' thermal photons leave the pattern intact. A shared link can open with the panel shown (`data=c60`, or `data=davisson-germer,c60` for both).

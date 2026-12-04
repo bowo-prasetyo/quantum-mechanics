@@ -30,6 +30,7 @@ const routes = [
   { path: '/systems/harmonic-oscillator', experiment: true },
   { path: '/measurement/uncertainty', experiment: true },
   { path: '/spin/stern-gerlach', experiment: true },
+  { path: '/entanglement/bell-test', experiment: true },
 ]
 const viewports = [{ width: 390, height: 844, label: 'mobile' }, { width: 1365, height: 900, label: 'desktop' }]
 const themes = ['light', 'dark']

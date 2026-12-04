@@ -48,6 +48,8 @@ const ROUTES: readonly { path: string; name: string }[] = [
   { path: '/measurement/uncertainty?level=advanced&packets=two&width=0.5&quantity=momentum&seed=7', name: 'measurement-uncertainty-two' },
   { path: '/spin/stern-gerlach?level=advanced&setup=three&angle=60&seed=7', name: 'stern-gerlach-three' },
   { path: '/spin/stern-gerlach?level=advanced&setup=one&seed=7', name: 'stern-gerlach-one' },
+  { path: '/entanglement/bell-test?level=advanced&source=entangled&seed=7&data=hensen', name: 'bell-test-entangled' },
+  { path: '/entanglement/bell-test?level=advanced&source=cards&card=udud&seed=7', name: 'bell-test-cards' },
 ]
 
 /** Names that stay the same in every language. */

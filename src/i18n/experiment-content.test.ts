@@ -7,13 +7,14 @@ import { PREDICTIONS as WAVE_PACKET } from '@/experiments/wave-packet/prediction
 import { PREDICTIONS as PHOTOELECTRIC } from '@/experiments/photoelectric/predictions'
 import { PREDICTIONS as TUNNELLING } from '@/experiments/tunnelling/predictions'
 import { PREDICTIONS as STERN_GERLACH } from '@/experiments/stern-gerlach/predictions'
+import { PREDICTIONS as BELL_TEST } from '@/experiments/bell-test/predictions'
 import { PREDICTIONS as MEASUREMENT } from '@/experiments/measurement-uncertainty/predictions'
 import { PREDICTIONS as OSCILLATOR } from '@/experiments/harmonic-oscillator/predictions'
 import { PREDICTIONS as BLACKBODY } from '@/experiments/blackbody/predictions'
 import { localizePredictions, translatedPredictionIds, type PredictionExperimentId } from './experiment-content'
 
 type AnyPredictions = readonly Prediction<never>[]
-const EXPERIMENTS: Record<PredictionExperimentId, AnyPredictions> = { template: TEMPLATE, 'double-slit': DOUBLE_SLIT, 'particle-in-a-box': BOX, 'wave-packet': WAVE_PACKET, photoelectric: PHOTOELECTRIC, tunnelling: TUNNELLING, 'stern-gerlach': STERN_GERLACH, 'measurement-uncertainty': MEASUREMENT, 'harmonic-oscillator': OSCILLATOR, blackbody: BLACKBODY }
+const EXPERIMENTS: Record<PredictionExperimentId, AnyPredictions> = { template: TEMPLATE, 'double-slit': DOUBLE_SLIT, 'particle-in-a-box': BOX, 'wave-packet': WAVE_PACKET, photoelectric: PHOTOELECTRIC, tunnelling: TUNNELLING, 'stern-gerlach': STERN_GERLACH, 'measurement-uncertainty': MEASUREMENT, 'harmonic-oscillator': OSCILLATOR, blackbody: BLACKBODY, 'bell-test': BELL_TEST }
 
 describe('prediction card translations', () => {
   for (const [experiment, predictions] of Object.entries(EXPERIMENTS) as [PredictionExperimentId, AnyPredictions][]) {

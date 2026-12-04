@@ -13,7 +13,7 @@ type Copy = {
   readonly options: Readonly<Record<string, string>>
   readonly explanation: string
 }
-export type PredictionExperimentId = 'template' | 'double-slit' | 'particle-in-a-box' | 'wave-packet' | 'photoelectric' | 'tunnelling' | 'stern-gerlach' | 'measurement-uncertainty' | 'harmonic-oscillator' | 'blackbody'
+export type PredictionExperimentId = 'template' | 'double-slit' | 'particle-in-a-box' | 'wave-packet' | 'photoelectric' | 'tunnelling' | 'stern-gerlach' | 'measurement-uncertainty' | 'harmonic-oscillator' | 'blackbody' | 'bell-test'
 type Catalogue = Readonly<Record<string, Copy>>
 type LocalizedCatalogues = Record<Exclude<Locale, 'en'>, Record<PredictionExperimentId, Catalogue>>
 
@@ -539,6 +539,68 @@ const catalogues: LocalizedCatalogues = {
         explanation: "Sekitar 10⁻²³ bagian, praktis tidak ada: benda bersuhu ruang memancarkan 0,46 kW/m², tetapi hampir semuanya pada panjang gelombang sekitar 10 μm, di daerah inframerah. Cahaya tampak pada 750 nm memerlukan langkah hf sekitar 64 kali kT, dan peluang mengeksitasinya turun sebanding dengan e^(−hf/kT). Itulah sebabnya benda di sekitar kita tidak berpijar, sedangkan kamera termal, yang melihat inframerah, menampilkannya dengan jelas.",
       },
     },
+    'bell-test': {
+      'same-angle': {
+        question: "Sebuah sumber mengirim pasangan partikel ke arah berlawanan, satu ke Alice dan satu ke Bob, yang masing-masing mengukur spin partikelnya dengan penganalisis seperti magnet Stern–Gerlach. Ketika kedua penganalisis mengarah sama, bagaimana hasil mereka dibandingkan?",
+        task: "Pilih pasangan terbelit, samakan salah satu sudut Bob dengan salah satu sudut Alice, dan kirim pasangan sampai buktinya memutuskan.",
+        options: {
+          'opposite': "Selalu berlawanan: ketika Alice menemukan atas, Bob menemukan bawah",
+          'random': "Tidak ada hubungan: sama seringnya dengan berlawanan",
+          'same': "Selalu sama: keduanya atas atau keduanya bawah",
+        },
+        explanation: "Setiap pasangan memberikan hasil berlawanan, meskipun setiap hasil sendiri-sendiri adalah atas atau bawah secara acak. Sejauh ini hal ini mudah dijelaskan tanpa apa pun yang kuantum: sumber dapat memberi kedua partikel spin yang berlawanan, atau instruksi yang berlawanan, ketika membuatnya. Uji Bell menanyakan apakah instruksi semacam itu, yang ditetapkan sebelumnya, juga dapat menjelaskan apa yang terjadi ketika penganalisis mengarah ke arah yang berbeda.",
+      },
+      'chsh': {
+        question: "Skor S menggabungkan seberapa kuat hasil-hasil itu sepakat pada empat kombinasi pengaturan. Jika setiap pasangan membawa instruksi yang ditetapkan sebelumnya, S tidak pernah dapat lebih besar dari 2. Untuk pasangan terbelit, dengan Alice pada 0° dan 90° dan Bob pada 45° dan 135°, seberapa besar S yang Anda perkirakan?",
+        task: "Pilih pasangan terbelit dengan sudut Alice 0° dan 90° dan sudut Bob 45° dan 135°, dan kirim pasangan sampai buktinya memutuskan.",
+        options: {
+          'above': "Sekitar 2,8: di atas batas untuk instruksi yang ditetapkan sebelumnya",
+          'two': "Paling banyak 2: partikel-partikel itu pasti membawa jawabannya sendiri",
+          'four': "4, nilai terbesar yang mungkin: pasangan-pasangan itu berkorelasi sempurna",
+        },
+        explanation: "|S| yang terukur mendekati 2,8, jauh di atas 2, dan selisihnya makin jelas seiring datangnya lebih banyak pasangan. Mekanika kuantum meramalkan 2√2 ≈ 2,83 pada sudut-sudut ini, nilai terbesar yang diizinkannya. Tidak ada sumber yang memberikan jawaban kepada setiap partikel sebelumnya, betapa pun cerdiknya, yang dapat mencetak lebih dari 2 setelah setiap pasangan dihitung, sehingga korelasi ini tidak dapat berasal dari instruksi yang ditetapkan ketika pasangan dibuat lalu dibawa berpisah. Inilah yang ditunjukkan Bell pada tahun 1964.",
+      },
+      'alone': {
+        question: "Penganalisis Alice berada pada 0° dan penganalisis Bob pada 45°. Dengan hanya melihat hasil Alice, berapa fraksi yang atas?",
+        task: "Pilih pasangan terbelit dengan salah satu sudut Alice pada 0° dan salah satu sudut Bob pada 45°, dan kirim pasangan sampai buktinya memutuskan. Baca fraksi atas Alice pada kombinasi itu.",
+        options: {
+          'half': "Sekitar separuh: Alice tidak dapat mengetahui apa yang dilakukan Bob",
+          'toward': "Sekitar 85 %: pengukuran Bob memutar partikel Alice ke arah penganalisisnya, cos²(22,5°)",
+          'away': "Sekitar 15 %: pengukuran Bob membuat partikel Alice melawan penganalisisnya, sin²(22,5°)",
+        },
+        explanation: "Alice menemukan atas pada sekitar separuh pasangan, pada kombinasi sudut ini dan pada setiap kombinasi lain. Apa pun pilihan Bob, hasil Alice sendiri tampak seperti lemparan koin yang adil. Korelasi baru tampak ketika kedua daftar hasil disatukan dan dibandingkan, yang tidak dapat terjadi lebih cepat dari cahaya. Jadi, meskipun tidak ada instruksi yang ditetapkan sebelumnya yang dapat menjelaskan korelasi itu, Bob tidak dapat memakai pilihan sudutnya untuk mengirim pesan kepada Alice.",
+      },
+      'direction': {
+        question: "Ganti sumber dengan model lokal: setiap pasangan berbagi arah tersembunyi yang dipilih secara acak, dan setiap partikel menjawab atas jika penganalisisnya berada dalam 90° dari arah itu (jawaban Bob dibalik). Pada sudut yang sama dengan pasangan terbelit, seberapa besar S yang Anda perkirakan?",
+        task: "Pilih model arah tersembunyi dengan sudut Alice 0° dan 90° dan sudut Bob 45° dan 135°, dan kirim pasangan sampai buktinya memutuskan.",
+        options: {
+          'two': "Sekitar 2: setinggi yang dapat dicapai instruksi yang ditetapkan sebelumnya, dan tidak lebih",
+          'same': "Sekitar 2,8, seperti pasangan terbelit: arah tersembunyi menjelaskan semuanya",
+          'zero': "Sekitar 0: arah-arah acak itu saling meniadakan",
+        },
+        explanation: "Model arah tersembunyi mencetak sekitar 2, tidak pernah jelas di atasnya. Pada sudut yang sama model ini memberikan hasil yang berlawanan sempurna, persis seperti pasangan terbelit, tetapi antara 0° dan 90° korelasinya turun mengikuti garis lurus alih-alih mengikuti −cos(a − b). Pada sudut-sudut ini setiap korelasi bernilai ±0,5 alih-alih ±0,71, dan S = 2 tepat, batas lokal. Memutar penganalisis tidak akan menaikkannya: model ini, seperti setiap model yang partikelnya membawa jawabannya sendiri, tetap pada atau di bawah 2.",
+      },
+      'cards': {
+        question: "Tulis sendiri instruksinya: sebuah kartu jawaban memberikan jawaban Alice untuk setiap pengaturannya dan jawaban Bob untuk setiap pengaturannya. Dapatkah suatu kartu membuat |S| lebih besar dari 2?",
+        task: "Pilih kartu jawaban, ukur sedikitnya dua kartu berbeda dengan setiap kombinasi pengaturan, dan bandingkan S-nya.",
+        options: {
+          'two': "Tidak: setiap kartu memberikan |S| = 2 tepat",
+          'four': "Ya: kartu yang tepat membuat setiap korelasi ±1 dengan tanda yang tepat, sehingga memberi 4",
+          'angles': "Bergantung pada sudutnya: pada sudut terbaik pasangan terbelit sebuah kartu dapat mencapai sekitar 2,8",
+        },
+        explanation: "Setiap kartu memberikan |S| = 2 tepat, pada sudut berapa pun, karena sudut tidak pernah ikut masuk. Tulis S = x(y − y′) + x′(y + y′), dengan x dan x′ jawaban Alice dan y dan y′ jawaban Bob, masing-masing ±1. Entah y dan y′ sama, sehingga kurung pertama bernilai 0 dan kurung kedua ±2, atau keduanya berbeda, dan sebaliknya. Setiap model lokal membagikan kartu, mungkin kartu yang berbeda untuk setiap pasangan, sehingga S-nya adalah rata-rata nilai antara −2 dan 2: |S| ≤ 2. Itulah ketaksamaan CHSH. Ketaksamaan ini hanya memerlukan bahwa setiap jawaban ditetapkan sebelum pengukuran dan tidak bergantung pada pengaturan yang dipilih di sisi lain.",
+      },
+      'hensen': {
+        question: "Pada tahun 2015 Hensen dan rekan-rekannya membelitkan dua elektron di dalam intan, di laboratorium yang terpisah 1,3 km, dan membiarkan pembangkit bilangan acak yang cepat di setiap sisi memilih setiap pengaturan, terlalu lambat bagi sinyal apa pun yang secepat cahaya untuk memberi tahu sisi lainnya. Berapa skor S mereka yang Anda perkirakan?",
+        task: "Tampilkan pengukuran yang dipublikasikan di bawah simulasi dan baca S yang diukur Hensen dan rekan-rekannya.",
+        options: {
+          'above': "Di atas 2, seperti diramalkan mekanika kuantum, meskipun dengan ketidakpastian yang cukup besar",
+          'two': "Paling banyak 2: begitu celah-celahnya ditutup, pelanggarannya hilang",
+          'tsirelson': "Tepat 2√2 ≈ 2,83, dengan ketidakpastian yang hampir nol",
+        },
+        explanation: "Mereka mengukur S = 2,42 ± 0,20 dari 245 percobaan selama 220 jam: di atas 2 sekitar dua simpangan baku, dan dekat dengan 2,30 yang mereka perkirakan dari seberapa baik elektron mereka terbelit. Peralatan nyata tidak mencapai 2√2, dan percobaan yang begitu sedikit menyisakan ketidakpastian yang besar; mereka menyatakan peluang bahwa model lokal menghasilkan pelanggaran sebesar ini secara kebetulan adalah 0,039. Yang membuat uji ini meyakinkan bukanlah besarnya S, melainkan kondisinya: setiap percobaan dihitung, sehingga tidak ada pasangan yang tidak menguntungkan yang dapat dibuang, dan pengaturan setiap sisi dipilih serta hasilnya dicatat sebelum cahaya dapat membawa kabar dari sisi lainnya.",
+      },
+    },
   },
   ja: {
     template: {
@@ -1059,6 +1121,68 @@ const catalogues: LocalizedCatalogues = {
           'half': "約半分。ただし暗すぎて見えない",
         },
         explanation: "約 10⁻²³ で、実質ゼロです。室温の物体は 0.46 kW/m² を放射しますが、ほぼすべてが赤外線の 10 μm 付近の波長です。750 nm の可視光には kT の約 64 倍の段差 hf が必要で、それを励起する確率は e^(−hf/kT) に比例して小さくなります。身の回りの物が光って見えないのに、赤外線を見るサーモグラフィーカメラにははっきり写るのはこのためです。",
+      },
+    },
+    'bell-test': {
+      'same-angle': {
+        question: "源から粒子の対が反対向きに送られ、1 個はアリスへ、1 個はボブへ届きます。2 人はそれぞれシュテルン–ゲルラッハ磁石のような検出器で自分の粒子のスピンを測ります。2 つの検出器が同じ向きのとき、2 人の結果はどう比べられるでしょうか？",
+        task: "もつれた対を選び、ボブの角度の 1 つをアリスの角度の 1 つと同じにして、証拠が決着するまで対を送りましょう。",
+        options: {
+          'opposite': "いつも逆：アリスが上ならボブは下",
+          'random': "関係なし：同じになるのと逆になるのが同じくらい",
+          'same': "いつも同じ：両方とも上か、両方とも下",
+        },
+        explanation: "どの対も逆の結果になりますが、それぞれの結果だけを見ると上か下かはランダムです。ここまでは量子的なものを持ち出さなくても簡単に説明できます。源が対をつくるときに、2 個の粒子に逆向きのスピン、つまり逆の指示を与えておけばよいのです。ベルテストが問うのは、前もって決められたそのような指示で、検出器が違う向きのときに起こることまで説明できるかどうかです。",
+      },
+      'chsh': {
+        question: "スコア S は、4 通りの設定の組み合わせで結果がどれだけ強く一致するかをまとめたものです。各対が前もって決められた指示を持っているなら、S が 2 より大きくなることはありません。もつれた対で、アリスを 0° と 90°、ボブを 45° と 135° にしたとき、S はどのくらいになると予想しますか？",
+        task: "もつれた対を選び、アリスの角度を 0° と 90°、ボブの角度を 45° と 135° にして、証拠が決着するまで対を送りましょう。",
+        options: {
+          'above': "約 2.8：前もって決められた指示の限界を超える",
+          'two': "最大 2：粒子は答えを自分で持ち運んでいたはず",
+          'four': "可能な最大値の 4：対は完全に相関している",
+        },
+        explanation: "測定される |S| は 2 を大きく超える 2.8 付近になり、対が増えるほどその差ははっきりします。量子力学はこれらの角度で、量子力学が許す最大値 2√2 ≈ 2.83 を予言します。各粒子に前もって答えを渡す源は、どれほど巧妙でも、すべての対を数えれば 2 を超えることはできません。したがってこの相関は、対がつくられたときに決まって運ばれていく指示からは生じえません。これが 1964 年にベルが示したことです。",
+      },
+      'alone': {
+        question: "アリスの検出器は 0°、ボブの検出器は 45° です。アリスの結果だけを見ると、上の割合はどれだけでしょうか？",
+        task: "もつれた対を選び、アリスの角度の 1 つを 0°、ボブの角度の 1 つを 45° にして、証拠が決着するまで対を送りましょう。その組み合わせでのアリスの上の割合を読み取ります。",
+        options: {
+          'half': "約半分：アリスにはボブが何をしているかわからない",
+          'toward': "約 85 %：ボブの測定がアリスの粒子を自分の検出器の向きに回す、cos²(22.5°)",
+          'away': "約 15 %：ボブの測定がアリスの粒子を自分の検出器と逆向きにする、sin²(22.5°)",
+        },
+        explanation: "この角度の組み合わせでも、ほかのどの組み合わせでも、アリスは約半分の対で上を得ます。ボブが何を選んでも、アリスの結果だけを見ると公平なコイン投げのように見えます。相関が現れるのは、2 つの結果の一覧を持ち寄って比べたときだけで、それは光より速くは起こりえません。ですから、前もって決められた指示では相関を説明できないとしても、ボブは角度の選び方でアリスにメッセージを送ることはできません。",
+      },
+      'direction': {
+        question: "源を局所的なモデルに切り替えます。各対はランダムに選ばれた隠れた方向を共有し、各粒子は検出器がその方向から 90° 以内なら上と答えます（ボブの答えは逆）。もつれた対と同じ角度で、S はどのくらいになると予想しますか？",
+        task: "隠れた方向のモデルを選び、アリスの角度を 0° と 90°、ボブの角度を 45° と 135° にして、証拠が決着するまで対を送りましょう。",
+        options: {
+          'two': "約 2：前もって決められた指示が届く上限で、それ以上ではない",
+          'same': "もつれた対と同じ約 2.8：隠れた方向ですべて説明できる",
+          'zero': "約 0：ランダムな方向が打ち消し合う",
+        },
+        explanation: "隠れた方向のモデルのスコアは約 2 で、はっきり上回ることはありません。同じ角度では、もつれた対とまったく同じように完全に逆の結果を出しますが、0° から 90° の間では相関が −cos(a − b) に従わず直線的に下がります。これらの角度では各相関が ±0.71 ではなく ±0.5 になり、S はちょうど局所的な限界の 2 です。検出器を回しても上がりません。このモデルは、粒子が答えを持ち運ぶすべてのモデルと同じく、2 以下にとどまります。",
+      },
+      'cards': {
+        question: "指示を自分で書いてみましょう。回答カードには、アリスの各設定に対する答えとボブの各設定に対する答えが書かれています。|S| を 2 より大きくできるカードはあるでしょうか？",
+        task: "回答カードを選び、少なくとも 2 枚の異なるカードをすべての設定の組み合わせで測り、その S を比べましょう。",
+        options: {
+          'two': "ない：どのカードでも |S| はちょうど 2",
+          'four': "ある：うまく選んだカードならすべての相関を正しい符号の ±1 にでき、4 になる",
+          'angles': "角度による：もつれた対に最適な角度なら、カードでも約 2.8 に届く",
+        },
+        explanation: "どのカードでも、どんな角度でも |S| はちょうど 2 です。角度がまったく関わらないからです。x と x′ をアリスの答え、y と y′ をボブの答え（それぞれ ±1）として、S = x(y − y′) + x′(y + y′) と書きます。y と y′ が等しければ最初の括弧が 0 で 2 番目が ±2、異なればその逆です。局所的なモデルはどれもカードを配るもので、対ごとに違うカードかもしれませんが、その S は −2 から 2 の値の平均なので |S| ≤ 2 です。これが CHSH 不等式です。必要なのは、各答えが測定の前に決まっていて、反対側で選ばれた設定によらないことだけです。",
+      },
+      'hensen': {
+        question: "2015 年、ヘンセンらは 1.3 km 離れた実験室にあるダイヤモンド中の 2 個の電子をもつれさせ、各側の高速な乱数発生器に毎回の設定を選ばせました。その選択は遅すぎて、光の速さの信号でも反対側に知らせることはできません。彼らのスコア S はどうなったと予想しますか？",
+        task: "シミュレーションの下にある発表された測定を表示し、ヘンセンらが測った S を読み取りましょう。",
+        options: {
+          'above': "量子力学の予言どおり 2 を超える。ただし不確かさはかなり大きい",
+          'two': "最大 2：抜け穴をふさぐと、破れは消える",
+          'tsirelson': "ちょうど 2√2 ≈ 2.83 で、不確かさはほとんどない",
+        },
+        explanation: "彼らは 220 時間にわたる 245 回の試行から S = 2.42 ± 0.20 を測りました。2 を標準偏差のおよそ 2 倍上回り、電子のもつれの良さから予想した 2.30 に近い値です。実際の装置は 2√2 には届かず、試行がこれほど少ないと不確かさは大きくなります。彼らは、局所的なモデルが偶然これだけ大きな破れを生む確率を 0.039 としています。このテストに説得力があるのは S の大きさではなく条件のためです。すべての試行を数えたので都合の悪い対を除くことはできず、各側の設定は、反対側の知らせを光が運んでくる前に選ばれ、その結果も記録されました。",
       },
     },
   },
