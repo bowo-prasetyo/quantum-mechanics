@@ -4,11 +4,18 @@
 :root {
   color-scheme: light;
 
-  /* Brand: indigo, violet and amber */
-  --brand-ink: #24204f;
-  --brand-indigo: #3f3fa3;
-  --brand-violet: #6b3fa0;
-  --brand-amber: #ffc857;
+  /* Brand palette (docs/brand/BRAND_IDENTITY.md), the same in both themes.
+     Deep Indigo is the foundation, violet the restrained secondary, and
+     Detection amber marks one thing to watch: keep it rare, and never use the
+     bright amber or lavender as text on a light surface. src/brand.test.ts
+     checks these values against the logo files. */
+  --brand-ink: #24204f;      /* Deep Indigo */
+  --brand-indigo: #3f3fa3;   /* Indigo */
+  --brand-violet: #6b3fa0;   /* Violet */
+  --brand-lavender: #b4b6ff; /* Lavender */
+  --brand-mist: #eeeeff;     /* Mist */
+  --brand-amber: #ffc44d;    /* Detection amber */
+  --brand-amber-ink: #8a5a00; /* amber for text and lines on light surfaces */
 
   /* Surfaces and typography */
   --bg: #f7f7fb;
@@ -20,7 +27,7 @@
   --border-strong: #8d8ca8;
 
   /* Interaction: links, focus and primary controls */
-  --accent: #3f3fa3;
+  --accent: var(--brand-indigo);
   --accent-strong: #2f2f80;
   --accent-soft: #ebebf8;
   --on-accent: #ffffff;
@@ -28,7 +35,7 @@
   --on-primary: #ffffff;
 
   /* Statement kinds and states. Always paired with a label or a line style, never colour alone. */
-  --violet: #6b3fa0;
+  --violet: var(--brand-violet);
   --success: #17794a;
   --success-soft: #dff3e8;
   --warn: #8a5a00;
@@ -54,11 +61,11 @@
   --border-strong: #6e6d92;
 
   /* Lightened interaction colours keep their contrast on dark surfaces. */
-  --accent: #b4b6ff;
+  --accent: var(--brand-lavender);
   --accent-strong: #d2d3ff;
   --accent-soft: #27274b;
   --on-accent: #18173a;
-  --primary-bg: #b4b6ff;
+  --primary-bg: var(--brand-lavender);
   --on-primary: #18173a;
 
   --violet: #d2b6ff;

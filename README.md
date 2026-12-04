@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/brand/quantica-stacked-on-light.svg#gh-light-mode-only" alt="Quantica" height="150"><img src="docs/brand/quantica-stacked-on-dark.svg#gh-dark-mode-only" alt="Quantica" height="150"></p>
+
 # Quantica
 
 *Explore the quantum world through experiments.*
@@ -18,6 +20,8 @@ The documents the code is written against, all agreed:
 - [Curriculum roadmap and decision rules](docs/product/CURRICULUM_ROADMAP.md)
 - [Scientific validation policy](docs/science/SCIENTIFIC_VALIDATION.md)
 - [Sister apps: the three-app family document](docs/product/FAMILY.md)
+
+The logo, palette and their rules: [brand identity](docs/brand/BRAND_IDENTITY.md).
 
 How the code is organised, and how to add an experiment: [architecture](docs/engineering/ARCHITECTURE.md). House rules for changes: [CLAUDE.md](CLAUDE.md).
 
