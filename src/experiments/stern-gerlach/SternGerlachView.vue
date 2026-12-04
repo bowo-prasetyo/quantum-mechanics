@@ -20,6 +20,7 @@ import { IMPLEMENTED_EXPERIMENTS } from '@/modules'
 import { binomialStandardError, createRandom, eventsToDistinguish, freshSeed, isSeed } from '@/physics'
 import { localizeSternGerlachText } from './copy'
 import { MEANING } from './meaning'
+import { SISTER_APPS, glassQubitLessonUrl } from '@/family'
 import {
   ANGLE, DEFAULTS, SETUPS, fractionReachingScreen, isSetup, magnets, probabilityUpOnScreen, sameApparatus, screenAxis, sendAtoms, type AtomRun, type Setup,
 } from './model'
@@ -38,6 +39,8 @@ const id = useId()
 const tx = (value: string) => localizeSternGerlachText(value, locale.value)
 /** A translated sentence with {name} slots, filled with values already formatted for the learner’s language. */
 const txf = (template: string, values: Record<string, string>) => tx(template).replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? `{${key}}`)
+// The sister app's lesson where the spin's two levels continue as a qubit (docs/product/FAMILY.md)
+const blochLessonUrl = computed(() => glassQubitLessonUrl('bloch-sphere', locale.value))
 
 const setup = ref<Setup>(isSetup(route.query.setup) ? route.query.setup : DEFAULTS.setup)
 const angle = ref(snapToRange(route.query.angle, ANGLE, DEFAULTS.angle))
@@ -264,6 +267,11 @@ const halfAngle = computed(() => angle.value / 2)
         <MeaningStatements :statements="MEANING" :translate="tx" />
         <h3 id="assumptions-title">{{ section('experiment.section.assumptions') }}</h3>
         <p>{{ tx('Each atom is treated as a spin ½ whose only effect on its path is the push of each magnet: up or down along that magnet’s axis, by the same amount. The magnets are perfect, the blocks stop every atom in the lower beam, and nothing is lost on the way. The oven’s atoms are unpolarised. The spots’ size stands for the beam’s width and is not computed. Outcomes are drawn by a seeded pseudo-random generator from the Born-rule probabilities; they are simulated, not measured.') }}</p>
+        <h3>{{ tx('Beyond this module: the spin as a qubit') }}</h3>
+        <p>{{ tx('A spin ½ gives one of two results along any axis, so it is a two-level system, as a qubit is. The probability of up along an axis at angle θ to the spin is cos²(θ/2), just as a qubit’s probability of 0 is cos²(θ/2) when its Bloch vector is θ from the north pole. Quantum computing is not part of Quantica’s subject, but its sister app reads the Bloch sphere with a single qubit:') }}</p>
+        <ul class="bridge-links">
+          <li><a :href="blochLessonUrl">{{ txf('{name} · Reading the Bloch sphere', { name: SISTER_APPS.glassQubit.name }) }}</a></li>
+        </ul>
       </section>
     </details>
     <nav class="next card" :aria-label="section('experiment.section.nextSteps')">

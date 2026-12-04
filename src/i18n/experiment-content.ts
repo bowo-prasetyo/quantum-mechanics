@@ -380,7 +380,7 @@ const catalogues: LocalizedCatalogues = {
           'up': "Semuanya: magnet itu mengukur sepanjang garis yang sama dengan magnet pertama",
           'half': "Kira-kira separuh: pengaturan magnet yang berbeda memberikan lempar koin",
         },
-        explanation: "Setiap atom mendarat di bintik “bawah” magnet yang terbalik: atas sepanjang z adalah bawah sepanjang −z. Keadaan untuk arah yang berlawanan dalam ruang, |↑θ⟩ dan |↑(θ + 180°)⟩, saling ortogonal, sehingga sebagai vektor keduanya berselisih 90°. Itulah sebabnya amplitudo bergantung pada setengah sudut, |↑θ⟩ = cos(θ/2)|↑z⟩ + sin(θ/2)|↓z⟩, dan mengapa memutar spin satu putaran penuh 360° mengalikan keadaannya dengan −1, sebuah fase global yang tidak dapat dilihat oleh pengukuran apa pun. Matematika dua tingkat yang sama menjelaskan qubit; pelajaran sfer Bloch di Glass Qubit melanjutkannya dari sana.",
+        explanation: "Setiap atom mendarat di bintik “bawah” magnet yang terbalik: atas sepanjang z adalah bawah sepanjang −z. Keadaan untuk arah yang berlawanan dalam ruang, |↑θ⟩ dan |↑(θ + 180°)⟩, saling ortogonal, sehingga sebagai vektor keduanya berselisih 90°. Itulah sebabnya amplitudo bergantung pada setengah sudut, |↑θ⟩ = cos(θ/2)|↑z⟩ + sin(θ/2)|↓z⟩, dan mengapa memutar spin satu putaran penuh 360° mengalikan keadaannya dengan −1, sebuah fase global yang tidak dapat dilihat oleh pengukuran apa pun. Matematika dua tingkat yang sama menjelaskan qubit.",
       },
     },
     'measurement-uncertainty': {
@@ -964,7 +964,7 @@ const catalogues: LocalizedCatalogues = {
           'up': "すべて：この磁石は 1 番目と同じ直線に沿って測る",
           'half': "およそ半分：磁石の設定が違えば硬貨投げになる",
         },
-        explanation: "どの原子も、逆さにした磁石の「下」のスポットに届きます。z に沿った上は −z に沿った下だからです。空間で逆向きの方向に対応する状態 |↑θ⟩ と |↑(θ + 180°)⟩ は直交していて、ベクトルとしては 90° 離れています。振幅が半分の角度に依存して |↑θ⟩ = cos(θ/2)|↑z⟩ + sin(θ/2)|↓z⟩ となるのも、スピンを 360° まるごと回すと状態が −1 倍になるのもそのためです。この −1 はどの測定でも見えない全体位相です。同じ 2 準位の数学が量子ビットを記述します。Glass Qubit のブロッホ球のレッスンがその先を扱います。",
+        explanation: "どの原子も、逆さにした磁石の「下」のスポットに届きます。z に沿った上は −z に沿った下だからです。空間で逆向きの方向に対応する状態 |↑θ⟩ と |↑(θ + 180°)⟩ は直交していて、ベクトルとしては 90° 離れています。振幅が半分の角度に依存して |↑θ⟩ = cos(θ/2)|↑z⟩ + sin(θ/2)|↓z⟩ となるのも、スピンを 360° まるごと回すと状態が −1 倍になるのもそのためです。この −1 はどの測定でも見えない全体位相です。同じ 2 準位の数学が量子ビットを記述します。",
       },
     },
     'measurement-uncertainty': {

@@ -17,3 +17,16 @@ export function sisterAppUrl(app: SisterApp, locale: Locale): string {
   const { url, readsLanguage } = SISTER_APPS[app]
   return readsLanguage ? `${url}?lang=${locale}` : url
 }
+
+/**
+ * The Glass Qubit lessons Quantica's content bridges point to (FAMILY.md, "How
+ * they connect"): where an idea continues as quantum computing. Glass Qubit's
+ * lesson addresses are #/lessons/<id>; tests/family.test.js there checks these
+ * ids still name lessons.
+ */
+export type GlassQubitLesson = 'bloch-sphere' | 'bell-pair' | 'correlation-vs-entanglement'
+
+/** One Glass Qubit lesson, in the learner's language. */
+export function glassQubitLessonUrl(lesson: GlassQubitLesson, locale: Locale): string {
+  return `${sisterAppUrl('glassQubit', locale)}#/lessons/${lesson}`
+}

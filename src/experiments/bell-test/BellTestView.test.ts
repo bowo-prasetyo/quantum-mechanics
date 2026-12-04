@@ -71,4 +71,17 @@ describe('Bell test page', () => {
     const shared = await mount('/entanglement/bell-test?seed=5&data=hensen')
     expect(shared.textContent).toContain('2.42 ± 0.20')
   })
+
+  it('points once to the two Glass Qubit lessons where entangled pairs continue, in the learner’s language', async () => {
+    setLocale('ja')
+    const root = await mount('/entanglement/bell-test')
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('#meaning-title ~ .bridge-links a'))
+    expect(links.map((a) => a.getAttribute('href'))).toEqual([
+      'https://bowo-prasetyo.github.io/quantum-lab/?lang=ja#/lessons/bell-pair',
+      'https://bowo-prasetyo.github.io/quantum-lab/?lang=ja#/lessons/correlation-vs-entanglement',
+    ])
+    expect(links.map((a) => a.textContent)).toEqual(['Glass Qubit · ベルペア', 'Glass Qubit · 相関はもつれではない'])
+    const external = Array.from(root.querySelectorAll<HTMLAnchorElement>('a[href^="https://bowo-prasetyo.github.io/quantum-lab/"]'))
+    expect(external).toHaveLength(2)
+  })
 })

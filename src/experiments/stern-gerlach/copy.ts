@@ -132,6 +132,12 @@ const copy: CopyDictionary = {
     '次は、自分で選んだ角度で粒子の対を測り、前もって決められた答えで結果の一致を説明できるかどうかを確かめましょう。',
   ],
   'All modules': ['Semua modul', 'すべてのモジュール'],
+  'Beyond this module: the spin as a qubit': ['Di luar modul ini: spin sebagai qubit', 'このモジュールの先へ：量子ビットとしてのスピン'],
+  'A spin ½ gives one of two results along any axis, so it is a two-level system, as a qubit is. The probability of up along an axis at angle θ to the spin is cos²(θ/2), just as a qubit’s probability of 0 is cos²(θ/2) when its Bloch vector is θ from the north pole. Quantum computing is not part of Quantica’s subject, but its sister app reads the Bloch sphere with a single qubit:': [
+    'Spin ½ memberi salah satu dari dua hasil sepanjang sumbu mana pun, sehingga ia adalah sistem dua tingkat, seperti qubit. Peluang atas sepanjang sumbu bersudut θ terhadap spin adalah cos²(θ/2), sama seperti peluang qubit memberi 0 adalah cos²(θ/2) ketika vektor Bloch-nya berjarak θ dari kutub utara. Komputasi kuantum bukan bagian dari pokok bahasan Quantica, tetapi aplikasi saudaranya membaca bola Bloch dengan satu qubit:',
+    'スピン ½ はどの軸に沿っても 2 つの結果のどちらかを示すので、量子ビットと同じ 2 準位系です。スピンに対して角度 θ の軸に沿って上になる確率は cos²(θ/2) で、これはブロッホベクトルが北極から θ のときに量子ビットが 0 になる確率 cos²(θ/2) と同じです。量子コンピューティングは Quantica の主題ではありませんが、姉妹アプリでは 1 つの量子ビットでブロッホ球を読み取れます：',
+  ],
+  '{name} · Reading the Bloch sphere': ['{name} · Membaca bola Bloch', '{name} · ブロッホ球の読み方'],
   // Hints
   'Choose one magnet to test this prediction.': ['Pilih satu magnet untuk menguji ramalan ini.', 'この予想を確かめるには、磁石 1 個を選びましょう。'],
   'Choose two magnets and turn the second to 0° to test this prediction.': ['Pilih dua magnet dan putar magnet kedua ke 0° untuk menguji ramalan ini.', 'この予想を確かめるには、磁石 2 個を選び、2 番目を 0° にしましょう。'],

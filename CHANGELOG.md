@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Links to Glass Qubit lessons
+
+- **Stern–Gerlach:** *Meaning* gains *Beyond this module: the spin as a qubit*: a spin ½ is a two-level system, and its cos²(θ/2) rule is a qubit's probability of 0 on the Bloch sphere. It links to Glass Qubit's lesson *Reading the Bloch sphere*. The last prediction's explanation no longer names that lesson, so the page points to it once.
+- **Bell test:** *Meaning* gains *Beyond this module: entangled pairs as qubits*: the singlet is one of the Bell states, and Quantica leaves the general treatment of two-particle systems to Glass Qubit. It links to the lessons *Bell pair* and *Correlation is not entanglement*. The *Next* card no longer links to Glass Qubit's start page.
+- Each link opens the lesson itself, in the learner's language (`glassQubitLessonUrl` in `src/family.ts`), in English, Indonesian and Japanese. Glass Qubit's two lessons link back to these experiments. The [family document](docs/product/FAMILY.md) lists every bridge, with the same text in Physica and Glass Qubit.
+
 ### Amber marks the newest detection
 
 - **Double slit and Stern–Gerlach:** the newest detection on the screen is drawn in Detection amber, larger than the rest and ringed, so the single event that just happened is easy to find among the pattern it joins. A legend entry names it (*Newest detection*, *Newest atom*), and the screen's accessible description says where it landed: its position in millimetres, or which spot. In Indonesian and Japanese too.
