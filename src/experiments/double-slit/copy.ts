@@ -88,9 +88,9 @@ const copy: CopyDictionary = {
     'Sampel N deteksi dengan cacah N_b pada setiap kelas dibandingkan dengan pola calon q_b melalui statistik khi-kuadrat. Kartu ramalan menunggu sampai pola yang benar akan memberi statistik di atas nilai kritis 95 % pada sekitar 95 % sampel:',
     '各区間の数が N_b である N 個の検出の標本を、カイ 2 乗統計量で候補の模様 q_b と比べます。予想カードは、正しい模様なら標本のおよそ 95 % で統計量が 95 % 臨界値を超える数になるまで待ちます：',
   ],
-  'A far-field model: the screen is 1 m from the slits, every electron has the same energy, and each slit is 60 nm wide with perfect edges. The which-path detector records the slit perfectly and changes nothing else. Each detection is drawn by a seeded pseudo-random generator from the model’s probabilities: the dots are simulated, not measured. The only measured values on this page are Davisson and Germer’s, in their own panel.': [
-    'Model medan jauh: layar berjarak 1 m dari celah, setiap elektron memiliki energi yang sama, dan setiap celah selebar 60 nm dengan tepi sempurna. Detektor jalur mencatat celah dengan sempurna dan tidak mengubah apa pun selainnya. Setiap deteksi diambil oleh pembangkit bilangan acak semu berbenih dari peluang model: titik-titiknya disimulasikan, bukan diukur. Satu-satunya nilai terukur di halaman ini adalah milik Davisson dan Germer, di panelnya sendiri.',
-    '遠方場のモデルです。スクリーンはスリットから 1 m 離れ、電子のエネルギーはすべて同じで、各スリットは幅 60 nm で縁は完全です。経路検出器はスリットを完全に記録し、ほかには何も変えません。各検出は、モデルの確率からシード付きの擬似乱数生成器で引き出したものです。点は測定ではなくシミュレーションです。このページで測定値は、専用の欄にある Davisson と Germer のものだけです。',
+  'A far-field model: the screen is 1 m from the slits, every electron has the same energy, and each slit is 60 nm wide with perfect edges. The which-path detector records the slit perfectly and changes nothing else. Each detection is drawn by a seeded pseudo-random generator from the model’s probabilities: the dots are simulated, not measured. The only measured values on this page are Davisson and Germer’s and Arndt and colleagues’, each in its own panel.': [
+    'Model medan jauh: layar berjarak 1 m dari celah, setiap elektron memiliki energi yang sama, dan setiap celah selebar 60 nm dengan tepi sempurna. Detektor jalur mencatat celah dengan sempurna dan tidak mengubah apa pun selainnya. Setiap deteksi diambil oleh pembangkit bilangan acak semu berbenih dari peluang model: titik-titiknya disimulasikan, bukan diukur. Satu-satunya nilai terukur di halaman ini adalah milik Davisson dan Germer serta Arndt dan rekan-rekannya, masing-masing di panelnya sendiri.',
+    '遠方場のモデルです。スクリーンはスリットから 1 m 離れ、電子のエネルギーはすべて同じで、各スリットは幅 60 nm で縁は完全です。経路検出器はスリットを完全に記録し、ほかには何も変えません。各検出は、モデルの確率からシード付きの擬似乱数生成器で引き出したものです。点は測定ではなくシミュレーションです。このページで測定値は、それぞれ専用の欄にある Davisson と Germer のもの、そして Arndt らのものだけです。',
   ],
   'Next, follow a single electron’s wave function in time, and see what happens to its width.': [
     'Selanjutnya, ikuti fungsi gelombang satu elektron dari waktu ke waktu, dan lihat apa yang terjadi pada lebarnya.',
@@ -193,6 +193,75 @@ const copy: CopyDictionary = {
   'Davisson and Germer’s 1927 laboratory measurements, shown on this page, give wavelengths from the angles of electron beams scattered by a nickel crystal that agree with λ = h/p within 3 % for 15 of 16 beams.': [
     'Pengukuran laboratorium Davisson dan Germer pada 1927, yang ditampilkan di halaman ini, memberikan panjang gelombang dari sudut berkas elektron yang dihamburkan kristal nikel yang sesuai dengan λ = h/p dalam 3 % untuk 15 dari 16 berkas.',
     'このページに示した Davisson と Germer の 1927 年の実験室での測定では、ニッケルの結晶で散乱された電子ビームの角度から求めた波長が、16 本中 15 本で λ = h/p と 3 % 以内で一致します。',
+  ],
+  'Where the measured speeds put the first-order peaks: {offset} µm either side of the straight-through beam at the most probable speed, spread from {near} to {far} µm by the range of speeds': [
+    'Tempat kecepatan terukur menempatkan puncak orde pertama: {offset} µm di kedua sisi berkas lurus pada kecepatan paling mungkin, tersebar dari {near} hingga {far} µm oleh rentang kecepatan',
+    '測定された速さから求めた 1 次のピークの位置：最も確からしい速さでは直進ビームの両側 {offset} µm、速さの幅によって {near}〜{far} µm に広がる',
+  ],
+  'Published measurements: Arndt and colleagues, 1999, C₆₀ molecules': ['Pengukuran terbitan: Arndt dan rekan-rekannya, 1999, molekul C₆₀', '公表された測定値：Arndt ら、1999 年、C₆₀ 分子'],
+  'Arndt and colleagues sent C₆₀ molecules, balls of 60 carbon atoms, through a grating with slits 100 nm apart and counted where they arrived. Predict what they recorded before you look.': [
+    'Arndt dan rekan-rekannya mengirim molekul C₆₀, bola dari 60 atom karbon, melalui kisi dengan celah berjarak 100 nm dan menghitung di mana molekul-molekul itu tiba. Ramalkan apa yang mereka catat sebelum Anda melihatnya.',
+    'Arndt らは、60 個の炭素原子でできた球である C₆₀ 分子を、間隔 100 nm のスリットが並ぶ回折格子に通し、どこに届いたかを数えました。見る前に、何が記録されたかを予想しましょう。',
+  ],
+  'Show the C₆₀ measurements': ['Tampilkan pengukuran C₆₀', 'C₆₀ の測定値を表示'],
+  'Mass of one molecule, M': ['Massa satu molekul, M', '分子 1 個の質量 M'],
+  'Mass in electron masses': ['Massa dalam satuan massa elektron', '電子の質量の何倍か'],
+  'Most probable speed, measured': ['Kecepatan paling mungkin, terukur', '最も確からしい速さ（測定値）'],
+  'Spread of speeds, measured': ['Sebaran kecepatan, terukur', '速さの広がり（測定値）'],
+  'about {percent} %': ['sekitar {percent} %', '約 {percent} %'],
+  'Wavelength h/(Mv)': ['Panjang gelombang h/(Mv)', '波長 h/(Mv)'],
+  'Printed in the paper': ['Tercetak di makalah', '論文に記された値'],
+  'Grating period d': ['Periode kisi d', '回折格子の周期 d'],
+  'First-order angle λ/d, in millionths of a radian (µrad)': ['Sudut orde pertama λ/d, dalam sepersejuta radian (µrad)', '1 次の角度 λ/d（100 万分の 1 ラジアン単位、µrad）'],
+  'First-order peaks, {distance} m behind the grating': ['Puncak orde pertama, {distance} m di belakang kisi', '回折格子の {distance} m 後ろでの 1 次のピーク'],
+  '{offset} µm either side': ['{offset} µm di kedua sisi', '両側に {offset} µm'],
+  'Where the measured speeds put the first-order peaks': ['Tempat kecepatan terukur menempatkan puncak orde pertama', '測定された速さから求めた 1 次のピークの位置'],
+  'Position across the detector (µm)': ['Posisi melintang detektor (µm)', '検出器を横切る位置 (µm)'],
+  'Straight through the grating': ['Lurus melewati kisi', '回折格子を直進'],
+  'First order at {speed} m/s': ['Orde pertama pada {speed} m/s', '{speed} m/s での 1 次'],
+  'First order for speeds from {slow} to {fast} m/s': ['Orde pertama untuk kecepatan {slow} hingga {fast} m/s', '速さ {slow}〜{fast} m/s での 1 次'],
+  'This drawing is calculated from the printed speeds, not measured. The measured pattern is printed only as a graph, their Figure 2a, so this page describes it and reads no values from it.': [
+    'Gambar ini dihitung dari kecepatan yang tercetak, bukan diukur. Pola terukurnya hanya dicetak sebagai grafik, Gambar 2a mereka, jadi halaman ini menggambarkannya dan tidak membaca nilai apa pun darinya.',
+    'この図は論文に記された速さから計算したもので、測定値ではありません。測定されたパターンはグラフ（彼らの図 2a）としてしか載っていないので、このページではそれを言葉で説明し、グラフから値を読み取ることはしません。',
+  ],
+  'What they recorded: their Figure 2a shows a central peak and a first-order peak on each side, with well-developed dips between them, which the authors attribute to destructive interference of C₆₀ waves passing through neighbouring slits. Without the grating, the beam (their Figure 2b) has a single narrow peak.': [
+    'Apa yang mereka catat: Gambar 2a mereka menunjukkan puncak tengah dan puncak orde pertama di setiap sisi, dengan lembah yang jelas di antaranya, yang oleh para penulis dikaitkan dengan interferensi destruktif gelombang C₆₀ yang melewati celah-celah bersebelahan. Tanpa kisi, berkasnya (Gambar 2b mereka) hanya memiliki satu puncak sempit.',
+    '記録されたもの：彼らの図 2a には、中央のピークと、その両側に 1 次のピークがあり、間にははっきりした谷があります。著者はこの谷を、隣り合うスリットを通った C₆₀ の波が弱め合う干渉によるものとしています。回折格子がないときのビーム（彼らの図 2b）には、細いピークが 1 つあるだけです。',
+  ],
+  'Diffraction theory with the measured speeds reproduces the whole pattern when the open slits are taken to vary around {fitted} nm, narrower than the manufacturer’s {specified} ± {uncertainty} nm; the authors put this down to the molecules’ attraction to the grating’s walls.': [
+    'Teori difraksi dengan kecepatan terukur mereproduksi seluruh pola bila lebar celah yang terbuka dianggap bervariasi di sekitar {fitted} nm, lebih sempit daripada {specified} ± {uncertainty} nm dari pembuatnya; para penulis mengaitkannya dengan tarikan dinding kisi terhadap molekul.',
+    '測定された速さを使った回折理論は、開いたスリットの幅が {fitted} nm 前後でばらつくとすると、パターン全体を再現します。これは製造元の {specified} ± {uncertainty} nm より狭く、著者は分子が回折格子の壁に引き寄せられるためだとしています。',
+  ],
+  'The molecules leave an oven at {from} to {to} K, and on the way each gives off on average {few} to {many} infrared photons with wavelengths of {short} to {long} µm. Those are far longer than the 100 nm between neighbouring slits, so they cannot record which slit a molecule passed, and the pattern survives. Compare the which-path detector in the simulation above.': [
+    'Molekul-molekul itu keluar dari oven bersuhu {from} hingga {to} K, dan dalam perjalanan masing-masing memancarkan rata-rata {few} sampai {many} foton inframerah dengan panjang gelombang {short} hingga {long} µm. Panjang gelombang itu jauh lebih panjang daripada 100 nm di antara celah-celah bersebelahan, sehingga foton-foton itu tidak dapat mencatat celah mana yang dilewati molekul, dan polanya bertahan. Bandingkan dengan detektor jalur pada simulasi di atas.',
+    '分子は {from}〜{to} K のオーブンから出てきて、途中でそれぞれ平均 {few}〜{many} 個の、波長 {short}〜{long} µm の赤外線の光子を出します。これは隣り合うスリットの間隔 100 nm よりはるかに長いので、分子がどのスリットを通ったかを記録できず、パターンは消えません。上のシミュレーションの経路検出器と比べてみましょう。',
+  ],
+  'The speeds were measured by time of flight. The authors fit them with f(v) = v³ exp(−(v − v₀)²/vₘ²), v₀ = {v0} m/s and vₘ = {vm} m/s, which peaks at {peak} m/s and is {width} % wide at half its maximum, close to the printed {speed} m/s and 60 %.': [
+    'Kecepatan diukur dengan metode waktu tempuh. Para penulis mencocokkannya dengan f(v) = v³ exp(−(v − v₀)²/vₘ²), v₀ = {v0} m/s dan vₘ = {vm} m/s, yang memuncak pada {peak} m/s dan lebarnya {width} % pada setengah maksimumnya, dekat dengan {speed} m/s dan 60 % yang tercetak.',
+    '速さは飛行時間法で測られました。著者はそれを f(v) = v³ exp(−(v − v₀)²/vₘ²)、v₀ = {v0} m/s、vₘ = {vm} m/s で表しています。この関数は {peak} m/s で最大となり、半値での幅は {width} % で、論文に記された {speed} m/s と 60 % に近い値です。',
+  ],
+  'Source: M. Arndt, O. Nairz, J. Vos-Andreae, C. Keller, G. van der Zouw and A. Zeilinger, “Wave–particle duality of C₆₀ molecules”, Nature 401, 680 (1999): the set-up, speeds and wavelength, p. 680; the pattern and its fit, Figure 2 and p. 681; the photons, p. 681; the size of the molecule, p. 682.': [
+    'Sumber: M. Arndt, O. Nairz, J. Vos-Andreae, C. Keller, G. van der Zouw dan A. Zeilinger, “Wave–particle duality of C₆₀ molecules”, Nature 401, 680 (1999): susunan alat, kecepatan dan panjang gelombang, hlm. 680; pola dan pencocokannya, Gambar 2 dan hlm. 681; foton, hlm. 681; ukuran molekul, hlm. 682.',
+    '出典：M. Arndt、O. Nairz、J. Vos-Andreae、C. Keller、G. van der Zouw、A. Zeilinger「Wave–particle duality of C₆₀ molecules」Nature 401, 680 (1999)：装置・速さ・波長は 680 ページ、パターンとその当てはめは図 2 と 681 ページ、光子は 681 ページ、分子の大きさは 682 ページ。',
+  ],
+  'A whole molecule’s wavelength': ['Panjang gelombang sebuah molekul utuh', '分子まるごとの波長'],
+  'A molecule moves as one body, so its wavelength comes from its whole mass M. The grating sends a first-order peak where d sin θ = λ, a distance L tan θ from the straight-through beam. For C₆₀ at its most probable speed:': [
+    'Sebuah molekul bergerak sebagai satu benda, sehingga panjang gelombangnya berasal dari seluruh massanya M. Kisi mengirim puncak orde pertama ke tempat d sin θ = λ, sejauh L tan θ dari berkas lurus. Untuk C₆₀ pada kecepatan paling mungkinnya:',
+    '分子は 1 つの物体として動くので、その波長は分子全体の質量 M で決まります。回折格子は d sin θ = λ となる方向、直進ビームから L tan θ 離れたところに 1 次のピークをつくります。最も確からしい速さの C₆₀ では：',
+  ],
+  'That wavelength is almost {ratio} times smaller than the molecule and about {count} times smaller than the gap between neighbouring slits.': [
+    'Panjang gelombang itu hampir {ratio} kali lebih kecil daripada molekulnya dan sekitar {count} kali lebih kecil daripada jarak antara celah-celah bersebelahan.',
+    'この波長は分子の大きさのほぼ {ratio} 分の 1、隣り合うスリットの間隔の約 {count} 分の 1 です。',
+  ],
+  'A spread of speeds blurs the side peaks': ['Sebaran kecepatan mengaburkan puncak samping', '速さの広がりが両側のピークをぼかす'],
+  'A first-order peak lands at a distance inversely proportional to the speed, while the straight-through peak does not depend on it. Speeds from {slow} to {fast} m/s, where the authors’ fit is above half its maximum, spread the first-order peaks from {near} to {far} µm, so the side peaks are smeared and the central one is not:': [
+    'Puncak orde pertama jatuh pada jarak yang berbanding terbalik dengan kecepatan, sedangkan puncak lurus tidak bergantung padanya. Kecepatan dari {slow} hingga {fast} m/s, tempat pencocokan para penulis di atas setengah maksimumnya, menyebarkan puncak orde pertama dari {near} hingga {far} µm, sehingga puncak samping kabur sedangkan puncak tengah tidak:',
+    '1 次のピークが落ちる位置は速さに反比例しますが、直進するピークは速さによりません。著者の当てはめが最大値の半分を超える {slow}〜{fast} m/s の速さによって、1 次のピークは {near}〜{far} µm に広がります。そのため両側のピークはぼやけ、中央のピークはぼやけません：',
+  ],
+  'Show the C₆₀ measurements to test this prediction.': ['Tampilkan pengukuran C₆₀ untuk menguji ramalan ini.', 'この予想を確かめるには、C₆₀ の測定値を表示しましょう。'],
+  'Arndt and colleagues’ 1999 laboratory measurements, described on this page, record an interference pattern from C₆₀ molecules of 60 carbon atoms passing a grating with slits 100 nm apart, which diffraction theory reproduces with λ = h/(Mv) for the whole molecule.': [
+    'Pengukuran laboratorium Arndt dan rekan-rekannya pada 1999, yang dijelaskan di halaman ini, mencatat pola interferensi dari molekul C₆₀ yang terdiri atas 60 atom karbon dan melewati kisi dengan celah berjarak 100 nm, yang direproduksi oleh teori difraksi dengan λ = h/(Mv) untuk seluruh molekul.',
+    'このページで説明した Arndt らの 1999 年の実験室での測定では、60 個の炭素原子からなる C₆₀ 分子が間隔 100 nm のスリットの回折格子を通ったときの干渉パターンが記録され、分子全体の質量を使った λ = h/(Mv) による回折理論がそれを再現します。',
   ],
 }
 

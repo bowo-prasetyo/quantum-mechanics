@@ -1,6 +1,6 @@
 import { eventsToDistinguishDistributions, electronWavelength } from '@/physics'
 import { decidedByAny, observedWhen, type EvidenceStatus, type Prediction } from '@/experiments/prediction'
-import { binProbabilities, detectionsToTellPatterns, detectionsWith, isRun, setupsWith, type DetectionRun, type Look } from './model'
+import { binProbabilities, detectionsToTellPatterns, detectionsWith, isRun, setupsWith, type Dataset, type DetectionRun, type Look } from './model'
 
 /**
  * The fewest detections any pattern prediction accepts. The decision rule
@@ -80,6 +80,12 @@ function onRuns(prediction: Prediction<DetectionRun>): Prediction<Look> {
   }
 }
 
+/** A published-data prediction is decided by showing that data set: the values are fixed, not random, so one look is enough. */
+const isShown = (dataset: Dataset) => (look: Look) => !isRun(look) && look.published === dataset
+const shown = (dataset: Dataset) => observedWhen<Look>((looks) => looks.some(isShown(dataset)))
+/** Whether a published-data prediction should hint: the learner has run the simulation but not shown that data set. */
+const unshown = (looks: readonly Look[], dataset: Dataset) => looks.some(isRun) && !looks.some(isShown(dataset))
+
 const SIMULATION: readonly Prediction<DetectionRun>[] = [
   {
     id: 'stripes',
@@ -152,7 +158,37 @@ export const PREDICTIONS: readonly Prediction<Look>[] = [
     ],
     correct: 'agree',
     explanation: 'For 15 of the 16 beams in their Table II the measured wavelength is within 3 % of h/p, from 1.12 Å at 112.5 V to 2.14 Å at 32 V; the farthest is 6 % short. As the voltage rises, each beam moves up towards the incoming electrons: a shorter wavelength needs a smaller angle. Their famous 54-volt beam at 50° gives 2.15 Å × sin 50° = 1.65 Å, against h/p = 1.67 Å. Electrons scattered by a crystal behave as waves with de Broglie’s wavelength, the same wavelength that sets the spacing of the stripes in the simulation above.',
-    evidence: observedWhen((looks) => looks.some((look) => !isRun(look))),
-    hint: (looks) => (looks.some(isRun) && !looks.some((look) => !isRun(look)) ? 'Show Davisson and Germer’s measurements to test this prediction.' : null),
+    evidence: shown('davisson-germer'),
+    hint: (looks) => (unshown(looks, 'davisson-germer') ? 'Show Davisson and Germer’s measurements to test this prediction.' : null),
+  },
+  {
+    id: 'c60',
+    minLevel: 'beginner',
+    question: 'In 1999 Arndt and colleagues sent C₆₀ molecules, each a ball of 60 carbon atoms more than a million times heavier than an electron, straight from an oven at 900 to 1000 K through a grating with slits 100 nm apart. What do you expect they recorded 1.25 m behind the grating?',
+    task: 'Show the C₆₀ measurements below the simulation and read what Arndt and colleagues recorded.',
+    options: [
+      { id: 'pattern', label: 'A central peak with a smaller peak on each side and dips between them: an interference pattern' },
+      { id: 'one-peak', label: 'A single peak, the same shape as the beam without the grating: something this large travels as a particle' },
+      { id: 'smear', label: 'One broad, smooth band: the grating knocks the molecules aside at random' },
+    ],
+    correct: 'pattern',
+    explanation: 'Their Figure 2a shows a central peak and a first-order peak on each side, with well-developed dips between them, which the authors attribute to destructive interference of C₆₀ waves passing through neighbouring slits. Without the grating the beam has a single narrow peak. Diffraction theory with the measured speeds reproduces the pattern, and the authors conclude that each molecule interferes only with itself. A molecule of 60 atoms, hot enough to give off infrared light on the way, interferes as one body with the wavelength h/(Mv) of its whole mass, just as the electrons build up the stripes in the simulation above.',
+    evidence: shown('c60'),
+    hint: (looks) => (unshown(looks, 'c60') ? 'Show the C₆₀ measurements to test this prediction.' : null),
+  },
+  {
+    id: 'c60-wavelength',
+    minLevel: 'intermediate',
+    question: 'In that experiment a C₆₀ molecule, of mass 720 u, most often moved at 220 m/s. How do you expect its de Broglie wavelength to compare with the molecule itself and with the slits?',
+    task: 'Show the C₆₀ measurements and compare the wavelength h/(Mv) with the molecule and with the 100 nm between the slits.',
+    options: [
+      { id: 'smaller', label: 'Hundreds of times smaller than the molecule, and far smaller than the gap between the slits' },
+      { id: 'larger', label: 'Larger than the molecule: only a wave bigger than the object could make it interfere' },
+      { id: 'slits', label: 'About the 100 nm between the slits: a wave must span neighbouring slits to interfere' },
+    ],
+    correct: 'smaller',
+    explanation: 'λ = h/(Mv) = 6.63 × 10⁻³⁴ J s ÷ (720 × 1.66 × 10⁻²⁷ kg × 220 m/s) = 2.52 pm, which the authors give as 2.5 pm: almost 400 times smaller than the molecule’s diameter, and about 40 000 times smaller than the 100 nm between neighbouring slits. That is why the first-order peaks are only about 25 µrad from the straight-through beam, 31 µm from it at 1.25 m. Interference does not need a wave larger than the object or the slits; it needs paths through neighbouring slits that leave no record of which one was taken.',
+    evidence: shown('c60'),
+    hint: (looks) => (unshown(looks, 'c60') ? 'Show the C₆₀ measurements to test this prediction.' : null),
   },
 ]

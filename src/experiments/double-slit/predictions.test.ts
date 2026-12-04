@@ -90,18 +90,35 @@ describe('double-slit predictions', () => {
     }
   })
 
-  it('decide the Davisson–Germer prediction when the published measurements are shown, and no simulation run decides it', () => {
+  it('decide the Davisson–Germer prediction when their measurements are shown, and neither a simulation run nor the C₆₀ data decides it', () => {
     const davisson = prediction('davisson-germer')
     expect(davisson.minLevel).toBe('intermediate')
     expect(davisson.evidence([])).toEqual({ kind: 'none' })
     expect(davisson.evidence([run('both', 2000)])).toEqual({ kind: 'none' })
-    expect(davisson.evidence([run('both', 10), { published: true }])).toEqual({ kind: 'decided' })
+    expect(davisson.evidence([{ published: 'c60' }])).toEqual({ kind: 'none' })
+    expect(davisson.evidence([run('both', 10), { published: 'davisson-germer' }])).toEqual({ kind: 'decided' })
     expect(davisson.hint?.([run('both', 10)])).toBe('Show Davisson and Germer’s measurements to test this prediction.')
+    expect(davisson.hint?.([run('both', 10), { published: 'davisson-germer' }])).toBeNull()
     expect(davisson.hint?.([])).toBeNull()
   })
 
-  it('leave the simulation’s predictions to the runs: a look at the published data decides none of them', () => {
-    for (const p of PREDICTIONS.filter((q) => q.id !== 'davisson-germer')) expect(p.evidence([{ published: true }]), p.id).toEqual({ kind: 'none' })
-    expect(prediction('stripes').evidence([{ published: true }, run('both', 3000)])).toEqual(prediction('stripes').evidence([run('both', 3000)]))
+  it('decide the two C₆₀ predictions when the C₆₀ measurements are shown, and nothing else decides them', () => {
+    expect(prediction('c60').minLevel).toBe('beginner')
+    expect(prediction('c60-wavelength').minLevel).toBe('intermediate')
+    for (const id of ['c60', 'c60-wavelength']) {
+      const p = prediction(id)
+      expect(p.evidence([]), id).toEqual({ kind: 'none' })
+      expect(p.evidence([run('both', 2000), { published: 'davisson-germer' }]), id).toEqual({ kind: 'none' })
+      expect(p.evidence([{ published: 'c60' }]), id).toEqual({ kind: 'decided' })
+      expect(p.hint?.([run('both', 10)]), id).toBe('Show the C₆₀ measurements to test this prediction.')
+      expect(p.hint?.([run('both', 10), { published: 'c60' }]), id).toBeNull()
+    }
+  })
+
+  it('leave the simulation’s predictions to the runs: a look at either published data set decides none of them', () => {
+    const published = new Set(['davisson-germer', 'c60', 'c60-wavelength'])
+    const looks = [{ published: 'davisson-germer' }, { published: 'c60' }] as const
+    for (const p of PREDICTIONS.filter((q) => !published.has(q.id))) expect(p.evidence(looks), p.id).toEqual({ kind: 'none' })
+    expect(prediction('stripes').evidence([...looks, run('both', 3000)])).toEqual(prediction('stripes').evidence([run('both', 3000)]))
   })
 })

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Interference of C₆₀ molecules
+
+- **Published measurements on the double slit** (Module 2), at `/duality/double-slit`: a second panel shows the 1999 experiment by Arndt and colleagues, who sent C₆₀ molecules through a grating with slits 100 nm apart. Readouts give the printed speed and set-up, and λ = h/(Mv) = 2.52 pm for the whole molecule (printed: 2.5 pm), the first-order angle and where the first-order peaks land. A drawing, labelled as calculated, shows how the measured spread of speeds spreads those peaks. The measured pattern is printed only as a graph, so the page describes it in the authors' words and reads no value from it. Notes explain why the molecules' thermal photons leave the pattern intact. A shared link can open with the panel shown (`data=c60`, or `data=davisson-germer,c60` for both).
+- Predictions: what was recorded (Beginner), and how the wavelength compares with the molecule and the slits (Intermediate). Both are decided when the measurements are shown.
+- Mathematics adds a whole molecule's wavelength at Intermediate, and how a spread of speeds blurs the side peaks at Advanced. *Meaning* adds an observation from the measurements.
+- Engine: the atomic mass constant (CODATA 2018) and `deBroglieWavelength(mass, speed)`.
+
 ### Davisson and Germer's electron diffraction
 
 - **Published measurements on the double slit** (Module 2), at `/duality/double-slit`: a panel shows Davisson and Germer's 1927 electron beams from a nickel crystal. Each beam's wavelength from its angle, d sin θ, is plotted against h/p from its voltage: 15 of the 16 beams of their Table II lie within 3 %, and the 54-volt beam gives 1.65 Å against 1.67 Å. A table lists every beam as printed, and notes say what is not plotted and that Table I's wavelengths are calculated, not measured. A shared link can open with the panel shown (`data=davisson-germer`).

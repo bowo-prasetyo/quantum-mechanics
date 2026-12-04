@@ -95,6 +95,18 @@ export function electronWavelength(kineticEnergyEv: number): number {
 }
 
 /**
+ * De Broglie wavelength λ = h/(Mv) (m) of a whole body of mass M (kg) moving at
+ * speed v (m/s), slow enough that relativity can be neglected. For a molecule,
+ * M is the mass of the whole molecule: it moves, and interferes, as one body.
+ * Speeds are limited to 5 % of c, where γ − 1 < 0.13 %.
+ */
+export function deBroglieWavelength(mass: number, speed: number): number {
+  if (!(mass > 0) || !Number.isFinite(mass)) throw new RangeError('The mass must be positive.')
+  if (!(speed > 0) || !Number.isFinite(speed) || speed > 0.05 * SPEED_OF_LIGHT) throw new RangeError('The speed must be positive and at most 5 % of the speed of light.')
+  return PLANCK / (mass * speed)
+}
+
+/**
  * The detection probability in each of `bins` equal bins across the screen
  * from −halfWidth to +halfWidth (m): the intensity integrated over each bin by
  * Simpson's rule on `perBin` sub-intervals, normalised to sum to 1 on this

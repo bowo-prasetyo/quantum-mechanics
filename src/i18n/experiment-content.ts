@@ -92,6 +92,26 @@ const catalogues: LocalizedCatalogues = {
         },
         explanation: "Untuk 15 dari 16 berkas dalam Tabel II mereka, panjang gelombang terukur berada dalam 3 % dari h/p, dari 1,12 Å pada 112,5 V hingga 2,14 Å pada 32 V; yang terjauh 6 % lebih pendek. Ketika tegangan naik, setiap berkas bergerak naik ke arah elektron yang datang: panjang gelombang yang lebih pendek memerlukan sudut yang lebih kecil. Berkas 54 volt mereka yang terkenal, pada 50°, memberikan 2,15 Å × sin 50° = 1,65 Å, dibandingkan h/p = 1,67 Å. Elektron yang dihamburkan kristal berperilaku sebagai gelombang dengan panjang gelombang de Broglie, panjang gelombang yang sama yang menentukan jarak garis-garis terang dalam simulasi di atas.",
       },
+      'c60': {
+        question: "Pada 1999 Arndt dan rekan-rekannya mengirim molekul C₆₀, masing-masing bola dari 60 atom karbon yang lebih dari sejuta kali lebih berat daripada elektron, langsung dari oven bersuhu 900 hingga 1000 K melalui kisi dengan celah berjarak 100 nm. Menurut Anda apa yang mereka catat 1,25 m di belakang kisi?",
+        task: "Tampilkan pengukuran C₆₀ di bawah simulasi dan baca apa yang dicatat Arndt dan rekan-rekannya.",
+        options: {
+          'pattern': "Puncak tengah dengan puncak yang lebih kecil di setiap sisi dan lembah di antaranya: pola interferensi",
+          'one-peak': "Satu puncak, dengan bentuk yang sama seperti berkas tanpa kisi: benda sebesar ini bergerak sebagai partikel",
+          'smear': "Satu pita lebar yang mulus: kisi menyimpangkan molekul secara acak",
+        },
+        explanation: "Gambar 2a mereka menunjukkan puncak tengah dan puncak orde pertama di setiap sisi, dengan lembah yang jelas di antaranya, yang oleh para penulis dikaitkan dengan interferensi destruktif gelombang C₆₀ yang melewati celah-celah bersebelahan. Tanpa kisi, berkasnya hanya memiliki satu puncak sempit. Teori difraksi dengan kecepatan terukur mereproduksi pola itu, dan para penulis menyimpulkan bahwa setiap molekul hanya berinterferensi dengan dirinya sendiri. Sebuah molekul dari 60 atom, cukup panas untuk memancarkan cahaya inframerah dalam perjalanannya, berinterferensi sebagai satu benda dengan panjang gelombang h/(Mv) dari seluruh massanya, sama seperti elektron membangun garis-garis terang dalam simulasi di atas.",
+      },
+      'c60-wavelength': {
+        question: "Dalam percobaan itu sebuah molekul C₆₀, bermassa 720 u, paling sering bergerak dengan kecepatan 220 m/s. Bagaimana menurut Anda panjang gelombang de Broglie-nya dibandingkan dengan molekul itu sendiri dan dengan celah-celahnya?",
+        task: "Tampilkan pengukuran C₆₀ dan bandingkan panjang gelombang h/(Mv) dengan molekulnya dan dengan jarak 100 nm di antara celah.",
+        options: {
+          'smaller': "Ratusan kali lebih kecil daripada molekulnya, dan jauh lebih kecil daripada jarak antarcelah",
+          'larger': "Lebih besar daripada molekulnya: hanya gelombang yang lebih besar daripada bendanya yang dapat membuatnya berinterferensi",
+          'slits': "Sekitar 100 nm, seperti jarak antarcelah: gelombang harus merentang celah-celah bersebelahan agar dapat berinterferensi",
+        },
+        explanation: "λ = h/(Mv) = 6,63 × 10⁻³⁴ J s ÷ (720 × 1,66 × 10⁻²⁷ kg × 220 m/s) = 2,52 pm, yang ditulis para penulis sebagai 2,5 pm: hampir 400 kali lebih kecil daripada diameter molekul, dan sekitar 40 000 kali lebih kecil daripada jarak 100 nm di antara celah-celah bersebelahan. Itulah sebabnya puncak orde pertama hanya sekitar 25 µrad dari berkas lurus, 31 µm darinya pada jarak 1,25 m. Interferensi tidak memerlukan gelombang yang lebih besar daripada bendanya atau celahnya; yang diperlukan adalah lintasan melalui celah-celah bersebelahan yang tidak meninggalkan catatan tentang lintasan mana yang diambil.",
+      },
     },
     'particle-in-a-box': {
       'width': {
@@ -593,6 +613,26 @@ const catalogues: LocalizedCatalogues = {
           'longer': "エネルギーが上がると長くなる：速い電子ほど長い波をもつから",
         },
         explanation: "彼らの表 II の 16 本のビームのうち 15 本で、測った波長は h/p と 3 % 以内で一致し、112.5 V での 1.12 Å から 32 V での 2.14 Å まで及びます。最も離れたものは 6 % 短くなっています。電圧を上げると、どのビームも入射する電子の向きへと上がっていきます。波長が短いほど角度が小さくてすむからです。有名な 50° の 54 ボルトのビームでは 2.15 Å × sin 50° = 1.65 Å となり、h/p = 1.67 Å と比べられます。結晶で散乱された電子は、ド・ブロイ波長をもつ波としてふるまいます。上のシミュレーションで縞の間隔を決めているのと同じ波長です。",
+      },
+      'c60': {
+        question: "1999 年、Arndt らは C₆₀ 分子を、900〜1000 K のオーブンから直接、間隔 100 nm のスリットが並ぶ回折格子に通しました。C₆₀ は 60 個の炭素原子でできた球で、電子の 100 万倍以上の重さがあります。回折格子の 1.25 m 後ろで何が記録されたと思いますか。",
+        task: "シミュレーションの下で C₆₀ の測定値を表示し、Arndt らが記録したものを読みましょう。",
+        options: {
+          'pattern': "中央のピークの両側に小さなピークがあり、間に谷がある：干渉パターン",
+          'one-peak': "回折格子がないときのビームと同じ形のピークが 1 つ：これほど大きなものは粒子として進む",
+          'smear': "幅の広いなめらかな帯が 1 つ：回折格子が分子をでたらめにはじく",
+        },
+        explanation: "彼らの図 2a には、中央のピークと、その両側に 1 次のピークがあり、間にははっきりした谷があります。著者はこの谷を、隣り合うスリットを通った C₆₀ の波が弱め合う干渉によるものとしています。回折格子がないとき、ビームには細いピークが 1 つあるだけです。測定された速さを使った回折理論はこのパターンを再現し、著者は各分子が自分自身とだけ干渉していると結論づけています。途中で赤外線を出すほど熱い 60 個の原子の分子が、分子全体の質量による波長 h/(Mv) をもつ 1 つの物体として干渉するのです。上のシミュレーションで電子が縞をつくっていくのと同じです。",
+      },
+      'c60-wavelength': {
+        question: "その実験で、質量 720 u の C₆₀ 分子は 220 m/s で動いていることが最も多くありました。そのド・ブロイ波長は、分子そのものやスリットと比べてどうなると思いますか。",
+        task: "C₆₀ の測定値を表示し、波長 h/(Mv) を分子や、スリットの間隔 100 nm と比べましょう。",
+        options: {
+          'smaller': "分子より数百分の 1 も小さく、スリットの間隔よりはるかに小さい",
+          'larger': "分子より大きい：物体より大きな波でなければ干渉させられない",
+          'slits': "スリットの間隔と同じ 100 nm ほど：波は隣り合うスリットにまたがらないと干渉できない",
+        },
+        explanation: "λ = h/(Mv) = 6.63 × 10⁻³⁴ J s ÷ (720 × 1.66 × 10⁻²⁷ kg × 220 m/s) = 2.52 pm で、著者は 2.5 pm としています。分子の直径のほぼ 400 分の 1、隣り合うスリットの間隔 100 nm の約 40 000 分の 1 です。だから 1 次のピークは直進ビームから約 25 µrad しか離れず、1.25 m 先で 31 µm です。干渉に必要なのは、物体やスリットより大きな波ではなく、どちらを通ったかの記録を残さない、隣り合うスリットを通る経路です。",
       },
     },
     'particle-in-a-box': {
