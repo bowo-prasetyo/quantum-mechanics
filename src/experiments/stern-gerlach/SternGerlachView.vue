@@ -108,14 +108,18 @@ const apparatusLabel = computed(() => {
 // The screen: the latest hits, up along the last magnet’s axis at the top.
 const SHOWN = 600
 const shown = computed(() => hits.value.slice(-SHOWN))
+// The newest atom is drawn in the brand's amber, the one point to watch.
+const newest = computed(() => shown.value.at(-1) ?? null)
 const SCALE = 82
 const screenX = (x: number) => 130 + SCALE * x
 const screenY = (y: number) => 130 - SCALE * y
-const screenLabel = computed(() =>
-  atoms.value
-    ? txf('Screen after {atoms} atoms: {up} in the upper spot and {down} in the lower spot, none in between', { atoms: formatNumber(atoms.value), up: formatNumber(ups.value), down: formatNumber(atoms.value - ups.value) })
-    : tx('Screen: no atoms have arrived yet with this apparatus'),
-)
+const screenLabel = computed(() => {
+  if (!atoms.value || !newest.value) return tx('Screen: no atoms have arrived yet with this apparatus')
+  const counts = { atoms: formatNumber(atoms.value), up: formatNumber(ups.value), down: formatNumber(atoms.value - ups.value) }
+  return newest.value.outcome === 0
+    ? txf('Screen after {atoms} atoms: {up} in the upper spot and {down} in the lower spot, none in between. The newest atom, ringed in amber, is in the upper spot', counts)
+    : txf('Screen after {atoms} atoms: {up} in the upper spot and {down} in the lower spot, none in between. The newest atom, ringed in amber, is in the lower spot', counts)
+})
 
 const title = computed(() => getLocalizedExperiment(EXPERIMENT, locale.value).title)
 const next = computed(() => nextExperiment(EXPERIMENT.path, locale.value))
@@ -177,10 +181,17 @@ const halfAngle = computed(() => angle.value / 2)
               <rect class="screen-face" x="4" y="4" width="252" height="252" rx="8" />
               <line class="centre" x1="12" y1="130" x2="248" y2="130" />
               <circle v-for="(hit, i) in shown" :key="i" class="hit" :class="hit.outcome === 0 ? 'up' : 'down'" :cx="screenX(hit.x)" :cy="screenY(hit.y)" r="2.6" />
+              <g v-if="newest" class="newest">
+                <circle class="newest-ring" :cx="screenX(newest.x)" :cy="screenY(newest.y)" r="8" />
+                <circle class="newest-detection" :cx="screenX(newest.x)" :cy="screenY(newest.y)" r="4" />
+              </g>
               <text class="tick" x="250" y="26" text-anchor="end">{{ tx('up') }}</text>
               <text class="tick" x="250" y="246" text-anchor="end">{{ tx('down') }}</text>
             </svg>
-            <p class="small muted screen-note">{{ txf('Up and down are along the last magnet’s axis, {axis}. The screen shows the latest {count} atoms.', { axis: axisName(lastAxis), count: formatNumber(SHOWN) }) }}</p>
+            <div class="screen-note">
+              <p class="small muted">{{ txf('Up and down are along the last magnet’s axis, {axis}. The screen shows the latest {count} atoms.', { axis: axisName(lastAxis), count: formatNumber(SHOWN) }) }}</p>
+              <p v-if="newest" class="lab-legend"><span><i class="newest"></i>{{ tx('Newest atom') }}</span></p>
+            </div>
           </div>
           <div class="readouts" aria-live="polite">
             <div><span>{{ tx('Atoms on the screen with this apparatus') }}</span><strong>{{ formatNumber(atoms) }}</strong></div>
@@ -280,7 +291,7 @@ const halfAngle = computed(() => angle.value / 2)
 .screen-face { fill: var(--surface-2); stroke: var(--border-strong); }
 .centre { stroke: var(--border); stroke-dasharray: 3 4; }
 .hit.up { fill: var(--accent); }
-.hit.down { fill: var(--warn); }
+.hit.down { fill: var(--teal); }
 .tick { fill: var(--text-muted); font-size: 13px; }
 .readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 0; }
 .readouts div { padding: 10px; border-radius: 8px; background: var(--surface-2); }

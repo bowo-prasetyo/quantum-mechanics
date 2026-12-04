@@ -32,6 +32,24 @@ describe('Stern–Gerlach page', () => {
     expect(target.querySelector('.verdict.wrong')).not.toBeNull()
   })
 
+  it.each<Locale>(['en', 'id', 'ja'])('rings the newest atom in amber and says which spot it is in, in %s', async (locale) => {
+    setLocale(locale)
+    const root = await mount('/spin/stern-gerlach?setup=one&seed=2024')
+    expect(root.querySelector('.newest-detection')).toBeNull()
+    await click(button(root, localizeSternGerlachText('Send 10 atoms', locale)))
+    const newest = root.querySelectorAll('.newest-detection')
+    expect(newest).toHaveLength(1)
+    const hits = root.querySelectorAll('.hit')
+    const last = hits[hits.length - 1]!
+    expect(newest[0]!.getAttribute('cx')).toBe(last.getAttribute('cx'))
+    expect(newest[0]!.getAttribute('cy')).toBe(last.getAttribute('cy'))
+    expect(root.querySelector('.lab-legend i.newest')!.parentElement!.textContent).toBe(localizeSternGerlachText('Newest atom', locale))
+    const spot = last.classList.contains('up') ? 'upper' : 'lower'
+    const template = localizeSternGerlachText(`Screen after {atoms} atoms: {up} in the upper spot and {down} in the lower spot, none in between. The newest atom, ringed in amber, is in the ${spot} spot`, locale)
+    const label = root.querySelector('svg.screen')!.getAttribute('aria-label')!
+    expect(label.endsWith(template.slice(template.lastIndexOf('}') + 1))).toBe(true)
+  })
+
   it('switches the apparatus with the magnet buttons and replays the same atoms from the same seed', async () => {
     const hits = (root: HTMLElement) => Array.from(root.querySelectorAll('.hit')).map((d) => `${d.getAttribute('cx')},${d.getAttribute('cy')}`).join(' ')
     const first = await mount('/spin/stern-gerlach?seed=77&setup=two&angle=60')
