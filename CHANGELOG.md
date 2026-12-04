@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Amber marks the newest detection
+
+- **Double slit and Stern–Gerlach:** the newest detection on the screen is drawn in Detection amber, larger than the rest and ringed, so the single event that just happened is easy to find among the pattern it joins. A legend entry names it (*Newest detection*, *Newest atom*), and the screen's accessible description says where it landed: its position in millimetres, or which spot. In Indonesian and Japanese too.
+- So that amber stays the only warm colour on these screens, Stern–Gerlach's lower-spot atoms change from the warning colour (yellow in the dark theme) to a new `--teal` token.
+- [Brand identity](docs/brand/BRAND_IDENTITY.md) gains *Amber in the experiments*: at most one amber point per experiment, the shared `.newest-detection` and `.newest-ring` classes, and how it avoids relying on colour alone.
+- The family document's *Brand family* paragraph records Quantica's symbol, Detection amber and palette, which were "proposed" until now. The same text is updated in Physica and Glass Qubit.
+
 ### Logo, favicon and colour theme
 
 - **The Quantica symbol:** a Q drawn as a detector screen seen face-on. Inside it, single detections build interference fringes, and one amber point marks the latest detection: the family's shared "thing to watch". It replaces the provisional wave-and-dot favicon in the browser tab and the top bar. The favicon is a simplified form for 16–32 px. A home-screen icon for phones and tablets is new.

@@ -10,6 +10,11 @@ const copy: CopyDictionary = {
     '{count} deteksi pada layar dengan pengaturan ini; setiap titik adalah satu elektron',
     'この設定でスクリーン上に {count} 個の検出。点 1 つが電子 1 個です',
   ],
+  '{count} detections on the screen with this setup; each dot is one electron, and the newest, ringed in amber, is at {x} mm': [
+    '{count} deteksi pada layar dengan pengaturan ini; setiap titik adalah satu elektron, dan yang terbaru, dilingkari kuning, berada di {x} mm',
+    'この設定でスクリーン上に {count} 個の検出。点 1 つが電子 1 個で、琥珀色の輪で囲んだ最新の検出は {x} mm にあります',
+  ],
+  'Newest detection': ['Deteksi terbaru', '最新の検出'],
   'Histogram of {count} detections across the screen, from {from} mm to {to} mm, in {bins} bins': [
     'Histogram {count} deteksi di sepanjang layar, dari {from} mm sampai {to} mm, dalam {bins} kelas',
     'スクリーン上の {count} 個の検出のヒストグラム（{from} mm から {to} mm、{bins} 区間）',

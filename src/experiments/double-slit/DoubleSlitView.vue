@@ -117,6 +117,8 @@ const dots = computed(() => {
   const from = Math.max(0, detections.value - DOTS)
   return positions.value.slice(from).map((x, i) => [x, heights.value[from + i]!] as const)
 })
+// The newest detection is drawn in the brand's amber, the one point to watch.
+const newest = computed(() => dots.value.at(-1) ?? null)
 const counts = computed(() => histogram(positions.value))
 const model = computed(() => binProbabilities(energy.value, separation.value, setting.value))
 const wavelength = computed(() => setupFor(energy.value, separation.value).wavelength)
@@ -138,7 +140,9 @@ const modelPath = computed(() => linePath(expected.value.map((v, b) => [-SCREEN_
 const modelArea = computed(() => areaPath(expected.value.map((v, b) => [-SCREEN_HALF_WIDTH * 1e3 + (b + 0.5) * binWidth, v] as const), plotX, plotY.value))
 
 const settingLabel = computed<Record<SlitSetting, string>>(() => ({ both: tx('Both slits open'), left: tx('Left slit only'), right: tx('Right slit only'), 'which-path': tx('Which-path detector on') }))
-const screenLabel = computed(() => txf('{count} detections on the screen with this setup; each dot is one electron', { count: formatNumber(detections.value) }))
+const screenLabel = computed(() => newest.value
+  ? txf('{count} detections on the screen with this setup; each dot is one electron, and the newest, ringed in amber, is at {x} mm', { count: formatNumber(detections.value), x: fixed(newest.value[0] * 1e3, 2) })
+  : txf('{count} detections on the screen with this setup; each dot is one electron', { count: formatNumber(detections.value) }))
 const histogramLabel = computed(() =>
   txf('Histogram of {count} detections across the screen, from {from} mm to {to} mm, in {bins} bins', {
     count: formatNumber(detections.value), from: fixed(-SCREEN_HALF_WIDTH * 1e3, 1), to: fixed(SCREEN_HALF_WIDTH * 1e3, 1), bins: formatNumber(BINS),
@@ -200,7 +204,12 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
           <svg class="lab-plot screen" :viewBox="`0 0 ${W} 120`" role="img" :aria-label="screenLabel">
             <rect x="0" y="0" :width="W" height="120" rx="8" class="screen-bg" />
             <circle v-for="(dot, i) in dots" :key="i" :cx="screenX(dot[0] * 1e3)" :cy="8 + dot[1] * 104" r="1.6" class="screen-dot" />
+            <g v-if="newest" class="newest">
+              <circle class="newest-ring" :cx="screenX(newest[0] * 1e3)" :cy="8 + newest[1] * 104" r="7.5" />
+              <circle class="newest-detection" :cx="screenX(newest[0] * 1e3)" :cy="8 + newest[1] * 104" r="3.6" />
+            </g>
           </svg>
+          <p v-if="newest" class="lab-legend"><span><i class="newest"></i>{{ tx('Newest detection') }}</span></p>
           <strong>{{ tx('Where the electrons landed') }}</strong>
           <svg class="lab-plot" :viewBox="`0 0 ${W} 236`" role="img" :aria-label="histogramLabel">
             <line class="axis" :x1="plotX(xTicks[0]!)" :y1="plotY(0)" :x2="plotX(xTicks[4]!)" :y2="plotY(0)" />
@@ -408,6 +417,8 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
 <style scoped>
 .screen-bg { fill: #10102a; }
 .screen-dot { fill: #9ff0c8; }
+/* The screen is dark in both themes, so the ring is light on it. */
+.screen .newest-ring { stroke: var(--brand-mist); }
 .model-area { fill: var(--warn-soft); stroke: none; opacity: .7; }
 .check { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
 .check input { accent-color: var(--accent); width: 18px; height: 18px; }

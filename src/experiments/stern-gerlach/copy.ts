@@ -17,10 +17,15 @@ const copy: CopyDictionary = {
     'Atom dari sebuah tungku melewati magnet sepanjang z dan magnet yang diputar ke {angle}°, masing-masing dengan berkas bawah dihalangi, lalu melewati magnet sepanjang z, dan mendarat di layar.',
     '炉から出た原子が、それぞれ下側のビームをふさいだ z 軸方向の磁石と {angle}° 回した磁石を通り、次に z 軸方向の磁石を通って、スクリーンに到達します。',
   ],
-  'Screen after {atoms} atoms: {up} in the upper spot and {down} in the lower spot, none in between': [
-    'Layar setelah {atoms} atom: {up} di bintik atas dan {down} di bintik bawah, tidak ada di antaranya',
-    '原子 {atoms} 個の後のスクリーン：上のスポットに {up} 個、下のスポットに {down} 個、その間には 0 個',
+  'Screen after {atoms} atoms: {up} in the upper spot and {down} in the lower spot, none in between. The newest atom, ringed in amber, is in the upper spot': [
+    'Layar setelah {atoms} atom: {up} di bintik atas dan {down} di bintik bawah, tidak ada di antaranya. Atom terbaru, dilingkari kuning, ada di bintik atas',
+    '原子 {atoms} 個の後のスクリーン：上のスポットに {up} 個、下のスポットに {down} 個、その間には 0 個。琥珀色の輪で囲んだ最新の原子は上のスポットにあります',
   ],
+  'Screen after {atoms} atoms: {up} in the upper spot and {down} in the lower spot, none in between. The newest atom, ringed in amber, is in the lower spot': [
+    'Layar setelah {atoms} atom: {up} di bintik atas dan {down} di bintik bawah, tidak ada di antaranya. Atom terbaru, dilingkari kuning, ada di bintik bawah',
+    '原子 {atoms} 個の後のスクリーン：上のスポットに {up} 個、下のスポットに {down} 個、その間には 0 個。琥珀色の輪で囲んだ最新の原子は下のスポットにあります',
+  ],
+  'Newest atom': ['Atom terbaru', '最新の原子'],
   'Screen: no atoms have arrived yet with this apparatus': [
     'Layar: belum ada atom yang tiba dengan susunan alat ini',
     'スクリーン：この装置ではまだ原子が届いていません',

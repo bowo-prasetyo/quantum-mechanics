@@ -68,8 +68,25 @@ The app's tokens are in `src/styles/main.css`. The brand colours are the same in
 | `--accent` | Indigo | Lavender | Links, focus indicators, interactive accents |
 | `--primary-bg` | Deep Indigo | Lavender | Primary buttons |
 | `--violet` | Violet | `#D2B6FF` | Postulates in *Meaning* |
+| `--teal` | `#0B7A75` | `#6FD6D2` | A second outcome in plots, beside `--accent` (Stern–Gerlach's lower spot). Not amber, so amber stays rare |
 
 Semantic colours (`--success`, `--warn`) keep their own meaning and are not brand colours. The `src/brand.test.ts` test checks that the palette is the same in the generator, the CSS and this document.
+
+## Amber in the experiments
+
+Inside the app, Detection amber has one job, the same as in the symbol: it marks **the newest single detection** on a screen where single events build a pattern.
+
+- **Double slit:** the newest electron on the screen.
+- **Stern–Gerlach:** the newest atom on the screen.
+
+Each experiment shows **at most one amber point** at a time, never a category of results. It is drawn with the shared classes in `src/styles/lesson.css`: `.newest-detection` (an amber point with a Deep Indigo edge) inside `.newest-ring` (a ring in the text colour, Mist on the always-dark double-slit screen). It is never colour alone:
+
+- It is larger than the other detections and ringed, so it reads by shape too.
+- A legend entry names it: *Newest detection* or *Newest atom*.
+- The screen's accessible description says where it is: its position in millimetres, or which spot it landed in.
+- The ring keeps at least 3 : 1 contrast against both screens, which the amber alone does not on a light screen (1.4 : 1).
+
+Other outcomes on the same plot use no warm colour: Stern–Gerlach's lower spot uses `--teal`. A new experiment that shows single detections may use the same pattern for its newest one, and only for that.
 
 ## Accessibility
 

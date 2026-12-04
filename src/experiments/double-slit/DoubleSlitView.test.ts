@@ -34,6 +34,25 @@ describe('double-slit page (P1 acceptance)', () => {
     expect(target.querySelector('.verdict.wrong')).not.toBeNull()
   })
 
+  it.each<Locale>(['en', 'id', 'ja'])('rings the newest detection in amber, on the last dot, and names it in text, in %s', async (locale) => {
+    setLocale(locale)
+    const root = await mount('/duality/double-slit?seed=77&slits=both')
+    const screen = root.querySelector('svg.screen')!
+    expect(root.querySelector('.newest-detection')).toBeNull()
+    expect(screen.getAttribute('aria-label')).not.toContain(localizeDoubleSlitText('Newest detection', locale))
+    await click(button(root, localizeDoubleSlitText('Send 100 electrons', locale)))
+    const newest = root.querySelectorAll('.newest-detection')
+    expect(newest).toHaveLength(1)
+    const dots = root.querySelectorAll('.screen-dot')
+    const last = dots[dots.length - 1]!
+    expect(newest[0]!.getAttribute('cx')).toBe(last.getAttribute('cx'))
+    expect(newest[0]!.getAttribute('cy')).toBe(last.getAttribute('cy'))
+    expect(root.querySelector('.newest-ring')).not.toBeNull()
+    expect(root.querySelector('.lab-legend i.newest')!.parentElement!.textContent).toBe(localizeDoubleSlitText('Newest detection', locale))
+    const template = localizeDoubleSlitText('{count} detections on the screen with this setup; each dot is one electron, and the newest, ringed in amber, is at {x} mm', locale)
+    expect(screen.getAttribute('aria-label')).toContain(template.slice(template.indexOf('{count}') + '{count}'.length, template.indexOf('{x}')))
+  })
+
   it('replays the same detections from the same seed', async () => {
     const dots = (root: HTMLElement) => Array.from(root.querySelectorAll('.screen-dot')).map((d) => d.getAttribute('cx')).join(',')
     const first = await mount('/duality/double-slit?seed=77&slits=both')
