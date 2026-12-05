@@ -132,7 +132,7 @@ export const messages = {
     'app.level.beginner': 'Pemula',
     'app.level.intermediate': 'Menengah',
     'app.level.advanced': 'Lanjutan',
-    'app.level.beginnerDetails': 'Penalaran visual, membilang dan peluang, aljabar sederhana, dan fungsi gelombang yang dibaca dari grafiknya.',
+    'app.level.beginnerDetails': 'Penalaran visual, membilang dan probabilitas, aljabar sederhana, dan fungsi gelombang yang dibaca dari grafiknya.',
     'app.level.intermediateDetails': 'Bilangan kompleks, normalisasi, operator, dan matriks 2 × 2.',
     'app.level.advancedDetails': 'Persamaan diferensial, masalah nilai eigen, ruang Hilbert, dan matriks densitas.',
     'app.navigation.breadcrumb': 'Jejak navigasi',

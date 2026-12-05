@@ -6,7 +6,7 @@ const copy: CopyDictionary = {
   'a coherent state': ['sebuah keadaan koheren', 'コヒーレント状態'],
   'the state n = {n}': ['keadaan n = {n}', '状態 n = {n}'],
   'The well V = ½kx² with k = {k} eV/nm², its energy levels n = 0 to 5 spaced by {step} eV, and the probability density of {state} at t = {time} fs, drawn at its energy': [
-    'Sumur V = ½kx² dengan k = {k} eV/nm², tingkat energinya n = 0 sampai 5 yang berjarak {step} eV, dan rapat peluang {state} pada t = {time} fs, digambar pada energinya',
+    'Sumur V = ½kx² dengan k = {k} eV/nm², tingkat energinya n = 0 sampai 5 yang berjarak {step} eV, dan rapat probabilitas {state} pada t = {time} fs, digambar pada energinya',
     'k = {k} eV/nm² の井戸 V = ½kx²、{step} eV 間隔のエネルギー準位 n = 0 から 5、および t = {time} fs における{state}の確率密度（そのエネルギーの高さに描画）',
   ],
   'Mean position ⟨x⟩ from 0 to {time} fs': ['Posisi rata-rata ⟨x⟩ dari 0 sampai {time} fs', '0 から {time} fs までの平均位置 ⟨x⟩'],
@@ -37,7 +37,7 @@ const copy: CopyDictionary = {
   'The well, its energy levels and the state': ['Sumur, tingkat energinya, dan keadaannya', '井戸、エネルギー準位、状態'],
   'Position x, in nm; energy, in eV': ['Posisi x, dalam nm; energi, dalam eV', '位置 x（nm）、エネルギー（eV）'],
   'Potential ½kx²': ['Potensial ½kx²', 'ポテンシャル ½kx²'],
-  'Probability density, drawn at the state’s energy': ['Rapat peluang, digambar pada energi keadaan', '確率密度（状態のエネルギーの高さに描画）'],
+  'Probability density, drawn at the state’s energy': ['Rapat probabilitas, digambar pada energi keadaan', '確率密度（状態のエネルギーの高さに描画）'],
   'Classical turning points': ['Titik balik klasik', '古典的な折り返し点'],
   'Mean position ⟨x⟩ over time': ['Posisi rata-rata ⟨x⟩ terhadap waktu', '平均位置 ⟨x⟩ の時間変化'],
   'Time, in fs': ['Waktu, dalam fs', '時間（fs）'],
@@ -47,7 +47,7 @@ const copy: CopyDictionary = {
   'Mean energy of this state': ['Energi rata-rata keadaan ini', 'この状態の平均エネルギー'],
   'Time t': ['Waktu t', '時間 t'],
   'Mean position ⟨x⟩': ['Posisi rata-rata ⟨x⟩', '平均位置 ⟨x⟩'],
-  'Probability beyond the classical turning points': ['Peluang di luar titik balik klasik', '古典的な折り返し点の外側にある確率'],
+  'Probability beyond the classical turning points': ['Probabilitas di luar titik balik klasik', '古典的な折り返し点の外側にある確率'],
   'Spring stiffness k': ['Kekakuan pegas k', 'ばね定数 k'],
   'State': ['Keadaan', '状態'],
   'Superposition of n = 0 and n = 1': ['Superposisi n = 0 dan n = 1', 'n = 0 と n = 1 の重ね合わせ'],
@@ -84,7 +84,7 @@ const copy: CopyDictionary = {
     '力が x に比例するので、平均位置は古典的な方程式に厳密に従います。コヒーレント状態はすべての準位の和で、それらの位相の差は ωt の整数倍なので、1 周期ごとにそろい直し、波束は形を保ちます。',
   ],
   'In the ground state, the probability beyond the classical turning points x = ±x₀ is:': [
-    'Dalam keadaan dasar, peluang di luar titik balik klasik x = ±x₀ adalah:',
+    'Dalam keadaan dasar, probabilitas di luar titik balik klasik x = ±x₀ adalah:',
     '基底状態で、古典的な折り返し点 x = ±x₀ の外側にある確率は次のとおりです。',
   ],
   // Meaning, assumptions and next steps
@@ -137,7 +137,7 @@ const copy: CopyDictionary = {
     '波動関数はポテンシャル ½kx² のシュレーディンガー方程式に従います。エネルギーが確定した状態は、時間とともに位相 e^(−iEt/ħ) だけが変わります。',
   ],
   'Whether the zero-point energy means the electron is always jiggling, or only that no state has both a definite position and a definite momentum, is a question of interpretation. The predicted energies and probabilities are the same either way.': [
-    'Apakah energi titik nol berarti elektron selalu bergoyang, atau hanya berarti tidak ada keadaan yang memiliki posisi tertentu sekaligus momentum tertentu, adalah soal interpretasi. Energi dan peluang yang diramalkan sama saja.',
+    'Apakah energi titik nol berarti elektron selalu bergoyang, atau hanya berarti tidak ada keadaan yang memiliki posisi tertentu sekaligus momentum tertentu, adalah soal interpretasi. Energi dan probabilitas yang diramalkan sama saja.',
     '零点エネルギーが、電子が常に揺れ動いていることを意味するのか、それとも確定した位置と確定した運動量を同時にもつ状態がないことだけを意味するのかは、解釈の問題です。どちらにしても、予測されるエネルギーと確率は同じです。',
   ],
 }

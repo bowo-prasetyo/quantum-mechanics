@@ -3,7 +3,7 @@ import { createLocalizer, type CopyDictionary } from '@/experiments/copy'
 /** Indonesian and Japanese text for the wave-packet page, keyed by the English (copy.test.ts). */
 const copy: CopyDictionary = {
   'Probability density of the packet from {from} nm to {to} nm at t = {time} fs; its width is {width} nm': [
-    'Rapat peluang paket dari {from} nm sampai {to} nm pada t = {time} fs; lebarnya {width} nm',
+    'Rapat probabilitas paket dari {from} nm sampai {to} nm pada t = {time} fs; lebarnya {width} nm',
     '{from} nm から {to} nm までのパケットの確率密度（t = {time} fs）。幅は {width} nm',
   ],
   'Width of the packet from 0 to {time} fs: from {start} nm to {now} nm': [
@@ -30,7 +30,7 @@ const copy: CopyDictionary = {
   ],
   'The wave packet': ['Paket gelombang', '波束'],
   'Position (nm)': ['Posisi (nm)', '位置 (nm)'],
-  'Probability density |Ψ|²': ['Rapat peluang |Ψ|²', '確率密度 |Ψ|²'],
+  'Probability density |Ψ|²': ['Rapat probabilitas |Ψ|²', '確率密度 |Ψ|²'],
   'Real part of Ψ': ['Bagian riil Ψ', 'Ψ の実部'],
   'Density at the start': ['Rapat di awal', '最初の密度'],
   'The run stopped early: part of the packet reached the edge of the region computed, where the grid’s walls would reflect it.': [
@@ -48,8 +48,8 @@ const copy: CopyDictionary = {
   'Speed of the centre': ['Kelajuan pusat', '中心の速さ'],
   'Exact width σ(t)': ['Lebar eksak σ(t)', '厳密な幅 σ(t)'],
   'Classical speed p₀/m': ['Kelajuan klasik p₀/m', '古典的な速さ p₀/m'],
-  'Total probability on the grid': ['Peluang total pada kisi', '格子上の全確率'],
-  'Probability near the grid’s edges': ['Peluang di dekat tepi kisi', '格子の端近くの確率'],
+  'Total probability on the grid': ['Probabilitas total pada kisi', '格子上の全確率'],
+  'Probability near the grid’s edges': ['Probabilitas di dekat tepi kisi', '格子の端近くの確率'],
   'Kinetic energy': ['Energi kinetik', '運動エネルギー'],
   'Starting width σ₀': ['Lebar awal σ₀', '最初の幅 σ₀'],
   'Release the packet': ['Lepaskan paket', 'パケットを放つ'],
@@ -73,7 +73,7 @@ const copy: CopyDictionary = {
   ],
   'The solver': ['Pemecah numerik', '数値計算法'],
   'The page solves the time-dependent Schrödinger equation with the Crank–Nicolson scheme, which is unitary (it conserves probability) and accurate to second order in the grid spacing and the time step:': [
-    'Halaman ini menyelesaikan persamaan Schrödinger bergantung waktu dengan skema Crank–Nicolson, yang uniter (mempertahankan peluang) dan akurat sampai orde kedua dalam jarak kisi dan langkah waktu:',
+    'Halaman ini menyelesaikan persamaan Schrödinger bergantung waktu dengan skema Crank–Nicolson, yang uniter (mempertahankan probabilitas) dan akurat sampai orde kedua dalam jarak kisi dan langkah waktu:',
     'このページは、時間に依存するシュレーディンガー方程式をクランク・ニコルソン法で解きます。この方法はユニタリーで（確率を保存し）、格子間隔と時間刻みについて 2 次の精度をもちます：',
   ],
   'At the highest energy on the slider, k₀ is about 11.5 per nanometre: the grid then has over 30 points per wavelength, enough to keep the solver’s width and speed within 1 % of the exact ones.': [
@@ -108,7 +108,7 @@ const copy: CopyDictionary = {
     'Fungsi gelombang berkembang menurut persamaan Schrödinger bergantung waktu, iħ ∂Ψ/∂t = −(ħ²/2m) ∂²Ψ/∂x², untuk partikel bebas.',
     '自由粒子の波動関数は、時間に依存するシュレーディンガー方程式 iħ ∂Ψ/∂t = −(ħ²/2m) ∂²Ψ/∂x² に従って変化します。',
   ],
-  'The probability of finding the particle near x is |Ψ(x, t)|² dx: the Born rule.': ['Peluang menemukan partikel di dekat x adalah |Ψ(x, t)|² dx: aturan Born.', 'x の近くで粒子が見つかる確率は |Ψ(x, t)|² dx です。これがボルンの規則です。'],
+  'The probability of finding the particle near x is |Ψ(x, t)|² dx: the Born rule.': ['Probabilitas menemukan partikel di dekat x adalah |Ψ(x, t)|² dx: aturan Born.', 'x の近くで粒子が見つかる確率は |Ψ(x, t)|² dx です。これがボルンの規則です。'],
   'Whether the spreading packet describes the electron itself, our knowledge of it, or an ensemble of identically prepared electrons is a question of interpretation. Each view predicts the same detections.': [
     'Apakah paket yang menyebar itu menggambarkan elektronnya sendiri, pengetahuan kita tentangnya, atau sekumpulan elektron yang disiapkan secara identik adalah soal interpretasi. Setiap pandangan meramalkan deteksi yang sama.',
     '広がるパケットが表すのが電子そのものか、電子についての私たちの知識か、同じように用意された電子の集団かは、解釈の問題です。どの見方でも予測される検出は同じです。',

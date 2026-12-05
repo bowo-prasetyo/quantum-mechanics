@@ -3,7 +3,7 @@ import { createLocalizer, type CopyDictionary } from '@/experiments/copy'
 /** Indonesian and Japanese text for the tunnelling page, keyed by the English (copy.test.ts). */
 const copy: CopyDictionary = {
   'Probability density at t = {time} fs, with a barrier {height} eV high and {width} nm wide and a packet of energy {energy} eV: {before} before the barrier, {beyond} beyond it': [
-    'Rapat peluang pada t = {time} fs, dengan penghalang setinggi {height} eV dan selebar {width} nm serta paket berenergi {energy} eV: {before} sebelum penghalang, {beyond} di seberangnya',
+    'Rapat probabilitas pada t = {time} fs, dengan penghalang setinggi {height} eV dan selebar {width} nm serta paket berenergi {energy} eV: {before} sebelum penghalang, {beyond} di seberangnya',
     't = {time} fs での確率密度。障壁は高さ {height} eV、幅 {width} nm、パケットのエネルギーは {energy} eV。障壁の手前に {before}、向こう側に {beyond}',
   ],
   'Send an electron’s wave packet at a barrier and see how much of it is found beyond. Predict what happens when the electron has less energy than the barrier, and when it has more, then run the solver and compare it with the exact result.': [
@@ -32,7 +32,7 @@ const copy: CopyDictionary = {
   ],
   'The wave packet and the barrier': ['Paket gelombang dan penghalang', '波束と障壁'],
   'Position (nm); the scale on the right is energy in eV': ['Posisi (nm); skala di kanan adalah energi dalam eV', '位置 (nm)。右の目盛りはエネルギー (eV)'],
-  'Probability density |Ψ|²': ['Rapat peluang |Ψ|²', '確率密度 |Ψ|²'],
+  'Probability density |Ψ|²': ['Rapat probabilitas |Ψ|²', '確率密度 |Ψ|²'],
   'Barrier: its height is the energy V₀': ['Penghalang: tingginya adalah energi V₀', '障壁：高さはエネルギー V₀'],
   'Energy E of the electron': ['Energi E elektron', '電子のエネルギー E'],
   'The run stopped early: part of the packet reached the edge of the region computed, where the grid’s walls would reflect it.': [
@@ -41,14 +41,14 @@ const copy: CopyDictionary = {
   ],
   'The packet has left the barrier: the run is complete.': ['Paket telah meninggalkan penghalang: perhitungan selesai.', 'パケットは障壁を離れました。計算は完了です。'],
   'Time t': ['Waktu t', '時間 t'],
-  'Probability before the barrier': ['Peluang sebelum penghalang', '障壁の手前にある確率'],
-  'Probability beyond the barrier': ['Peluang di seberang penghalang', '障壁の向こう側にある確率'],
+  'Probability before the barrier': ['Probabilitas sebelum penghalang', '障壁の手前にある確率'],
+  'Probability beyond the barrier': ['Probabilitas di seberang penghalang', '障壁の向こう側にある確率'],
   'Energy compared with the barrier': ['Energi dibandingkan dengan penghalang', '障壁と比べたエネルギー'],
   'Below: classically forbidden': ['Di bawah: terlarang secara klasik', '低い：古典的には通れない'],
   'Above: classically allowed': ['Di atas: diizinkan secara klasik', '高い：古典的には通れる'],
   'Exact T for a wave of energy E': ['T eksak untuk gelombang berenergi E', 'エネルギー E の波に対する厳密な T'],
   'Exact T averaged over the packet’s energies': ['T eksak dirata-ratakan atas energi-energi paket', 'パケットのエネルギーで平均した厳密な T'],
-  'Total probability on the grid': ['Peluang total pada kisi', '格子上の全確率'],
+  'Total probability on the grid': ['Probabilitas total pada kisi', '格子上の全確率'],
   'Kinetic energy E': ['Energi kinetik E', '運動エネルギー E'],
   'Barrier height V₀': ['Tinggi penghalang V₀', '障壁の高さ V₀'],
   'Barrier width a': ['Lebar penghalang a', '障壁の幅 a'],
@@ -62,7 +62,7 @@ const copy: CopyDictionary = {
   ],
   'Inside the barrier': ['Di dalam penghalang', '障壁の中'],
   'Below the barrier’s height the wave function does not oscillate inside it but decays, so the probability of getting through falls roughly exponentially with the width:': [
-    'Di bawah tinggi penghalang, fungsi gelombang tidak berosilasi di dalamnya melainkan meluruh, sehingga peluang untuk menembusnya turun kira-kira secara eksponensial terhadap lebarnya:',
+    'Di bawah tinggi penghalang, fungsi gelombang tidak berosilasi di dalamnya melainkan meluruh, sehingga probabilitas untuk menembusnya turun kira-kira secara eksponensial terhadap lebarnya:',
     '障壁の高さより低いエネルギーでは、波動関数は障壁の中で振動せずに減衰するので、通り抜ける確率は幅に対しておおよそ指数関数的に下がります。',
   ],
   'Here κ = {kappa} per nanometre, so each extra 0.1 nm of barrier divides the transmission by about {factor}.': [
@@ -80,7 +80,7 @@ const copy: CopyDictionary = {
   ],
   'A packet, not a single wave': ['Sebuah paket, bukan satu gelombang', '1 つの波ではなく波束'],
   'The packet is a superposition of waves with a spread of wave numbers, so the probability that it gets through is the exact T averaged over them, T̄. This average is what the solver is compared with:': [
-    'Paket adalah superposisi gelombang dengan sebaran bilangan gelombang, sehingga peluang paket menembus adalah T eksak yang dirata-ratakan atas gelombang-gelombang itu, T̄. Rata-rata inilah yang dibandingkan dengan pemecah numerik:',
+    'Paket adalah superposisi gelombang dengan sebaran bilangan gelombang, sehingga probabilitas paket menembus adalah T eksak yang dirata-ratakan atas gelombang-gelombang itu, T̄. Rata-rata inilah yang dibandingkan dengan pemecah numerik:',
     '波束は波数に広がりをもつ波の重ね合わせなので、通り抜ける確率はそれらで平均した厳密な T、すなわち T̄ になります。数値計算と比べるのはこの平均です。',
   ],
   'The solver uses Crank–Nicolson steps of {dt} fs on a grid with {dx} nm between points, which keeps it within 2 % of the average at every setting on the sliders. The difference is largest when the energy is close to the barrier’s height and the barrier is wide: there the transmission changes fastest with energy, and on a grid each wave carries slightly less energy than it would in continuous space.': [
@@ -123,11 +123,11 @@ const copy: CopyDictionary = {
     '波動関数は、障壁をポテンシャルとする時間依存シュレーディンガー方程式 iħ ∂Ψ/∂t = −(ħ²/2m) ∂²Ψ/∂x² + V(x)Ψ に従って時間発展します。',
   ],
   'The probability of finding the electron beyond the barrier is the integral of |Ψ|² there: the Born rule.': [
-    'Peluang menemukan elektron di seberang penghalang adalah integral |Ψ|² di sana: aturan Born.',
+    'Probabilitas menemukan elektron di seberang penghalang adalah integral |Ψ|² di sana: aturan Born.',
     '障壁の向こう側で電子が見つかる確率は、そこでの |Ψ|² の積分です（ボルンの規則）。',
   ],
   'Whether the electron passes through the barrier as an object, or only the probability of detecting it beyond is meaningful, is a question of interpretation. Even how long tunnelling takes has several competing definitions.': [
-    'Apakah elektron melewati penghalang sebagai sebuah benda, atau hanya peluang mendeteksinya di seberang yang bermakna, adalah soal interpretasi. Bahkan berapa lama penerowongan berlangsung memiliki beberapa definisi yang bersaing.',
+    'Apakah elektron melewati penghalang sebagai sebuah benda, atau hanya probabilitas mendeteksinya di seberang yang bermakna, adalah soal interpretasi. Bahkan berapa lama penerowongan berlangsung memiliki beberapa definisi yang bersaing.',
     '電子が物体として障壁を通り抜けるのか、意味があるのは向こう側で検出される確率だけなのかは、解釈の問題です。トンネル効果にかかる時間でさえ、競合するいくつかの定義があります。',
   ],
 }

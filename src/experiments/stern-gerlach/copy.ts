@@ -71,10 +71,10 @@ const copy: CopyDictionary = {
   'In the upper spot': ['Di bintik atas', '上のスポット'],
   'Fraction in the upper spot': ['Fraksi di bintik atas', '上のスポットの割合'],
   'Atoms sent, and stopped by a block': ['Atom yang dikirim, dan yang dihentikan penghalang', '送った原子と、ブロックで止められた原子'],
-  'Model probability of up on the screen': ['Peluang atas di layar menurut model', 'モデルによるスクリーン上の「上」の確率'],
+  'Model probability of up on the screen': ['Probabilitas atas di layar menurut model', 'モデルによるスクリーン上の「上」の確率'],
   'Expected spread, σ = √(P(1 − P)/N)': ['Sebaran yang diharapkan, σ = √(P(1 − P)/N)', '予想されるばらつき σ = √(P(1 − P)/N)'],
   'Model fraction of atoms reaching the screen': ['Fraksi atom yang mencapai layar menurut model', 'モデルによるスクリーンに届く原子の割合'],
-  'Atoms needed to tell this probability from ½': ['Atom yang dibutuhkan untuk membedakan peluang ini dari ½', 'この確率を ½ と見分けるのに必要な原子数'],
+  'Atoms needed to tell this probability from ½': ['Atom yang dibutuhkan untuk membedakan probabilitas ini dari ½', 'この確率を ½ と見分けるのに必要な原子数'],
   'Atoms on the screen with every apparatus': ['Atom di layar dengan semua susunan alat', 'すべての装置でスクリーンに届いた原子'],
   Magnets: ['Magnet', '磁石'],
   'Middle magnet’s angle from z': ['Sudut magnet tengah dari z', '真ん中の磁石の z からの角度'],
@@ -92,18 +92,18 @@ const copy: CopyDictionary = {
     'Benih yang sama dan tekanan tombol yang sama memberikan atom yang sama. Tautan yang dibagikan membawa benihnya, sehingga satu kelas dapat memutar ulang satu sampel bersama-sama.',
     '同じシードで同じようにボタンを押せば、同じ原子が得られます。共有リンクにはシードが含まれるので、クラス全員で同じ標本を再現できます。',
   ],
-  'Two outcomes, and their probabilities': ['Dua hasil, dan peluangnya', '2 つの結果とその確率'],
+  'Two outcomes, and their probabilities': ['Dua hasil, dan probabilitasnya', '2 つの結果とその確率'],
   'Along any axis, the spin is found up or down, never anything in between. For an atom found up along z and then sent into a magnet turned by θ, the probability of up is:': [
-    'Sepanjang sumbu mana pun, spin ditemukan atas atau bawah, tidak pernah di antaranya. Untuk atom yang ditemukan atas sepanjang z lalu dikirim ke magnet yang diputar sebesar θ, peluang atas adalah:',
+    'Sepanjang sumbu mana pun, spin ditemukan atas atau bawah, tidak pernah di antaranya. Untuk atom yang ditemukan atas sepanjang z lalu dikirim ke magnet yang diputar sebesar θ, probabilitas atas adalah:',
     'どの軸に沿っても、スピンは上か下のどちらかで見つかり、その中間になることはありません。z に沿って上と測定された原子を角度 θ だけ回した磁石に送ると、上になる確率は次のとおりです。',
   ],
   'The fraction in the upper spot approaches this probability as more atoms arrive; its typical gap from it shrinks as 1/√N.': [
-    'Fraksi di bintik atas mendekati peluang ini seiring makin banyak atom tiba; selisih khasnya terhadap peluang itu menyusut sebanding 1/√N.',
+    'Fraksi di bintik atas mendekati probabilitas ini seiring makin banyak atom tiba; selisih khasnya terhadap probabilitas itu menyusut sebanding 1/√N.',
     '上のスポットの割合は、届く原子が増えるにつれてこの確率に近づきます。確率との典型的なずれは 1/√N のように小さくなります。',
   ],
   'States along an axis': ['Keadaan sepanjang suatu sumbu', 'ある軸に沿った状態'],
   'Up and down along z form a basis. Up along an axis at θ from z is a superposition of them, and the Born rule turns its amplitudes into probabilities:': [
-    'Atas dan bawah sepanjang z membentuk sebuah basis. Atas sepanjang sumbu yang membentuk sudut θ dari z adalah superposisi keduanya, dan aturan Born mengubah amplitudonya menjadi peluang:',
+    'Atas dan bawah sepanjang z membentuk sebuah basis. Atas sepanjang sumbu yang membentuk sudut θ dari z adalah superposisi keduanya, dan aturan Born mengubah amplitudonya menjadi probabilitas:',
     'z に沿った上と下は基底をなします。z から θ だけ傾いた軸に沿った上は、その重ね合わせです。ボルンの規則が振幅を確率に変えます。',
   ],
   'After the measurement, an atom in the upper beam is in the state up along that magnet’s axis. That is why three magnets along z, x and z give ½: up along x has equal amplitudes for up and down along z.': [
@@ -116,7 +116,7 @@ const copy: CopyDictionary = {
     '軸に沿ったスピン成分は演算子で、その固有値 ±ħ/2 だけが測定結果になりえます。多数の原子についての平均が古典的な成分になります。',
   ],
   'Turning the apparatus by θ turns the state by exp(−iθσ_y/2). A full turn multiplies the state by −1, a global phase that changes no probability:': [
-    'Memutar alat sebesar θ memutar keadaan dengan exp(−iθσ_y/2). Satu putaran penuh mengalikan keadaan dengan −1, sebuah fase global yang tidak mengubah peluang apa pun:',
+    'Memutar alat sebesar θ memutar keadaan dengan exp(−iθσ_y/2). Satu putaran penuh mengalikan keadaan dengan −1, sebuah fase global yang tidak mengubah probabilitas apa pun:',
     '装置を θ だけ回すと、状態は exp(−iθσ_y/2) で回ります。1 回転すると状態は −1 倍になりますが、これはどの確率も変えない全体位相です。',
   ],
   'Each statistical card waits until enough atoms tell the correct fraction from the nearest wrong option at 95 % confidence:': [
@@ -124,7 +124,7 @@ const copy: CopyDictionary = {
     '統計的な予想カードはそれぞれ、正しい割合と最も近い誤った選択肢を信頼度 95 % で見分けられるだけの原子が届くまで待ちます。',
   ],
   'Each atom is treated as a spin ½ whose only effect on its path is the push of each magnet: up or down along that magnet’s axis, by the same amount. The magnets are perfect, the blocks stop every atom in the lower beam, and nothing is lost on the way. The oven’s atoms are unpolarised. The spots’ size stands for the beam’s width and is not computed. Outcomes are drawn by a seeded pseudo-random generator from the Born-rule probabilities; they are simulated, not measured.': [
-    'Setiap atom diperlakukan sebagai spin ½ yang satu-satunya pengaruh pada lintasannya adalah dorongan setiap magnet: ke atas atau ke bawah sepanjang sumbu magnet itu, dengan besar yang sama. Magnetnya sempurna, penghalang menghentikan setiap atom di berkas bawah, dan tidak ada yang hilang di perjalanan. Atom dari tungku tidak terpolarisasi. Ukuran bintik mewakili lebar berkas dan tidak dihitung. Hasil diambil oleh pembangkit bilangan acak semu berbenih dari peluang aturan Born; hasil itu disimulasikan, bukan diukur.',
+    'Setiap atom diperlakukan sebagai spin ½ yang satu-satunya pengaruh pada lintasannya adalah dorongan setiap magnet: ke atas atau ke bawah sepanjang sumbu magnet itu, dengan besar yang sama. Magnetnya sempurna, penghalang menghentikan setiap atom di berkas bawah, dan tidak ada yang hilang di perjalanan. Atom dari tungku tidak terpolarisasi. Ukuran bintik mewakili lebar berkas dan tidak dihitung. Hasil diambil oleh pembangkit bilangan acak semu berbenih dari probabilitas aturan Born; hasil itu disimulasikan, bukan diukur.',
     '各原子はスピン ½ として扱い、その経路に影響するのは各磁石の押しだけとします。押しはその磁石の軸に沿って上か下に、同じ大きさです。磁石は完全で、ブロックは下側のビームの原子をすべて止め、途中で失われる原子はありません。炉から出る原子は偏極していません。スポットの大きさはビームの幅を表すもので、計算したものではありません。結果はシード付きの疑似乱数生成器がボルンの規則の確率から引いたもので、測定ではなくシミュレーションです。',
   ],
   'Next, measure pairs of particles at angles you choose, and test whether answers fixed in advance can explain how their results agree.': [
@@ -134,7 +134,7 @@ const copy: CopyDictionary = {
   'All modules': ['Semua modul', 'すべてのモジュール'],
   'Beyond this module: the spin as a qubit': ['Di luar modul ini: spin sebagai qubit', 'このモジュールの先へ：量子ビットとしてのスピン'],
   'A spin ½ gives one of two results along any axis, so it is a two-level system, as a qubit is. The probability of up along an axis at angle θ to the spin is cos²(θ/2), just as a qubit’s probability of 0 is cos²(θ/2) when its Bloch vector is θ from the north pole. Quantum computing is not part of Quantica’s subject, but its sister app reads the Bloch sphere with a single qubit:': [
-    'Spin ½ memberi salah satu dari dua hasil sepanjang sumbu mana pun, sehingga ia adalah sistem dua tingkat, seperti qubit. Peluang atas sepanjang sumbu bersudut θ terhadap spin adalah cos²(θ/2), sama seperti peluang qubit memberi 0 adalah cos²(θ/2) ketika vektor Bloch-nya berjarak θ dari kutub utara. Komputasi kuantum bukan bagian dari pokok bahasan Quantica, tetapi aplikasi saudaranya membaca bola Bloch dengan satu qubit:',
+    'Spin ½ memberi salah satu dari dua hasil sepanjang sumbu mana pun, sehingga ia adalah sistem dua tingkat, seperti qubit. Probabilitas atas sepanjang sumbu bersudut θ terhadap spin adalah cos²(θ/2), sama seperti probabilitas qubit memberi 0 adalah cos²(θ/2) ketika vektor Bloch-nya berjarak θ dari kutub utara. Komputasi kuantum bukan bagian dari pokok bahasan Quantica, tetapi aplikasi saudaranya membaca bola Bloch dengan satu qubit:',
     'スピン ½ はどの軸に沿っても 2 つの結果のどちらかを示すので、量子ビットと同じ 2 準位系です。スピンに対して角度 θ の軸に沿って上になる確率は cos²(θ/2) で、これはブロッホベクトルが北極から θ のときに量子ビットが 0 になる確率 cos²(θ/2) と同じです。量子コンピューティングは Quantica の主題ではありませんが、姉妹アプリでは 1 つの量子ビットでブロッホ球を読み取れます：',
   ],
   '{name} · Reading the Bloch sphere': ['{name} · Membaca bola Bloch', '{name} · ブロッホ球の読み方'],
@@ -155,11 +155,11 @@ const copy: CopyDictionary = {
     '1922 年の実際の実験で、オットー・シュテルンとヴァルター・ゲルラッハは銀原子のビームを強く不均一な磁場に通し、ビームがガラス板の上で 1 本の連続した帯に広がるのではなく、2 本の別々の跡に分かれることを見いだしました。',
   ],
   'For an atom prepared up along one axis, quantum mechanics predicts up along an axis at angle θ with probability cos²(θ/2), and a measurement result of +ħ/2 or −ħ/2 along every axis.': [
-    'Untuk atom yang disiapkan atas sepanjang satu sumbu, mekanika kuantum meramalkan atas sepanjang sumbu bersudut θ dengan peluang cos²(θ/2), dan hasil pengukuran +ħ/2 atau −ħ/2 sepanjang setiap sumbu.',
+    'Untuk atom yang disiapkan atas sepanjang satu sumbu, mekanika kuantum meramalkan atas sepanjang sumbu bersudut θ dengan probabilitas cos²(θ/2), dan hasil pengukuran +ħ/2 atau −ħ/2 sepanjang setiap sumbu.',
     'ある軸に沿って上に準備された原子について、量子力学は、角度 θ の軸に沿って上になる確率を cos²(θ/2) と予測し、どの軸に沿っても測定結果は +ħ/2 か −ħ/2 になると予測します。',
   ],
   'The probability of each outcome is the squared magnitude of the state’s component along that outcome’s state: the Born rule.': [
-    'Peluang setiap hasil adalah kuadrat besar komponen keadaan sepanjang keadaan hasil itu: aturan Born.',
+    'Probabilitas setiap hasil adalah kuadrat besar komponen keadaan sepanjang keadaan hasil itu: aturan Born.',
     '各結果の確率は、その結果の状態に沿った状態の成分の絶対値の 2 乗です（ボルンの規則）。',
   ],
   'After a measurement, the atom is described by the state of the outcome found: an atom leaving a magnet’s upper beam is up along that magnet’s axis.': [
@@ -167,7 +167,7 @@ const copy: CopyDictionary = {
     '測定の後、原子は得られた結果の状態で記述されます。磁石の上側のビームから出てきた原子は、その磁石の軸に沿って上です。',
   ],
   'Whether an atom had a spin along x before the magnet along x measured it is a question of interpretation. Some interpretations say it had no such value; in others, such as pilot-wave theory, the outcome is fixed by details of the atom and the apparatus that the state does not describe. They all agree on every probability on this page.': [
-    'Apakah sebuah atom sudah memiliki spin sepanjang x sebelum magnet sepanjang x mengukurnya adalah soal interpretasi. Sebagian interpretasi menyatakan atom itu tidak memiliki nilai semacam itu; dalam interpretasi lain, seperti teori gelombang pilot, hasilnya ditentukan oleh rincian atom dan alat yang tidak dijelaskan oleh keadaan. Semuanya sepakat tentang setiap peluang di halaman ini.',
+    'Apakah sebuah atom sudah memiliki spin sepanjang x sebelum magnet sepanjang x mengukurnya adalah soal interpretasi. Sebagian interpretasi menyatakan atom itu tidak memiliki nilai semacam itu; dalam interpretasi lain, seperti teori gelombang pilot, hasilnya ditentukan oleh rincian atom dan alat yang tidak dijelaskan oleh keadaan. Semuanya sepakat tentang setiap probabilitas di halaman ini.',
     'x 方向の磁石で測られる前に、原子が x に沿ったスピンを持っていたかどうかは解釈の問題です。そのような値はなかったとする解釈もあれば、パイロット波理論のように、状態には記述されない原子と装置の細部によって結果が決まるとする解釈もあります。どの解釈も、このページのすべての確率について一致します。',
   ],
 }

@@ -77,11 +77,11 @@ const copy: CopyDictionary = {
   ],
   'Amplitudes add, then square': ['Amplitudo dijumlahkan, lalu dikuadratkan', '振幅を足してから 2 乗する'],
   'An electron of momentum p has wavelength λ = h/p. Each slit contributes an amplitude; the probability of landing at x is the squared magnitude of their sum, which has a cross term that makes the stripes:': [
-    'Elektron dengan momentum p memiliki panjang gelombang λ = h/p. Setiap celah menyumbang satu amplitudo; peluang mendarat di x adalah kuadrat besar jumlahnya, yang memuat suku silang pembentuk pita-pita:',
+    'Elektron dengan momentum p memiliki panjang gelombang λ = h/p. Setiap celah menyumbang satu amplitudo; probabilitas mendarat di x adalah kuadrat besar jumlahnya, yang memuat suku silang pembentuk pita-pita:',
     '運動量 p の電子の波長は λ = h/p です。各スリットが振幅を 1 つずつ与え、x に当たる確率はその和の絶対値の 2 乗です。そこに含まれる交差項が縞を作ります：',
   ],
   'With the slit recorded, the alternatives are distinguishable, and the probability P′(x) has no cross term:': [
-    'Jika celahnya dicatat, kedua kemungkinan dapat dibedakan, dan peluang P′(x) tidak memiliki suku silang:',
+    'Jika celahnya dicatat, kedua kemungkinan dapat dibedakan, dan probabilitas P′(x) tidak memiliki suku silang:',
     'スリットが記録されると、2 つの可能性は区別でき、確率 P′(x) には交差項がありません：',
   ],
   'The full pattern, and when the sample decides': ['Pola lengkap, dan kapan sampel dapat memutuskan', '完全な模様と、標本で判断できるとき'],
@@ -94,7 +94,7 @@ const copy: CopyDictionary = {
     '各区間の数が N_b である N 個の検出の標本を、カイ 2 乗統計量で候補の模様 q_b と比べます。予想カードは、正しい模様なら標本のおよそ 95 % で統計量が 95 % 臨界値を超える数になるまで待ちます：',
   ],
   'A far-field model: the screen is 1 m from the slits, every electron has the same energy, and each slit is 60 nm wide with perfect edges. The which-path detector records the slit perfectly and changes nothing else. Each detection is drawn by a seeded pseudo-random generator from the model’s probabilities: the dots are simulated, not measured. The only measured values on this page are Davisson and Germer’s and Arndt and colleagues’, each in its own panel.': [
-    'Model medan jauh: layar berjarak 1 m dari celah, setiap elektron memiliki energi yang sama, dan setiap celah selebar 60 nm dengan tepi sempurna. Detektor jalur mencatat celah dengan sempurna dan tidak mengubah apa pun selainnya. Setiap deteksi diambil oleh pembangkit bilangan acak semu berbenih dari peluang model: titik-titiknya disimulasikan, bukan diukur. Satu-satunya nilai terukur di halaman ini adalah milik Davisson dan Germer serta Arndt dan rekan-rekannya, masing-masing di panelnya sendiri.',
+    'Model medan jauh: layar berjarak 1 m dari celah, setiap elektron memiliki energi yang sama, dan setiap celah selebar 60 nm dengan tepi sempurna. Detektor jalur mencatat celah dengan sempurna dan tidak mengubah apa pun selainnya. Setiap deteksi diambil oleh pembangkit bilangan acak semu berbenih dari probabilitas model: titik-titiknya disimulasikan, bukan diukur. Satu-satunya nilai terukur di halaman ini adalah milik Davisson dan Germer serta Arndt dan rekan-rekannya, masing-masing di panelnya sendiri.',
     '遠方場のモデルです。スクリーンはスリットから 1 m 離れ、電子のエネルギーはすべて同じで、各スリットは幅 60 nm で縁は完全です。経路検出器はスリットを完全に記録し、ほかには何も変えません。各検出は、モデルの確率からシード付きの擬似乱数生成器で引き出したものです。点は測定ではなくシミュレーションです。このページで測定値は、それぞれ専用の欄にある Davisson と Germer のもの、そして Arndt らのものだけです。',
   ],
   'Next, follow a single electron’s wave function in time, and see what happens to its width.': [
@@ -127,7 +127,7 @@ const copy: CopyDictionary = {
     'モデルは、各スリットの幅で決まる包絡線の中に λL/d 間隔の明るい縞ができ、各電子が通ったスリットを記録するとなめらかな帯が 1 つになると予測します。',
   ],
   'The amplitudes of alternatives that leave no record add, and the probability is the squared magnitude of the sum: the Born rule.': [
-    'Amplitudo dari kemungkinan-kemungkinan yang tidak meninggalkan catatan dijumlahkan, dan peluangnya adalah kuadrat besar jumlah itu: aturan Born.',
+    'Amplitudo dari kemungkinan-kemungkinan yang tidak meninggalkan catatan dijumlahkan, dan probabilitasnya adalah kuadrat besar jumlah itu: aturan Born.',
     '記録を残さない可能性どうしの振幅は足し合わされ、確率はその和の絶対値の 2 乗になります。これがボルンの規則です。',
   ],
   'A free electron of momentum p has a wavelength λ = h/p, de Broglie’s relation.': [

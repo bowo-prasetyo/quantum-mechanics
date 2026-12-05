@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Indonesian: the same terms as Glass Qubit
+
+- **Probability is *probabilitas*, and an expectation value *nilai harapan*,** as in Glass Qubit (the product owner's decision, December 2026). Quantica wrote *peluang* (about 100 texts) and *nilai harap* (8). *Probability density* becomes *rapat probabilitas*. The [Indonesian glossary](docs/engineering/glossary-id.md) records the new terms, so the glossary test fails on the old ones, and [the guide](docs/engineering/INTERNATIONALIZATION.md) asks that a term changed in one app be changed in the others.
+
 ### Translation guide and glossaries
 
 - **[docs/engineering/INTERNATIONALIZATION.md](docs/engineering/INTERNATIONALIZATION.md)** says where every text lives, how the language is chosen, how to write translatable text, numbers and formulas, what is not translated, which tests and audits check what, and how to add text or a language. The translations still await review by physics-literate speakers; the guide says so.

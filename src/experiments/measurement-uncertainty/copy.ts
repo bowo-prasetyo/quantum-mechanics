@@ -81,13 +81,13 @@ const copy: CopyDictionary = {
     '同じシードで同じようにボタンを押せば、同じ結果になります。共有リンクにはシードが含まれるので、クラス全員で同じ標本を再現できます。',
   ],
   // Mathematics
-  'Probabilities, averages and spreads': ['Peluang, rata-rata, dan sebaran', '確率、平均、広がり'],
+  'Probabilities, averages and spreads': ['Probabilitas, rata-rata, dan sebaran', '確率、平均、広がり'],
   'The Born rule gives the probability of finding the particle between x and x + dx. A histogram of many results approaches this density:': [
-    'Aturan Born memberikan peluang menemukan partikel di antara x dan x + dx. Histogram dari banyak hasil mendekati rapat ini:',
+    'Aturan Born memberikan probabilitas menemukan partikel di antara x dan x + dx. Histogram dari banyak hasil mendekati rapat ini:',
     'ボルンの規則は、粒子が x と x + dx の間に見つかる確率を与えます。多数の結果のヒストグラムはこの密度に近づきます。',
   ],
   'The expectation value is the average the results approach, and the spread σ_x is their standard deviation. Neither is the result of a single measurement:': [
-    'Nilai harap adalah rata-rata yang didekati oleh hasil-hasilnya, dan sebaran σ_x adalah simpangan bakunya. Keduanya bukan hasil dari satu pengukuran:',
+    'Nilai harapan adalah rata-rata yang didekati oleh hasil-hasilnya, dan sebaran σ_x adalah simpangan bakunya. Keduanya bukan hasil dari satu pengukuran:',
     '期待値は結果が近づいていく平均で、広がり σ_x はその標準偏差です。どちらも 1 回の測定の結果ではありません。',
   ],
   'The readouts show the sample versions, the average of the results and their standard deviation s, which approach ⟨x⟩ and σ_x as more particles are measured.': [
@@ -161,11 +161,11 @@ const copy: CopyDictionary = {
     'どの状態についても、量子力学は、同じように準備した別々の粒子で得た位置の結果の広がりと運動量の結果の広がりについて σ_x σ_p ≥ ħ/2 を予測し、ガウス型の波束 1 つでは等号が成り立ちます。',
   ],
   'The average of many results approaches the expectation value ⟨x⟩ = ∫ x |ψ(x)|² dx, which need not be close to any result a single measurement is likely to give.': [
-    'Rata-rata dari banyak hasil mendekati nilai harap ⟨x⟩ = ∫ x |ψ(x)|² dx, yang tidak harus dekat dengan hasil mana pun yang mungkin diberikan oleh satu pengukuran.',
+    'Rata-rata dari banyak hasil mendekati nilai harapan ⟨x⟩ = ∫ x |ψ(x)|² dx, yang tidak harus dekat dengan hasil mana pun yang mungkin diberikan oleh satu pengukuran.',
     '多数の結果の平均は期待値 ⟨x⟩ = ∫ x |ψ(x)|² dx に近づきます。期待値は、1 回の測定で出そうな結果のどれにも近いとは限りません。',
   ],
   'The probability density of finding a position x is |ψ(x)|², and of finding a momentum p is |φ(p)|², where φ is the Fourier transform of ψ: the Born rule for position and for momentum.': [
-    'Rapat peluang menemukan posisi x adalah |ψ(x)|², dan menemukan momentum p adalah |φ(p)|², dengan φ transformasi Fourier dari ψ: aturan Born untuk posisi dan untuk momentum.',
+    'Rapat probabilitas menemukan posisi x adalah |ψ(x)|², dan menemukan momentum p adalah |φ(p)|², dengan φ transformasi Fourier dari ψ: aturan Born untuk posisi dan untuk momentum.',
     '位置 x を見いだす確率密度は |ψ(x)|²、運動量 p を見いだす確率密度は |φ(p)|² です。ここで φ は ψ のフーリエ変換です（位置と運動量についてのボルンの規則）。',
   ],
   'Whether a particle has a position and a momentum that the state does not describe, or has no such values until one is measured, is a question of interpretation. In pilot-wave theory every particle always has a position; in the Copenhagen interpretation neither quantity has a value until it is measured. All of them predict the same spreads, and the same uncertainty relation.': [

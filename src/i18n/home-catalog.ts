@@ -25,9 +25,9 @@ const copy: Record<Exclude<Locale, 'en'>, CatalogueCopy> = {
     modules: {
       1: { title: 'Runtuhnya fisika klasik', role: 'Pengamatan yang tidak dapat dijelaskan fisika klasik, dan energi terkuantisasi yang menjelaskannya.' },
       2: { title: 'Dualitas gelombang–partikel', role: 'Kejadian deteksi tunggal yang membentuk pola interferensi, untuk cahaya dan materi.' },
-      3: { title: 'Fungsi gelombang', role: 'Keadaan yang memprediksi peluang: amplitudo, fase, superposisi, dan persamaan Schrödinger.' },
+      3: { title: 'Fungsi gelombang', role: 'Keadaan yang memprediksi probabilitas: amplitudo, fase, superposisi, dan persamaan Schrödinger.' },
       4: { title: 'Sistem kuantum dan energi', role: 'Akibat persamaan Schrödinger: keadaan terikat, energi terkuantisasi, dan penerowongan.' },
-      5: { title: 'Pengukuran dan ketidakpastian', role: 'Aturan Born diuji: peluang hasil, nilai harap, dan sebaran hasil.' },
+      5: { title: 'Pengukuran dan ketidakpastian', role: 'Aturan Born diuji: probabilitas hasil, nilai harapan, dan sebaran hasil.' },
       6: { title: 'Momentum sudut dan spin', role: 'Hasil terkuantisasi tanpa padanan klasik, diukur sepanjang sumbu yang berbeda.' },
       7: { title: 'Sistem gabungan dan keterbelitan', role: 'Korelasi antara dua partikel yang tidak dapat dihasilkan oleh sifat yang ditetapkan sebelumnya.' },
       8: { title: 'Atom', role: 'Teori yang menjelaskan materi nyata: tingkat energi dan orbital atom.' },

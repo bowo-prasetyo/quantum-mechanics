@@ -3,7 +3,7 @@ import { createLocalizer, type CopyDictionary } from '@/experiments/copy'
 /** Indonesian and Japanese text for the particle-in-a-box page, keyed by the English (copy.test.ts). */
 const copy: CopyDictionary = {
   'Probability density across a box {width} nm wide, at t = {time} fs': [
-    'Rapat peluang di sepanjang kotak selebar {width} nm, pada t = {time} fs',
+    'Rapat probabilitas di sepanjang kotak selebar {width} nm, pada t = {time} fs',
     '幅 {width} nm の箱の中の確率密度（t = {time} fs）',
   ],
   'Real part of the wave function across the box, at t = {time} fs': ['Bagian riil fungsi gelombang di sepanjang kotak, pada t = {time} fs', '箱の中の波動関数の実部（t = {time} fs）'],
@@ -33,7 +33,7 @@ const copy: CopyDictionary = {
     'Tentukan jawaban terlebih dahulu. Model di sini eksak, jadi setiap penjelasan terbuka begitu Anda melihat pengaturan yang mengujinya.',
     'まず答えを決めましょう。ここでのモデルは厳密なので、各説明はそれを確かめる設定を見た時点で表示されます。',
   ],
-  'Probability density |Ψ|²': ['Rapat peluang |Ψ|²', '確率密度 |Ψ|²'],
+  'Probability density |Ψ|²': ['Rapat probabilitas |Ψ|²', '確率密度 |Ψ|²'],
   'Position in the box (nm)': ['Posisi di dalam kotak (nm)', '箱の中の位置 (nm)'],
   'Density now, per nm': ['Rapat saat ini, per nm', '現在の密度（1 nm あたり）'],
   'Density at t = 0': ['Rapat pada t = 0', 't = 0 での密度'],
@@ -115,12 +115,12 @@ const copy: CopyDictionary = {
   ],
   'At an infinitely high wall, the wave function is zero.': ['Pada dinding yang tingginya tak hingga, fungsi gelombangnya nol.', '無限に高い壁のところでは、波動関数は 0 です。'],
   'Whether an electron in a stationary state is spread through the box, or is at some definite place that the wave function describes only statistically, is a question of interpretation. The predicted energies and probabilities are the same either way.': [
-    'Apakah elektron dalam keadaan stasioner tersebar di seluruh kotak, atau berada di suatu tempat tertentu yang hanya dijelaskan secara statistik oleh fungsi gelombang, adalah soal interpretasi. Energi dan peluang yang diramalkan sama saja dalam kedua pandangan.',
+    'Apakah elektron dalam keadaan stasioner tersebar di seluruh kotak, atau berada di suatu tempat tertentu yang hanya dijelaskan secara statistik oleh fungsi gelombang, adalah soal interpretasi. Energi dan probabilitas yang diramalkan sama saja dalam kedua pandangan.',
     '定常状態の電子が箱全体に広がっているのか、波動関数が統計的にしか表さないどこか決まった場所にあるのかは、解釈の問題です。予測されるエネルギーと確率はどちらでも同じです。',
   ],
   // Finite walls
   'Probability density across a well {width} nm wide with walls {height} eV high, and half a width into each wall, at t = {time} fs': [
-    'Rapat peluang di seluruh sumur selebar {width} nm dengan dinding setinggi {height} eV, dan setengah lebar ke dalam setiap dinding, pada t = {time} fs',
+    'Rapat probabilitas di seluruh sumur selebar {width} nm dengan dinding setinggi {height} eV, dan setengah lebar ke dalam setiap dinding, pada t = {time} fs',
     '幅 {width} nm、壁の高さ {height} eV の井戸と、それぞれの壁の中へ幅の半分までの確率密度（t = {time} fs）',
   ],
   'Bound energy levels for a well {width} nm wide with walls {height} eV high: {count} in all; the lowest is {energy} eV': [
@@ -129,7 +129,7 @@ const copy: CopyDictionary = {
   ],
   'Inside the walls, where V = {height} eV': ['Di dalam dinding, tempat V = {height} eV', '壁の中（V = {height} eV）'],
   'Bound states': ['Keadaan terikat', '束縛状態の数'],
-  'Probability inside the walls': ['Peluang berada di dalam dinding', '壁の中にいる確率'],
+  'Probability inside the walls': ['Probabilitas berada di dalam dinding', '壁の中にいる確率'],
   'Walls': ['Dinding', '壁'],
   'Infinitely high': ['Tingginya tak hingga', '無限に高い'],
   'Finite height': ['Tinggi terhingga', '有限の高さ'],
