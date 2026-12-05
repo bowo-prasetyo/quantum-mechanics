@@ -77,9 +77,9 @@ const copy: CopyDictionary = {
     'ピーク波長は温度に反比例し（ウィーンの法則）、全放射パワーは温度の 4 乗に比例して増えます（シュテファン＝ボルツマンの法則）：',
   ],
   'Standing waves times average energy': ['Gelombang berdiri dikali energi rata-rata', '定在波の数 × 平均エネルギー'],
-  'Both laws count the standing waves in a cavity, 8π/λ⁴ per unit volume and wavelength, and give each an average energy. Classically that energy is kT, which gives the Rayleigh–Jeans law; with steps of hf it is hf/(e^(hf/kT) − 1), which gives Planck’s law:': [
-    'Kedua hukum menghitung gelombang berdiri dalam rongga, 8π/λ⁴ per satuan volume dan panjang gelombang, dan memberi masing-masing energi rata-rata. Secara klasik energi itu kT, yang menghasilkan hukum Rayleigh–Jeans; dengan langkah hf energinya hf/(e^(hf/kT) − 1), yang menghasilkan hukum Planck:',
-    'どちらの法則も、空洞内の定在波を単位体積・単位波長あたり 8π/λ⁴ 個と数え、それぞれに平均エネルギーを与えます。古典的にはそれが kT で、レイリー＝ジーンズの法則になります。hf の段差があると hf/(e^(hf/kT) − 1) となり、プランクの法則になります：',
+  'Both laws count the standing waves in a cavity, 8π/λ⁴ per unit volume and wavelength, and give each an average energy. Classically that energy is kT, which gives the Rayleigh–Jeans law, B̃_λ; with steps of hf it is hf/(e^(hf/kT) − 1), which gives Planck’s law, B_λ:': [
+    'Kedua hukum menghitung gelombang berdiri dalam rongga, 8π/λ⁴ per satuan volume dan panjang gelombang, dan memberi masing-masing energi rata-rata. Secara klasik energi itu kT, yang menghasilkan hukum Rayleigh–Jeans, B̃_λ; dengan langkah hf energinya hf/(e^(hf/kT) − 1), yang menghasilkan hukum Planck, B_λ:',
+    'どちらの法則も、空洞内の定在波を単位体積・単位波長あたり 8π/λ⁴ 個と数え、それぞれに平均エネルギーを与えます。古典的にはそれが kT で、レイリー＝ジーンズの法則 B̃_λ になります。hf の段差があると hf/(e^(hf/kT) − 1) となり、プランクの法則 B_λ になります：',
   ],
   'When hf is much smaller than kT, e^(hf/kT) − 1 ≈ hf/kT and Planck’s law becomes the classical one. When hf is much larger, the exponential cuts the radiance off.': [
     'Ketika hf jauh lebih kecil daripada kT, e^(hf/kT) − 1 ≈ hf/kT dan hukum Planck menjadi hukum klasik. Ketika hf jauh lebih besar, eksponensialnya memotong radiansi.',

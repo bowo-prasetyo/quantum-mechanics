@@ -9,6 +9,7 @@ import { router } from '@/router'
 import { useLevel } from '@/composables/useLevel'
 import { experimentPages } from '@/modules'
 import { setLocale, SUPPORTED_LOCALES, type Locale } from './index'
+import { isFormulaWord } from '../formula-notation.testing'
 
 /**
  * Renders every page in every language and fails on English left in a
@@ -76,18 +77,25 @@ function parse(markup: string): HTMLElement {
   return container
 }
 
-/** Rendered copy, including labels that are not visible as text. Maths is skipped: TeX is shared notation. */
+/**
+ * Rendered copy, including labels that are not visible as text. Formulas are
+ * read too (the text KaTeX draws, not its duplicate MathML): they hold
+ * symbols, not words (docs/product/FAMILY.md, principle 6), and
+ * `src/formula-notation.test.ts` checks their source.
+ */
 function collectRenderedCopy(container: HTMLElement, route: string, locale: Locale): CopyRecord[] {
   const records: CopyRecord[] = []
   const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT)
   while (walker.nextNode()) {
     const parent = walker.currentNode.parentElement
-    if (!parent || parent.closest('script, style, pre, code, math, .katex')) continue
+    if (!parent || parent.closest('script, style, pre, code, math')) continue
     const text = normalize(walker.currentNode.textContent ?? '')
+    // In a formula, unit symbols and operator names (erg s, V/statV) are notation, not English.
+    if (parent.closest('.katex') && (text.match(/[A-Za-z]+/g) ?? []).every(isFormulaWord)) continue
     if (isEnglishLike(text)) records.push({ route, locale, kind: 'visible-text', text })
   }
   for (const element of Array.from(container.querySelectorAll<HTMLElement>('*'))) {
-    if (element.closest('script, style, pre, code, math, .katex')) continue
+    if (element.closest('script, style, pre, code, math')) continue
     for (const attribute of REVIEWED_ATTRIBUTES) {
       const text = normalize(element.getAttribute(attribute) ?? '')
       if (text && isEnglishLike(text)) records.push({ route, locale, kind: 'accessibility-attribute', attribute, text })

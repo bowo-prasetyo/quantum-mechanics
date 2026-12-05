@@ -256,14 +256,14 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
         <MathFormula display tex="b = 2.898 \times 10^{-3}\ \mathrm{m\,K}, \qquad \sigma = 5.670 \times 10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}" />
         <template v-if="intermediate">
           <h3>{{ tx('Standing waves times average energy') }}</h3>
-          <p>{{ tx('Both laws count the standing waves in a cavity, 8π/λ⁴ per unit volume and wavelength, and give each an average energy. Classically that energy is kT, which gives the Rayleigh–Jeans law; with steps of hf it is hf/(e^(hf/kT) − 1), which gives Planck’s law:') }}</p>
-          <MathFormula display tex="B_\lambda^{\text{classical}} = \frac{2ckT}{\lambda^4}, \qquad B_\lambda = \frac{2hc^2}{\lambda^5}\,\frac{1}{e^{hc/\lambda kT} - 1}" />
+          <p>{{ tx('Both laws count the standing waves in a cavity, 8π/λ⁴ per unit volume and wavelength, and give each an average energy. Classically that energy is kT, which gives the Rayleigh–Jeans law, B̃_λ; with steps of hf it is hf/(e^(hf/kT) − 1), which gives Planck’s law, B_λ:') }}</p>
+          <MathFormula display tex="\tilde B_\lambda = \frac{2ckT}{\lambda^4}, \qquad B_\lambda = \frac{2hc^2}{\lambda^5}\,\frac{1}{e^{hc/\lambda kT} - 1}" />
           <p>{{ tx('When hf is much smaller than kT, e^(hf/kT) − 1 ≈ hf/kT and Planck’s law becomes the classical one. When hf is much larger, the exponential cuts the radiance off.') }}</p>
         </template>
         <template v-if="advanced">
           <h3>{{ tx('Where the average energy comes from') }}</h3>
           <p>{{ tx('A standing wave with energies nhf is in level n with probability proportional to e^(−nhf/kT). Summing the geometric series gives its average energy:') }}</p>
-          <MathFormula display tex="\langle E\rangle = \frac{\sum_n nhf\,e^{-nhf/kT}}{\sum_n e^{-nhf/kT}} = \frac{hf}{e^{hf/kT} - 1} \;\to\; kT \ \text{ as } \ hf \ll kT" />
+          <MathFormula display tex="\langle E\rangle = \frac{\sum_n nhf\,e^{-nhf/kT}}{\sum_n e^{-nhf/kT}} = \frac{hf}{e^{hf/kT} - 1} \;\to\; kT \quad (hf \ll kT)" />
           <p>{{ tx('Integrating Planck’s law over every wavelength gives the Stefan–Boltzmann law, with a constant built from h, c and k:') }}</p>
           <MathFormula display tex="P = \pi\int_0^\infty B_\lambda\,d\lambda = \frac{2\pi^5 k^4}{15c^2h^3}\,T^4, \qquad \int_0^\infty \frac{x^3}{e^x - 1}\,dx = \frac{\pi^4}{15}" />
         </template>

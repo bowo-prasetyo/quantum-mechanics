@@ -80,9 +80,9 @@ const copy: CopyDictionary = {
     'Elektron dengan momentum p memiliki panjang gelombang λ = h/p. Setiap celah menyumbang satu amplitudo; peluang mendarat di x adalah kuadrat besar jumlahnya, yang memuat suku silang pembentuk pita-pita:',
     '運動量 p の電子の波長は λ = h/p です。各スリットが振幅を 1 つずつ与え、x に当たる確率はその和の絶対値の 2 乗です。そこに含まれる交差項が縞を作ります：',
   ],
-  'With the slit recorded, the alternatives are distinguishable and the cross term is gone:': [
-    'Jika celahnya dicatat, kedua kemungkinan dapat dibedakan dan suku silangnya hilang:',
-    'スリットが記録されると、2 つの可能性は区別でき、交差項は消えます：',
+  'With the slit recorded, the alternatives are distinguishable, and the probability P′(x) has no cross term:': [
+    'Jika celahnya dicatat, kedua kemungkinan dapat dibedakan, dan peluang P′(x) tidak memiliki suku silang:',
+    'スリットが記録されると、2 つの可能性は区別でき、確率 P′(x) には交差項がありません：',
   ],
   'The full pattern, and when the sample decides': ['Pola lengkap, dan kapan sampel dapat memutuskan', '完全な模様と、標本で判断できるとき'],
   'For slits of width a, each single-slit amplitude is a sinc function, which sets the envelope of the stripes:': [

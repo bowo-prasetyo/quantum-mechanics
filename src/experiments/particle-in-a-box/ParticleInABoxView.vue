@@ -299,7 +299,7 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
         <h2 id="maths-title"><span class="step-no">3</span> {{ section('experiment.section.mathematics') }}</h2>
         <h3>{{ tx('Allowed energies') }}</h3>
         <p>{{ tx('Only whole numbers of half-wavelengths fit between the walls, so the wavelength, the momentum and the energy can take only certain values:') }}</p>
-        <MathFormula display :tex="`\\lambda_n = \\frac{2L}{n}, \\qquad E_n = \\frac{n^2 h^2}{8 m L^2}, \\qquad E_1 = ${texNumber(ground, 3)}\\,\\text{eV at } L = ${texNumber(width, 2)}\\,\\text{nm}`" />
+        <MathFormula display :tex="`\\lambda_n = \\frac{2L}{n}, \\qquad E_n = \\frac{n^2 h^2}{8 m L^2}, \\qquad E_1 = ${texNumber(ground, 3)}\\,\\text{eV} \\quad (L = ${texNumber(width, 2)}\\,\\text{nm})`" />
         <p>{{ tx('Halving L multiplies every energy by four; the energies of the levels grow as n²: 1, 4, 9, 16, 25.') }}</p>
         <p>{{ tx('With walls of finite height the wave function reaches into the walls, so every energy is lower than these, and only states with energies below the top of the walls stay bound.') }}</p>
         <template v-if="intermediate">
@@ -311,8 +311,8 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
           <h3>{{ tx('Finite walls') }}</h3>
           <p>{{ tx('Inside the walls, where V₀ is greater than E, the wave function decays instead of oscillating. Measured from the centre of the well, of half-width a = L/2, a state with even symmetry is:') }}</p>
           <MathFormula display tex="\psi(x) = \begin{cases} A\cos kx, & |x| < a \\ A\cos(ka)\,e^{-\kappa(|x| - a)}, & |x| > a \end{cases} \qquad k = \frac{\sqrt{2mE}}{\hbar}, \quad \kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}" />
-          <p>{{ tx('The wave function and its slope must match at the walls. That allows only certain energies, the solutions of:') }}</p>
-          <MathFormula display tex="k\tan(ka) = \kappa \ \ \text{(even states)}, \qquad -k\cot(ka) = \kappa \ \ \text{(odd states)}" />
+          <p>{{ tx('The wave function and its slope must match at the walls. That allows only certain energies: for a state with even symmetry, the solutions of the first equation; for one with odd symmetry, of the second:') }}</p>
+          <MathFormula display tex="k\tan(ka) = \kappa, \qquad -k\cot(ka) = \kappa" />
         </template>
         <template v-if="advanced">
           <h3>{{ tx('Solving the Schrödinger equation') }}</h3>
@@ -322,7 +322,7 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
           <MathFormula display tex="\langle x \rangle(t) = \frac{L}{2} - \frac{16L}{9\pi^2}\cos\left(\frac{2\pi t}{T}\right)" />
           <h3>{{ tx('How many states a finite well holds') }}</h3>
           <p>{{ tx('With z = ka and the well’s strength z₀ = a√(2mV₀)/ħ, the matching conditions become equations in z alone. State n has its z between (n − 1)π/2 and nπ/2, and exists only if z₀ is greater than (n − 1)π/2:') }}</p>
-          <MathFormula display :tex="`z\\tan z = \\sqrt{z_0^2 - z^2}, \\qquad N = \\left\\lceil \\frac{2z_0}{\\pi} \\right\\rceil, \\qquad z_0 = ${texNumber(z0, 3)} \\text{ at } L = ${texNumber(width, 2)}\\,\\text{nm}, \\ V_0 = ${texNumber(height, 2)}\\,\\text{eV}`" />
+          <MathFormula display :tex="`z\\tan z = \\sqrt{z_0^2 - z^2}, \\qquad N = \\left\\lceil \\frac{2z_0}{\\pi} \\right\\rceil, \\qquad z_0 = ${texNumber(z0, 3)} \\quad (L = ${texNumber(width, 2)}\\,\\text{nm}, \\ V_0 = ${texNumber(height, 2)}\\,\\text{eV})`" />
           <p>{{ tx('However small z₀ is, the first equation has a solution, so a well in one dimension always holds at least one state.') }}</p>
         </template>
       </section>

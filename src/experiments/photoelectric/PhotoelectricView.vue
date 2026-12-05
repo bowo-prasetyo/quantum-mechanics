@@ -298,7 +298,7 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
           <MathFormula display :tex="`\\frac{dV_s}{df} = \\frac{h}{e} = ${texNumber(STOPPING_VOLTAGE_SLOPE, 4)}\\,\\text{V s}, \\qquad f_0 = ${texNumber(thresholdFrequency(workFunction), 3)}\\,\\text{Hz}`" />
           <h3>{{ tx('Millikan’s value of h') }}</h3>
           <p>{{ tx('Millikan multiplied his slope by his own value of the electron’s charge. His slope is within 0.2 % of today’s h/e, but his charge was about 0.6 % low, so his h came out about 0.9 % low:') }}</p>
-          <MathFormula display :tex="`h = e\\,\\frac{dV}{df} = \\frac{(${texNumber(MILLIKAN_E_ESU, 4)}\\,\\text{esu})(${texNumber(MILLIKAN_SLOPE, 4)}\\,\\text{V s})}{300\\,\\text{V/statvolt}} = ${texNumber(MILLIKAN_H_ERG_S, 4)}\\,\\text{erg s} = ${texNumber(MILLIKAN_H_ERG_S * 1e-7, 4)}\\,\\text{J s}`" />
+          <MathFormula display :tex="`h = e\\,\\frac{dV}{df} = \\frac{(${texNumber(MILLIKAN_E_ESU, 4)}\\,\\text{esu})(${texNumber(MILLIKAN_SLOPE, 4)}\\,\\text{V s})}{300\\,\\text{V/statV}} = ${texNumber(MILLIKAN_H_ERG_S, 4)}\\,\\text{erg s} = ${texNumber(MILLIKAN_H_ERG_S * 1e-7, 4)}\\,\\text{J s}`" />
         </template>
       </section>
     </details>
