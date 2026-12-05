@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Formulas hold symbols, not words
+
+- Principle 6 of the [family document](docs/product/FAMILY.md), *The same languages*, gains a rule for all three apps (agreed: the product owner's decision, December 2026): a formula reads the same in every language, so a word in it becomes a symbol defined in translated text beside the formula, or moves into that text; standard abbreviations such as GR, max and min may stay, and each app's tests fail on any other word in a formula. The same text is added in Physica and Glass Qubit. Documents only: Quantica's few English formula words (*classical*, *packet*, *eV at*, *nm for*, *volt*) and the audit that checks formulas change in a later pull request.
+
 ### Links to Glass Qubit lessons
 
 - **Stern–Gerlach:** *Meaning* gains *Beyond this module: the spin as a qubit*: a spin ½ is a two-level system, and its cos²(θ/2) rule is a qubit's probability of 0 on the Bloch sphere. It links to Glass Qubit's lesson *Reading the Bloch sphere*. The last prediction's explanation no longer names that lesson, so the page points to it once.
