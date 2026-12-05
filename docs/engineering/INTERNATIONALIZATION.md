@@ -61,7 +61,7 @@ The test reads every text a learner sees, gathered by `translationCorpus()` in `
 
 To change a term, change it in the glossary; the test then lists every text that still uses the old one. To add a term, add a row and run the test: it fails if the term is not used anywhere, or if some text renders it differently. A word with more than one sense (*well*, *spread*) goes in the glossary's last table, which is not checked.
 
-The sister apps share many terms. [Glass Qubit's glossaries](https://github.com/bowo-prasetyo/quantum-lab/tree/main/docs) differ from Quantica's in two Indonesian terms, noted in the glossary: *probability* and *expectation value*.
+The sister apps share many terms, and use the same rendering for each: [Glass Qubit's glossaries](https://github.com/bowo-prasetyo/quantum-lab/tree/main/docs) agree with Quantica's where both list a term (*probabilitas* and *nilai harapan* in Indonesian, for example). When a term changes in one app, change it in the others.
 
 ## Tests and audits
 

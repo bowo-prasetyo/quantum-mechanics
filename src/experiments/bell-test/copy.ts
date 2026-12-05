@@ -125,7 +125,7 @@ const copy: CopyDictionary = {
   'Distance between the laboratories, m': ['Jarak antara kedua laboratorium, m', '実験室の間の距離（m）'],
   'Time light takes to cross it, µs': ['Waktu yang diperlukan cahaya untuk menempuhnya, µs', '光がその距離を進む時間（µs）'],
   'Chance of a violation this large from a local model, complete analysis': [
-    'Peluang model lokal menghasilkan pelanggaran sebesar ini, analisis lengkap',
+    'Probabilitas model lokal menghasilkan pelanggaran sebesar ini, analisis lengkap',
     '局所的なモデルがこれだけ大きな破れを生む確率（完全な解析）',
   ],
   'The same, assuming independent trials': ['Hal yang sama, dengan anggapan percobaan saling bebas', '同じ確率（試行が独立と仮定）'],
@@ -162,13 +162,13 @@ const copy: CopyDictionary = {
     'Jawaban yang ditetapkan sebelumnya membuat |S| tetap pada atau di bawah 2. Pasangan terbelit mencapai 2√2 ≈ 2,83 pada 0°, 90°, 45°, dan 135°.',
     '前もって決められた答えでは |S| は 2 以下にとどまります。もつれた対は 0°、90°、45°、135° で 2√2 ≈ 2.83 に達します。',
   ],
-  'The singlet and its probabilities': ['Singlet dan peluang-peluangnya', '一重項とその確率'],
+  'The singlet and its probabilities': ['Singlet dan probabilitasnya', '一重項とその確率'],
   'The pair is prepared in the singlet, a state of the two spins together that is not a state of each one separately. The Born rule gives the probability that the two results agree:': [
-    'Pasangan disiapkan dalam singlet, keadaan kedua spin bersama-sama yang bukan keadaan masing-masing secara terpisah. Aturan Born memberikan peluang bahwa kedua hasil sama:',
+    'Pasangan disiapkan dalam singlet, keadaan kedua spin bersama-sama yang bukan keadaan masing-masing secara terpisah. Aturan Born memberikan probabilitas bahwa kedua hasil sama:',
     '対は一重項に用意されます。これは 2 つのスピンをまとめた状態で、それぞれの状態を別々に並べたものではありません。ボルンの規則が、2 つの結果が一致する確率を与えます。',
   ],
   'Each side alone finds up with probability ½ at every angle, whatever the other side chose, so no message can pass through the choice of settings:': [
-    'Setiap sisi sendiri menemukan atas dengan peluang ½ pada setiap sudut, apa pun pilihan sisi lainnya, sehingga tidak ada pesan yang dapat lewat melalui pilihan pengaturan:',
+    'Setiap sisi sendiri menemukan atas dengan probabilitas ½ pada setiap sudut, apa pun pilihan sisi lainnya, sehingga tidak ada pesan yang dapat lewat melalui pilihan pengaturan:',
     '各側だけを見ると、反対側が何を選んでも、どの角度でも上の確率は ½ です。ですから設定の選択を通じてメッセージを送ることはできません。',
   ],
   'Each correlation measured from n pairs scatters with variance (1 − E²)/n, so the measured score scatters by:': [
@@ -182,7 +182,7 @@ const copy: CopyDictionary = {
   ],
   'Why quantum mechanics stops at 2√2': ['Mengapa mekanika kuantum berhenti di 2√2', '量子力学が 2√2 で止まる理由'],
   'With A, A′, B, B′ the spin operators along the four directions, each squaring to the identity, the square of the CHSH operator is bounded, and so is its expectation value (Tsirelson’s bound):': [
-    'Dengan A, A′, B, B′ operator spin sepanjang keempat arah, yang kuadratnya masing-masing adalah identitas, kuadrat operator CHSH terbatas, demikian pula nilai harapnya (batas Tsirelson):',
+    'Dengan A, A′, B, B′ operator spin sepanjang keempat arah, yang kuadratnya masing-masing adalah identitas, kuadrat operator CHSH terbatas, demikian pula nilai harapannya (batas Tsirelson):',
     '4 つの方向に沿ったスピン演算子 A、A′、B、B′ はどれも 2 乗すると恒等演算子になるので、CHSH 演算子の 2 乗は有界で、その期待値も有界です（チレルソンの限界）。',
   ],
   'The score prediction waits until every combination has enough pairs that the measured |S| lands nearer the true value than the nearest wrong option in about 95 % of samples, with a margin of 1.25 checked by simulation:': [
@@ -190,7 +190,7 @@ const copy: CopyDictionary = {
     'スコアの予想は、測定された |S| が約 95 % の標本で最も近い誤った選択肢より真の値に近くなるだけの対が、すべての組み合わせにそろうまで待ちます。余裕の係数 1.25 はシミュレーションで確かめています。',
   ],
   'Each pair is two spin-½ particles. The entangled pairs are in the singlet; the analysers are perfect, nothing is lost, and each side picks its setting with a fair coin of its own. The hidden-direction and answer-card sources are local models: every answer is fixed when the pair leaves the source and does not depend on the other side’s setting. Outcomes are drawn by a seeded pseudo-random generator from the Born-rule probabilities or from the model’s rule; they are simulated, not measured.': [
-    'Setiap pasangan terdiri atas dua partikel spin ½. Pasangan terbelit berada dalam singlet; penganalisisnya sempurna, tidak ada yang hilang, dan setiap sisi memilih pengaturannya dengan koin adil miliknya sendiri. Sumber arah tersembunyi dan kartu jawaban adalah model lokal: setiap jawaban ditetapkan ketika pasangan meninggalkan sumber dan tidak bergantung pada pengaturan sisi lainnya. Hasil diundi oleh pembangkit bilangan acak semu berbenih dari peluang aturan Born atau dari aturan model; hasil itu disimulasikan, bukan diukur.',
+    'Setiap pasangan terdiri atas dua partikel spin ½. Pasangan terbelit berada dalam singlet; penganalisisnya sempurna, tidak ada yang hilang, dan setiap sisi memilih pengaturannya dengan koin adil miliknya sendiri. Sumber arah tersembunyi dan kartu jawaban adalah model lokal: setiap jawaban ditetapkan ketika pasangan meninggalkan sumber dan tidak bergantung pada pengaturan sisi lainnya. Hasil diundi oleh pembangkit bilangan acak semu berbenih dari probabilitas aturan Born atau dari aturan model; hasil itu disimulasikan, bukan diukur.',
     '各対は 2 個のスピン ½ の粒子です。もつれた対は一重項にあり、検出器は完全で、何も失われず、各側は自分専用の公平なコインで設定を選びます。隠れた方向と回答カードの源は局所的なモデルです。どの答えも対が源を離れるときに決まり、反対側の設定にはよりません。結果は、シード付きの擬似乱数発生器がボルンの規則の確率またはモデルの規則から引いたもので、測定ではなくシミュレーションです。',
   ],
   'Next on the roadmap: the energy levels and orbitals of atoms.': [
@@ -242,7 +242,7 @@ const copy: CopyDictionary = {
     '2015 年の実際の実験で、ヘンセンらは 1.3 km 離れた電子スピンを使った 245 回の試行から S = 2.42 ± 0.20 を測りました。すべての試行を数え、各設定は光の速さの信号でも反対側に届かないほど遅く選ばれました。',
   ],
   'For the singlet, quantum mechanics predicts the correlation E(a, b) = −cos(a − b), which gives |S| up to 2√2 ≈ 2.83, and each side’s results alone are up with probability ½ whatever the other side measures.': [
-    'Untuk singlet, mekanika kuantum meramalkan korelasi E(a, b) = −cos(a − b), yang memberikan |S| hingga 2√2 ≈ 2,83, dan hasil setiap sisi sendiri adalah atas dengan peluang ½ apa pun yang diukur sisi lainnya.',
+    'Untuk singlet, mekanika kuantum meramalkan korelasi E(a, b) = −cos(a − b), yang memberikan |S| hingga 2√2 ≈ 2,83, dan hasil setiap sisi sendiri adalah atas dengan probabilitas ½ apa pun yang diukur sisi lainnya.',
     '一重項について、量子力学は相関 E(a, b) = −cos(a − b) を予測し、|S| は最大 2√2 ≈ 2.83 になります。また各側の結果だけを見ると、反対側が何を測っても上の確率は ½ です。',
   ],
   'Any model in which each particle carries answers fixed before the measurement, and neither answer depends on the setting chosen on the other side, gives |S| ≤ 2: the CHSH inequality.': [
@@ -250,11 +250,11 @@ const copy: CopyDictionary = {
     '各粒子が測定の前に決まった答えを持ち、どちらの答えも反対側で選ばれた設定によらないモデルは、どれも |S| ≤ 2 を与えます。これが CHSH 不等式です。',
   ],
   'Two particles can share one state, such as the singlet, that is not a pair of states, one for each particle; the Born rule gives the probabilities of their joint outcomes from it.': [
-    'Dua partikel dapat berbagi satu keadaan, seperti singlet, yang bukan sepasang keadaan, satu untuk setiap partikel; aturan Born memberikan peluang hasil gabungan keduanya dari keadaan itu.',
+    'Dua partikel dapat berbagi satu keadaan, seperti singlet, yang bukan sepasang keadaan, satu untuk setiap partikel; aturan Born memberikan probabilitas hasil gabungan keduanya dari keadaan itu.',
     '2 個の粒子は、一重項のように、粒子ごとの状態の組ではない 1 つの状態を共有できます。ボルンの規則は、その状態から 2 個の結果の組み合わせの確率を与えます。',
   ],
   'What the violation tells us about nature is a question of interpretation. Some interpretations give up the idea that results exist before they are measured; pilot-wave theory keeps definite results but lets a setting on one side influence the other instantly; others question an assumption of the inequality, such as the free choice of settings. They all agree on every probability on this page, and none of them lets the correlations carry a message.': [
-    'Apa yang dikatakan pelanggaran ini tentang alam adalah soal interpretasi. Sebagian interpretasi melepaskan gagasan bahwa hasil sudah ada sebelum diukur; teori gelombang pilot mempertahankan hasil yang pasti tetapi membiarkan pengaturan di satu sisi memengaruhi sisi lainnya seketika; yang lain mempertanyakan suatu anggapan ketaksamaan itu, seperti kebebasan memilih pengaturan. Semuanya sepakat tentang setiap peluang di halaman ini, dan tidak satu pun membiarkan korelasi itu membawa pesan.',
+    'Apa yang dikatakan pelanggaran ini tentang alam adalah soal interpretasi. Sebagian interpretasi melepaskan gagasan bahwa hasil sudah ada sebelum diukur; teori gelombang pilot mempertahankan hasil yang pasti tetapi membiarkan pengaturan di satu sisi memengaruhi sisi lainnya seketika; yang lain mempertanyakan suatu anggapan ketaksamaan itu, seperti kebebasan memilih pengaturan. Semuanya sepakat tentang setiap probabilitas di halaman ini, dan tidak satu pun membiarkan korelasi itu membawa pesan.',
     'この破れが自然について何を語るかは解釈の問題です。結果は測定される前から存在するという考えを手放す解釈もあれば、パイロット波理論のように確定した結果を保ちつつ、一方の側の設定が瞬時にもう一方に影響するとする解釈もあり、設定の自由な選択のような不等式の仮定を疑う立場もあります。どれもこのページのすべての確率について一致し、どれも相関にメッセージを運ばせることはありません。',
   ],
 }

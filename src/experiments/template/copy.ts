@@ -18,7 +18,7 @@ const copy: Record<string, readonly [string, string]> = {
     '1 回の結果は予測できませんが、多くの結果の頻度は予測できます。',
   ],
   'If up has probability 0.7, what would make you confident that a sample agrees with that, and how many events would it take?': [
-    'Jika peluang atas adalah 0,7, apa yang membuat Anda yakin bahwa suatu sampel sesuai dengannya, dan berapa banyak kejadian yang diperlukan?',
+    'Jika probabilitas atas adalah 0,7, apa yang membuat Anda yakin bahwa suatu sampel sesuai dengannya, dan berapa banyak kejadian yang diperlukan?',
     '上の確率が 0.7 なら、標本がそれと合っていると確信するには何が必要で、何回の事象がいるでしょうか。',
   ],
   'Lock in a prediction, set P(up), and run events in batches. Watch the strip of outcomes and the fraction of ups.': [
@@ -49,7 +49,7 @@ const copy: Record<string, readonly [string, string]> = {
   'Expected spread, σ = √(P(1 − P)/N)': ['Sebaran yang diharapkan, σ = √(P(1 − P)/N)', '予想されるばらつき σ = √(P(1 − P)/N)'],
   'Amplitudes √P and √(1 − P)': ['Amplitudo √P dan √(1 − P)', '振幅 √P と √(1 − P)'],
   'Events needed to tell this P(up) from 0.5': ['Kejadian yang diperlukan untuk membedakan P(atas) ini dari 0,5', 'この P(上) を 0.5 と見分けるのに必要な事象'],
-  'P(up), the probability of up in each event': ['P(atas), peluang atas pada setiap kejadian', 'P(上)：各事象で上になる確率'],
+  'P(up), the probability of up in each event': ['P(atas), probabilitas atas pada setiap kejadian', 'P(上)：各事象で上になる確率'],
   'Run 1 event': ['Jalankan 1 kejadian', '事象を 1 回実行'],
   'Run 10 events': ['Jalankan 10 kejadian', '事象を 10 回実行'],
   'Run 100 events': ['Jalankan 100 kejadian', '事象を 100 回実行'],
@@ -75,12 +75,12 @@ const copy: Record<string, readonly [string, string]> = {
   ],
   'Amplitudes and the Born rule': ['Amplitudo dan aturan Born', '振幅とボルンの規則'],
   'The state is a superposition of up and down. The probability of each outcome is the squared magnitude of its amplitude:': [
-    'Keadaannya adalah superposisi atas dan bawah. Peluang setiap hasil adalah kuadrat besar amplitudonya:',
+    'Keadaannya adalah superposisi atas dan bawah. Probabilitas setiap hasil adalah kuadrat besar amplitudonya:',
     'この状態は上と下の重ね合わせです。各結果の確率は、その振幅の絶対値の 2 乗です：',
   ],
   'How many events decide': ['Berapa banyak kejadian yang memutuskan', '何回の事象で判断できるか'],
   'The number of ups follows a binomial distribution. Two candidate probabilities p₁ and p₂ can be told apart at 95 % confidence once their expected fractions are further apart than 1.96 times the sum of their spreads:': [
-    'Jumlah hasil atas mengikuti distribusi binomial. Dua peluang calon p₁ dan p₂ dapat dibedakan dengan keyakinan 95 % setelah selisih bagian yang diharapkan lebih besar daripada 1,96 kali jumlah sebarannya:',
+    'Jumlah hasil atas mengikuti distribusi binomial. Dua probabilitas calon p₁ dan p₂ dapat dibedakan dengan keyakinan 95 % setelah selisih bagian yang diharapkan lebih besar daripada 1,96 kali jumlah sebarannya:',
     '上の回数は二項分布に従います。2 つの候補の確率 p₁ と p₂ は、期待される割合の差がばらつきの和の 1.96 倍を超えると、95 % の信頼度で見分けられます：',
   ],
   'The prediction cards use this rule: each statistical card says how many events it needs, and waits for them.': [
@@ -101,7 +101,7 @@ const copy: Record<string, readonly [string, string]> = {
     'モデルは、上の割合が P(上) に近く、N 回の事象の後の典型的なずれが √(P(1 − P)/N) であると予測します。',
   ],
   'The Born rule: the probability of an outcome is the squared magnitude of its amplitude. It is an assumption of quantum mechanics, not something the theory derives.': [
-    'Aturan Born: peluang suatu hasil adalah kuadrat besar amplitudonya. Ini adalah asumsi mekanika kuantum, bukan sesuatu yang diturunkan oleh teori.',
+    'Aturan Born: probabilitas suatu hasil adalah kuadrat besar amplitudonya. Ini adalah asumsi mekanika kuantum, bukan sesuatu yang diturunkan oleh teori.',
     'ボルンの規則：ある結果の確率は、その振幅の絶対値の 2 乗です。これは量子力学の仮定であり、理論から導かれるものではありません。',
   ],
   'Repeated events are independent: each one is prepared afresh in the same state.': [
@@ -113,7 +113,7 @@ const copy: Record<string, readonly [string, string]> = {
     '1 回の結果が起こるまで決まっていないのか、理論が扱わない何かによって決まっているのかは、解釈の問題です。ベルテストは、あらかじめ決まった局所的な性質を排除しますが、残る解釈のどれが正しいかは決めません。',
   ],
   'Every event is prepared in the same state and measured in the up/down basis by a perfect detector, with no losses or noise. The outcomes are drawn by a seeded pseudo-random generator from the Born-rule probabilities; they are simulated, not measured.': [
-    'Setiap kejadian disiapkan dalam keadaan yang sama dan diukur dalam basis atas/bawah oleh detektor sempurna, tanpa kehilangan atau derau. Hasilnya diambil oleh pembangkit bilangan acak semu berbenih dari peluang aturan Born; hasilnya disimulasikan, bukan diukur.',
+    'Setiap kejadian disiapkan dalam keadaan yang sama dan diukur dalam basis atas/bawah oleh detektor sempurna, tanpa kehilangan atau derau. Hasilnya diambil oleh pembangkit bilangan acak semu berbenih dari probabilitas aturan Born; hasilnya disimulasikan, bukan diukur.',
     '各事象は同じ状態で用意され、損失や雑音のない理想的な検出器で上／下の基底で測定されます。結果は、ボルンの規則による確率から、シード付きの擬似乱数生成器で引き出したものです。測定ではなくシミュレーションです。',
   ],
   // Next steps

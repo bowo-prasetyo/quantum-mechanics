@@ -2,9 +2,9 @@
 
 The terms Quantica's Indonesian translation uses, so every page says the same thing the same way. How translation works, and where each text lives, is in [the internationalization guide](INTERNATIONALIZATION.md).
 
-Style: clear, friendly Indonesian for a secondary-school or first-year university learner, addressing the learner as *Anda*. Standard terms from Indonesian physics teaching where they exist (*rapat peluang*, *simpangan baku*, *tegangan henti*); loanwords where Indonesian physics keeps them (*spin*, *momentum*, *foton*). Names of people and of the app, formulas, symbols and units are not translated, and nor are the titles of cited papers. Numbers use a decimal comma (2,8), which the formatters write (see the guide).
+Style: clear, friendly Indonesian for a secondary-school or first-year university learner, addressing the learner as *Anda*. Standard terms from Indonesian physics teaching where they exist (*simpangan baku*, *tegangan henti*, *fungsi gelombang*); loanwords where Indonesian physics keeps them (*spin*, *momentum*, *foton*). Names of people and of the app, formulas, symbols and units are not translated, and nor are the titles of cited papers. Numbers use a decimal comma (2,8), which the formatters write (see the guide).
 
-**Checked.** `src/i18n/glossary.test.ts` reads the first two tables. Whenever an English text holds a term (or its plural), its Indonesian must hold the term's rendering; where a cell lists several renderings separated by `/`, any one will do. A longer term wins over a shorter one inside it, so *probability density* is checked as *rapat peluang*, not as *peluang*. Text in “curly quotes” (a cited title) and `{placeholders}` are skipped. The third table lists words that need judgement, which the test does not check.
+**Checked.** `src/i18n/glossary.test.ts` reads the first two tables. Whenever an English text holds a term (or its plural), its Indonesian must hold the term's rendering; where a cell lists several renderings separated by `/`, any one will do. A longer term wins over a shorter one inside it, so *probability density* is checked as *rapat probabilitas*, not as *probabilitas* alone. Text in “curly quotes” (a cited title) and `{placeholders}` are skipped. The third table lists words that need judgement, which the test does not check.
 
 A reviewer who changes a term changes it here and in every text that uses it; the test lists those texts.
 
@@ -15,8 +15,8 @@ A reviewer who changes a term changes it here and in every text that uses it; th
 | quantum | kuantum | |
 | classical | klasik | *fisika klasik* |
 | wave function | fungsi gelombang | |
-| probability | peluang | Glass Qubit uses *probabilitas*; the family has not yet chosen one |
-| probability density | rapat peluang | |
+| probability | probabilitas | as in Glass Qubit; not *peluang* |
+| probability density | rapat probabilitas | |
 | superposition | superposisi | |
 | amplitude | amplitudo | |
 | phase | fase | |
@@ -60,7 +60,7 @@ A reviewer who changes a term changes it here and in every text that uses it; th
 | measurement | pengukuran | |
 | uncertainty | ketidakpastian | both a measurement's uncertainty and the uncertainty principle |
 | standard deviation | simpangan baku | |
-| expectation value | nilai harap | Glass Qubit uses *nilai harapan* |
+| expectation value | nilai harapan | as in Glass Qubit; not *nilai harap* |
 | distribution | sebaran | |
 | spin | spin | |
 | magnet | magnet | |

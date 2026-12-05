@@ -28,7 +28,7 @@ const catalogues: LocalizedCatalogues = {
           alternate: 'Atas, bawah, atas, bawah: selalu bergantian agar keduanya tetap seimbang',
           sorted: 'Sederet atas, lalu sederet bawah',
         },
-        explanation: 'Setiap kejadian saling bebas: model memberi peluang atas untuk setiap kejadian, tetapi hasil sebelumnya tidak mengubah hasil berikutnya. Jadi urutannya tidak berpola, dan tiga atau empat hasil sama berturut-turut sering terjadi. Tidak ada yang menjaga jumlahnya tetap seimbang dalam jangka pendek; keduanya baru seimbang sebagai pecahan, setelah banyak kejadian.',
+        explanation: 'Setiap kejadian saling bebas: model memberi probabilitas atas untuk setiap kejadian, tetapi hasil sebelumnya tidak mengubah hasil berikutnya. Jadi urutannya tidak berpola, dan tiga atau empat hasil sama berturut-turut sering terjadi. Tidak ada yang menjaga jumlahnya tetap seimbang dalam jangka pendek; keduanya baru seimbang sebagai pecahan, setelah banyak kejadian.',
       },
       frequency: {
         question: 'Dengan P(atas) diatur ke 0,70, berapa bagian dari banyak kejadian yang hasilnya atas?',
@@ -38,7 +38,7 @@ const catalogues: LocalizedCatalogues = {
           half: 'Sekitar 0,50: setiap kejadian hanya atas atau bawah, jadi separuh-separuh',
           always: 'Selalu atas, karena atas adalah hasil yang lebih mungkin',
         },
-        explanation: 'P(atas) adalah peluang atas pada setiap kejadian, sehingga bagian hasil atas menetap di sekitar 0,70. Bagian itu hampir tidak pernah tepat 0,70: sampel baru memberi bagian yang sedikit berbeda, dan selisih khasnya mengecil seperti 1/√N ketika jumlah kejadian N bertambah. Hasil yang lebih mungkin tidak pasti terjadi, jadi hasil bawah tetap muncul sekitar 30 % dari waktu.',
+        explanation: 'P(atas) adalah probabilitas atas pada setiap kejadian, sehingga bagian hasil atas menetap di sekitar 0,70. Bagian itu hampir tidak pernah tepat 0,70: sampel baru memberi bagian yang sedikit berbeda, dan selisih khasnya mengecil seperti 1/√N ketika jumlah kejadian N bertambah. Hasil yang lebih mungkin tidak pasti terjadi, jadi hasil bawah tetap muncul sekitar 30 % dari waktu.',
       },
       amplitude: {
         question: 'Dengan P(atas) diatur ke 0,20, keadaannya √0,2 |atas⟩ + √0,8 |bawah⟩. Berapa bagian dari banyak kejadian yang hasilnya atas?',
@@ -48,7 +48,7 @@ const catalogues: LocalizedCatalogues = {
           amplitude: 'Sekitar 0,45: amplitudo √0,2 itu sendiri',
           other: 'Sekitar 0,80: amplitudo yang lebih besar milik bawah, jadi bawah yang menang',
         },
-        explanation: 'Aturan Born memberi peluang sebagai kuadrat besar amplitudo: |√0,2|² = 0,2. Amplitudo itu sendiri, sekitar 0,447, bukan peluang; yang berjumlah 1 adalah kuadrat kedua amplitudo, bukan amplitudonya.',
+        explanation: 'Aturan Born memberi probabilitas sebagai kuadrat besar amplitudo: |√0,2|² = 0,2. Amplitudo itu sendiri, sekitar 0,447, bukan probabilitas; yang berjumlah 1 adalah kuadrat kedua amplitudo, bukan amplitudonya.',
       },
     },
     'double-slit': {
@@ -70,7 +70,7 @@ const catalogues: LocalizedCatalogues = {
           same: 'Pita-pita yang sama seperti sebelumnya: mencatat celah tidak mengubah tempat elektron mendarat',
           sharper: 'Pita-pita yang lebih tajam, karena lintasan elektron kini diketahui',
         },
-        explanation: 'Jika celahnya dicatat, kedua kemungkinan dapat dibedakan, sehingga yang dijumlahkan bukan lagi amplitudonya, melainkan peluangnya. Polanya menjadi jumlah dua pola celah tunggal, satu pita mulus tanpa pita-pita. Interferensi memerlukan kemungkinan-kemungkinan yang tidak meninggalkan catatan tentang mana yang terjadi.',
+        explanation: 'Jika celahnya dicatat, kedua kemungkinan dapat dibedakan, sehingga yang dijumlahkan bukan lagi amplitudonya, melainkan probabilitasnya. Polanya menjadi jumlah dua pola celah tunggal, satu pita mulus tanpa pita-pita. Interferensi memerlukan kemungkinan-kemungkinan yang tidak meninggalkan catatan tentang mana yang terjadi.',
       },
       spacing: {
         question: 'Naikkan energi elektron dari 200 eV ke 800 eV, empat kali lipat, dengan celah yang sama. Apa yang terjadi pada jarak antarpita?',
@@ -125,10 +125,10 @@ const catalogues: LocalizedCatalogues = {
         explanation: "Energinya Eₙ = n²h²/(8mL²): sebanding dengan 1/L², jadi membagi dua lebar mengalikan setiap tingkat dengan empat, dari 0,376 eV menjadi 1,50 eV untuk n = 1. Hanya bilangan bulat setengah panjang gelombang yang muat di antara dinding, jadi kotak yang lebih sempit memaksa panjang gelombang lebih pendek, momentum lebih besar, dan energi kinetik lebih tinggi. Pengurungan saja sudah memerlukan energi.",
       },
       'stationary': {
-        question: "Elektron berada pada keadaan energi terendahnya, n = 1. Seiring waktu, apa yang terjadi pada peluang menemukannya di setiap tempat di dalam kotak?",
+        question: "Elektron berada pada keadaan energi terendahnya, n = 1. Seiring waktu, apa yang terjadi pada probabilitas menemukannya di setiap tempat di dalam kotak?",
         task: "Pilih n = 1 dan jalankan waktu setidaknya selama satu putaran penuh fase fungsi gelombang. Perhatikan rapat yang diarsir.",
         options: {
-          'still': "Tidak ada: rapat peluangnya tetap persis sama",
+          'still': "Tidak ada: rapat probabilitasnya tetap persis sama",
           'slosh': "Bergerak bolak-balik di antara dinding, seperti bola yang memantul",
           'spread': "Menyebar sampai elektron sama mungkinnya berada di mana saja",
         },
@@ -145,7 +145,7 @@ const catalogues: LocalizedCatalogues = {
         explanation: "Setiap bagian superposisi memutar fasenya dengan lajunya sendiri, Eₙ/ħ. Rapatnya hanya bergantung pada selisih kedua fase, yang berputar dengan laju (E₂ − E₁)/ħ, sehingga ayunan berulang setiap h/(E₂ − E₁). Dalam kotak 1,0 nm, itu 3,67 fs. Fase keseluruhan, yang ditentukan oleh energinya sendiri, tidak pernah tampak dalam |Ψ|².",
       },
       'nodes': {
-        question: "Pada keadaan n = 4, di berapa titik di dalam kotak, tidak termasuk dinding, rapat peluangnya nol?",
+        question: "Pada keadaan n = 4, di berapa titik di dalam kotak, tidak termasuk dinding, rapat probabilitasnya nol?",
         task: "Pilih n = 4 dan hitung titik-titik tempat rapatnya menyentuh nol.",
         options: {
           'three': "Tiga",
@@ -166,9 +166,9 @@ const catalogues: LocalizedCatalogues = {
       },
       'outside': {
         question: "Dengan dinding setinggi 2 eV, elektron pada keadaan terendah dalam sumur 1,0 nm memiliki energi lebih kecil daripada tinggi dinding. Apakah ia pernah ditemukan di dalam dinding?",
-        task: "Dengan dinding terhingga setinggi 2 eV dan lebar 1,0 nm, pilih n = 1 dan baca peluang berada di dalam dinding.",
+        task: "Dengan dinding terhingga setinggi 2 eV dan lebar 1,0 nm, pilih n = 1 dan baca probabilitas berada di dalam dinding.",
         options: {
-          'sometimes': "Kadang-kadang: ada peluang kecil, yang mengecil makin dalam ke dalam dinding",
+          'sometimes': "Kadang-kadang: ada probabilitas kecil, yang mengecil makin dalam ke dalam dinding",
           'never': "Tidak pernah: energinya tidak cukup untuk berada di sana",
           'half': "Sekitar separuh waktu, karena dinding tidak lagi setinggi tak hingga",
         },
@@ -278,27 +278,27 @@ const catalogues: LocalizedCatalogues = {
           'none': "Seluruhnya dipantulkan, seperti partikel klasik",
           'slowed': "Seluruhnya lolos, tetapi lebih lambat",
         },
-        explanation: "Di dalam penghalang, fungsi gelombang tidak langsung berhenti: ia meluruh, dan jika penghalangnya cukup tipis, sebagian masih tersisa di sisi seberang lalu terus merambat. Untuk 1 eV terhadap penghalang 2 eV selebar 0,3 nm, sekitar 17 % menembus. Setiap elektron tetap terdeteksi utuh, entah sebelum penghalang atau di seberangnya; 17 % itu adalah peluang menemukannya di seberang. Inilah penerowongan: daerah yang terlarang secara klasik tidak berada di luar jangkauan.",
+        explanation: "Di dalam penghalang, fungsi gelombang tidak langsung berhenti: ia meluruh, dan jika penghalangnya cukup tipis, sebagian masih tersisa di sisi seberang lalu terus merambat. Untuk 1 eV terhadap penghalang 2 eV selebar 0,3 nm, sekitar 17 % menembus. Setiap elektron tetap terdeteksi utuh, entah sebelum penghalang atau di seberangnya; 17 % itu adalah probabilitas menemukannya di seberang. Inilah penerowongan: daerah yang terlarang secara klasik tidak berada di luar jangkauan.",
       },
       'width': {
-        question: "Dengan 1 eV terhadap penghalang 2 eV, penghalang dibuat dua kali lebih lebar, dari 0,3 nm menjadi 0,6 nm. Bagaimana peluang untuk menembus berubah?",
+        question: "Dengan 1 eV terhadap penghalang 2 eV, penghalang dibuat dua kali lebih lebar, dari 0,3 nm menjadi 0,6 nm. Bagaimana probabilitas untuk menembus berubah?",
         task: "Dengan energi 1 eV dan penghalang setinggi 2 eV, jalankan paket terhadap penghalang 0,3 nm lalu penghalang 0,6 nm. Bandingkan berapa banyak yang menembus.",
         options: {
           'steep': "Turun jauh lebih dari setengahnya: menjadi sekitar seperdua puluh",
-          'half': "Menjadi setengahnya: penghalang dua kali, peluang setengahnya",
+          'half': "Menjadi setengahnya: penghalang dua kali, probabilitas setengahnya",
           'same': "Hampir tidak berubah: hanya tingginya yang berpengaruh",
         },
-        explanation: "Fungsi gelombang meluruh secara eksponensial di dalam penghalang, kira-kira sebagai e^(−κx), sehingga peluangnya turun kira-kira sebagai e^(−2κa). Melipatduakan lebar dari 0,3 nm menjadi 0,6 nm membawa transmisi dari sekitar 17 % menjadi di bawah 1 %: faktor sekitar 19. Ketajaman inilah yang dimanfaatkan mikroskop penerowongan payar untuk merasakan jarak antara ujungnya dan permukaan.",
+        explanation: "Fungsi gelombang meluruh secara eksponensial di dalam penghalang, kira-kira sebagai e^(−κx), sehingga probabilitasnya turun kira-kira sebagai e^(−2κa). Melipatduakan lebar dari 0,3 nm menjadi 0,6 nm membawa transmisi dari sekitar 17 % menjadi di bawah 1 %: faktor sekitar 19. Ketajaman inilah yang dimanfaatkan mikroskop penerowongan payar untuk merasakan jarak antara ujungnya dan permukaan.",
       },
       'height': {
-        question: "Dengan 1 eV terhadap penghalang selebar 0,3 nm, penghalang dibuat dua kali lebih tinggi, dari 2 eV menjadi 4 eV. Bagaimana peluang untuk menembus berubah?",
+        question: "Dengan 1 eV terhadap penghalang selebar 0,3 nm, penghalang dibuat dua kali lebih tinggi, dari 2 eV menjadi 4 eV. Bagaimana probabilitas untuk menembus berubah?",
         task: "Dengan energi 1 eV dan penghalang selebar 0,3 nm, jalankan paket terhadap penghalang 2 eV lalu penghalang 4 eV. Bandingkan berapa banyak yang menembus.",
         options: {
           'steep': "Turun jauh lebih dari setengahnya: menjadi sekitar sepersepuluh atau kurang",
-          'half': "Menjadi setengahnya: dua kali lebih tinggi, peluang setengahnya",
+          'half': "Menjadi setengahnya: dua kali lebih tinggi, probabilitas setengahnya",
           'same': "Hampir tidak berubah: penghalangnya memang sudah terlalu tinggi untuk didaki",
         },
-        explanation: "Yang menentukan di dalam penghalang adalah seberapa jauh energi elektron kurang dari tingginya, V₀ − E. Laju peluruhan κ = √(2m(V₀ − E))/ħ tumbuh sebagai akar kekurangan itu, dan peluangnya turun kira-kira sebagai e^(−2κa). Menaikkan penghalang dari 2 eV menjadi 4 eV melipattigakan kekurangannya, dari 1 eV menjadi 3 eV, dan membawa transmisi dari sekitar 17 % menjadi di bawah 2 %: faktor sekitar 12. Terlalu tinggi untuk didaki bukanlah akhir cerita: seberapa jauh terlalu tingginya tetap berpengaruh.",
+        explanation: "Yang menentukan di dalam penghalang adalah seberapa jauh energi elektron kurang dari tingginya, V₀ − E. Laju peluruhan κ = √(2m(V₀ − E))/ħ tumbuh sebagai akar kekurangan itu, dan probabilitasnya turun kira-kira sebagai e^(−2κa). Menaikkan penghalang dari 2 eV menjadi 4 eV melipattigakan kekurangannya, dari 1 eV menjadi 3 eV, dan membawa transmisi dari sekitar 17 % menjadi di bawah 2 %: faktor sekitar 12. Terlalu tinggi untuk didaki bukanlah akhir cerita: seberapa jauh terlalu tingginya tetap berpengaruh.",
       },
       'above': {
         question: "Sebuah elektron dengan 3 eV menghadapi penghalang yang hanya setinggi 2 eV dan selebar 0,3 nm. Partikel klasik akan selalu lolos. Apa yang terjadi pada paket gelombangnya?",
@@ -311,7 +311,7 @@ const catalogues: LocalizedCatalogues = {
         explanation: "Gelombang sebagian dipantulkan di mana pun medium tempatnya merambat berubah secara tiba-tiba, dan tepi-tepi penghalang adalah perubahan semacam itu, bagi gelombang elektron seperti bagi cahaya di kaca jendela. Untuk 3 eV terhadap penghalang 2 eV selebar 0,3 nm, sekitar seperempatnya dipantulkan. Secara klasik, partikel yang energinya lebih besar daripada penghalang selalu lolos; secara kuantum, berada di atas penghalang bukanlah jaminan.",
       },
       'resonance': {
-        question: "Dengan 3 eV terhadap penghalang 2 eV, penghalang dilebarkan dari 0,3 nm menjadi 0,6 nm. Bagaimana peluang yang diteruskan berubah?",
+        question: "Dengan 3 eV terhadap penghalang 2 eV, penghalang dilebarkan dari 0,3 nm menjadi 0,6 nm. Bagaimana probabilitas yang diteruskan berubah?",
         task: "Dengan energi 3 eV dan penghalang setinggi 2 eV, jalankan paket terhadap penghalang 0,3 nm lalu penghalang 0,6 nm.",
         options: {
           'rises': "Naik: hampir semuanya melewati penghalang yang lebih lebar",
@@ -340,7 +340,7 @@ const catalogues: LocalizedCatalogues = {
           'half': "Kira-kira separuh: setiap magnet memilah atom dari awal lagi",
           'most': "Kira-kira tiga perempat: pemilahan pertama tidak sempurna, dan sebagian bergeser kembali",
         },
-        explanation: "Setiap atom mendarat di bintik atas. Atom yang keluar dari berkas atas magnet pertama memberikan jawaban yang sama ketika pertanyaan yang sama diajukan lagi: mengukur komponen yang sama dua kali berturut-turut memberikan hasil yang sama. Dalam model, pengukuran pertama meninggalkan atom dalam keadaan atas sepanjang z, dan magnet sepanjang z menemukan atas dengan peluang 1.",
+        explanation: "Setiap atom mendarat di bintik atas. Atom yang keluar dari berkas atas magnet pertama memberikan jawaban yang sama ketika pertanyaan yang sama diajukan lagi: mengukur komponen yang sama dua kali berturut-turut memberikan hasil yang sama. Dalam model, pengukuran pertama meninggalkan atom dalam keadaan atas sepanjang z, dan magnet sepanjang z menemukan atas dengan probabilitas 1.",
       },
       'perpendicular': {
         question: "Atom keluar dari berkas atas magnet pertama, jadi atom itu atas sepanjang z. Magnet kedua diputar ke 90°, sepanjang x. Di mana atom-atom itu mendarat?",
@@ -350,7 +350,7 @@ const catalogues: LocalizedCatalogues = {
           'up': "Semuanya di bintik atas: atom-atom itu sudah dipilah",
           'straight': "Di satu bintik di tengah: atom yang mengarah sepanjang z tidak memiliki spin sepanjang x, jadi tidak didorong",
         },
-        explanation: "Atom-atom terbelah lagi menjadi dua bintik, kira-kira separuh masing-masing, dalam urutan yang tidak dapat diramalkan. Mengetahui spin sepanjang z tidak memberi tahu apa pun tentang ke mana spin itu akan ditemukan sepanjang x. Jawabannya juga bukan nol: pengukuran sepanjang x, seperti sepanjang sumbu mana pun, selalu memberikan +ħ/2 atau −ħ/2. Dalam model, atas sepanjang z adalah superposisi setara dari atas dan bawah sepanjang x, sehingga setiap hasil berpeluang ½.",
+        explanation: "Atom-atom terbelah lagi menjadi dua bintik, kira-kira separuh masing-masing, dalam urutan yang tidak dapat diramalkan. Mengetahui spin sepanjang z tidak memberi tahu apa pun tentang ke mana spin itu akan ditemukan sepanjang x. Jawabannya juga bukan nol: pengukuran sepanjang x, seperti sepanjang sumbu mana pun, selalu memberikan +ħ/2 atau −ħ/2. Dalam model, atas sepanjang z adalah superposisi setara dari atas dan bawah sepanjang x, sehingga setiap hasil memiliki probabilitas ½.",
       },
       'erase': {
         question: "Tiga magnet: sepanjang z, lalu sepanjang x, lalu sepanjang z lagi. Penghalang menghentikan berkas bawah dua magnet pertama. Atom yang mencapai magnet ketiga ditemukan atas sepanjang z, lalu atas sepanjang x. Berapa fraksi yang mendarat di bintik atasnya?",
@@ -370,7 +370,7 @@ const catalogues: LocalizedCatalogues = {
           'half': "Kira-kira separuh: magnet mana pun yang tidak sejajar dengan yang pertama memberikan lempar koin",
           'between': "Semuanya di satu bintik di tengah ketinggian: setiap atom didorong menurut komponennya sepanjang magnet, cos 60° = ½",
         },
-        explanation: "Kira-kira tiga perempat mendarat di bintik atas, dan setiap atom berada di salah satu dari dua bintik. Peluang atas sepanjang sumbu yang membentuk sudut θ terhadap penyiapan adalah cos²(θ/2): 1 pada 0°, ½ pada 90°, 0 pada 180°, dan cos²(30°) = 0,75 pada 60°. Rata-rata hasilnya, +1 untuk atas dan −1 untuk bawah, adalah 0,75 − 0,25 = ½ = cos 60°: komponen klasik hanya muncul sebagai rata-rata atas banyak atom, tidak pernah pada satu atom.",
+        explanation: "Kira-kira tiga perempat mendarat di bintik atas, dan setiap atom berada di salah satu dari dua bintik. Probabilitas atas sepanjang sumbu yang membentuk sudut θ terhadap penyiapan adalah cos²(θ/2): 1 pada 0°, ½ pada 90°, 0 pada 180°, dan cos²(30°) = 0,75 pada 60°. Rata-rata hasilnya, +1 untuk atas dan −1 untuk bawah, adalah 0,75 − 0,25 = ½ = cos 60°: komponen klasik hanya muncul sebagai rata-rata atas banyak atom, tidak pernah pada satu atom.",
       },
       'opposite': {
         question: "Atom yang atas sepanjang z masuk ke magnet kedua yang diputar 180°, terbalik. Bintik “atas”-nya adalah bintik untuk spin atas sepanjang sumbunya sendiri yang terbalik. Berapa fraksi yang mendarat di sana?",
@@ -392,7 +392,7 @@ const catalogues: LocalizedCatalogues = {
           'same': "Hasil yang sama setiap kali: partikel-partikel disiapkan secara identik, jadi semuanya berada di tempat yang sama",
           'even': "Hasil tersebar merata di seluruh rentang: partikel kuantum bisa berada di mana saja",
         },
-        explanation: "Hasilnya berbeda dari satu partikel ke partikel lain, walaupun setiap partikel disiapkan dalam keadaan yang sama, dan hasil itu mengumpul di sekitar 0: kira-kira dua pertiga mendarat dalam jarak 1 nm darinya. Penyiapan yang identik menetapkan peluang, bukan hasil. Aturan Born memberikan rapat peluang menemukan partikel di x sebagai |ψ(x)|², dan histogram dari banyak hasil mendekatinya. Sebaran hasil, σ_x, adalah milik keadaan: sama untuk setiap kelompok, seberapa pun tepatnya setiap posisi diukur.",
+        explanation: "Hasilnya berbeda dari satu partikel ke partikel lain, walaupun setiap partikel disiapkan dalam keadaan yang sama, dan hasil itu mengumpul di sekitar 0: kira-kira dua pertiga mendarat dalam jarak 1 nm darinya. Penyiapan yang identik menetapkan probabilitas, bukan hasil. Aturan Born memberikan rapat probabilitas menemukan partikel di x sebagai |ψ(x)|², dan histogram dari banyak hasil mendekatinya. Sebaran hasil, σ_x, adalah milik keadaan: sama untuk setiap kelompok, seberapa pun tepatnya setiap posisi diukur.",
       },
       'tradeoff': {
         question: "Sekarang ukur momentum sebagai gantinya. Bandingkan paket sempit selebar 0,5 nm dengan paket lebar selebar 2 nm. Mana yang memberikan sebaran hasil momentum yang lebih lebar?",
@@ -405,14 +405,14 @@ const catalogues: LocalizedCatalogues = {
         explanation: "Hasil momentum paket yang sempit tersebar sekitar empat kali lebih lebar daripada hasil paket yang lebar. Membuat sebaran posisi empat kali lebih kecil membuat sebaran momentum empat kali lebih besar: untuk satu paket Gauss σ_x σ_p = ħ/2, nilai terkecil yang diizinkan hubungan ketidakpastian. Tidak ada partikel di sini yang posisinya diukur, jadi tidak ada pengukuran yang mengganggu momentumnya. Pertukaran itu adalah milik keadaan yang disiapkan, bukan akibat alat ukur yang ceroboh.",
       },
       'expectation': {
-        question: "Siapkan setiap partikel dalam dua paket sekaligus, masing-masing selebar 0,5 nm, berpusat di −3 nm dan +3 nm. Nilai harap posisi, rata-rata dari banyak pengukuran, adalah 0. Seberapa sering satu pengukuran menemukan partikel dalam jarak 1 nm dari 0?",
+        question: "Siapkan setiap partikel dalam dua paket sekaligus, masing-masing selebar 0,5 nm, berpusat di −3 nm dan +3 nm. Nilai harapan posisi, rata-rata dari banyak pengukuran, adalah 0. Seberapa sering satu pengukuran menemukan partikel dalam jarak 1 nm dari 0?",
         task: "Pilih dua paket, atur lebarnya ke 0,5 nm, ukur posisi, dan ukur partikel sampai buktinya memutuskan.",
         options: {
           'rarely': "Hampir tidak pernah: hasilnya mendarat di dekat −3 nm atau +3 nm, dan rata-ratanya dekat dengan 0",
-          'mostly': "Hampir selalu: nilai harap adalah hasil yang patut diharapkan",
+          'mostly': "Hampir selalu: nilai harapan adalah hasil yang patut diharapkan",
           'side': "Tidak pernah: partikel yang disiapkan identik semuanya ditemukan di paket yang sama, di satu sisi",
         },
-        explanation: "Hampir tidak ada hasil yang mendarat di dekat 0. Hasilnya terbagi kira-kira separuh-separuh di antara kedua sisi, secara acak, dan rata-ratanya mendekati 0 seiring bertambahnya hasil. Nilai harap ⟨x⟩ = ∫ x |ψ(x)|² dx adalah rata-rata dari banyak hasil, bukan prediksi untuk satu hasil, dan nilai itu bisa terletak di tempat yang hampir tidak pernah menjadi hasil.",
+        explanation: "Hampir tidak ada hasil yang mendarat di dekat 0. Hasilnya terbagi kira-kira separuh-separuh di antara kedua sisi, secara acak, dan rata-ratanya mendekati 0 seiring bertambahnya hasil. Nilai harapan ⟨x⟩ = ∫ x |ψ(x)|² dx adalah rata-rata dari banyak hasil, bukan prediksi untuk satu hasil, dan nilai itu bisa terletak di tempat yang hampir tidak pernah menjadi hasil.",
       },
       'product': {
         question: "Dua paket, masing-masing selebar 0,5 nm, di ±3 nm, memiliki sebaran posisi sekitar enam kali sebaran satu paket. Dibandingkan dengan satu paket selebar 0,5 nm, seberapa lebar hasil momentumnya tersebar?",
@@ -468,7 +468,7 @@ const catalogues: LocalizedCatalogues = {
       },
       'swing': {
         question: "Elektron mulai dalam keadaan koheren: Gauss keadaan dasar, digeser ke satu sisi lalu dilepaskan. Apa yang dilakukannya seiring waktu?",
-        task: "Pilih keadaan koheren dan jalankan waktu setidaknya satu periode penuh. Amati rapat peluang dan grafik ⟨x⟩.",
+        task: "Pilih keadaan koheren dan jalankan waktu setidaknya satu periode penuh. Amati rapat probabilitas dan grafik ⟨x⟩.",
         options: {
           'classical': "Berayun bolak-balik seperti massa pada pegas, dengan bentuk yang tetap",
           'spread': "Menyebar sambil bergerak, seperti paket gelombang bebas, sampai memenuhi sumur",
@@ -478,13 +478,13 @@ const catalogues: LocalizedCatalogues = {
       },
       'beyond': {
         question: "Partikel klasik dengan energi keadaan dasar ½ħω tidak pernah dapat melewati titik-titik tempat ½kx² = ½ħω. Seberapa sering elektron dalam keadaan dasar ditemukan di luar titik-titik itu?",
-        task: "Pilih n = 0 dan baca peluang di luar titik balik klasik.",
+        task: "Pilih n = 0 dan baca probabilitas di luar titik balik klasik.",
         options: {
           'some': "Sekitar satu dari enam kali",
           'never': "Tidak pernah: elektron tidak punya energi untuk sampai ke sana",
           'half': "Sekitar separuh waktu: titik balik hanyalah rata-rata",
         },
-        explanation: "Sekitar 16 % dari waktu: peluang di luar ξ = ±1 adalah erfc(1) ≈ 0,157. Di sana energi kinetik E − V akan bernilai negatif, yang secara klasik mustahil, tetapi fungsi gelombangnya hanya meluruh di sana, seperti di dalam penghalang. Setiap tingkat sedikit merembes ke luar titik baliknya; rembesan itu turun perlahan seiring bertambahnya n, dan rapat peluang menumpuk di dekat titik balik, tempat partikel klasik bergerak paling lambat.",
+        explanation: "Sekitar 16 % dari waktu: probabilitas di luar ξ = ±1 adalah erfc(1) ≈ 0,157. Di sana energi kinetik E − V akan bernilai negatif, yang secara klasik mustahil, tetapi fungsi gelombangnya hanya meluruh di sana, seperti di dalam penghalang. Setiap tingkat sedikit merembes ke luar titik baliknya; rembesan itu turun perlahan seiring bertambahnya n, dan rapat probabilitas menumpuk di dekat titik balik, tempat partikel klasik bergerak paling lambat.",
       },
     },
     blackbody: {
@@ -526,7 +526,7 @@ const catalogues: LocalizedCatalogues = {
           'kT': "kT, sama seperti secara klasik: hanya cara menghitungnya yang berubah",
           'step': "Setidaknya satu langkah, hf, yang lebih besar daripada kT",
         },
-        explanation: "Jauh lebih kecil daripada kT. Gelombang dengan langkah hf tereksitasi dengan peluang relatif e^(−hf/kT) per langkah, sehingga energi rata-ratanya hf/(e^(hf/kT) − 1). Pada 3000 K, gelombang 500 nm memiliki langkah 9,6 kali kT dan energi rata-rata hanya 0,00066 kT. Gelombang pendek “membeku”, dan inilah yang menghilangkan bencana ultraungu. Pada panjang gelombang panjang, ketika hf jauh lebih kecil daripada kT, langkahnya terlalu kecil untuk berpengaruh dan rata-ratanya kembali ke kT klasik.",
+        explanation: "Jauh lebih kecil daripada kT. Gelombang dengan langkah hf tereksitasi dengan probabilitas relatif e^(−hf/kT) per langkah, sehingga energi rata-ratanya hf/(e^(hf/kT) − 1). Pada 3000 K, gelombang 500 nm memiliki langkah 9,6 kali kT dan energi rata-rata hanya 0,00066 kT. Gelombang pendek “membeku”, dan inilah yang menghilangkan bencana ultraungu. Pada panjang gelombang panjang, ketika hf jauh lebih kecil daripada kT, langkahnya terlalu kecil untuk berpengaruh dan rata-ratanya kembali ke kT klasik.",
       },
       'room': {
         question: "Semua benda pada suhu ruang, 300 K, memancarkan radiasi. Berapa bagian dari daya itu yang berupa cahaya tampak?",
@@ -536,7 +536,7 @@ const catalogues: LocalizedCatalogues = {
           'tenth': "Sekitar sepersepuluh, terlalu redup untuk diperhatikan di siang hari",
           'half': "Sekitar separuh, tetapi terlalu redup untuk terlihat",
         },
-        explanation: "Sekitar 10⁻²³ bagian, praktis tidak ada: benda bersuhu ruang memancarkan 0,46 kW/m², tetapi hampir semuanya pada panjang gelombang sekitar 10 μm, di daerah inframerah. Cahaya tampak pada 750 nm memerlukan langkah hf sekitar 64 kali kT, dan peluang mengeksitasinya turun sebanding dengan e^(−hf/kT). Itulah sebabnya benda di sekitar kita tidak berpijar, sedangkan kamera termal, yang melihat inframerah, menampilkannya dengan jelas.",
+        explanation: "Sekitar 10⁻²³ bagian, praktis tidak ada: benda bersuhu ruang memancarkan 0,46 kW/m², tetapi hampir semuanya pada panjang gelombang sekitar 10 μm, di daerah inframerah. Cahaya tampak pada 750 nm memerlukan langkah hf sekitar 64 kali kT, dan probabilitas mengeksitasinya turun sebanding dengan e^(−hf/kT). Itulah sebabnya benda di sekitar kita tidak berpijar, sedangkan kamera termal, yang melihat inframerah, menampilkannya dengan jelas.",
       },
     },
     'bell-test': {
@@ -598,7 +598,7 @@ const catalogues: LocalizedCatalogues = {
           'two': "Paling banyak 2: begitu celah-celahnya ditutup, pelanggarannya hilang",
           'tsirelson': "Tepat 2√2 ≈ 2,83, dengan ketidakpastian yang hampir nol",
         },
-        explanation: "Mereka mengukur S = 2,42 ± 0,20 dari 245 percobaan selama 220 jam: di atas 2 sekitar dua simpangan baku, dan dekat dengan 2,30 yang mereka perkirakan dari seberapa baik elektron mereka terbelit. Peralatan nyata tidak mencapai 2√2, dan percobaan yang begitu sedikit menyisakan ketidakpastian yang besar; mereka menyatakan peluang bahwa model lokal menghasilkan pelanggaran sebesar ini secara kebetulan adalah 0,039. Yang membuat uji ini meyakinkan bukanlah besarnya S, melainkan kondisinya: setiap percobaan dihitung, sehingga tidak ada pasangan yang tidak menguntungkan yang dapat dibuang, dan pengaturan setiap sisi dipilih serta hasilnya dicatat sebelum cahaya dapat membawa kabar dari sisi lainnya.",
+        explanation: "Mereka mengukur S = 2,42 ± 0,20 dari 245 percobaan selama 220 jam: di atas 2 sekitar dua simpangan baku, dan dekat dengan 2,30 yang mereka perkirakan dari seberapa baik elektron mereka terbelit. Peralatan nyata tidak mencapai 2√2, dan percobaan yang begitu sedikit menyisakan ketidakpastian yang besar; mereka menyatakan probabilitas bahwa model lokal menghasilkan pelanggaran sebesar ini secara kebetulan adalah 0,039. Yang membuat uji ini meyakinkan bukanlah besarnya S, melainkan kondisinya: setiap percobaan dihitung, sehingga tidak ada pasangan yang tidak menguntungkan yang dapat dibuang, dan pengaturan setiap sisi dipilih serta hasilnya dicatat sebelum cahaya dapat membawa kabar dari sisi lainnya.",
       },
     },
   },

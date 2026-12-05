@@ -87,7 +87,7 @@ const copy: CopyDictionary = {
   ],
   'Where the average energy comes from': ['Asal energi rata-rata', '平均エネルギーの由来'],
   'A standing wave with energies nhf is in level n with probability proportional to e^(−nhf/kT). Summing the geometric series gives its average energy:': [
-    'Gelombang berdiri dengan energi nhf berada pada tingkat n dengan peluang sebanding dengan e^(−nhf/kT). Menjumlahkan deret geometrinya memberikan energi rata-ratanya:',
+    'Gelombang berdiri dengan energi nhf berada pada tingkat n dengan probabilitas sebanding dengan e^(−nhf/kT). Menjumlahkan deret geometrinya memberikan energi rata-ratanya:',
     'エネルギー nhf をもつ定在波は、e^(−nhf/kT) に比例する確率で準位 n にあります。等比級数を足し合わせると平均エネルギーが得られます：',
   ],
   'Integrating Planck’s law over every wavelength gives the Stefan–Boltzmann law, with a constant built from h, c and k:': [
@@ -125,7 +125,7 @@ const copy: CopyDictionary = {
     'プランクの法則は、温度だけからスペクトル全体を予測します。ピークは λₘₐₓ = b/T、全放射パワーは σT⁴ で、定数 b と σ は h、c、k から導かれます。',
   ],
   'Planck’s hypothesis: radiation of frequency f is exchanged with matter only in whole multiples of hf, so each standing wave in the cavity has energies 0, hf, 2hf and so on, occupied with Boltzmann probabilities.': [
-    'Hipotesis Planck: radiasi berfrekuensi f dipertukarkan dengan materi hanya dalam kelipatan bulat hf, sehingga setiap gelombang berdiri dalam rongga memiliki energi 0, hf, 2hf, dan seterusnya, yang terisi dengan peluang Boltzmann.',
+    'Hipotesis Planck: radiasi berfrekuensi f dipertukarkan dengan materi hanya dalam kelipatan bulat hf, sehingga setiap gelombang berdiri dalam rongga memiliki energi 0, hf, 2hf, dan seterusnya, yang terisi dengan probabilitas Boltzmann.',
     'プランクの仮説：振動数 f の放射は、hf の整数倍でしか物質とやりとりされません。そのため空洞内の各定在波はエネルギー 0、hf、2hf…をもち、それぞれがボルツマンの確率で占められます。',
   ],
   'Whether the steps of energy belong to the light itself, as photons, or only to the way matter emits and absorbs it, is not decided by the spectrum: both readings give the same curve. Other experiments, such as the photoelectric effect, bear on that question.': [
