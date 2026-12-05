@@ -43,7 +43,7 @@ const copy: CopyDictionary = {
     '方位磁針がどの向きにも向けるなら、原子のような小さな磁石がそれと違う理由はあるでしょうか。',
   ],
   'Lock in a prediction, choose the magnets and the turned magnet’s angle, and send atoms in batches. Watch the screen and the fraction in the upper spot.': [
-    'Kunci ramalan, pilih magnet dan sudut magnet yang diputar, lalu kirim atom secara bertahap. Amati layar dan fraksi di bintik atas.',
+    'Kunci prediksi, pilih magnet dan sudut magnet yang diputar, lalu kirim atom secara bertahap. Amati layar dan fraksi di bintik atas.',
     '予想を確定し、磁石の組み合わせと回した磁石の角度を選んで、原子をまとめて送りましょう。スクリーンと、上のスポットに入った割合を見ます。',
   ],
   'What does the third magnet’s result say about whether the first magnet’s answer was still there?': [
@@ -139,12 +139,12 @@ const copy: CopyDictionary = {
   ],
   '{name} · Reading the Bloch sphere': ['{name} · Membaca bola Bloch', '{name} · ブロッホ球の読み方'],
   // Hints
-  'Choose one magnet to test this prediction.': ['Pilih satu magnet untuk menguji ramalan ini.', 'この予想を確かめるには、磁石 1 個を選びましょう。'],
-  'Choose two magnets and turn the second to 0° to test this prediction.': ['Pilih dua magnet dan putar magnet kedua ke 0° untuk menguji ramalan ini.', 'この予想を確かめるには、磁石 2 個を選び、2 番目を 0° にしましょう。'],
-  'Choose two magnets and turn the second to 90° to test this prediction.': ['Pilih dua magnet dan putar magnet kedua ke 90° untuk menguji ramalan ini.', 'この予想を確かめるには、磁石 2 個を選び、2 番目を 90° にしましょう。'],
-  'Choose three magnets and turn the middle one to 90° to test this prediction.': ['Pilih tiga magnet dan putar magnet tengah ke 90° untuk menguji ramalan ini.', 'この予想を確かめるには、磁石 3 個を選び、真ん中を 90° にしましょう。'],
-  'Choose two magnets and turn the second to 60° to test this prediction.': ['Pilih dua magnet dan putar magnet kedua ke 60° untuk menguji ramalan ini.', 'この予想を確かめるには、磁石 2 個を選び、2 番目を 60° にしましょう。'],
-  'Choose two magnets and turn the second to 180° to test this prediction.': ['Pilih dua magnet dan putar magnet kedua ke 180° untuk menguji ramalan ini.', 'この予想を確かめるには、磁石 2 個を選び、2 番目を 180° にしましょう。'],
+  'Choose one magnet to test this prediction.': ['Pilih satu magnet untuk menguji prediksi ini.', 'この予想を確かめるには、磁石 1 個を選びましょう。'],
+  'Choose two magnets and turn the second to 0° to test this prediction.': ['Pilih dua magnet dan putar magnet kedua ke 0° untuk menguji prediksi ini.', 'この予想を確かめるには、磁石 2 個を選び、2 番目を 0° にしましょう。'],
+  'Choose two magnets and turn the second to 90° to test this prediction.': ['Pilih dua magnet dan putar magnet kedua ke 90° untuk menguji prediksi ini.', 'この予想を確かめるには、磁石 2 個を選び、2 番目を 90° にしましょう。'],
+  'Choose three magnets and turn the middle one to 90° to test this prediction.': ['Pilih tiga magnet dan putar magnet tengah ke 90° untuk menguji prediksi ini.', 'この予想を確かめるには、磁石 3 個を選び、真ん中を 90° にしましょう。'],
+  'Choose two magnets and turn the second to 60° to test this prediction.': ['Pilih dua magnet dan putar magnet kedua ke 60° untuk menguji prediksi ini.', 'この予想を確かめるには、磁石 2 個を選び、2 番目を 60° にしましょう。'],
+  'Choose two magnets and turn the second to 180° to test this prediction.': ['Pilih dua magnet dan putar magnet kedua ke 180° untuk menguji prediksi ini.', 'この予想を確かめるには、磁石 2 個を選び、2 番目を 180° にしましょう。'],
   // Meaning
   'In this simulation, every atom lands in one of two spots, never in between; atoms found up along one axis are found up again along the same axis, and split about half and half along a perpendicular one.': [
     'Dalam simulasi ini, setiap atom mendarat di salah satu dari dua bintik, tidak pernah di antaranya; atom yang ditemukan atas sepanjang satu sumbu ditemukan atas lagi sepanjang sumbu yang sama, dan terbagi kira-kira separuh-separuh sepanjang sumbu yang tegak lurus.',

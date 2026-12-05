@@ -412,7 +412,7 @@ const catalogues: LocalizedCatalogues = {
           'mostly': "Hampir selalu: nilai harap adalah hasil yang patut diharapkan",
           'side': "Tidak pernah: partikel yang disiapkan identik semuanya ditemukan di paket yang sama, di satu sisi",
         },
-        explanation: "Hampir tidak ada hasil yang mendarat di dekat 0. Hasilnya terbagi kira-kira separuh-separuh di antara kedua sisi, secara acak, dan rata-ratanya mendekati 0 seiring bertambahnya hasil. Nilai harap ⟨x⟩ = ∫ x |ψ(x)|² dx adalah rata-rata dari banyak hasil, bukan ramalan untuk satu hasil, dan nilai itu bisa terletak di tempat yang hampir tidak pernah menjadi hasil.",
+        explanation: "Hampir tidak ada hasil yang mendarat di dekat 0. Hasilnya terbagi kira-kira separuh-separuh di antara kedua sisi, secara acak, dan rata-ratanya mendekati 0 seiring bertambahnya hasil. Nilai harap ⟨x⟩ = ∫ x |ψ(x)|² dx adalah rata-rata dari banyak hasil, bukan prediksi untuk satu hasil, dan nilai itu bisa terletak di tempat yang hampir tidak pernah menjadi hasil.",
       },
       'product': {
         question: "Dua paket, masing-masing selebar 0,5 nm, di ±3 nm, memiliki sebaran posisi sekitar enam kali sebaran satu paket. Dibandingkan dengan satu paket selebar 0,5 nm, seberapa lebar hasil momentumnya tersebar?",
@@ -714,7 +714,7 @@ const catalogues: LocalizedCatalogues = {
         options: {
           'still': "何も変わらない：確率密度はまったく同じまま",
           'slosh': "跳ねるボールのように、壁の間を行ったり来たりする",
-          'spread': "広がっていき、どこでも同じ確率で見つかるようになる",
+          'spread': "広がっていき、電子はどこでも同じ確率で見つかるようになる",
         },
         explanation: "エネルギーが確定した状態は、時間とともに位相だけが変わります：Ψ = ψₙ(x) e^(−iEₙt/ħ)。波動関数の実部は増えたり減ったりしますが、|Ψ|² はどの瞬間でも同じです。このような状態を定常状態といいます。この状態では何も行ったり来たりしません。運動には、異なるエネルギーの重ね合わせが必要です。",
       },
@@ -1142,7 +1142,7 @@ const catalogues: LocalizedCatalogues = {
           'two': "最大 2：粒子は答えを自分で持ち運んでいたはず",
           'four': "可能な最大値の 4：対は完全に相関している",
         },
-        explanation: "測定される |S| は 2 を大きく超える 2.8 付近になり、対が増えるほどその差ははっきりします。量子力学はこれらの角度で、量子力学が許す最大値 2√2 ≈ 2.83 を予言します。各粒子に前もって答えを渡す源は、どれほど巧妙でも、すべての対を数えれば 2 を超えることはできません。したがってこの相関は、対がつくられたときに決まって運ばれていく指示からは生じえません。これが 1964 年にベルが示したことです。",
+        explanation: "測定される |S| は 2 を大きく超える 2.8 付近になり、対が増えるほどその差ははっきりします。量子力学はこれらの角度で、量子力学が許す最大値 2√2 ≈ 2.83 を予測します。各粒子に前もって答えを渡す源は、どれほど巧妙でも、すべての対を数えれば 2 を超えることはできません。したがってこの相関は、対がつくられたときに決まって運ばれていく指示からは生じえません。これが 1964 年にベルが示したことです。",
       },
       'alone': {
         question: "アリスの検出器は 0°、ボブの検出器は 45° です。アリスの結果だけを見ると、上の割合はどれだけでしょうか？",
@@ -1178,7 +1178,7 @@ const catalogues: LocalizedCatalogues = {
         question: "2015 年、ヘンセンらは 1.3 km 離れた実験室にあるダイヤモンド中の 2 個の電子をもつれさせ、各側の高速な乱数発生器に毎回の設定を選ばせました。その選択は遅すぎて、光の速さの信号でも反対側に知らせることはできません。彼らのスコア S はどうなったと予想しますか？",
         task: "シミュレーションの下にある発表された測定を表示し、ヘンセンらが測った S を読み取りましょう。",
         options: {
-          'above': "量子力学の予言どおり 2 を超える。ただし不確かさはかなり大きい",
+          'above': "量子力学の予測どおり 2 を超える。ただし不確かさはかなり大きい",
           'two': "最大 2：抜け穴をふさぐと、破れは消える",
           'tsirelson': "ちょうど 2√2 ≈ 2.83 で、不確かさはほとんどない",
         },

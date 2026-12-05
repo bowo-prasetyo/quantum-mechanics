@@ -39,7 +39,7 @@ const copy: CopyDictionary = {
     'どの粒子もまったく同じように準備したのなら、測定して違う答えが出るのはなぜでしょうか。',
   ],
   'Lock in a prediction, choose the state and what to measure, and measure particles in batches. Compare the two histograms and their spreads.': [
-    'Kunci sebuah ramalan, pilih keadaan dan apa yang diukur, lalu ukur partikel secara berkelompok. Bandingkan kedua histogram dan sebarannya.',
+    'Kunci sebuah prediksi, pilih keadaan dan apa yang diukur, lalu ukur partikel secara berkelompok. Bandingkan kedua histogram dan sebarannya.',
     '予想を確定し、状態と測定する量を選んで、粒子をまとめて測定しましょう。2 つのヒストグラムとその広がりを比べましょう。',
   ],
   'No particle here had both its position and its momentum measured. What, then, limits the two spreads?': [
@@ -78,7 +78,7 @@ const copy: CopyDictionary = {
   'Random seed': ['Benih acak', '乱数シード'],
   'The same seed and the same presses give the same results. A shared link carries the seed, so a class can replay one sample together.': [
     'Benih yang sama dan tekanan tombol yang sama memberikan hasil yang sama. Tautan yang dibagikan membawa benihnya, sehingga satu kelas dapat memutar ulang satu sampel bersama-sama.',
-    '同じシードで同じようにボタンを押せば、同じ結果になります。共有リンクにはシードが含まれるので、クラス全員で 1 つのサンプルを再現できます。',
+    '同じシードで同じようにボタンを押せば、同じ結果になります。共有リンクにはシードが含まれるので、クラス全員で同じ標本を再現できます。',
   ],
   // Mathematics
   'Probabilities, averages and spreads': ['Peluang, rata-rata, dan sebaran', '確率、平均、広がり'],
@@ -114,7 +114,7 @@ const copy: CopyDictionary = {
   ],
   'Each card waits for at least 30 results in each sample it needs. A card about where results land also waits until 95 % of samples from the correct distribution p over a few regions would reject each wrong option q in a χ² test, which grows with:': [
     'Setiap kartu menunggu setidaknya 30 hasil di setiap sampel yang dibutuhkannya. Kartu tentang di mana hasil mendarat juga menunggu sampai 95 % sampel dari sebaran yang benar p atas beberapa daerah akan menolak setiap pilihan yang salah q dalam uji χ², yang tumbuh seiring:',
-    '各カードは、必要なサンプルそれぞれに少なくとも 30 個の結果がそろうまで待ちます。結果の出る場所についてのカードは、いくつかの領域にわたる正しい分布 p からのサンプルの 95 % が、χ² 検定で誤った選択肢 q をそれぞれ棄却できるようになるまで待ちます。その検定の強さは次の量とともに増します。',
+    '各カードは、必要な標本それぞれに少なくとも 30 個の結果がそろうまで待ちます。結果の出る場所についてのカードは、いくつかの領域にわたる正しい分布 p からの標本の 95 % が、χ² 検定で誤った選択肢 q をそれぞれ棄却できるようになるまで待ちます。その検定の強さは次の量とともに増します。',
   ],
   // Meaning and assumptions
   'Each particle is prepared in the same state, at one instant, and measured at once, with no time for the state to evolve. The measurements are perfect: each gives an exact value, so all of the spread comes from the state, none from the instrument. Only one dimension is modelled. Results are drawn from the Born-rule densities, inside the ranges shown, by a seeded pseudo-random generator; they are simulated, not measured.': [
@@ -128,23 +128,23 @@ const copy: CopyDictionary = {
   'All modules': ['Semua modul', 'すべてのモジュール'],
   // Hints
   'Choose one packet, set the width to 1 nm and measure position to test this prediction.': [
-    'Pilih satu paket, atur lebarnya ke 1 nm, dan ukur posisi untuk menguji ramalan ini.',
+    'Pilih satu paket, atur lebarnya ke 1 nm, dan ukur posisi untuk menguji prediksi ini.',
     'この予想を確かめるには、波束を 1 つ選び、幅を 1 nm にして位置を測定しましょう。',
   ],
   'Choose one packet and measure momentum, with the width at 0.5 nm and at 2 nm, to test this prediction.': [
-    'Pilih satu paket dan ukur momentum, dengan lebar 0,5 nm dan 2 nm, untuk menguji ramalan ini.',
+    'Pilih satu paket dan ukur momentum, dengan lebar 0,5 nm dan 2 nm, untuk menguji prediksi ini.',
     'この予想を確かめるには、波束を 1 つ選び、幅 0.5 nm と 2 nm で運動量を測定しましょう。',
   ],
   'Choose two packets, set the width to 0.5 nm and measure position to test this prediction.': [
-    'Pilih dua paket, atur lebarnya ke 0,5 nm, dan ukur posisi untuk menguji ramalan ini.',
+    'Pilih dua paket, atur lebarnya ke 0,5 nm, dan ukur posisi untuk menguji prediksi ini.',
     'この予想を確かめるには、波束を 2 つ選び、幅を 0.5 nm にして位置を測定しましょう。',
   ],
   'Set the width to 0.5 nm and measure momentum, with one packet and with two, to test this prediction.': [
-    'Atur lebarnya ke 0,5 nm dan ukur momentum, dengan satu paket dan dengan dua paket, untuk menguji ramalan ini.',
+    'Atur lebarnya ke 0,5 nm dan ukur momentum, dengan satu paket dan dengan dua paket, untuk menguji prediksi ini.',
     'この予想を確かめるには、幅を 0.5 nm にして、波束 1 つと 2 つの両方で運動量を測定しましょう。',
   ],
   'Choose two packets, set the width to 0.5 nm and measure momentum to test this prediction.': [
-    'Pilih dua paket, atur lebarnya ke 0,5 nm, dan ukur momentum untuk menguji ramalan ini.',
+    'Pilih dua paket, atur lebarnya ke 0,5 nm, dan ukur momentum untuk menguji prediksi ini.',
     'この予想を確かめるには、波束を 2 つ選び、幅を 0.5 nm にして運動量を測定しましょう。',
   ],
   // Meaning

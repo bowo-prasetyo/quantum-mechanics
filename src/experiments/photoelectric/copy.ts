@@ -24,7 +24,7 @@ const copy: CopyDictionary = {
     '光が波なら、明るい光ほど多くのエネルギーを運びます。それなら、明るい赤い光は何をすると予想されるでしょうか。',
   ],
   'Lock in a prediction, then change the wavelength, the brightness and the surface’s work function.': [
-    'Kunci ramalan, lalu ubah panjang gelombang, kecerahan, dan fungsi kerja permukaan.',
+    'Kunci prediksi, lalu ubah panjang gelombang, kecerahan, dan fungsi kerja permukaan.',
     '予想を確定してから、波長、明るさ、表面の仕事関数を変えましょう。',
   ],
   'Which observation is hardest to explain if light delivers its energy continuously?': [
@@ -92,7 +92,7 @@ const copy: CopyDictionary = {
   ],
   'All modules': ['Semua modul', 'すべてのモジュール'],
   // Hints
-  'Set the work function to 2.3 eV to test this prediction.': ['Atur fungsi kerja ke 2,3 eV untuk menguji ramalan ini.', 'この予想を確かめるには、仕事関数を 2.3 eV にしましょう。'],
+  'Set the work function to 2.3 eV to test this prediction.': ['Atur fungsi kerja ke 2,3 eV untuk menguji prediksi ini.', 'この予想を確かめるには、仕事関数を 2.3 eV にしましょう。'],
   'Now try 400 nm at 10 % brightness.': ['Sekarang coba 400 nm dengan kecerahan 10 %.', '次は 400 nm、明るさ 10 % を試しましょう。'],
   'Now try 650 nm at 100 % brightness.': ['Sekarang coba 650 nm dengan kecerahan 100 %.', '次は 650 nm、明るさ 100 % を試しましょう。'],
   'At 400 nm no electrons leave this surface: lower the work function below 3.1 eV.': [
@@ -130,7 +130,7 @@ const copy: CopyDictionary = {
     'Sembilan kemiringan dari Tabel II, dari {min} sampai {max} × 10⁻¹⁵ V s, dengan rata-rata {mean}; h/e masa kini adalah {modern}',
     '表 II の 9 つの傾き：{min} から {max} × 10⁻¹⁵ V s、平均 {mean}。現在の h/e は {modern}',
   ],
-  'Published measurements: Millikan, 1916, sodium': ['Pengukuran terbitan: Millikan, 1916, natrium', '公表された測定値：ミリカン、1916 年、ナトリウム'],
+  'Published measurements: Millikan, 1916, sodium': ['Pengukuran yang dipublikasikan: Millikan, 1916, natrium', '発表された測定値：ミリカン、1916 年、ナトリウム'],
   'Millikan measured the potential at which the photocurrent from a freshly cut sodium surface stopped, for light of six frequencies. Predict how his points compare with the model before you look.': [
     'Millikan mengukur potensial yang menghentikan arus foto dari permukaan natrium yang baru dipotong, untuk cahaya dengan enam frekuensi. Ramalkan bagaimana titik-titiknya dibandingkan dengan model sebelum Anda melihatnya.',
     'ミリカンは、切り出したばかりのナトリウム表面からの光電流が止まる電位を、6 つの振動数の光について測定しました。見る前に、彼の測定点がモデルとどう比べられるかを予想しましょう。',

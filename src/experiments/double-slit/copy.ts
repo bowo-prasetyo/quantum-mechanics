@@ -32,7 +32,7 @@ const copy: CopyDictionary = {
     '電子が小さな粒子なら、多くの電子はどんな模様を作るでしょうか。それぞれが波のようにふるまうならどうでしょうか。',
   ],
   'Lock in a prediction, choose which slits are open, and send electrons one at a time, then in batches.': [
-    'Kunci ramalan, pilih celah mana yang terbuka, dan kirim elektron satu per satu, lalu secara berkelompok.',
+    'Kunci prediksi, pilih celah mana yang terbuka, dan kirim elektron satu per satu, lalu secara berkelompok.',
     '予想を確定し、開くスリットを選んで、電子をまず 1 個ずつ、次にまとめて送りましょう。',
   ],
   'What changes when the apparatus records which slit each electron went through, and why?': [
@@ -90,7 +90,7 @@ const copy: CopyDictionary = {
     '幅 a のスリットでは、各単スリットの振幅は sinc 関数で、縞の包絡線を決めます：',
   ],
   'A sample of N detections with counts N_b in each bin is compared with a candidate pattern q_b by the chi-squared statistic. The prediction cards wait until the true pattern would give a statistic above the 95 % critical value in about 95 % of samples:': [
-    'Sampel N deteksi dengan cacah N_b pada setiap kelas dibandingkan dengan pola calon q_b melalui statistik khi-kuadrat. Kartu ramalan menunggu sampai pola yang benar akan memberi statistik di atas nilai kritis 95 % pada sekitar 95 % sampel:',
+    'Sampel N deteksi dengan cacah N_b pada setiap kelas dibandingkan dengan pola calon q_b melalui statistik khi-kuadrat. Kartu prediksi menunggu sampai pola yang benar akan memberi statistik di atas nilai kritis 95 % pada sekitar 95 % sampel:',
     '各区間の数が N_b である N 個の検出の標本を、カイ 2 乗統計量で候補の模様 q_b と比べます。予想カードは、正しい模様なら標本のおよそ 95 % で統計量が 95 % 臨界値を超える数になるまで待ちます：',
   ],
   'A far-field model: the screen is 1 m from the slits, every electron has the same energy, and each slit is 60 nm wide with perfect edges. The which-path detector records the slit perfectly and changes nothing else. Each detection is drawn by a seeded pseudo-random generator from the model’s probabilities: the dots are simulated, not measured. The only measured values on this page are Davisson and Germer’s and Arndt and colleagues’, each in its own panel.': [
@@ -104,12 +104,12 @@ const copy: CopyDictionary = {
   'All modules': ['Semua modul', 'すべてのモジュール'],
   // Hints
   'Open both slits, with no which-path detector, to test this prediction.': [
-    'Buka kedua celah, tanpa detektor jalur, untuk menguji ramalan ini.',
+    'Buka kedua celah, tanpa detektor jalur, untuk menguji prediksi ini.',
     'この予想を確かめるには、経路検出器なしで両方のスリットを開きましょう。',
   ],
-  'Choose “Which-path detector on” to test this prediction.': ['Pilih “Detektor jalur menyala” untuk menguji ramalan ini.', 'この予想を確かめるには、「経路検出器オン」を選びましょう。'],
+  'Choose “Which-path detector on” to test this prediction.': ['Pilih “Detektor jalur menyala” untuk menguji prediksi ini.', 'この予想を確かめるには、「経路検出器オン」を選びましょう。'],
   'Set the energy to 200 eV, then to 800 eV, to test this prediction.': [
-    'Atur energi ke 200 eV, lalu ke 800 eV, untuk menguji ramalan ini.',
+    'Atur energi ke 200 eV, lalu ke 800 eV, untuk menguji prediksi ini.',
     'この予想を確かめるには、エネルギーを 200 eV にし、次に 800 eV にしましょう。',
   ],
   'Keep the same slit separation at both energies.': ['Pertahankan jarak antarcelah yang sama pada kedua energi.', '両方のエネルギーで同じスリット間隔を使いましょう。'],
@@ -143,7 +143,7 @@ const copy: CopyDictionary = {
     'Panjang gelombang dari sudut {count} berkas terhadap h/p dari tegangannya, dengan garis tempat keduanya sama; {within} berada dalam 3 % darinya',
     '{count} 本のビームの角度から求めた波長と、その電圧から求めた h/p との比較、および両者が等しくなる線。{within} 本がその線から 3 % 以内にあります',
   ],
-  'Published measurements: Davisson and Germer, 1927, a nickel crystal': ['Pengukuran terbitan: Davisson dan Germer, 1927, kristal nikel', '公表された測定値：Davisson と Germer、1927 年、ニッケルの結晶'],
+  'Published measurements: Davisson and Germer, 1927, a nickel crystal': ['Pengukuran yang dipublikasikan: Davisson dan Germer, 1927, kristal nikel', '発表された測定値：Davisson と Germer、1927 年、ニッケルの結晶'],
   'Davisson and Germer aimed electrons of a known energy at a crystal of nickel and measured the angles at which beams of them came off. Predict how the wavelengths those angles give compare with h/p before you look.': [
     'Davisson dan Germer menembakkan elektron berenergi tertentu ke kristal nikel dan mengukur sudut tempat berkas-berkas elektron keluar. Ramalkan bagaimana panjang gelombang dari sudut-sudut itu dibandingkan dengan h/p sebelum Anda melihatnya.',
     'Davisson と Germer は、決まったエネルギーの電子をニッケルの結晶に当て、電子のビームが出てくる角度を測りました。見る前に、その角度から求まる波長が h/p とどう比べられるかを予想しましょう。',
@@ -194,7 +194,7 @@ const copy: CopyDictionary = {
     'Davisson dan Germer menuliskan panjang gelombang de Broglie sebagai λ = (150/V)^½ Å. Konstanta eksak masa kini memberikan panjang gelombang {percent} % lebih panjang, terlalu kecil untuk mengubah perbandingannya:',
     'Davisson と Germer はド・ブロイ波長を λ = (150/V)^½ Å と書きました。今日の厳密な定数では波長が {percent} % 長くなりますが、比較を変えるほどではありません：',
   ],
-  'Show Davisson and Germer’s measurements to test this prediction.': ['Tampilkan pengukuran Davisson dan Germer untuk menguji ramalan ini.', 'この予想を確かめるには、Davisson と Germer の測定値を表示しましょう。'],
+  'Show Davisson and Germer’s measurements to test this prediction.': ['Tampilkan pengukuran Davisson dan Germer untuk menguji prediksi ini.', 'この予想を確かめるには、Davisson と Germer の測定値を表示しましょう。'],
   'Davisson and Germer’s 1927 laboratory measurements, shown on this page, give wavelengths from the angles of electron beams scattered by a nickel crystal that agree with λ = h/p within 3 % for 15 of 16 beams.': [
     'Pengukuran laboratorium Davisson dan Germer pada 1927, yang ditampilkan di halaman ini, memberikan panjang gelombang dari sudut berkas elektron yang dihamburkan kristal nikel yang sesuai dengan λ = h/p dalam 3 % untuk 15 dari 16 berkas.',
     'このページに示した Davisson と Germer の 1927 年の実験室での測定では、ニッケルの結晶で散乱された電子ビームの角度から求めた波長が、16 本中 15 本で λ = h/p と 3 % 以内で一致します。',
@@ -203,7 +203,7 @@ const copy: CopyDictionary = {
     'Tempat kecepatan terukur menempatkan puncak orde pertama: {offset} µm di kedua sisi berkas lurus pada kecepatan paling mungkin, tersebar dari {near} hingga {far} µm oleh rentang kecepatan',
     '測定された速さから求めた 1 次のピークの位置：最も確からしい速さでは直進ビームの両側 {offset} µm、速さの幅によって {near}〜{far} µm に広がる',
   ],
-  'Published measurements: Arndt and colleagues, 1999, C₆₀ molecules': ['Pengukuran terbitan: Arndt dan rekan-rekannya, 1999, molekul C₆₀', '公表された測定値：Arndt ら、1999 年、C₆₀ 分子'],
+  'Published measurements: Arndt and colleagues, 1999, C₆₀ molecules': ['Pengukuran yang dipublikasikan: Arndt dan rekan-rekannya, 1999, molekul C₆₀', '発表された測定値：Arndt ら、1999 年、C₆₀ 分子'],
   'Arndt and colleagues sent C₆₀ molecules, balls of 60 carbon atoms, through a grating with slits 100 nm apart and counted where they arrived. Predict what they recorded before you look.': [
     'Arndt dan rekan-rekannya mengirim molekul C₆₀, bola dari 60 atom karbon, melalui kisi dengan celah berjarak 100 nm dan menghitung di mana molekul-molekul itu tiba. Ramalkan apa yang mereka catat sebelum Anda melihatnya.',
     'Arndt らは、60 個の炭素原子でできた球である C₆₀ 分子を、間隔 100 nm のスリットが並ぶ回折格子に通し、どこに届いたかを数えました。見る前に、何が記録されたかを予想しましょう。',
@@ -263,7 +263,7 @@ const copy: CopyDictionary = {
     'Puncak orde pertama jatuh pada jarak yang berbanding terbalik dengan kecepatan, sedangkan puncak lurus tidak bergantung padanya. Kecepatan dari {slow} hingga {fast} m/s, tempat pencocokan para penulis di atas setengah maksimumnya, menyebarkan puncak orde pertama dari {near} hingga {far} µm, sehingga puncak samping kabur sedangkan puncak tengah tidak:',
     '1 次のピークが落ちる位置は速さに反比例しますが、直進するピークは速さによりません。著者の当てはめが最大値の半分を超える {slow}〜{fast} m/s の速さによって、1 次のピークは {near}〜{far} µm に広がります。そのため両側のピークはぼやけ、中央のピークはぼやけません：',
   ],
-  'Show the C₆₀ measurements to test this prediction.': ['Tampilkan pengukuran C₆₀ untuk menguji ramalan ini.', 'この予想を確かめるには、C₆₀ の測定値を表示しましょう。'],
+  'Show the C₆₀ measurements to test this prediction.': ['Tampilkan pengukuran C₆₀ untuk menguji prediksi ini.', 'この予想を確かめるには、C₆₀ の測定値を表示しましょう。'],
   'Arndt and colleagues’ 1999 laboratory measurements, described on this page, record an interference pattern from C₆₀ molecules of 60 carbon atoms passing a grating with slits 100 nm apart, which diffraction theory reproduces with λ = h/(Mv) for the whole molecule.': [
     'Pengukuran laboratorium Arndt dan rekan-rekannya pada 1999, yang dijelaskan di halaman ini, mencatat pola interferensi dari molekul C₆₀ yang terdiri atas 60 atom karbon dan melewati kisi dengan celah berjarak 100 nm, yang direproduksi oleh teori difraksi dengan λ = h/(Mv) untuk seluruh molekul.',
     'このページで説明した Arndt らの 1999 年の実験室での測定では、60 個の炭素原子からなる C₆₀ 分子が間隔 100 nm のスリットの回折格子を通ったときの干渉パターンが記録され、分子全体の質量を使った λ = h/(Mv) による回折理論がそれを再現します。',

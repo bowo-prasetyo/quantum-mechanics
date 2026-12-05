@@ -24,7 +24,7 @@ const copy: CopyDictionary = {
     'Senar gitar hanya dapat bergetar pada frekuensi tertentu. Apa yang mungkin membatasi energi elektron yang terkurung di antara dua dinding?',
     'ギターの弦は特定の振動数でしか振動できません。2 枚の壁の間にある電子のエネルギーを制限するものは何でしょうか。',
   ],
-  'Lock in a prediction, choose a state, change the width or lower the walls, and play time.': ['Kunci ramalan, pilih keadaan, ubah lebarnya atau turunkan dindingnya, dan jalankan waktu.', '予想を確定し、状態を選び、幅を変えるか壁を低くして、時間を進めましょう。'],
+  'Lock in a prediction, choose a state, change the width or lower the walls, and play time.': ['Kunci prediksi, pilih keadaan, ubah lebarnya atau turunkan dindingnya, dan jalankan waktu.', '予想を確定し、状態を選び、幅を変えるか壁を低くして、時間を進めましょう。'],
   'Why does the lowest energy grow as the box narrows, when nothing pushes the electron?': [
     'Mengapa energi terendah bertambah ketika kotak menyempit, padahal tidak ada yang mendorong elektron?',
     '何も電子を押していないのに、箱が狭くなると最も低いエネルギーが大きくなるのはなぜでしょうか。',
@@ -90,12 +90,12 @@ const copy: CopyDictionary = {
   ],
   'All modules': ['Semua modul', 'すべてのモジュール'],
   // Hints
-  'Choose n = 1, the lowest energy state, to test this prediction.': ['Pilih n = 1, keadaan berenergi terendah, untuk menguji ramalan ini.', 'この予想を確かめるには、最もエネルギーの低い状態 n = 1 を選びましょう。'],
+  'Choose n = 1, the lowest energy state, to test this prediction.': ['Pilih n = 1, keadaan berenergi terendah, untuk menguji prediksi ini.', 'この予想を確かめるには、最もエネルギーの低い状態 n = 1 を選びましょう。'],
   'Set the width to 1.0 nm and read the energy, then halve it.': ['Atur lebar ke 1,0 nm dan baca energinya, lalu bagi dua lebarnya.', '幅を 1.0 nm にしてエネルギーを読み、それから幅を半分にしましょう。'],
   'Now set the width to 0.5 nm and compare the energy.': ['Sekarang atur lebar ke 0,5 nm dan bandingkan energinya.', '次に幅を 0.5 nm にして、エネルギーを比べましょう。'],
-  'Choose n = 1 and play time to test this prediction.': ['Pilih n = 1 dan jalankan waktu untuk menguji ramalan ini.', 'この予想を確かめるには、n = 1 を選んで時間を進めましょう。'],
-  'Choose the superposition of n = 1 and n = 2 to test this prediction.': ['Pilih superposisi n = 1 dan n = 2 untuk menguji ramalan ini.', 'この予想を確かめるには、n = 1 と n = 2 の重ね合わせを選びましょう。'],
-  'Choose n = 4 to test this prediction.': ['Pilih n = 4 untuk menguji ramalan ini.', 'この予想を確かめるには、n = 4 を選びましょう。'],
+  'Choose n = 1 and play time to test this prediction.': ['Pilih n = 1 dan jalankan waktu untuk menguji prediksi ini.', 'この予想を確かめるには、n = 1 を選んで時間を進めましょう。'],
+  'Choose the superposition of n = 1 and n = 2 to test this prediction.': ['Pilih superposisi n = 1 dan n = 2 untuk menguji prediksi ini.', 'この予想を確かめるには、n = 1 と n = 2 の重ね合わせを選びましょう。'],
+  'Choose n = 4 to test this prediction.': ['Pilih n = 4 untuk menguji prediksi ini.', 'この予想を確かめるには、n = 4 を選びましょう。'],
   // Meaning
   'In this simulation, a confined electron has only a ladder of separate energies, and every rung rises steeply as the box gets narrower.': [
     'Dalam simulasi ini, elektron yang terkurung hanya memiliki tangga energi yang terpisah-pisah, dan setiap anak tangga naik tajam ketika kotak menyempit.',
@@ -160,8 +160,8 @@ const copy: CopyDictionary = {
     'Sekecil apa pun z₀, persamaan pertama memiliki penyelesaian, sehingga sumur satu dimensi selalu menampung setidaknya satu keadaan.',
     'z₀ がどれほど小さくても最初の方程式には解があるので、1 次元の井戸は必ず少なくとも 1 つの状態をもちます。',
   ],
-  'Set the walls to infinitely high to test this prediction.': ['Atur dinding menjadi setinggi tak hingga untuk menguji ramalan ini.', 'この予想を確かめるには、壁を無限に高くしましょう。'],
-  'Choose finite walls to test this prediction.': ['Pilih dinding terhingga untuk menguji ramalan ini.', 'この予想を確かめるには、有限の高さの壁を選びましょう。'],
+  'Set the walls to infinitely high to test this prediction.': ['Atur dinding menjadi setinggi tak hingga untuk menguji prediksi ini.', 'この予想を確かめるには、壁を無限に高くしましょう。'],
+  'Choose finite walls to test this prediction.': ['Pilih dinding terhingga untuk menguji prediksi ini.', 'この予想を確かめるには、有限の高さの壁を選びましょう。'],
   'With finite walls, set the width to 1.0 nm and the wall height to 2 eV, and choose n = 1.': ['Dengan dinding terhingga, atur lebar ke 1,0 nm dan tinggi dinding ke 2 eV, lalu pilih n = 1.', '有限の壁で、幅を 1.0 nm、壁の高さを 2 eV にして、n = 1 を選びましょう。'],
   'Now compare with infinitely high walls at the same width.': ['Sekarang bandingkan dengan dinding setinggi tak hingga pada lebar yang sama.', '次に、同じ幅で無限に高い壁と比べましょう。'],
   'With finite walls, set the width to 1.0 nm and the wall height to 2 eV.': ['Dengan dinding terhingga, atur lebar ke 1,0 nm dan tinggi dinding ke 2 eV.', '有限の壁で、幅を 1.0 nm、壁の高さを 2 eV にしましょう。'],

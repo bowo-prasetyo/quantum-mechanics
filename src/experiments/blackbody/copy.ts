@@ -31,7 +31,7 @@ const copy: CopyDictionary = {
     '電気コンロは熱くなると赤く光り、電球のフィラメントは黄白色に光ります。なぜ色は温度とともに変わるのでしょうか。',
   ],
   'Lock in a prediction, change the temperature, and show the classical prediction beside Planck’s.': [
-    'Kunci sebuah ramalan, ubah suhunya, dan tampilkan prediksi klasik di samping prediksi Planck.',
+    'Kunci sebuah prediksi, ubah suhunya, dan tampilkan prediksi klasik di samping prediksi Planck.',
     '予想を確定し、温度を変え、プランクの予測の横に古典的な予測を表示しましょう。',
   ],
   'Why does giving every standing wave the same energy fail, and how do steps of hf fix it?': [
@@ -110,7 +110,7 @@ const copy: CopyDictionary = {
   'Now set the temperature to 3000 K and compare the total power.': ['Sekarang atur suhu ke 3000 K dan bandingkan daya totalnya.', '次に温度を 3000 K にして、全放射パワーを比べましょう。'],
   'Set the temperature to 1500 K and read the total power, then 3000 K.': ['Atur suhu ke 1500 K dan baca daya totalnya, lalu 3000 K.', '温度を 1500 K にして全放射パワーを読み、次に 3000 K にしましょう。'],
   'Show the classical prediction to compare the two average energies.': ['Tampilkan prediksi klasik untuk membandingkan kedua energi rata-rata.', '2 つの平均エネルギーを比べるには、古典的な予測を表示しましょう。'],
-  'Set the temperature to 300 K to test this prediction.': ['Atur suhu ke 300 K untuk menguji ramalan ini.', 'この予想を確かめるには、温度を 300 K にしましょう。'],
+  'Set the temperature to 300 K to test this prediction.': ['Atur suhu ke 300 K untuk menguji prediksi ini.', 'この予想を確かめるには、温度を 300 K にしましょう。'],
   // Meaning
   'In this exact model, a calculation rather than an experiment, the spectrum has a single peak that moves to shorter wavelengths as the temperature rises, the total power grows as T⁴, and the classical curve agrees with it only at long wavelengths.': [
     'Dalam model eksak ini, sebuah perhitungan dan bukan eksperimen, spektrum memiliki satu puncak yang bergeser ke panjang gelombang lebih pendek ketika suhu naik, daya total tumbuh sebanding dengan T⁴, dan kurva klasik hanya cocok dengannya pada panjang gelombang panjang.',

@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Translation guide and glossaries
+
+- **[docs/engineering/INTERNATIONALIZATION.md](docs/engineering/INTERNATIONALIZATION.md)** says where every text lives, how the language is chosen, how to write translatable text, numbers and formulas, what is not translated, which tests and audits check what, and how to add text or a language. The translations still await review by physics-literate speakers; the guide says so.
+- **Glossaries for [Indonesian](docs/engineering/glossary-id.md) and [Japanese](docs/engineering/glossary-ja.md)** record the terms the translations use, about 70 each, and each language's style. They were drawn from the translations themselves, where nearly every term was already used the same way throughout.
+- **`src/i18n/glossary.test.ts`** reads the glossaries' checked tables and every text a learner sees (`translationCorpus()` in `src/i18n/translation-corpus.testing.ts`: messages, catalogue, page text and prediction cards). It fails when a translation renders a term differently, when a Japanese numeral touches Japanese text without a space, and when the corpus misses an experiment in the catalogue.
+- **Terms made consistent**, where the analysis found two renderings:
+  - *Prediction* (Indonesian): the interface said *prediksi*, the pages *ramalan*; now *prediksi* everywhere (about 50 texts).
+  - *Prediction* (Japanese): the learner's own prediction is 予想 everywhere, as the pages already said; the interface said 予測 (the Predict section, the cards, the home page). A model's or theory's prediction stays 予測, and Bell test's five 予言 become 予測.
+  - *Published measurement*: Indonesian *pengukuran terbitan* (3 headings) becomes *pengukuran yang dipublikasikan*, as in the kind of result; Japanese 公表された becomes 発表された, as on the pages.
+  - *Sample* (Japanese): サンプル (4 texts) becomes 標本, as in *Simulated sample*.
+  - Japanese spacing: seven numerals on the home page and in the catalogue gain the space the pages use (1 個ずつ); one particle-in-a-box option names the electron (電子), which it had left out.
+
 ### Formulas: symbols, not words
 
 - The family rule is applied. Fourteen English words in seven formulas become symbols defined in translated text beside them, or move into that text:

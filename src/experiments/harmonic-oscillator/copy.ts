@@ -23,7 +23,7 @@ const copy: CopyDictionary = {
     'ばねにつながれた質点は底で静止できます。このような井戸の中の電子にもそれができるでしょうか。',
   ],
   'Lock in a prediction, choose a state, change the stiffness, and play time.': [
-    'Kunci sebuah ramalan, pilih keadaan, ubah kekakuan, dan jalankan waktu.',
+    'Kunci sebuah prediksi, pilih keadaan, ubah kekakuan, dan jalankan waktu.',
     '予想を確定し、状態を選び、ばね定数を変えて、時間を進めましょう。',
   ],
   'Why does a state of one energy stand still, while a mixture of energies swings like a mass on a spring?': [
@@ -103,7 +103,7 @@ const copy: CopyDictionary = {
     '同じばね定数で n = 0、1、2、3 を見て、エネルギーを比べましょう。',
   ],
   'Choose n = 0, the lowest state, to test this prediction.': [
-    'Pilih n = 0, keadaan terendah, untuk menguji ramalan ini.',
+    'Pilih n = 0, keadaan terendah, untuk menguji prediksi ini.',
     'この予想を確かめるには、最低の状態 n = 0 を選びましょう。',
   ],
   'Set the stiffness to 1 eV/nm² with a single state, and read the energies.': [
@@ -115,10 +115,10 @@ const copy: CopyDictionary = {
     '次にばね定数を 4 eV/nm² にして、エネルギーを比べましょう。',
   ],
   'Choose the coherent state and play time to test this prediction.': [
-    'Pilih keadaan koheren dan jalankan waktu untuk menguji ramalan ini.',
+    'Pilih keadaan koheren dan jalankan waktu untuk menguji prediksi ini.',
     'この予想を確かめるには、コヒーレント状態を選んで時間を進めましょう。',
   ],
-  'Choose n = 0 to test this prediction.': ['Pilih n = 0 untuk menguji ramalan ini.', 'この予想を確かめるには、n = 0 を選びましょう。'],
+  'Choose n = 0 to test this prediction.': ['Pilih n = 0 untuk menguji prediksi ini.', 'この予想を確かめるには、n = 0 を選びましょう。'],
   // Meaning
   'In this exact model, a calculation rather than an experiment, the electron’s energies form a ladder of equal steps that starts half a step above the bottom of the well, and a displaced Gaussian swings without spreading.': [
     'Dalam model eksak ini, sebuah perhitungan dan bukan eksperimen, energi elektron membentuk tangga dengan langkah yang sama yang dimulai setengah langkah di atas dasar sumur, dan Gauss yang digeser berayun tanpa menyebar.',

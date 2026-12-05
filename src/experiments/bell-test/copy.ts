@@ -38,7 +38,7 @@ const copy: CopyDictionary = {
     '2 つの手袋を別々の箱に詰めたら、左手用を見つければもう一方は右手用だとわかります。もつれとは、それだけのことでしょうか？',
   ],
   'Lock in a prediction, choose a source and the four angles, and send pairs in batches. Watch each correlation and the score S as the pairs add up.': [
-    'Kunci sebuah ramalan, pilih sumber dan keempat sudut, lalu kirim pasangan secara bertahap. Amati setiap korelasi dan skor S seiring bertambahnya pasangan.',
+    'Kunci sebuah prediksi, pilih sumber dan keempat sudut, lalu kirim pasangan secara bertahap. Amati setiap korelasi dan skor S seiring bertambahnya pasangan.',
     '予想を確定し、源と 4 つの角度を選んで、対をまとめて送りましょう。対が増えるにつれて、各相関とスコア S がどうなるかを見ます。',
   ],
   'What would a source have to do to score above 2, and what would that mean for the particles?': [
@@ -82,7 +82,7 @@ const copy: CopyDictionary = {
   'Pairs with every source and setting': ['Pasangan dengan semua sumber dan pengaturan', 'すべての源と設定での対の数'],
   'Correlation against the angle between the analysers': ['Korelasi terhadap sudut antara kedua penganalisis', '2 つの検出器の間の角度に対する相関'],
   'Angle between the analysers; the vertical axis is the correlation E': ['Sudut antara kedua penganalisis; sumbu tegak adalah korelasi E', '検出器の間の角度。縦軸は相関 E'],
-  'Quantum prediction for entangled pairs, −cos(a − b)': ['Ramalan kuantum untuk pasangan terbelit, −cos(a − b)', 'もつれた対に対する量子力学の予言 −cos(a − b)'],
+  'Quantum prediction for entangled pairs, −cos(a − b)': ['Prediksi kuantum untuk pasangan terbelit, −cos(a − b)', 'もつれた対に対する量子力学の予測 −cos(a − b)'],
   'Hidden-direction model': ['Model arah tersembunyi', '隠れた方向のモデル'],
   'Measured, this source and these settings': ['Terukur, sumber dan pengaturan ini', '測定値（この源とこの設定）'],
   'The latest pairs, newest first': ['Pasangan terakhir, yang terbaru di atas', '最近の対（新しい順）'],
@@ -107,7 +107,7 @@ const copy: CopyDictionary = {
   'Random seed': ['Benih acak', '乱数シード'],
   'The same seed and the same presses give the same pairs. A shared link carries the seed, so a class can replay one sample together.': [
     'Benih yang sama dan tekanan tombol yang sama memberikan pasangan yang sama. Tautan yang dibagikan membawa benihnya, sehingga satu kelas dapat memutar ulang satu sampel bersama-sama.',
-    '同じシードで同じようにボタンを押せば、同じ対が得られます。共有リンクにはシードが含まれるので、クラス全員で 1 つのサンプルを再現できます。',
+    '同じシードで同じようにボタンを押せば、同じ対が得られます。共有リンクにはシードが含まれるので、クラス全員で同じ標本を再現できます。',
   ],
   'Published measurement: Hensen and colleagues, 2015, electron spins 1.3 km apart': [
     'Pengukuran yang dipublikasikan: Hensen dan rekan-rekan, 2015, spin elektron yang terpisah 1,3 km',
@@ -156,7 +156,7 @@ const copy: CopyDictionary = {
   ],
   'For entangled pairs, quantum mechanics predicts a correlation that depends only on the angle between the analysers. At the first combination of settings now chosen:': [
     'Untuk pasangan terbelit, mekanika kuantum meramalkan korelasi yang hanya bergantung pada sudut antara kedua penganalisis. Pada kombinasi pengaturan pertama yang kini dipilih:',
-    'もつれた対について、量子力学は検出器の間の角度だけで決まる相関を予言します。いま選んでいる最初の設定の組み合わせでは：',
+    'もつれた対について、量子力学は検出器の間の角度だけで決まる相関を予測します。いま選んでいる最初の設定の組み合わせでは：',
   ],
   'Answers fixed in advance keep |S| at or below 2. Entangled pairs reach 2√2 ≈ 2.83 at 0°, 90°, 45° and 135°.': [
     'Jawaban yang ditetapkan sebelumnya membuat |S| tetap pada atau di bawah 2. Pasangan terbelit mencapai 2√2 ≈ 2,83 pada 0°, 90°, 45°, dan 135°.',
@@ -186,8 +186,8 @@ const copy: CopyDictionary = {
     '4 つの方向に沿ったスピン演算子 A、A′、B、B′ はどれも 2 乗すると恒等演算子になるので、CHSH 演算子の 2 乗は有界で、その期待値も有界です（チレルソンの限界）。',
   ],
   'The score prediction waits until every combination has enough pairs that the measured |S| lands nearer the true value than the nearest wrong option in about 95 % of samples, with a margin of 1.25 checked by simulation:': [
-    'Ramalan tentang skor menunggu sampai setiap kombinasi memiliki cukup pasangan sehingga |S| terukur jatuh lebih dekat ke nilai sebenarnya daripada pilihan salah terdekat pada sekitar 95 % sampel, dengan margin 1,25 yang diperiksa melalui simulasi:',
-    'スコアの予想は、測定された |S| が約 95 % のサンプルで最も近い誤った選択肢より真の値に近くなるだけの対が、すべての組み合わせにそろうまで待ちます。余裕の係数 1.25 はシミュレーションで確かめています。',
+    'Prediksi tentang skor menunggu sampai setiap kombinasi memiliki cukup pasangan sehingga |S| terukur jatuh lebih dekat ke nilai sebenarnya daripada pilihan salah terdekat pada sekitar 95 % sampel, dengan margin 1,25 yang diperiksa melalui simulasi:',
+    'スコアの予想は、測定された |S| が約 95 % の標本で最も近い誤った選択肢より真の値に近くなるだけの対が、すべての組み合わせにそろうまで待ちます。余裕の係数 1.25 はシミュレーションで確かめています。',
   ],
   'Each pair is two spin-½ particles. The entangled pairs are in the singlet; the analysers are perfect, nothing is lost, and each side picks its setting with a fair coin of its own. The hidden-direction and answer-card sources are local models: every answer is fixed when the pair leaves the source and does not depend on the other side’s setting. Outcomes are drawn by a seeded pseudo-random generator from the Born-rule probabilities or from the model’s rule; they are simulated, not measured.': [
     'Setiap pasangan terdiri atas dua partikel spin ½. Pasangan terbelit berada dalam singlet; penganalisisnya sempurna, tidak ada yang hilang, dan setiap sisi memilih pengaturannya dengan koin adil miliknya sendiri. Sumber arah tersembunyi dan kartu jawaban adalah model lokal: setiap jawaban ditetapkan ketika pasangan meninggalkan sumber dan tidak bergantung pada pengaturan sisi lainnya. Hasil diundi oleh pembangkit bilangan acak semu berbenih dari peluang aturan Born atau dari aturan model; hasil itu disimulasikan, bukan diukur.',
@@ -208,27 +208,27 @@ const copy: CopyDictionary = {
 
   // Hints from the predictions.
   'Choose entangled pairs and set one of Bob’s angles equal to one of Alice’s to test this prediction.': [
-    'Pilih pasangan terbelit dan samakan salah satu sudut Bob dengan salah satu sudut Alice untuk menguji ramalan ini.',
+    'Pilih pasangan terbelit dan samakan salah satu sudut Bob dengan salah satu sudut Alice untuk menguji prediksi ini.',
     'この予想を確かめるには、もつれた対を選び、ボブの角度の 1 つをアリスの角度の 1 つと同じにしましょう。',
   ],
   'Choose entangled pairs with Alice at 0° and 90° and Bob at 45° and 135° to test this prediction.': [
-    'Pilih pasangan terbelit dengan Alice pada 0° dan 90° dan Bob pada 45° dan 135° untuk menguji ramalan ini.',
+    'Pilih pasangan terbelit dengan Alice pada 0° dan 90° dan Bob pada 45° dan 135° untuk menguji prediksi ini.',
     'この予想を確かめるには、もつれた対を選び、アリスを 0° と 90°、ボブを 45° と 135° にしましょう。',
   ],
   'Choose entangled pairs with one of Alice’s angles at 0° and one of Bob’s at 45° to test this prediction.': [
-    'Pilih pasangan terbelit dengan salah satu sudut Alice pada 0° dan salah satu sudut Bob pada 45° untuk menguji ramalan ini.',
+    'Pilih pasangan terbelit dengan salah satu sudut Alice pada 0° dan salah satu sudut Bob pada 45° untuk menguji prediksi ini.',
     'この予想を確かめるには、もつれた対を選び、アリスの角度の 1 つを 0°、ボブの角度の 1 つを 45° にしましょう。',
   ],
   'Set Alice’s angles to 0° and 90° and Bob’s to 45° and 135° to test this prediction.': [
-    'Atur sudut Alice ke 0° dan 90° dan sudut Bob ke 45° dan 135° untuk menguji ramalan ini.',
+    'Atur sudut Alice ke 0° dan 90° dan sudut Bob ke 45° dan 135° untuk menguji prediksi ini.',
     'この予想を確かめるには、アリスの角度を 0° と 90°、ボブの角度を 45° と 135° にしましょう。',
   ],
   'Change the card and measure it too to test this prediction.': [
-    'Ganti kartunya dan ukur juga kartu itu untuk menguji ramalan ini.',
+    'Ganti kartunya dan ukur juga kartu itu untuk menguji prediksi ini.',
     'この予想を確かめるには、カードを変えて、そのカードも測りましょう。',
   ],
   'Show the published measurement to test this prediction.': [
-    'Tampilkan pengukuran yang dipublikasikan untuk menguji ramalan ini.',
+    'Tampilkan pengukuran yang dipublikasikan untuk menguji prediksi ini.',
     'この予想を確かめるには、発表された測定を表示しましょう。',
   ],
 
@@ -243,7 +243,7 @@ const copy: CopyDictionary = {
   ],
   'For the singlet, quantum mechanics predicts the correlation E(a, b) = −cos(a − b), which gives |S| up to 2√2 ≈ 2.83, and each side’s results alone are up with probability ½ whatever the other side measures.': [
     'Untuk singlet, mekanika kuantum meramalkan korelasi E(a, b) = −cos(a − b), yang memberikan |S| hingga 2√2 ≈ 2,83, dan hasil setiap sisi sendiri adalah atas dengan peluang ½ apa pun yang diukur sisi lainnya.',
-    '一重項について、量子力学は相関 E(a, b) = −cos(a − b) を予言し、|S| は最大 2√2 ≈ 2.83 になります。また各側の結果だけを見ると、反対側が何を測っても上の確率は ½ です。',
+    '一重項について、量子力学は相関 E(a, b) = −cos(a − b) を予測し、|S| は最大 2√2 ≈ 2.83 になります。また各側の結果だけを見ると、反対側が何を測っても上の確率は ½ です。',
   ],
   'Any model in which each particle carries answers fixed before the measurement, and neither answer depends on the setting chosen on the other side, gives |S| ≤ 2: the CHSH inequality.': [
     'Setiap model yang setiap partikelnya membawa jawaban yang ditetapkan sebelum pengukuran, dan tidak ada jawaban yang bergantung pada pengaturan yang dipilih di sisi lain, memberikan |S| ≤ 2: ketaksamaan CHSH.',

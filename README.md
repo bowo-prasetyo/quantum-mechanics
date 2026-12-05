@@ -23,7 +23,7 @@ The documents the code is written against, all agreed:
 
 The logo, palette and their rules: [brand identity](docs/brand/BRAND_IDENTITY.md).
 
-How the code is organised, and how to add an experiment: [architecture](docs/engineering/ARCHITECTURE.md). House rules for changes: [CLAUDE.md](CLAUDE.md).
+How the code is organised, and how to add an experiment: [architecture](docs/engineering/ARCHITECTURE.md). How translation works, and the terms each language uses: [internationalization](docs/engineering/INTERNATIONALIZATION.md). House rules for changes: [CLAUDE.md](CLAUDE.md).
 
 ## Experiments
 
