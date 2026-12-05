@@ -22,7 +22,7 @@ const copy: Record<string, readonly [string, string]> = {
     '上の確率が 0.7 なら、標本がそれと合っていると確信するには何が必要で、何回の事象がいるでしょうか。',
   ],
   'Lock in a prediction, set P(up), and run events in batches. Watch the strip of outcomes and the fraction of ups.': [
-    'Kunci ramalan, atur P(atas), dan jalankan kejadian secara berkelompok. Perhatikan deretan hasil dan bagian hasil atas.',
+    'Kunci prediksi, atur P(atas), dan jalankan kejadian secara berkelompok. Perhatikan deretan hasil dan bagian hasil atas.',
     '予想を確定し、P(上) を設定して、事象をまとめて実行しましょう。結果の列と上の割合に注目してください。',
   ],
   'Why does the card wait for enough events before it shows the explanation?': [
@@ -60,9 +60,9 @@ const copy: Record<string, readonly [string, string]> = {
     '同じシードで同じようにボタンを押すと、同じ結果になります。共有リンクにはシードが含まれるので、クラス全員で同じ標本を再現できます。',
   ],
   // Hints
-  'Set P(up) to 0.50 to test this prediction.': ['Atur P(atas) ke 0,50 untuk menguji ramalan ini.', 'この予想を確かめるには、P(上) を 0.50 にしましょう。'],
-  'Set P(up) to 0.70 to test this prediction.': ['Atur P(atas) ke 0,70 untuk menguji ramalan ini.', 'この予想を確かめるには、P(上) を 0.70 にしましょう。'],
-  'Set P(up) to 0.20 to test this prediction.': ['Atur P(atas) ke 0,20 untuk menguji ramalan ini.', 'この予想を確かめるには、P(上) を 0.20 にしましょう。'],
+  'Set P(up) to 0.50 to test this prediction.': ['Atur P(atas) ke 0,50 untuk menguji prediksi ini.', 'この予想を確かめるには、P(上) を 0.50 にしましょう。'],
+  'Set P(up) to 0.70 to test this prediction.': ['Atur P(atas) ke 0,70 untuk menguji prediksi ini.', 'この予想を確かめるには、P(上) を 0.70 にしましょう。'],
+  'Set P(up) to 0.20 to test this prediction.': ['Atur P(atas) ke 0,20 untuk menguji prediksi ini.', 'この予想を確かめるには、P(上) を 0.20 にしましょう。'],
   // Mathematics
   'Frequency and spread': ['Frekuensi dan sebaran', '頻度とばらつき'],
   'After N events with N↑ ups, the fraction of ups estimates P(up). Its typical gap from P(up), one standard deviation, shrinks as the number of events grows:': [
@@ -84,7 +84,7 @@ const copy: Record<string, readonly [string, string]> = {
     '上の回数は二項分布に従います。2 つの候補の確率 p₁ と p₂ は、期待される割合の差がばらつきの和の 1.96 倍を超えると、95 % の信頼度で見分けられます：',
   ],
   'The prediction cards use this rule: each statistical card says how many events it needs, and waits for them.': [
-    'Kartu ramalan menggunakan aturan ini: setiap kartu statistik menyebutkan berapa banyak kejadian yang diperlukannya, lalu menunggunya.',
+    'Kartu prediksi menggunakan aturan ini: setiap kartu statistik menyebutkan berapa banyak kejadian yang diperlukannya, lalu menunggunya.',
     '予想カードはこの規則を使います。統計的なカードはそれぞれ必要な事象の数を示し、その数がそろうまで待ちます。',
   ],
   // Meaning
@@ -118,7 +118,7 @@ const copy: Record<string, readonly [string, string]> = {
   ],
   // Next steps
   'This page is the template for new experiments. Copy its folder, replace the model, the predictions and the text, and keep the sections in the same order.': [
-    'Halaman ini adalah templat untuk eksperimen baru. Salin foldernya, ganti model, ramalan, dan teksnya, dan pertahankan urutan bagian-bagiannya.',
+    'Halaman ini adalah templat untuk eksperimen baru. Salin foldernya, ganti model, prediksi, dan teksnya, dan pertahankan urutan bagian-bagiannya.',
     'このページは新しい実験のテンプレートです。フォルダーをコピーし、モデル、予想、テキストを置き換え、セクションの順序はそのままにしてください。',
   ],
   'All modules': ['Semua modul', 'すべてのモジュール'],

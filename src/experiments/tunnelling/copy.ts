@@ -19,7 +19,7 @@ const copy: CopyDictionary = {
     '高すぎる坂に向けて転がしたボールは戻ってきます。電子がそうならない理由はあるでしょうか。',
   ],
   'Lock in a prediction, set the electron’s energy and the barrier’s height and width, and release the packet.': [
-    'Kunci ramalan, atur energi elektron serta tinggi dan lebar penghalang, lalu lepaskan paketnya.',
+    'Kunci prediksi, atur energi elektron serta tinggi dan lebar penghalang, lalu lepaskan paketnya.',
     '予想を確定してから、電子のエネルギーと障壁の高さ・幅を決め、パケットを放ちましょう。',
   ],
   'Why does a small change in the barrier’s width change the transmission so much?': [
@@ -97,12 +97,12 @@ const copy: CopyDictionary = {
   ],
   'All modules': ['Semua modul', 'すべてのモジュール'],
   // Hints
-  'Set the energy below the barrier’s height to test this prediction.': ['Atur energi di bawah tinggi penghalang untuk menguji ramalan ini.', 'この予想を確かめるには、エネルギーを障壁の高さより低くしましょう。'],
+  'Set the energy below the barrier’s height to test this prediction.': ['Atur energi di bawah tinggi penghalang untuk menguji prediksi ini.', 'この予想を確かめるには、エネルギーを障壁の高さより低くしましょう。'],
   'Too little got through to see: try a thinner or lower barrier.': ['Terlalu sedikit yang menembus untuk terlihat: coba penghalang yang lebih tipis atau lebih rendah.', '通り抜けた量が少なすぎて見えません。もっと薄いか低い障壁を試しましょう。'],
   'Now run 1 eV against a 2 eV barrier 0.3 nm wide.': ['Sekarang jalankan 1 eV terhadap penghalang 2 eV selebar 0,3 nm.', '次は 1 eV で、高さ 2 eV、幅 0.3 nm の障壁を試しましょう。'],
   'Now run 1 eV against a 2 eV barrier 0.6 nm wide.': ['Sekarang jalankan 1 eV terhadap penghalang 2 eV selebar 0,6 nm.', '次は 1 eV で、高さ 2 eV、幅 0.6 nm の障壁を試しましょう。'],
   'Now run 1 eV against a 4 eV barrier 0.3 nm wide.': ['Sekarang jalankan 1 eV terhadap penghalang 4 eV selebar 0,3 nm.', '次は 1 eV で、高さ 4 eV、幅 0.3 nm の障壁を試しましょう。'],
-  'Set 3 eV against a 2 eV barrier 0.3 nm wide to test this prediction.': ['Atur 3 eV terhadap penghalang 2 eV selebar 0,3 nm untuk menguji ramalan ini.', 'この予想を確かめるには、3 eV で高さ 2 eV、幅 0.3 nm の障壁にしましょう。'],
+  'Set 3 eV against a 2 eV barrier 0.3 nm wide to test this prediction.': ['Atur 3 eV terhadap penghalang 2 eV selebar 0,3 nm untuk menguji prediksi ini.', 'この予想を確かめるには、3 eV で高さ 2 eV、幅 0.3 nm の障壁にしましょう。'],
   'Now run 3 eV against a 2 eV barrier 0.3 nm wide.': ['Sekarang jalankan 3 eV terhadap penghalang 2 eV selebar 0,3 nm.', '次は 3 eV で、高さ 2 eV、幅 0.3 nm の障壁を試しましょう。'],
   'Now run 3 eV against a 2 eV barrier 0.6 nm wide.': ['Sekarang jalankan 3 eV terhadap penghalang 2 eV selebar 0,6 nm.', '次は 3 eV で、高さ 2 eV、幅 0.6 nm の障壁を試しましょう。'],
   // Meaning

@@ -22,7 +22,7 @@ const copy: CopyDictionary = {
     'Bola yang dilempar di ruang hampa tetap berukuran sama. Adakah alasan paket gelombang elektron tidak demikian?',
     '何もない空間に投げたボールは大きさを保ちます。電子の波束がそうならない理由はあるでしょうか。',
   ],
-  'Lock in a prediction, choose the energy and the starting width, and release the packet.': ['Kunci ramalan, pilih energi dan lebar awal, lalu lepaskan paketnya.', '予想を確定し、エネルギーと最初の幅を選んで、パケットを放ちましょう。'],
+  'Lock in a prediction, choose the energy and the starting width, and release the packet.': ['Kunci prediksi, pilih energi dan lebar awal, lalu lepaskan paketnya.', '予想を確定し、エネルギーと最初の幅を選んで、パケットを放ちましょう。'],
   'Why does squeezing the packet at the start make it spread faster?': ['Mengapa memampatkan paket di awal membuatnya menyebar lebih cepat?', '最初にパケットを狭くすると、速く広がるのはなぜでしょうか。'],
   'Commit to an answer first. The solver is deterministic, so each explanation unlocks as soon as a complete run tests it.': [
     'Tentukan jawaban terlebih dahulu. Pemecah numeriknya deterministik, jadi setiap penjelasan terbuka begitu satu kali jalan yang lengkap mengujinya.',
@@ -90,7 +90,7 @@ const copy: CopyDictionary = {
   'Start with a narrower packet, 1.0 nm wide or less, so the change is easy to see.': ['Mulailah dengan paket yang lebih sempit, selebar 1,0 nm atau kurang, agar perubahannya mudah terlihat.', '変化が見やすいように、幅 1.0 nm 以下の狭いパケットから始めましょう。'],
   'Now release a packet 0.5 nm wide.': ['Sekarang lepaskan paket selebar 0,5 nm.', '次は幅 0.5 nm のパケットを放ちましょう。'],
   'Now release a packet 1.5 nm wide.': ['Sekarang lepaskan paket selebar 1,5 nm.', '次は幅 1.5 nm のパケットを放ちましょう。'],
-  'Set the energy to 2 eV to test this prediction.': ['Atur energi ke 2 eV untuk menguji ramalan ini.', 'この予想を確かめるには、エネルギーを 2 eV にしましょう。'],
+  'Set the energy to 2 eV to test this prediction.': ['Atur energi ke 2 eV untuk menguji prediksi ini.', 'この予想を確かめるには、エネルギーを 2 eV にしましょう。'],
   // Meaning
   'In this simulation, a free packet’s centre moves steadily while its width grows, and a narrower packet grows faster.': [
     'Dalam simulasi ini, pusat paket bebas bergerak dengan tetap sementara lebarnya bertambah, dan paket yang lebih sempit membesar lebih cepat.',
