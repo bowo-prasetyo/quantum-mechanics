@@ -147,9 +147,9 @@ const copy: CopyDictionary = {
     'Di dalam dinding, tempat V₀ lebih besar daripada E, fungsi gelombang meluruh alih-alih berosilasi. Diukur dari pusat sumur yang setengah lebarnya a = L/2, keadaan dengan simetri genap adalah:',
     'V₀ が E より大きい壁の中では、波動関数は振動せずに減衰します。半幅 a = L/2 の井戸の中心から測ると、偶の対称性をもつ状態は次のとおりです：',
   ],
-  'The wave function and its slope must match at the walls. That allows only certain energies, the solutions of:': [
-    'Fungsi gelombang dan kemiringannya harus bersambung di dinding. Hal itu hanya mengizinkan energi tertentu, yaitu penyelesaian dari:',
-    '波動関数とその傾きは壁でつながらなければなりません。そのため、次の式の解となる特定のエネルギーだけが許されます：',
+  'The wave function and its slope must match at the walls. That allows only certain energies: for a state with even symmetry, the solutions of the first equation; for one with odd symmetry, of the second:': [
+    'Fungsi gelombang dan kemiringannya harus bersambung di dinding. Hal itu hanya mengizinkan energi tertentu: untuk keadaan bersimetri genap, penyelesaian persamaan pertama; untuk keadaan bersimetri ganjil, penyelesaian persamaan kedua:',
+    '波動関数とその傾きは壁でつながらなければなりません。そのため特定のエネルギーだけが許されます。偶の対称性をもつ状態では 1 つ目の式の解、奇の対称性をもつ状態では 2 つ目の式の解です：',
   ],
   'How many states a finite well holds': ['Berapa banyak keadaan yang ditampung sumur terhingga', '有限の井戸がもつ状態の数'],
   'With z = ka and the well’s strength z₀ = a√(2mV₀)/ħ, the matching conditions become equations in z alone. State n has its z between (n − 1)π/2 and nπ/2, and exists only if z₀ is greater than (n − 1)π/2:': [

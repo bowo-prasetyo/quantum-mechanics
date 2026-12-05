@@ -368,8 +368,8 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
           <h3>{{ tx('Amplitudes add, then square') }}</h3>
           <p>{{ tx('An electron of momentum p has wavelength λ = h/p. Each slit contributes an amplitude; the probability of landing at x is the squared magnitude of their sum, which has a cross term that makes the stripes:') }}</p>
           <MathFormula display tex="\lambda = \frac{h}{p} = \frac{h}{\sqrt{2mK}}, \qquad P(x) = |\psi_1 + \psi_2|^2 = |\psi_1|^2 + |\psi_2|^2 + 2\,\mathrm{Re}\left(\psi_1^{*}\psi_2\right)" />
-          <p>{{ tx('With the slit recorded, the alternatives are distinguishable and the cross term is gone:') }}</p>
-          <MathFormula display tex="P_{\text{which-path}}(x) = |\psi_1|^2 + |\psi_2|^2" />
+          <p>{{ tx('With the slit recorded, the alternatives are distinguishable, and the probability P′(x) has no cross term:') }}</p>
+          <MathFormula display tex="P'(x) = |\psi_1|^2 + |\psi_2|^2" />
           <h3>{{ tx('Electrons scattered by a crystal') }}</h3>
           <p>{{ tx('Electrons that meet a crystal head on are scattered by its rows of atoms. A beam leaves wherever the waves from neighbouring rows, d apart, differ in path by one wavelength: the rule that also places the stripes. For Davisson and Germer’s 54-volt beam:') }}</p>
           <MathFormula display :tex="`d\\sin\\theta = \\lambda = \\frac{h}{\\sqrt{2meV}}, \\qquad ${texNumber(ROW_SPACING_WIDE, 3)}\\,\\text{\\AA} \\times \\sin ${texNumber(BEAM_54_VOLT.colatitude, 2)}^{\\circ} = ${texNumber(COMPARED_54_VOLT.measured, 3)}\\,\\text{\\AA}, \\qquad \\frac{h}{\\sqrt{2me \\cdot ${texNumber(BEAM_54_VOLT.potential, 2)}\\,\\text{V}}} = ${texNumber(COMPARED_54_VOLT.predicted, 3)}\\,\\text{\\AA}`" />
@@ -386,7 +386,7 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
           <MathFormula display tex="\chi^2 = \sum_b \frac{(N_b - N q_b)^2}{N q_b}, \qquad \chi^2 > \chi^2_{0.95}(B - 1)" />
           <h3>{{ tx('De Broglie’s wavelength in 1927') }}</h3>
           <p>{{ txf('Davisson and Germer wrote de Broglie’s wavelength as λ = (150/V)^½ Å. Today’s exact constants give a wavelength {percent} % longer, too little to change the comparison:', { percent: fixed(unitDifference, 2) }) }}</p>
-          <MathFormula display :tex="`\\lambda = \\frac{h}{\\sqrt{2meV}} = \\frac{${texNumber(unitConstant, 4)}}{\\sqrt{V/\\text{volt}}}\\,\\text{\\AA}, \\qquad \\sqrt{150} = ${texNumber(Math.sqrt(150), 4)}`" />
+          <MathFormula display :tex="`\\lambda = \\frac{h}{\\sqrt{2meV}} = \\frac{${texNumber(unitConstant, 4)}}{\\sqrt{V/(1\\,\\text{V})}}\\,\\text{\\AA}, \\qquad \\sqrt{150} = ${texNumber(Math.sqrt(150), 4)}`" />
           <h3>{{ tx('A spread of speeds blurs the side peaks') }}</h3>
           <p>{{ txf('A first-order peak lands at a distance inversely proportional to the speed, while the straight-through peak does not depend on it. Speeds from {slow} to {fast} m/s, where the authors’ fit is above half its maximum, spread the first-order peaks from {near} to {far} µm, so the side peaks are smeared and the central one is not:', {
             slow: formatNumber(Math.round(HALF_MAXIMUM_SPEEDS.slow)), fast: formatNumber(Math.round(HALF_MAXIMUM_SPEEDS.fast)), near: fixed(band.near, 1), far: fixed(band.far, 1),

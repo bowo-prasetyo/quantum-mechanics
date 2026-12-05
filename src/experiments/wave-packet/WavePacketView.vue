@@ -254,7 +254,7 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
         <h2 id="maths-title"><span class="step-no">3</span> {{ section('experiment.section.mathematics') }}</h2>
         <h3>{{ tx('How fast a packet spreads') }}</h3>
         <p>{{ tx('A free Gaussian packet keeps its shape but grows. The narrower it starts, the larger the second term, and the faster it grows:') }}</p>
-        <MathFormula display :tex="`\\sigma(t) = \\sigma_0\\sqrt{1 + \\left(\\frac{\\hbar t}{2m\\sigma_0^2}\\right)^2}, \\qquad \\sigma(${texNumber(DURATION, 2)}\\,\\text{fs}) = ${texNumber(exactWidth(width, DURATION), 3)}\\,\\text{nm for } \\sigma_0 = ${texNumber(width, 2)}\\,\\text{nm}`" />
+        <MathFormula display :tex="`\\sigma(t) = \\sigma_0\\sqrt{1 + \\left(\\frac{\\hbar t}{2m\\sigma_0^2}\\right)^2}, \\qquad \\sigma(${texNumber(DURATION, 2)}\\,\\text{fs}) = ${texNumber(exactWidth(width, DURATION), 3)}\\,\\text{nm} \\quad (\\sigma_0 = ${texNumber(width, 2)}\\,\\text{nm})`" />
         <template v-if="intermediate">
           <h3>{{ tx('The packet and its speeds') }}</h3>
           <p>{{ tx('The packet is a Gaussian envelope times a wave of wave number k₀. Its centre moves at the group velocity, twice the phase velocity of its crests:') }}</p>

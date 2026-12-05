@@ -83,7 +83,7 @@ The wave-packet grid keeps at least 30 points per wavelength at the highest ener
 
 1. Give it a `path` in `src/modules.ts` and add its route in `src/router.ts`; run `npm run docs:catalogue`.
 2. Copy `src/experiments/template/` (or the P1 page closest to yours) and rename. Replace the model (add engine functions under `src/physics/` with validation tests first), the predictions and their evidence rules, the Meaning statements and the text.
-3. Translate: prediction text in `src/i18n/experiment-content.ts`, page text in the page's `copy.ts`. The completeness tests and both audits tell you what is missing.
+3. Translate: prediction text in `src/i18n/experiment-content.ts`, page text in the page's `copy.ts`. The completeness tests and both audits tell you what is missing. Formulas hold symbols, not words ([family document](../product/FAMILY.md), principle 6): a word in a formula becomes a symbol defined in the text beside it ("the probability P′(x) has no cross term"), and a condition goes in brackets, `(L = 1\,\text{nm})`, not after *at* or *for*. Only unit symbols (nm, eV, fs, erg, statV…), abbreviations and operator names (sinc, erfc, Re) that Indonesian and Japanese texts also write unchanged may appear as text; the lists are in `src/formula-notation.testing.ts`.
 4. Run everything in [Before you push](../../CLAUDE.md#before-you-push).
 
 ## Tests that guard the structure
@@ -93,7 +93,8 @@ The wave-packet grid keeps at least 30 points per wavelength at the highest ener
 | `experiments/layout.test.ts` | Section order, collapsed Mathematics and Meaning, share links |
 | `experiments/meaning.test.ts` | The four kinds of statement |
 | `experiments/number-output.test.ts` | Share links read back in every language; TeX keeps English digits |
+| `formula-notation.test.ts` | No word in a TeX formula except the listed unit symbols, abbreviations and operator names |
 | `conventions.test.ts` | No inline translations, no `toFixed` in template text, randomness only from the seeded generator, a result kind on every page |
-| `i18n/*` | Key parity, catalogue and prediction translations, strict runtime audit |
+| `i18n/*` | Key parity, catalogue and prediction translations, strict runtime audit (formulas included) |
 | `scripts/audit-localization.mjs` | No English text written into a template |
 | `scripts/browser-smoke.mjs` | Real-browser checks and axe (WCAG 2.1 AA) in both themes and at phone and desktop widths |

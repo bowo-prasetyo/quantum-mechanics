@@ -79,9 +79,9 @@ const copy: CopyDictionary = {
     '障壁より高いエネルギーでは、qa が π の整数倍のとき sin(qa) は 0 になります。両端で反射した波が打ち消し合い、すべてが通り抜けます。',
   ],
   'A packet, not a single wave': ['Sebuah paket, bukan satu gelombang', '1 つの波ではなく波束'],
-  'The packet is a superposition of waves with a spread of wave numbers, so the probability that it gets through is the exact T averaged over them. This average is what the solver is compared with:': [
-    'Paket adalah superposisi gelombang dengan sebaran bilangan gelombang, sehingga peluang paket menembus adalah T eksak yang dirata-ratakan atas gelombang-gelombang itu. Rata-rata inilah yang dibandingkan dengan pemecah numerik:',
-    '波束は波数に広がりをもつ波の重ね合わせなので、通り抜ける確率はそれらで平均した厳密な T になります。数値計算と比べるのはこの平均です。',
+  'The packet is a superposition of waves with a spread of wave numbers, so the probability that it gets through is the exact T averaged over them, T̄. This average is what the solver is compared with:': [
+    'Paket adalah superposisi gelombang dengan sebaran bilangan gelombang, sehingga peluang paket menembus adalah T eksak yang dirata-ratakan atas gelombang-gelombang itu, T̄. Rata-rata inilah yang dibandingkan dengan pemecah numerik:',
+    '波束は波数に広がりをもつ波の重ね合わせなので、通り抜ける確率はそれらで平均した厳密な T、すなわち T̄ になります。数値計算と比べるのはこの平均です。',
   ],
   'The solver uses Crank–Nicolson steps of {dt} fs on a grid with {dx} nm between points, which keeps it within 2 % of the average at every setting on the sliders. The difference is largest when the energy is close to the barrier’s height and the barrier is wide: there the transmission changes fastest with energy, and on a grid each wave carries slightly less energy than it would in continuous space.': [
     'Pemecah numerik memakai langkah Crank–Nicolson sebesar {dt} fs pada kisi dengan jarak antartitik {dx} nm, yang menjaganya dalam 2 % dari rata-rata itu pada setiap pengaturan penggeser. Selisihnya paling besar ketika energi mendekati tinggi penghalang dan penghalangnya lebar: di sana transmisi berubah paling cepat terhadap energi, dan pada kisi setiap gelombang membawa energi sedikit lebih kecil daripada di ruang kontinu.',

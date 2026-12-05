@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Formulas: symbols, not words
+
+- The family rule is applied. Fourteen English words in seven formulas become symbols defined in translated text beside them, or move into that text:
+  - **Double slit:** *P*<sub>which-path</sub> becomes *P*′, "the probability P′(x) has no cross term". In de Broglie's 1927 wavelength, *V*/volt becomes *V*/(1 V).
+  - **Particle in a box:** *(even states)* and *(odd states)* move into the sentence before the two matching conditions, and *eV at L = …* becomes *eV (L = …)*.
+  - **Tunnelling:** *T*<sub>packet</sub> becomes *T̄*, named in the text as the averaged *T*.
+  - **Wave packet:** *nm for σ₀ = …* becomes *nm (σ₀ = …)*.
+  - **Blackbody:** *B*<sub>λ</sub><sup>classical</sup> becomes *B̃*<sub>λ</sub>, named in the text with the Rayleigh–Jeans law, and *as hf ≪ kT* becomes *(hf ≪ kT)*.
+  - **Photoelectric:** Millikan's *statvolt* is written with its unit symbol, statV.
+- `src/formula-notation.test.ts` reads every TeX formula and fails on any word that is not a unit symbol (nm, eV, fs, erg, esu, statV…), an abbreviation or an operator name (sinc, erfc, Re). The lists are in `src/formula-notation.testing.ts`.
+- The runtime localization audit now reads formulas too. It skipped them before, so a word in a formula never failed it. Unit symbols and operator names from the same lists pass.
+
 ### Formulas hold symbols, not words
 
 - Principle 6 of the [family document](docs/product/FAMILY.md), *The same languages*, gains a rule for all three apps (agreed: the product owner's decision, December 2026): a formula reads the same in every language, so a word in it becomes a symbol defined in translated text beside the formula, or moves into that text; standard abbreviations such as GR, max and min may stay, and each app's tests fail on any other word in a formula. The same text is added in Physica and Glass Qubit. Documents only: Quantica's few English formula words (*classical*, *packet*, *eV at*, *nm for*, *volt*) and the audit that checks formulas change in a later pull request.
