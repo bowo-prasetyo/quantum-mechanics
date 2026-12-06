@@ -30,3 +30,11 @@ export type GlassQubitLesson = 'bloch-sphere' | 'bell-pair' | 'correlation-vs-en
 export function glassQubitLessonUrl(lesson: GlassQubitLesson, locale: Locale): string {
   return `${sisterAppUrl('glassQubit', locale)}#/lessons/${lesson}`
 }
+
+/**
+ * Instruments, the page that lists all the product owner's apps
+ * (docs/product/FAMILY.md, "How they connect"). Linked once, from the footer,
+ * with no tracking parameters. The page is in English only, so its link
+ * carries no language.
+ */
+export const INSTRUMENTS = { name: 'Instruments', url: 'https://bowo-prasetyo.github.io/projects/' } as const

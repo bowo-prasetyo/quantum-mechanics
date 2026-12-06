@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Instruments
+
+- **The footer links to Instruments,** the page that lists all the product owner's apps: "Instruments, all apps by Bowo Prasetyo", after the sister apps, with a small dial (Instruments' mark) in the text colour, in English, Indonesian and Japanese. The link is plain, with no tracking or language parameters, since the page is in English only. The [family document](docs/product/FAMILY.md) records it under *How they connect*, with the same text as in Physica and Glass Qubit. `src/family.test.ts` checks the address.
+
 ### Indonesian: the same terms as Glass Qubit
 
 - **Probability is *probabilitas*, and an expectation value *nilai harapan*,** as in Glass Qubit (the product owner's decision, December 2026). Quantica wrote *peluang* (about 100 texts) and *nilai harap* (8). *Probability density* becomes *rapat probabilitas*. The [Indonesian glossary](docs/engineering/glossary-id.md) records the new terms, so the glossary test fails on the old ones, and [the guide](docs/engineering/INTERNATIONALIZATION.md) asks that a term changed in one app be changed in the others.
