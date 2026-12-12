@@ -5,7 +5,7 @@ import { router } from '@/router'
 import { setLocale, SUPPORTED_LOCALES } from '@/i18n'
 import { getLocalizedExperiment } from '@/i18n/home-catalog'
 import { experimentPages, TEMPLATE_EXPERIMENT } from '@/modules'
-import { documentTitle } from './documentTitle'
+import { documentTitle } from './documentHead'
 
 window.scrollTo = (() => undefined) as typeof window.scrollTo
 

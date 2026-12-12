@@ -1,8 +1,9 @@
 import { watch } from 'vue'
-import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router'
+import { createRouter, type RouteRecordRaw } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
-import { locale } from '@/i18n'
-import { documentTitle } from '@/documentTitle'
+import { addressLanguage, locale } from '@/i18n'
+import { createLanguageHistory } from '@/addressHistory'
+import { applyDocumentHead, documentHead } from '@/documentHead'
 import { TEMPLATE_EXPERIMENT } from '@/modules'
 
 /**
@@ -18,7 +19,8 @@ const template: RouteRecordRaw[] = TEMPLATE_ENABLED
   : []
 
 export const router = createRouter({
-  history: createWebHashHistory(),
+  // Each page has an address of its own in each language (src/addresses.ts).
+  history: createLanguageHistory(import.meta.env.BASE_URL, addressLanguage),
   routes: [
     { path: '/', name: 'home', component: HomeView },
     // Each built experiment adds its route here, at the path modules.ts gives it.
@@ -41,11 +43,11 @@ export const router = createRouter({
   },
 })
 
-function updateDocumentTitle(): void {
+function updateDocumentHead(): void {
   const { path } = router.currentRoute.value
-  document.title = documentTitle(path, locale.value)
+  applyDocumentHead(document, documentHead(path, locale.value, addressLanguage.value))
 }
 
-router.afterEach(updateDocumentTitle)
-// Keep the title in the selected language when it changes without navigation.
-watch(locale, updateDocumentTitle)
+router.afterEach(updateDocumentHead)
+// Keep the head in the selected language when it changes without navigation.
+watch([locale, addressLanguage], updateDocumentHead)

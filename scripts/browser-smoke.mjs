@@ -17,7 +17,14 @@ const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
 const axe = require('axe-core')
 
-const baseUrl = process.env.SMOKE_URL ?? 'http://127.0.0.1:4173/'
+// Where the preview serves the build (vite.config.ts: base).
+const baseUrl = process.env.SMOKE_URL ?? 'http://127.0.0.1:4173/quantum-mechanics/'
+/** A page's default address (src/addresses.ts): /classical/photoelectric?level=advanced → …/classical/photoelectric/?level=advanced. */
+const at = (route) => {
+  const [path, query] = route.split('?')
+  const page = path.replace(/^\/+|\/+$/g, '')
+  return `${baseUrl}${page ? `${page}/` : ''}${query ? `?${query}` : ''}`
+}
 const routes = [
   { path: '/', experiment: false },
   { path: '/template', experiment: true },
@@ -43,7 +50,7 @@ try {
     const errors = []
     page.on('pageerror', (error) => errors.push(error.message))
     page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
-    await page.goto(`${baseUrl}#${route.path}`, { waitUntil: 'domcontentloaded' })
+    await page.goto(at(route.path), { waitUntil: 'domcontentloaded' })
     await page.locator('main h1').first().waitFor({ state: 'visible', timeout: 15000 })
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {})
 
@@ -58,7 +65,7 @@ try {
 
     if (route.path === '/template') {
       // Play the acceptance scenario: predict, collect too few events, then enough.
-      await page.goto(`${baseUrl}#/template?p=0.7&seed=42&level=beginner`)
+      await page.goto(at('/template?p=0.7&seed=42&level=beginner'))
       await page.locator('article.prediction').nth(1).waitFor()
       const card = page.locator('article.prediction').nth(1)
       await card.locator('input[value="near"]').check()
@@ -74,7 +81,7 @@ try {
 
     if (route.path === '/duality/double-slit') {
       // Predict, send too few electrons, then enough: the explanation unlocks.
-      await page.goto(`${baseUrl}#/duality/double-slit?energy=200&separation=270&slits=both&seed=42&level=beginner`)
+      await page.goto(at('/duality/double-slit?energy=200&separation=270&slits=both&seed=42&level=beginner'))
       const card = page.locator('article.prediction').first()
       await card.waitFor()
       await card.locator('input[value="stripes"]').check()
@@ -88,7 +95,7 @@ try {
 
     if (route.path === '/classical/photoelectric') {
       // Predict, then show Millikan's measurements: the explanation unlocks and the data are drawn.
-      await page.goto(`${baseUrl}#/classical/photoelectric?level=advanced`)
+      await page.goto(at('/classical/photoelectric?level=advanced'))
       const card = page.locator('article.prediction').nth(3)
       await card.waitFor()
       await card.locator('input[value="line"]').check()
@@ -108,6 +115,26 @@ try {
     assert.deepEqual(errors, [], `${label}: no errors in the console`)
     await page.close()
     process.stdout.write(`PASS ${label}\n`)
+  }
+
+  // Addresses (docs/engineering/ADDRESSES.md): a page built in a language opens in it,
+  // a default address follows the saved choice, and old links land on their new address.
+  const addresses = [
+    { url: `${baseUrl}ja/spin/stern-gerlach/`, stored: 'id', lang: 'ja', path: '/quantum-mechanics/ja/spin/stern-gerlach/' },
+    { url: `${baseUrl}spin/stern-gerlach/`, stored: 'id', lang: 'id', path: '/quantum-mechanics/spin/stern-gerlach/' },
+    { url: `${baseUrl}?lang=ja#/systems/tunnelling?level=advanced`, lang: 'ja', path: '/quantum-mechanics/ja/systems/tunnelling/?level=advanced' },
+    { url: `${baseUrl}#/duality/double-slit`, lang: 'en', path: '/quantum-mechanics/duality/double-slit/' },
+  ]
+  for (const address of addresses) {
+    const context = await browser.newContext({ locale: 'en-US' })
+    if (address.stored) await context.addInitScript((stored) => localStorage.setItem('qm-locale', stored), address.stored)
+    const page = await context.newPage()
+    await page.goto(address.url)
+    await page.locator('main h1').first().waitFor({ state: 'visible', timeout: 15000 })
+    await page.waitForFunction((path) => location.pathname + location.search === path, address.path, { timeout: 5000 })
+    assert.equal(await page.locator('html').getAttribute('lang'), address.lang, `${address.url}: page language`)
+    await context.close()
+    process.stdout.write(`PASS ${address.url}\n`)
   }
 } finally {
   await browser.close()

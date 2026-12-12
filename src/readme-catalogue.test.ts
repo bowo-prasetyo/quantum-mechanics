@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { pageAddress } from './addresses'
 import { IMPLEMENTED_EXPERIMENTS, MODULES } from './modules'
 
 /**
@@ -11,7 +12,6 @@ import { IMPLEMENTED_EXPERIMENTS, MODULES } from './modules'
 const README = join(__dirname, '..', 'README.md')
 const START = '<!-- catalogue:start (generated from src/modules.ts by `npm run docs:catalogue`; do not edit by hand) -->'
 const END = '<!-- catalogue:end -->'
-const SITE = 'https://bowo-prasetyo.github.io/quantum-mechanics/'
 
 const NUMBER_WORDS = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 const inWords = (n: number) => NUMBER_WORDS[n] ?? String(n)
@@ -27,7 +27,7 @@ export function catalogueMarkdown(): string {
   for (const module of MODULES) {
     lines.push('', `**Module ${module.number} · ${module.title}.** ${module.role}`, '')
     for (const experiment of module.experiments) {
-      const title = experiment.path ? `[${experiment.title}](${SITE}#${experiment.path})` : `${experiment.title} (planned)`
+      const title = experiment.path ? `[${experiment.title}](${pageAddress(experiment.path)})` : `${experiment.title} (planned)`
       lines.push(`- ${title}: ${experiment.summary}`)
     }
   }
