@@ -32,34 +32,34 @@ Ten of the eleven planned experiments built, across eight modules.
 
 **Module 1 · The breakdown of classical physics.** Observations that classical physics cannot explain, and the quantised energy that does.
 
-- [Photoelectric effect](https://bowo-prasetyo.github.io/quantum-mechanics/#/classical/photoelectric): Shine light of different colours and brightness on a metal. Which light ejects electrons, and how fast do they leave?
-- [Blackbody radiation](https://bowo-prasetyo.github.io/quantum-mechanics/#/classical/blackbody): Heat an object and compare the light it gives off with what classical physics predicts.
+- [Photoelectric effect](https://bowo-prasetyo.github.io/quantum-mechanics/classical/photoelectric/): Shine light of different colours and brightness on a metal. Which light ejects electrons, and how fast do they leave?
+- [Blackbody radiation](https://bowo-prasetyo.github.io/quantum-mechanics/classical/blackbody/): Heat an object and compare the light it gives off with what classical physics predicts.
 
 **Module 2 · Wave–particle duality.** Single detection events that build an interference pattern, for light and for matter.
 
-- [Double-slit experiment](https://bowo-prasetyo.github.io/quantum-mechanics/#/duality/double-slit): Send electrons through two slits one at a time and watch where each one lands. Does a pattern appear?
+- [Double-slit experiment](https://bowo-prasetyo.github.io/quantum-mechanics/duality/double-slit/): Send electrons through two slits one at a time and watch where each one lands. Does a pattern appear?
 
 **Module 3 · The wave function.** A state that predicts probabilities: amplitude, phase, superposition and the Schrödinger equation.
 
-- [Wave-packet evolution](https://bowo-prasetyo.github.io/quantum-mechanics/#/wave-function/wave-packet): Release a quantum particle and follow its wave function. Does it keep the same width as it moves?
+- [Wave-packet evolution](https://bowo-prasetyo.github.io/quantum-mechanics/wave-function/wave-packet/): Release a quantum particle and follow its wave function. Does it keep the same width as it moves?
 
 **Module 4 · Quantum systems and energy.** What the Schrödinger equation implies: bound states, quantised energies and tunnelling.
 
-- [Particle in a box](https://bowo-prasetyo.github.io/quantum-mechanics/#/systems/particle-in-a-box): Trap a particle between two walls. Which energies can it have, and what happens when the box gets narrower?
-- [Quantum tunnelling](https://bowo-prasetyo.github.io/quantum-mechanics/#/systems/tunnelling): Send a particle at a barrier higher than its energy. Can it be found on the other side?
-- [Harmonic oscillator](https://bowo-prasetyo.github.io/quantum-mechanics/#/systems/harmonic-oscillator): A particle held by a spring-like force: why are its energy levels equally spaced, and why is the lowest one not zero?
+- [Particle in a box](https://bowo-prasetyo.github.io/quantum-mechanics/systems/particle-in-a-box/): Trap a particle between two walls. Which energies can it have, and what happens when the box gets narrower?
+- [Quantum tunnelling](https://bowo-prasetyo.github.io/quantum-mechanics/systems/tunnelling/): Send a particle at a barrier higher than its energy. Can it be found on the other side?
+- [Harmonic oscillator](https://bowo-prasetyo.github.io/quantum-mechanics/systems/harmonic-oscillator/): A particle held by a spring-like force: why are its energy levels equally spaced, and why is the lowest one not zero?
 
 **Module 5 · Measurement and uncertainty.** The Born rule tested: probabilities of outcomes, expectation values and the spreads of results.
 
-- [Measurement and uncertainty](https://bowo-prasetyo.github.io/quantum-mechanics/#/measurement/uncertainty): Measure position or momentum on many identically prepared particles. How are the spreads of the results related?
+- [Measurement and uncertainty](https://bowo-prasetyo.github.io/quantum-mechanics/measurement/uncertainty/): Measure position or momentum on many identically prepared particles. How are the spreads of the results related?
 
 **Module 6 · Angular momentum and spin.** Quantised outcomes with no classical counterpart, measured along different axes.
 
-- [Stern–Gerlach experiment](https://bowo-prasetyo.github.io/quantum-mechanics/#/spin/stern-gerlach): Send atoms through a magnet and measure their spin along different axes. How many outcomes appear?
+- [Stern–Gerlach experiment](https://bowo-prasetyo.github.io/quantum-mechanics/spin/stern-gerlach/): Send atoms through a magnet and measure their spin along different axes. How many outcomes appear?
 
 **Module 7 · Composite systems and entanglement.** Correlations between two particles that no properties fixed in advance can produce.
 
-- [Bell test](https://bowo-prasetyo.github.io/quantum-mechanics/#/entanglement/bell-test): Measure pairs of particles at angles you choose. Can properties fixed in advance explain the correlations?
+- [Bell test](https://bowo-prasetyo.github.io/quantum-mechanics/entanglement/bell-test/): Measure pairs of particles at angles you choose. Can properties fixed in advance explain the correlations?
 
 **Module 8 · Atoms.** The theory explaining real matter: the energy levels and orbitals of atoms.
 
@@ -78,7 +78,7 @@ npm install
 npm run dev
 ```
 
-The development server includes the template experiment at `#/template`. Before pushing, run what CI runs:
+The development server includes the template experiment at `/template/`. Before pushing, run what CI runs:
 
 ```bash
 npm test

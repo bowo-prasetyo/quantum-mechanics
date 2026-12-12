@@ -21,14 +21,14 @@ A page's localizer (`createLocalizer` in `src/experiments/copy.ts`) returns the 
 
 When Quantica opens, it uses the first of (`initialLocale` in `src/i18n/locales.ts`; the start-up script in `index.html` follows the same order before the first paint):
 
-1. the language in the address: `?lang=en`, `?lang=id` or `?lang=ja`, as in `https://bowo-prasetyo.github.io/quantum-mechanics/?lang=id#/spin/stern-gerlach`;
+1. the language the address names: `/en/`, `/id/` or `/ja/` after `/quantum-mechanics/`, as in `https://bowo-prasetyo.github.io/quantum-mechanics/id/spin/stern-gerlach/` (or `?lang=id` in an old address);
 2. the learner's earlier choice in the language menu, stored in the browser as `qm-locale`;
 3. the browser's preferred languages, in order (`detectLocale`): any `id-…` is Indonesian, any `ja-…` Japanese, any `en-…` English;
 4. English.
 
-Choosing a language in the menu changes every page at once, sets `<html lang>` and the page description, saves the choice, and removes any `?lang=` from the address, so the choice sticks on the next visit. A language in the address is not saved. Nothing else about the learner is stored (CLAUDE.md, *Privacy*).
+Choosing a language in the menu changes every page at once, sets `<html lang>`, the title and the page description, and saves the choice. An address that names a language moves to the chosen one (`/ja/…` becomes `/id/…`); a default address stays as it is and follows the saved choice on the next visit. A language in the address is not saved. Nothing else about the learner is stored (CLAUDE.md, *Privacy*).
 
-**An address per language** ([family document](../product/FAMILY.md), principle 6). Each language has its own address, so a link from a sister app or a search engine can open Quantica in that language. Links to Physica and Glass Qubit carry the learner's language the same way (`src/family.ts`). For search engines, `index.html` lists the three addresses and the default with `hreflang` links, and `public/sitemap.xml` lists them too; `src/i18n/language-address.test.ts` checks both against `SITE_URL` and `SUPPORTED_LOCALES`. The page title is Quantica's name, the same in every language; the description (`meta.description`) is translated. Pages after `#` count as one page for a search engine, so only the start page in each language is listed; making each experiment findable would need a change of address.
+**An address per language** ([family document](../product/FAMILY.md), principle 6). Every page has an address in each language and a default one, and the build writes each address as a page of its own in its language, so a search engine finds every experiment in every language: [docs/engineering/ADDRESSES.md](ADDRESSES.md) explains the design. Each page's title and description follow its language (`src/documentHead.ts`); its head names its own address and its address in every language (`hreflang`), and the build writes `sitemap.xml`. Links to Physica and Glass Qubit carry the learner's language with `?lang=` (`src/family.ts`), which all three apps read.
 
 ## Writing translatable text
 
@@ -93,7 +93,7 @@ Adding an experiment: see [the architecture](ARCHITECTURE.md), *Adding an experi
 
 A fourth language touches the types that hold two translations, so it is a larger change than adding text:
 
-1. Add the code to `SUPPORTED_LOCALES` and `LOCALE_OPTIONS` (`src/i18n/locales.ts`), to `detectLocale`, to the start-up script in `index.html`, and its address to the `hreflang` links and `public/sitemap.xml`.
+1. Add the code to `SUPPORTED_LOCALES` and `LOCALE_OPTIONS` (`src/i18n/locales.ts`), to `detectLocale`, and to the start-up script in `index.html`. Its addresses, `hreflang` links and sitemap entries follow from `SUPPORTED_LOCALES`.
 2. Add its messages to `messages.ts`, and its catalogue to `home-catalog.ts`.
 3. Widen `CopyDictionary` (`src/experiments/copy.ts`) and the prediction translations (`experiment-content.ts`) to hold it, and translate every page.
 4. Add its number format (its tag in `intlLocales`, `src/i18n/formatters.ts`), and a glossary with the checked tables.

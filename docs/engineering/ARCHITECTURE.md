@@ -2,7 +2,7 @@
 
 > Describes the code as built in roadmap P0 and P1. Product decisions live in the [vision](../product/PRODUCT_VISION.md) and [roadmap](../product/CURRICULUM_ROADMAP.md); house rules in [CLAUDE.md](../../CLAUDE.md).
 
-The skeleton was copied once from Physica (Vue 3, TypeScript, Vite, hash routing, the shared page layout, translations and audits) and is independent from here on. Three things are new, because quantum outcomes are random: a seeded random engine, statistical prediction rules, and the four kinds of *Meaning* statement.
+The skeleton was copied once from Physica (Vue 3, TypeScript, Vite, routing, the shared page layout, translations and audits) and is independent from here on. Three things are new, because quantum outcomes are random: a seeded random engine, statistical prediction rules, and the four kinds of *Meaning* statement. Every page has an address of its own in each language, written as a page by the build ([ADDRESSES.md](ADDRESSES.md)).
 
 ## Layers
 
@@ -81,7 +81,7 @@ The wave-packet grid keeps at least 30 points per wavelength at the highest ener
 
 ## Adding an experiment
 
-1. Give it a `path` in `src/modules.ts` and add its route in `src/router.ts`; run `npm run docs:catalogue`.
+1. Give it a `path` in `src/modules.ts` and add its route in `src/router.ts`; run `npm run docs:catalogue`. The build then writes its page in every language and lists it in the sitemap.
 2. Copy `src/experiments/template/` (or the P1 page closest to yours) and rename. Replace the model (add engine functions under `src/physics/` with validation tests first), the predictions and their evidence rules, the Meaning statements and the text.
 3. Translate: prediction text in `src/i18n/experiment-content.ts`, page text in the page's `copy.ts`, using the terms in the [Indonesian](glossary-id.md) and [Japanese](glossary-ja.md) glossaries, and add both to `src/i18n/translation-corpus.testing.ts`. The completeness tests, the glossary test and both audits tell you what is missing or inconsistent; [the internationalization guide](INTERNATIONALIZATION.md) says how translation works. Formulas hold symbols, not words ([family document](../product/FAMILY.md), principle 6): a word in a formula becomes a symbol defined in the text beside it ("the probability P′(x) has no cross term"), and a condition goes in brackets, `(L = 1\,\text{nm})`, not after *at* or *for*. Only unit symbols (nm, eV, fs, erg, statV…), abbreviations and operator names (sinc, erfc, Re) that Indonesian and Japanese texts also write unchanged may appear as text; the lists are in `src/formula-notation.testing.ts`.
 4. Run everything in [Before you push](../../CLAUDE.md#before-you-push).
