@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Instruments in the learner's language
+
+- **The footer's link to Instruments opens it in the learner's language,** now that the page has an Indonesian and a Japanese version: `…/projects/id/` and `…/projects/ja/`, and `…/projects/` in English. It still carries no tracking or query parameters. The [family document](docs/product/FAMILY.md) says so, with the same text as in Physica and Glass Qubit. `src/family.test.ts` checks the address in every language.
+
 ### Every page findable, in every language
 
 - **Every page has an address of its own in each language, and the build writes each one as a page** (the product owner's request, December 2026: step 2 of making the translations findable). The Stern–Gerlach experiment in Japanese is `…/quantum-mechanics/ja/spin/stern-gerlach/`; `…/spin/stern-gerlach/` follows the learner's language. Until now a search engine saw one page per language, the start page; now it sees the home page and all ten experiments in English, Indonesian and Japanese (44 pages), each with its own title and description from the catalogue, its own address (`canonical`) and its address in every language (`hreflang`). The build writes them with `sitemap.xml` and a `404.html` (`scripts/prerender.mjs`, `src/prerender.ts`); the app mounts over the written page in the learner's language. [docs/engineering/ADDRESSES.md](docs/engineering/ADDRESSES.md) explains the design.
