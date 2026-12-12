@@ -7,6 +7,7 @@ import type { Locale } from './locales'
  */
 export const messages = {
   en: {
+    'meta.description': 'Interactive quantum physics experiments: predict, collect the evidence, then meet the mathematics.',
     'app.brand.homeLabel': 'Quantica home',
     'app.navigation.main': 'Main navigation',
     'app.footer.tagline': 'Open-source quantum physics experiments for learners',
@@ -115,6 +116,7 @@ export const messages = {
     'home.levelsIntro': 'Choose the mathematics you are comfortable with. Every level runs the same experiment; a higher level adds mathematics and questions, and no topic is hidden at a lower one.',
   },
   id: {
+    'meta.description': 'Eksperimen fisika kuantum interaktif: buat prediksi, kumpulkan bukti, lalu temui matematikanya.',
     'app.brand.homeLabel': 'Beranda Quantica',
     'app.navigation.main': 'Navigasi utama',
     'app.footer.tagline': 'Eksperimen fisika kuantum sumber terbuka untuk pelajar',
@@ -223,6 +225,7 @@ export const messages = {
     'home.levelsIntro': 'Pilih matematika yang Anda kuasai. Setiap tingkat menjalankan eksperimen yang sama; tingkat yang lebih tinggi menambahkan matematika dan pertanyaan, dan tidak ada topik yang disembunyikan di tingkat yang lebih rendah.',
   },
   ja: {
+    'meta.description': 'インタラクティブな量子物理の実験。予想し、証拠を集め、それから数学に出会います。',
     'app.brand.homeLabel': 'Quantica ホーム',
     'app.navigation.main': 'メインナビゲーション',
     'app.footer.tagline': '学習者のためのオープンソースの量子物理実験',

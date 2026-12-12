@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### An address per language
+
+- **Each language has its own address, for search engines and links** (agreed: the product owner's decision, December 2026; principle 6 of [the family document](docs/product/FAMILY.md) gains the rule, with the same text in Physica and Glass Qubit). `?lang=en`, `?lang=id` or `?lang=ja` opens Quantica in that language, before the saved choice and the browser's languages, as Glass Qubit already did; choosing a language in the menu removes it, so the choice sticks. `index.html` lists the three addresses and the default (`hreflang` links), `public/sitemap.xml` lists them for search engines, and the page description follows the language. The footer's link to Physica now carries the learner's language, as the links to Glass Qubit did. `src/i18n/language-address.test.ts` keeps the addresses, the start-up script and the app in step; [the internationalization guide](docs/engineering/INTERNATIONALIZATION.md) explains it. Until now a search engine saw only the English start page. Experiment pages are still not separately findable; that needs a change of address, which is a decision of its own.
+
 ### Instruments
 
 - **The footer links to Instruments,** the page that lists all the product owner's apps: "Instruments, all apps by Bowo Prasetyo", after the sister apps, with a small dial (Instruments' mark) in the text colour, in English, Indonesian and Japanese. The link is plain, with no tracking or language parameters, since the page is in English only. The [family document](docs/product/FAMILY.md) records it under *How they connect*, with the same text as in Physica and Glass Qubit. `src/family.test.ts` checks the address.
