@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### README status brought up to date
+
+- **The README's *Status* section said no experiment was built,** left over from the foundation stage, while its catalogue lists ten. It now points to the catalogue, which is generated from `src/modules.ts`, so it does not need a count of its own.
+
 ### Instruments in the learner's language
 
 - **The footer's link to Instruments opens it in the learner's language,** now that the page has an Indonesian and a Japanese version: `…/projects/id/` and `…/projects/ja/`, and `…/projects/` in English. It still carries no tracking or query parameters. The [family document](docs/product/FAMILY.md) says so, with the same text as in Physica and Glass Qubit. `src/family.test.ts` checks the address in every language.
