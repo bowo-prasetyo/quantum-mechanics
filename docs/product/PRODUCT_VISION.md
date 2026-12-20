@@ -116,6 +116,7 @@ A prediction about a random process is tested by statistics, so:
 - **A prediction counts as tested only when the run has resolved it.** Each statistical prediction states the evidence that decides it (for example, enough detections that the fringes are distinguishable from the no-interference pattern), and its explanation unlocks only when the run has reached that point.
 - **Feedback separates a wrong prediction from a small sample.** When the evidence is not yet decisive, the app says so and invites more runs; it never declares a learner wrong on noise.
 - **Sampling variation is shown, not hidden.** Measured frequencies are drawn with their expected spread around the predicted probabilities.
+- **The model's answer waits for the evidence too.** Beside a simulated sample, a model value that bears on an open prediction, such as an expected curve or a model probability, would answer it before the run does. It stays hidden until the evidence decides that prediction, and appears as soon as it does. Where no open prediction tests the setup, model values show as usual. The *Mathematics* section explains the results and may state them; it stays open, as reference, and asks to be read after the run.
 - **Runs are reproducible.** Every random run uses a seeded generator; a shared link carries the seed and replays the same events exactly; the tests use fixed seeds.
 
 ### 13. A simulation is never presented as a measurement

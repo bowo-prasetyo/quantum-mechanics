@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Model values wait for the evidence (rule)
+
+- **A new house rule and an addition to product principle 12:** beside a simulated sample, a model value that bears on an open prediction (an expected curve or distribution, a model probability, spread or score) stays hidden until the evidence decides that prediction. Until now the explanation waited for the evidence, but from Intermediate up four pages could show the model's answer beside the sample: Stern–Gerlach, Bell test, double slit and measurement uncertainty. Found while comparing Quantica with QuVis for the family paper. *Mathematics*, which explains the results and may state them, stays open as reference, and its heading will ask learners to open it after the run (the product owner's choice). This entry changes the rule only; the pages follow in a separate pull request.
+
 ### README status brought up to date
 
 - **The README's *Status* section said no experiment was built,** left over from the foundation stage, while its catalogue lists ten. It now points to the catalogue, which is generated from `src/modules.ts`, so it does not need a count of its own.
