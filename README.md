@@ -10,9 +10,9 @@ It is the third app in a family with [Physica](https://bowo-prasetyo.github.io/p
 
 ## Status
 
-The foundation (roadmap P0) is in place: the project skeleton, the engine's foundations with their validation tests, statistical prediction rules in the shared prediction cards, and the four kinds of *Meaning* statement. No learning experiment is built yet; a template experiment, available in development only, shows every shared part working together. The first four experiments are roadmap P1.
+The experiments listed under [Experiments](#experiments) are built, except those marked *planned*. Every one uses the shared foundation: the engine with its validation tests, statistical prediction rules in the shared prediction cards, and the four kinds of *Meaning* statement. A template experiment, available in development only, shows every shared part working together.
 
-The site is at https://bowo-prasetyo.github.io/quantum-mechanics/ and is published on every merge to `main`; until the first experiment is built, it shows the catalogue of planned experiments.
+The site is at https://bowo-prasetyo.github.io/quantum-mechanics/ and is published on every merge to `main`.
 
 The documents the code is written against, all agreed:
 
