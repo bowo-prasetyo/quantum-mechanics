@@ -26,7 +26,8 @@ import {
   ANGLE, COMBINATIONS, DEFAULTS, SOURCES, cardFromText, cardToText, isSource, measuredCorrelation, measuredS, modelCorrelations, sameSetup, sendPairs, spreadOfS, tally,
   type Angles, type Look, type PairRun, type Source,
 } from './model'
-import { PREDICTIONS, REQUIRED_PER_COMBINATION } from './predictions'
+import { PREDICTIONS, modelBearsOn, REQUIRED_PER_COMBINATION } from './predictions'
+import { modelMayShow, openPredictions } from '@/experiments/prediction'
 import {
   AGREEING_TRIALS, EXPECTED_S, MEASURED_S, MEASURED_S_SD, MEASUREMENT_HOURS, P_VALUE_COMPLETE, P_VALUE_CONVENTIONAL, SEPARATION_M, SPACELIKE_WINDOW_US, TRIALS, iValue,
 } from './published'
@@ -130,6 +131,10 @@ const model = computed(() => modelCorrelations(source.value, angles.value, card.
 const sMeasured = computed(() => measuredS(tallies.value))
 const sModel = computed(() => chsh(model.value))
 const sSpread = computed(() => spreadOfS(model.value, tallies.value))
+// Model values wait for the evidence: hidden while a prediction about this source is open.
+const open = computed(() => openPredictions(PREDICTIONS, looks.value, level.value))
+const modelShown = computed(() => modelMayShow(open.value, modelBearsOn(source.value, angles.value)))
+const boundShown = computed(() => modelMayShow(open.value, ['chsh']))
 const total = computed(() => runs.value.reduce((sum, run) => sum + run.pairs.length, 0))
 const aliceUp = computed(() => (pairs.value.length ? pairs.value.filter((p) => p.x === 1).length / pairs.value.length : null))
 const bobUp = computed(() => (pairs.value.length ? pairs.value.filter((p) => p.y === 1).length / pairs.value.length : null))
@@ -260,7 +265,7 @@ const firstRow = computed(() => rows.value[0]!)
               <tbody>
                 <tr v-for="row in rows" :key="row.names">
                   <th scope="row">{{ row.names }}</th><td>{{ formatNumber(row.alice) }}°, {{ formatNumber(row.bob) }}°</td><td>{{ formatNumber(row.pairs) }}</td><td>{{ formatNumber(row.same) }}</td>
-                  <td>{{ row.measured === null ? '—' : fixed(row.measured, 2) }}</td><td v-if="intermediate">{{ fixed(row.model, 2) }}</td><td>{{ row.aliceUp === null ? '—' : fixed(row.aliceUp, 2) }}</td>
+                  <td>{{ row.measured === null ? '—' : fixed(row.measured, 2) }}</td><td v-if="intermediate">{{ modelShown ? fixed(row.model, 2) : '—' }}</td><td>{{ row.aliceUp === null ? '—' : fixed(row.aliceUp, 2) }}</td>
                 </tr>
               </tbody>
             </table>
@@ -274,15 +279,16 @@ const firstRow = computed(() => rows.value[0]!)
             <div><span>{{ tx('Alice’s fraction of up, every combination') }}</span><strong>{{ aliceUp === null ? '—' : fixed(aliceUp, 2) }}</strong></div>
             <div><span>{{ tx('Bob’s fraction of up, every combination') }}</span><strong>{{ bobUp === null ? '—' : fixed(bobUp, 2) }}</strong></div>
             <template v-if="intermediate">
-              <div><span>{{ tx('Model score S') }}</span><strong>{{ fixed(sModel, 2) }}</strong></div>
-              <div><span>{{ tx('Expected spread of S, √(Σ(1 − E²)/n)') }}</span><strong>{{ sSpread === null ? '—' : fixed(sSpread, 2) }}</strong></div>
+              <div><span>{{ tx('Model score S') }}</span><strong>{{ modelShown ? fixed(sModel, 2) : '—' }}</strong></div>
+              <div><span>{{ tx('Expected spread of S, √(Σ(1 − E²)/n)') }}</span><strong>{{ sSpread === null || !modelShown ? '—' : fixed(sSpread, 2) }}</strong></div>
             </template>
             <template v-if="advanced">
-              <div><span>{{ tx('Largest score quantum mechanics allows, 2√2') }}</span><strong>{{ fixed(TSIRELSON_BOUND, 3) }}</strong></div>
+              <div><span>{{ tx('Largest score quantum mechanics allows, 2√2') }}</span><strong>{{ boundShown ? fixed(TSIRELSON_BOUND, 3) : '—' }}</strong></div>
               <div><span>{{ tx('Pairs per combination that decide the score at the best angles') }}</span><strong>{{ formatNumber(required) }}</strong></div>
             </template>
             <div class="wide"><span>{{ tx('Pairs with every source and setting') }}</span><strong>{{ formatNumber(total) }}</strong></div>
           </div>
+          <p v-if="intermediate && !(modelShown && (boundShown || !advanced))" class="small muted">{{ section('experiment.modelWaits') }}</p>
           <strong>{{ tx('Correlation against the angle between the analysers') }}</strong>
           <svg class="lab-plot" :viewBox="`0 0 ${W} 214`" role="img" :aria-label="correlationLabel">
             <line class="axis" :x1="corrX(0)" :y1="corrY(0)" :x2="corrX(180)" :y2="corrY(0)" />

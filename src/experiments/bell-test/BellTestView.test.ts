@@ -4,6 +4,7 @@ import { setLocale, type Locale } from '@/i18n'
 import { useLevel } from '@/composables/useLevel'
 import { localizePredictions } from '@/i18n/experiment-content'
 import { button, card, click, lockIn, mount, unmount } from '@/experiments/mount.testing'
+import { translate } from '@/i18n/messages'
 import { localizeBellTestText } from './copy'
 import { PREDICTIONS, REQUIRED_PER_COMBINATION } from './predictions'
 
@@ -83,5 +84,22 @@ describe('Bell test page', () => {
     expect(links.map((a) => a.textContent)).toEqual(['Glass Qubit · ベルペア', 'Glass Qubit · 相関はもつれではない'])
     const external = Array.from(root.querySelectorAll<HTMLAnchorElement>('a[href^="https://bowo-prasetyo.github.io/quantum-lab/"]'))
     expect(external).toHaveLength(2)
+  })
+
+  const readout = (root: HTMLElement, label: string) =>
+    Array.from(root.querySelectorAll('.readouts > div')).find((d) => d.querySelector('span')!.textContent === label)!.querySelector('strong')!.textContent
+
+  it.each<Locale>(['en', 'id', 'ja'])('keeps the model score hidden until the evidence decides the score prediction, in %s', async (locale) => {
+    setLocale(locale)
+    const root = await mount('/entanglement/bell-test?source=entangled&seed=2024&level=intermediate')
+    const model = localizeBellTestText('Model score S', locale)
+    const note = translate(locale, 'experiment.modelWaits')
+    expect(readout(root, model)).toBe('—')
+    expect(root.textContent).toContain(note)
+    await click(button(root, localizeBellTestText('Send 10 pairs', locale)))
+    expect(readout(root, model)).toBe('—')
+    await click(button(root, localizeBellTestText('Send 1000 pairs', locale)))
+    expect(readout(root, model)).not.toBe('—')
+    expect(root.textContent).not.toContain(note)
   })
 })

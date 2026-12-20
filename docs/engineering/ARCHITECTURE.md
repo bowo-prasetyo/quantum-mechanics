@@ -50,6 +50,8 @@ A prediction (`src/experiments/prediction.ts`) has an `evidence` function: a pur
 - `decidedWhenAll(tallies)` and `decidedByAny(tallies)` combine several `{events, required}` tallies: a prediction that compares two setups needs enough events in both, or one that either of two runs can settle.
 - `observedWhen(test)` is for deterministic predictions that one run settles.
 
+Model values wait for the evidence. Beside a simulated sample, a model value that bears on a prediction (an expected curve, a model probability, spread or score) stays hidden while that prediction is open: `openPredictions(predictions, runs, level)` lists the predictions shown at the learner's level and not yet decided, and `modelMayShow(open, bearsOn)` says whether a value may show. Each page's `predictions.ts` says which predictions its model values bear on for the current setup (`predictionsAt` on Stern–Gerlach, `modelBearsOn` on the Bell test, double slit and measurement uncertainty); a hidden value shows "—" with the note `experiment.modelWaits`. *Mathematics* is reference and stays open; its heading asks learners to open it after the run.
+
 ## Meaning and result kinds
 
 Each experiment's `meaning.ts` lists its statements in English with their kind; `MeaningStatements.vue` groups them in a fixed order, names each kind in words and line style (never colour alone), and translates them through the page's `copy.ts`. `meaning.test.ts` requires at least one observation and one prediction, and rejects interpretations written as settled fact. `ResultKind` labels every experiment view as a published measurement, exact model, numerical model or simulated sample.

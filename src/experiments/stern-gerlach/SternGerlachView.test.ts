@@ -4,6 +4,7 @@ import { setLocale, type Locale } from '@/i18n'
 import { useLevel } from '@/composables/useLevel'
 import { localizePredictions } from '@/i18n/experiment-content'
 import { button, card, click, lockIn, mount, unmount } from '@/experiments/mount.testing'
+import { translate } from '@/i18n/messages'
 import { localizeSternGerlachText } from './copy'
 import { PREDICTIONS, REQUIRED } from './predictions'
 
@@ -72,5 +73,29 @@ describe('Stern–Gerlach page', () => {
     expect(links.map((a) => a.getAttribute('href'))).toEqual(['https://bowo-prasetyo.github.io/quantum-lab/?lang=id#/lessons/bloch-sphere'])
     expect(links[0]!.textContent).toBe('Glass Qubit · Membaca bola Bloch')
     expect(links[0]!.closest('section')!.getAttribute('aria-labelledby')).toBe('meaning-title')
+  })
+
+  const readout = (root: HTMLElement, label: string) =>
+    Array.from(root.querySelectorAll('.readouts > div')).find((d) => d.querySelector('span')!.textContent === label)!.querySelector('strong')!.textContent
+
+  it.each<Locale>(['en', 'id', 'ja'])('keeps the model probability hidden until the evidence decides the prediction about this apparatus, in %s', async (locale) => {
+    setLocale(locale)
+    const root = await mount('/spin/stern-gerlach?setup=two&angle=60&seed=5&level=intermediate')
+    const model = localizeSternGerlachText('Model probability of up on the screen', locale)
+    const note = translate(locale, 'experiment.modelWaits')
+    expect(readout(root, model)).toBe('—')
+    expect(root.textContent).toContain(note)
+    await click(button(root, localizeSternGerlachText('Send 10 atoms', locale)))
+    expect(readout(root, model)).toBe('—')
+    // About half the atoms sent reach the screen: the first magnet's lower beam is blocked.
+    await click(button(root, localizeSternGerlachText('Send 100 atoms', locale)), Math.ceil((3 * REQUIRED.angle) / 100))
+    expect(readout(root, model)).not.toBe('—')
+    expect(root.textContent).not.toContain(note)
+  })
+
+  it('shows the model probability at once where no prediction tests the apparatus', async () => {
+    const root = await mount('/spin/stern-gerlach?setup=two&angle=45&seed=5&level=intermediate')
+    expect(readout(root, 'Model probability of up on the screen')).toBe('0.854')
+    expect(root.textContent).not.toContain(translate('en', 'experiment.modelWaits'))
   })
 })

@@ -113,6 +113,15 @@ function required(id: PredictionId): number {
 
 export const REQUIRED = Object.fromEntries((Object.keys(SAMPLES) as PredictionId[]).map((id) => [id, required(id)])) as Record<PredictionId, number>
 
+/**
+ * The predictions the model's values for a state bear on: those with a sample
+ * of that state, and of that quantity when one is given (a distribution is of
+ * one quantity; the spreads and their product are of both).
+ */
+export function modelBearsOn(setting: Setting, quantity?: Quantity): PredictionId[] {
+  return (Object.keys(SAMPLES) as PredictionId[]).filter((id) => (SAMPLES[id] as readonly Sample[]).some((s) => sameSetting(s, setting) && (quantity === undefined || s.quantity === quantity)))
+}
+
 /** Results of one of a prediction’s samples. */
 export const resultsFor = (runs: readonly MeasurementRun[], sample: Sample) => resultsAt(runs, sample, sample.quantity)
 

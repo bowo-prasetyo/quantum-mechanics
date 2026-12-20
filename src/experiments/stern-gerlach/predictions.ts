@@ -60,6 +60,11 @@ function required(id: PredictionId, correct: string): number {
 export const CORRECT: Record<PredictionId, string> = { spots: 'two', repeat: 'all', perpendicular: 'half', erase: 'half', angle: 'three', opposite: 'down' }
 export const REQUIRED = Object.fromEntries((Object.keys(SETTINGS) as PredictionId[]).map((id) => [id, required(id, CORRECT[id])])) as Record<PredictionId, number>
 
+/** The predictions whose apparatus this is: the model's values here bear on them. */
+export function predictionsAt(apparatus: { setup: Setup; angle: number }): PredictionId[] {
+  return (Object.keys(SETTINGS) as PredictionId[]).filter((id) => sameApparatus(apparatus, SETTINGS[id]))
+}
+
 /** Atoms that reached the screen with the apparatus a prediction asks for. */
 export function atomsAt(runs: readonly AtomRun[], id: PredictionId): number {
   return runs.reduce((total, run) => total + (sameApparatus(run, SETTINGS[id]) ? run.hits.length : 0), 0)

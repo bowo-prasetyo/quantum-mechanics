@@ -14,7 +14,7 @@
  * prediction (one run settles it) uses `observedWhen`.
  */
 
-import type { Level } from '@/levels'
+import { atLeast, type Level } from '@/levels'
 
 export interface PredictionOption {
   readonly id: string
@@ -114,4 +114,19 @@ export function decidedByAny<Run>(tallies: (runs: readonly Run[]) => readonly Ev
     const best = all.reduce((a, b) => (b.events / b.required > a.events / a.required ? b : a))
     return { kind: 'collecting', events: best.events, required: best.required }
   }
+}
+
+/**
+ * Model values wait for the evidence (CLAUDE.md): beside a simulated sample, a
+ * model value that bears on a prediction stays hidden while that prediction is
+ * open. Open means shown at the learner's level and not yet decided; a
+ * prediction above the level is not asked, so a model value it bears on shows.
+ */
+export function openPredictions<Run>(predictions: readonly Prediction<Run>[], runs: readonly Run[], level: Level): ReadonlySet<string> {
+  return new Set(predictions.filter((p) => atLeast(level, p.minLevel) && p.evidence(runs).kind !== 'decided').map((p) => p.id))
+}
+
+/** Whether a model value may be shown: none of the predictions it bears on is open. */
+export function modelMayShow(open: ReadonlySet<string>, bearsOn: readonly string[]): boolean {
+  return bearsOn.every((id) => !open.has(id))
 }

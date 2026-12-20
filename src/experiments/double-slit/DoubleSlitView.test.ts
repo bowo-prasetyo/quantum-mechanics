@@ -4,7 +4,8 @@ import { setLocale, type Locale } from '@/i18n'
 import { useLevel } from '@/composables/useLevel'
 import { localizePredictions } from '@/i18n/experiment-content'
 import { fixed, formatNumber } from '@/i18n/formatters'
-import { button, card, click, lockIn, mount, unmount } from '@/experiments/mount.testing'
+import { button, card, click, lockIn, mount, settle, unmount } from '@/experiments/mount.testing'
+import { translate } from '@/i18n/messages'
 import { router } from '@/router'
 import { localizeDoubleSlitText } from './copy'
 import { PREDICTIONS, requiredFor } from './predictions'
@@ -121,5 +122,39 @@ describe('double-slit page (P1 acceptance)', () => {
     expect(root.querySelectorAll('.published .band')).toHaveLength(2)
     for (const id of ['davisson-germer', 'c60', 'c60-wavelength']) expect(card(root, PREDICTIONS.findIndex((p) => p.id === id)).textContent).toBeTruthy()
     expect(String(router.currentRoute.value.query.data)).toBe('davisson-germer,c60')
+  })
+
+  it.each<Locale>(['en', 'id', 'ja'])('keeps the model’s pattern hidden until the evidence decides the prediction about this setup, in %s', async (locale) => {
+    setLocale(locale)
+    const root = await mount('/duality/double-slit?energy=200&separation=270&slits=both&seed=2024&level=beginner')
+    const note = translate(locale, 'experiment.modelWaits')
+    const box = Array.from(root.querySelectorAll<HTMLLabelElement>('label.check')).find((l) => l.textContent!.includes(localizeDoubleSlitText('Show the pattern the model expects', locale)))!.querySelector('input')!
+    box.click()
+    await settle()
+    const send = (n: string) => button(root, localizeDoubleSlitText(n, locale))
+    await click(send('Send 100 electrons'))
+    expect(root.querySelector('.lab-plot .curve-alt')).toBeNull()
+    expect(root.textContent).toContain(note)
+    await click(send('Send 1000 electrons'))
+    expect(root.querySelector('.lab-plot .curve-alt')).not.toBeNull()
+    expect(root.textContent).not.toContain(note)
+  })
+
+  it('shows the model’s pattern at once with one slit, which no prediction tests', async () => {
+    const root = await mount('/duality/double-slit?energy=200&separation=270&slits=left&seed=2024&level=beginner')
+    Array.from(root.querySelectorAll<HTMLLabelElement>('label.check')).find((l) => l.textContent!.includes('Show the pattern the model expects'))!.querySelector('input')!.click()
+    await settle()
+    await click(button(root, 'Send 10 electrons'))
+    expect(root.querySelector('.lab-plot .curve-alt')).not.toBeNull()
+  })
+
+  it('keeps the wavelength and stripe spacing hidden at Intermediate until the spacing prediction is decided', async () => {
+    const root = await mount('/duality/double-slit?energy=200&separation=270&slits=both&seed=2024&level=intermediate')
+    const value = (label: string) => Array.from(root.querySelectorAll('.readouts > div')).find((d) => d.querySelector('span')!.textContent === label)!.querySelector('strong')!.textContent
+    expect(value('Electron wavelength λ')).toBe('—')
+    expect(value('Stripe spacing λL/d')).toBe('—')
+    useLevel().value = 'beginner'
+    await settle()
+    expect(value('Electron wavelength λ')).not.toBe('—')
   })
 })

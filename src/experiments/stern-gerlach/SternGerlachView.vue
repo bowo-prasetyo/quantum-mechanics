@@ -24,7 +24,8 @@ import { SISTER_APPS, glassQubitLessonUrl } from '@/family'
 import {
   ANGLE, DEFAULTS, SETUPS, fractionReachingScreen, isSetup, magnets, probabilityUpOnScreen, sameApparatus, screenAxis, sendAtoms, type AtomRun, type Setup,
 } from './model'
-import { PREDICTIONS } from './predictions'
+import { PREDICTIONS, predictionsAt } from './predictions'
+import { modelMayShow, openPredictions } from '@/experiments/prediction'
 
 /**
  * The Stern–Gerlach experiment: spin-½ atoms through one, two or three
@@ -95,6 +96,9 @@ const model = computed(() => probabilityUpOnScreen(setup.value, angle.value))
 const reaching = computed(() => fractionReachingScreen(setup.value, angle.value))
 const spread = computed(() => (atoms.value ? binomialStandardError(model.value, atoms.value) : null))
 const toTellFromHalf = computed(() => (Math.abs(model.value - 0.5) < 1e-9 ? null : eventsToDistinguish(model.value, 0.5)))
+// Model values wait for the evidence: hidden while a prediction about this apparatus is open.
+const open = computed(() => openPredictions(PREDICTIONS, runs.value, level.value))
+const modelShown = computed(() => modelMayShow(open.value, predictionsAt(apparatus.value)))
 const lastAxis = computed(() => screenAxis(setup.value, angle.value))
 
 // The apparatus diagram: oven, magnets and blocks along the beam, then the screen.
@@ -202,15 +206,16 @@ const halfAngle = computed(() => angle.value / 2)
             <div><span>{{ tx('Fraction in the upper spot') }}</span><strong>{{ fraction === null ? '—' : fixed(fraction, 3) }}</strong></div>
             <div><span>{{ tx('Atoms sent, and stopped by a block') }}</span><strong>{{ formatNumber(sent) }}, {{ formatNumber(blocked) }}</strong></div>
             <template v-if="intermediate">
-              <div><span>{{ tx('Model probability of up on the screen') }}</span><strong>{{ fixed(model, 3) }}</strong></div>
-              <div><span>{{ tx('Expected spread, σ = √(P(1 − P)/N)') }}</span><strong>{{ spread === null ? '—' : fixed(spread, 3) }}</strong></div>
+              <div><span>{{ tx('Model probability of up on the screen') }}</span><strong>{{ modelShown ? fixed(model, 3) : '—' }}</strong></div>
+              <div><span>{{ tx('Expected spread, σ = √(P(1 − P)/N)') }}</span><strong>{{ spread === null || !modelShown ? '—' : fixed(spread, 3) }}</strong></div>
             </template>
             <template v-if="advanced">
               <div><span>{{ tx('Model fraction of atoms reaching the screen') }}</span><strong>{{ fixed(reaching, 3) }}</strong></div>
-              <div><span>{{ tx('Atoms needed to tell this probability from ½') }}</span><strong>{{ toTellFromHalf === null ? '—' : formatNumber(toTellFromHalf) }}</strong></div>
+              <div><span>{{ tx('Atoms needed to tell this probability from ½') }}</span><strong>{{ toTellFromHalf === null || !modelShown ? '—' : formatNumber(toTellFromHalf) }}</strong></div>
             </template>
             <div class="wide"><span>{{ tx('Atoms on the screen with every apparatus') }}</span><strong>{{ formatNumber(total) }}</strong></div>
           </div>
+          <p v-if="intermediate && !modelShown" class="small muted">{{ section('experiment.modelWaits') }}</p>
         </div>
         <aside class="card controls">
           <strong :id="`${id}-magnets`">{{ tx('Magnets') }}</strong>

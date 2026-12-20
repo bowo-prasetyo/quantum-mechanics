@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { decidedAfter, decidedByAny, decidedWhenAll, observedWhen } from './prediction'
+import { decidedAfter, decidedByAny, decidedWhenAll, modelMayShow, observedWhen, openPredictions, type Prediction } from './prediction'
 
 describe('evidence rules', () => {
   it('decides a deterministic prediction as soon as one run tests it', () => {
@@ -29,5 +29,27 @@ describe('evidence rules', () => {
     expect(rule([[30, 20]])).toEqual({ kind: 'collecting', events: 30, required: 100 })
     expect(rule([[10, 150]])).toEqual({ kind: 'collecting', events: 150, required: 200 })
     expect(rule([[10, 200]])).toEqual({ kind: 'decided' })
+  })
+})
+
+describe('model values wait for the evidence', () => {
+  const text = { question: '', task: '', options: [], correct: '', explanation: '' }
+  const predictions: Prediction<number>[] = [
+    { ...text, id: 'first', minLevel: 'beginner', evidence: decidedAfter(10, (runs) => runs.length) },
+    { ...text, id: 'later', minLevel: 'advanced', evidence: decidedAfter(30, (runs) => runs.length) },
+  ]
+
+  it('counts a prediction as open until its evidence decides, and only at levels that ask it', () => {
+    expect([...openPredictions(predictions, [1, 2], 'advanced')]).toEqual(['first', 'later'])
+    expect([...openPredictions(predictions, [1, 2], 'intermediate')]).toEqual(['first'])
+    expect([...openPredictions(predictions, Array(10).fill(1), 'advanced')]).toEqual(['later'])
+    expect([...openPredictions(predictions, Array(30).fill(1), 'advanced')]).toEqual([])
+  })
+
+  it('shows a model value only when nothing it bears on is open', () => {
+    const open = openPredictions(predictions, [1], 'intermediate')
+    expect(modelMayShow(open, ['first'])).toBe(false)
+    expect(modelMayShow(open, ['later'])).toBe(true)
+    expect(modelMayShow(open, [])).toBe(true)
   })
 })

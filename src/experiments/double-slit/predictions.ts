@@ -1,6 +1,6 @@
 import { eventsToDistinguishDistributions, electronWavelength } from '@/physics'
 import { decidedByAny, observedWhen, type EvidenceStatus, type Prediction } from '@/experiments/prediction'
-import { binProbabilities, detectionsToTellPatterns, detectionsWith, isRun, setupsWith, type Dataset, type DetectionRun, type Look } from './model'
+import { binProbabilities, detectionsToTellPatterns, detectionsWith, isRun, setupsWith, type Dataset, type DetectionRun, type Look, type SlitSetting } from './model'
 
 /**
  * The fewest detections any pattern prediction accepts. The decision rule
@@ -28,6 +28,18 @@ const withMargin = (events: number) => Math.ceil(RULE_MARGIN * Math.max(MIN_DETE
 
 /** The energies the spacing prediction compares: four times the energy. */
 export const SPACING_ENERGIES = { low: 200, high: 800 } as const
+
+/**
+ * The predictions the model's pattern for a setup bears on: both slits open
+ * shows the stripes, and at the two energies compared their spacing; the
+ * which-path detector shows the pattern without them. One slit alone answers
+ * none of them.
+ */
+export function modelBearsOn(setting: SlitSetting, energy: number): string[] {
+  if (setting === 'which-path') return ['which-path']
+  if (setting !== 'both') return []
+  return energy === SPACING_ENERGIES.low || energy === SPACING_ENERGIES.high ? ['stripes', 'spacing'] : ['stripes']
+}
 
 /** Detections that decide a pattern prediction at one setup. */
 export function requiredFor(energy: number, separation: number, setting: 'both' | 'which-path'): number {
