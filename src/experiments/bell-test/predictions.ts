@@ -43,6 +43,20 @@ export const REQUIRED_PER_COMBINATION = {
   direction: pairsPerCombination(directionBest, S_OPTIONS.direction.two, [S_OPTIONS.direction.same, S_OPTIONS.direction.zero]),
 } as const
 
+/**
+ * The predictions the model's correlations and score bear on, for a source and
+ * its settings. For entangled pairs the score bears on the score prediction,
+ * and a correlation at equal angles, E = −1, on the prediction about them;
+ * the hidden direction's score bears on its own prediction, and an answer
+ * card's, always |S| = 2, on the card prediction.
+ */
+export function modelBearsOn(source: Source, angles: { readonly alice: readonly number[]; readonly bob: readonly number[] }): string[] {
+  if (source === 'direction') return ['direction']
+  if (source === 'cards') return ['cards']
+  const equal = angles.alice.some((a) => angles.bob.includes(a))
+  return equal ? ['chsh', 'same-angle'] : ['chsh']
+}
+
 /** The settings the prediction on single outcomes asks for: Alice at 0°, Bob at 45°. */
 export const ALONE = { alice: 0, bob: 45 } as const
 /** The fraction of Alice’s results that each option claims are up. */

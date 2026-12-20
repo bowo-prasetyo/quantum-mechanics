@@ -25,7 +25,8 @@ import {
   BINS, DEFAULTS, HALF_HBAR, HALF_SEPARATION, PACKETS, QUANTITIES, RANGE, WIDTH, binProbabilities, binWidth, exactSpread, histogram, isPackets, isQuantity,
   measureParticles, resultsAt, sampleMean, sampleSpread, type MeasurementRun, type Packets, type Quantity,
 } from './model'
-import { PREDICTIONS } from './predictions'
+import { PREDICTIONS, modelBearsOn } from './predictions'
+import { modelMayShow, openPredictions } from '@/experiments/prediction'
 
 /**
  * Measurement and uncertainty: many particles prepared in one state, each
@@ -89,6 +90,11 @@ const advanced = computed(() => atLeast(level.value, 'advanced'))
 const results = computed(() => ({ position: resultsAt(runs.value, setting.value, 'position'), momentum: resultsAt(runs.value, setting.value, 'momentum') }))
 const stats = computed(() => Object.fromEntries(QUANTITIES.map((q) => [q, { n: results.value[q].length, mean: sampleMean(results.value[q]), spread: sampleSpread(results.value[q]) }])) as Record<Quantity, { n: number; mean: number | null; spread: number | null }>)
 const product = computed(() => (stats.value.position.spread === null || stats.value.momentum.spread === null ? null : stats.value.position.spread * stats.value.momentum.spread))
+// Model values wait for the evidence: hidden while a prediction about this state is open.
+const open = computed(() => openPredictions(PREDICTIONS, runs.value, level.value))
+const distributionShown = (q: Quantity) => modelMayShow(open.value, modelBearsOn(setting.value, q))
+const spreadsShown = computed(() => modelMayShow(open.value, modelBearsOn(setting.value)))
+const modelWaits = computed(() => (showModel.value && intermediate.value && QUANTITIES.some((q) => !distributionShown(q))) || (advanced.value && !spreadsShown.value))
 const exact = computed(() => ({ position: exactSpread(setting.value, 'position'), momentum: exactSpread(setting.value, 'momentum') }))
 const exactProduct = computed(() => exact.value.position * exact.value.momentum)
 const total = computed(() => runs.value.reduce((sum, run) => sum + run.values.length, 0))
@@ -106,7 +112,7 @@ const plots = computed(() => Object.fromEntries(QUANTITIES.map((q) => {
   const counts = histogram(q, results.value[q])
   const n = results.value[q].length
   const expected = model.value[q].map((p) => p * n)
-  const modelShown = showModel.value && intermediate.value && n > 0
+  const modelShown = showModel.value && intermediate.value && n > 0 && distributionShown(q)
   const yMax = Math.max(1, ...counts, ...(modelShown ? expected : [])) * 1.1
   const y = linearScale([0, yMax], [176, 12])
   const x = plotX[q]
@@ -190,7 +196,7 @@ const sigmaK = computed(() => 1 / (2 * width.value))
           </template>
           <p class="lab-legend">
             <span><i class="box"></i>{{ tx('Results per bin') }}</span>
-            <span v-if="intermediate && showModel"><i class="alt"></i>{{ tx('Expected from the model') }}</span>
+            <span v-if="QUANTITIES.some((q) => plots[q].modelShown)"><i class="alt"></i>{{ tx('Expected from the model') }}</span>
           </p>
           <div class="readouts" aria-live="polite">
             <div><span>{{ tx('Position results with this state') }}</span><strong>{{ formatNumber(stats.position.n) }}</strong></div>
@@ -204,8 +210,8 @@ const sigmaK = computed(() => 1 / (2 * width.value))
               <div><span>{{ tx('The least the uncertainty relation allows, ħ/2') }}</span><strong>{{ fixed(HALF_HBAR, 1) }} nm eV/c</strong></div>
             </template>
             <template v-if="advanced">
-              <div><span>{{ tx('Model spreads σ_x and σ_p') }}</span><strong>{{ show(exact.position, 'position') }}, {{ show(exact.momentum, 'momentum') }}</strong></div>
-              <div><span>{{ tx('Model product σ_x σ_p, in units of ħ/2') }}</span><strong>{{ fixed(exactProduct / HALF_HBAR, 2) }}</strong></div>
+              <div><span>{{ tx('Model spreads σ_x and σ_p') }}</span><strong>{{ spreadsShown ? `${show(exact.position, 'position')}, ${show(exact.momentum, 'momentum')}` : '—' }}</strong></div>
+              <div><span>{{ tx('Model product σ_x σ_p, in units of ħ/2') }}</span><strong>{{ spreadsShown ? fixed(exactProduct / HALF_HBAR, 2) : '—' }}</strong></div>
             </template>
             <div class="wide"><span>{{ tx('Particles measured with every state') }}</span><strong>{{ formatNumber(total) }}</strong></div>
           </div>
@@ -230,6 +236,7 @@ const sigmaK = computed(() => 1 / (2 * width.value))
             <button class="btn btn-primary" type="button" @click="measure(100)">{{ tx('Measure 100 particles') }}</button>
           </div>
           <label v-if="intermediate" class="check"><input v-model="showModel" type="checkbox" /> {{ tx('Show the model’s distribution') }}</label>
+          <p v-if="modelWaits" class="small muted">{{ section('experiment.modelWaits') }}</p>
           <button class="btn" type="button" @click="startAgain(freshSeed())">{{ tx('Start again with a new random seed') }}</button>
           <p class="small muted"><span>{{ tx('Random seed') }}</span> <strong class="seed">{{ seedText }}</strong></p>
           <p class="small muted">{{ tx('The same seed and the same presses give the same results. A shared link carries the seed, so a class can replay one sample together.') }}</p>

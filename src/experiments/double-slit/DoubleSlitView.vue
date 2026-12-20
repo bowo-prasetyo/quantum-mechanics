@@ -25,7 +25,8 @@ import {
   BINS, DEFAULTS, ENERGY, SCREEN_DISTANCE, SCREEN_HALF_WIDTH, SEPARATION, SLIT_SETTINGS, SLIT_WIDTH, binProbabilities, detectionTable, histogram, setupFor, spacing,
   DATASETS, type Dataset, type DetectionRun, type Look, type SlitSetting,
 } from './model'
-import { PREDICTIONS, requiredFor } from './predictions'
+import { PREDICTIONS, modelBearsOn, requiredFor } from './predictions'
+import { modelMayShow, openPredictions } from '@/experiments/prediction'
 import { COMPARED, COMPARED_54_VOLT, ROW_SPACING_NARROW, ROW_SPACING_WIDE, BEAM_54_VOLT, deBroglieAngstrom } from './published'
 import {
   C60_MASS, C60_MASS_U, FIRST_ORDER_ANGLE, FIRST_ORDER_BAND, FIRST_ORDER_OFFSET, FITTED_PEAK_SPEED, FITTED_SPEED_SPREAD, FITTED_SLIT_WIDTH_NM, GRATING_PERIOD, GRATING_TO_DETECTOR,
@@ -130,8 +131,17 @@ const W = 600
 const screenX = linearScale([-SCREEN_HALF_WIDTH * 1e3, SCREEN_HALF_WIDTH * 1e3], [12, W - 12])
 const plotX = linearScale([-SCREEN_HALF_WIDTH * 1e3, SCREEN_HALF_WIDTH * 1e3], [52, W - 12])
 const xTicks = ticks(-SCREEN_HALF_WIDTH * 1e3, SCREEN_HALF_WIDTH * 1e3, 5)
+// Model values wait for the evidence: the expected pattern stays hidden while a prediction about this setup is open.
+const open = computed(() => openPredictions(PREDICTIONS, looks.value, level.value))
+const modelWaits = computed(() => showModel.value && !modelMayShow(open.value, modelBearsOn(setting.value, energy.value)))
+const modelShown = computed(() => showModel.value && !modelWaits.value)
+// The wavelength, λ = h/p, halves when the energy is quadrupled: it answers the prediction about the stripes' spacing.
+const wavelengthShown = computed(() => modelMayShow(open.value, ['spacing']))
+// The detections needed to tell stripes from a smooth band presume the stripes: it bears on the predictions about this setup.
+const neededShown = computed(() => modelMayShow(open.value, modelBearsOn(setting.value, energy.value)))
+const readoutsWait = computed(() => !wavelengthShown.value || (advanced.value && !neededShown.value))
 const expected = computed(() => model.value.map((p) => p * detections.value))
-const yMax = computed(() => Math.max(1, ...counts.value, ...(showModel.value ? expected.value : [])) * 1.1)
+const yMax = computed(() => Math.max(1, ...counts.value, ...(modelShown.value ? expected.value : [])) * 1.1)
 const plotY = computed(() => linearScale([0, yMax.value], [196, 12]))
 const yTicks = computed(() => [...new Set(ticks(0, yMax.value / 1.1, 3).map((v) => Math.round(v)))])
 const binWidth = (2 * SCREEN_HALF_WIDTH * 1e3) / BINS
@@ -214,24 +224,25 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
           <svg class="lab-plot" :viewBox="`0 0 ${W} 236`" role="img" :aria-label="histogramLabel">
             <line class="axis" :x1="plotX(xTicks[0]!)" :y1="plotY(0)" :x2="plotX(xTicks[4]!)" :y2="plotY(0)" />
             <line class="axis" :x1="plotX(xTicks[0]!)" y1="12" :x2="plotX(xTicks[0]!)" :y2="plotY(0)" />
-            <path v-if="showModel && detections" class="area model-area" :d="modelArea" />
+            <path v-if="modelShown && detections" class="area model-area" :d="modelArea" />
             <rect v-for="(bar, b) in bars" :key="b" class="bar" :x="bar.x" :y="bar.y" :width="Math.max(0, bar.width - 0.6)" :height="bar.height" />
-            <path v-if="showModel && detections" class="curve-alt" :d="modelPath" />
+            <path v-if="modelShown && detections" class="curve-alt" :d="modelPath" />
             <text v-for="t in xTicks" :key="t" class="tick" :x="plotX(t)" y="214" text-anchor="middle">{{ fixed(t, 2) }}</text>
             <text v-for="t in yTicks" :key="t" class="tick" x="46" :y="plotY(t) + 4" text-anchor="end">{{ formatNumber(t) }}</text>
             <text class="axis-title" :x="plotX(0)" y="232" text-anchor="middle">{{ tx('Position on the screen (mm)') }}</text>
           </svg>
           <p class="lab-legend">
             <span><i class="box"></i>{{ tx('Detections per bin') }}</span>
-            <span v-if="showModel"><i class="alt"></i>{{ tx('Expected from the model') }}</span>
+            <span v-if="modelShown"><i class="alt"></i>{{ tx('Expected from the model') }}</span>
           </p>
           <div class="readouts" aria-live="polite">
             <div><span>{{ tx('Detections with this setup') }}</span><strong>{{ formatNumber(detections) }}</strong></div>
             <div><span>{{ tx('Detections with every setup') }}</span><strong>{{ formatNumber(total) }}</strong></div>
-            <div><span>{{ tx('Electron wavelength λ') }}</span><strong>{{ significant(wavelength * 1e12, 3) }} pm</strong></div>
-            <div v-if="intermediate"><span>{{ tx('Stripe spacing λL/d') }}</span><strong>{{ significant(stripeSpacing * 1e3, 3) }} mm</strong></div>
-            <div v-if="advanced" class="wide"><span>{{ tx('Detections needed to tell stripes from a smooth band with this setup') }}</span><strong>{{ needed === null ? '—' : formatNumber(needed) }}</strong></div>
+            <div><span>{{ tx('Electron wavelength λ') }}</span><strong>{{ wavelengthShown ? `${significant(wavelength * 1e12, 3)} pm` : '—' }}</strong></div>
+            <div v-if="intermediate"><span>{{ tx('Stripe spacing λL/d') }}</span><strong>{{ wavelengthShown ? `${significant(stripeSpacing * 1e3, 3)} mm` : '—' }}</strong></div>
+            <div v-if="advanced" class="wide"><span>{{ tx('Detections needed to tell stripes from a smooth band with this setup') }}</span><strong>{{ needed === null || !neededShown ? '—' : formatNumber(needed) }}</strong></div>
           </div>
+          <p v-if="readoutsWait" class="small muted">{{ section('experiment.modelWaits') }}</p>
         </div>
         <aside class="card controls">
           <strong :id="`${id}-slits`">{{ tx('Slits') }}</strong>
@@ -249,6 +260,7 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
             <button class="btn btn-primary" type="button" @click="send(1000)">{{ tx('Send 1000 electrons') }}</button>
           </div>
           <label class="check"><input v-model="showModel" type="checkbox" /> {{ tx('Show the pattern the model expects') }}</label>
+          <p v-if="modelWaits" class="small muted">{{ section('experiment.modelWaits') }}</p>
           <button class="btn" type="button" @click="startAgain(freshSeed())">{{ tx('Start again with a new random seed') }}</button>
           <p class="small muted"><span>{{ tx('Random seed') }}</span> <strong class="seed">{{ seedText }}</strong></p>
           <p class="small muted">{{ tx('The same seed and the same presses give the same detections. A shared link carries the seed, so a class can replay one sample together.') }}</p>

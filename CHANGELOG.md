@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Model values wait for the evidence (pages)
+
+- **On the four pages with a simulated sample, a model value that bears on an open prediction now waits for the evidence,** as the new house rule asks. It shows "—" with a note that it appears once the evidence decides; where no open prediction tests the setup it shows as before.
+  - **Stern–Gerlach:** the model probability of up, its expected spread and the atoms needed to tell it from ½, for the apparatus a prediction asks about.
+  - **Bell test:** the model correlations and score, and the largest score quantum mechanics allows, while the score prediction, or the prediction about the current source, is open.
+  - **Double slit:** the model's expected pattern, the electron wavelength and the stripe spacing, and the detections needed to tell stripes from a smooth band.
+  - **Measurement uncertainty:** the model's distribution and the model spreads and their product, for a state a prediction asks about.
+- **The Mathematics heading now reads "Explore the mathematics, after your run",** in all three languages. Mathematics explains the results and may state them; it stays open as reference (the product owner's choice).
+- `openPredictions` and `modelMayShow` in `src/experiments/prediction.ts` are the shared rule; each page's tests check a value is hidden before the evidence decides and shown after.
+
 ### Model values wait for the evidence (rule)
 
 - **A new house rule and an addition to product principle 12:** beside a simulated sample, a model value that bears on an open prediction (an expected curve or distribution, a model probability, spread or score) stays hidden until the evidence decides that prediction. Until now the explanation waited for the evidence, but from Intermediate up four pages could show the model's answer beside the sample: Stern–Gerlach, Bell test, double slit and measurement uncertainty. Found while comparing Quantica with QuVis for the family paper. *Mathematics*, which explains the results and may state them, stays open as reference, and its heading will ask learners to open it after the run (the product owner's choice). This entry changes the rule only; the pages follow in a separate pull request.

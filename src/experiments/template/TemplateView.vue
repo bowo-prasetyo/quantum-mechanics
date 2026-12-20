@@ -65,6 +65,8 @@ useQuerySync({
 })
 
 // The model: a state with amplitudes √P and √(1 − P), measured in the up/down basis.
+// Model values wait for the evidence (openPredictions and modelMayShow in prediction.ts). Here P is the
+// learner's own setting, stated in each question, so the model line answers nothing and always shows.
 const UP: Ket = [complex(1), complex(0)]
 const DOWN: Ket = [complex(0), complex(1)]
 const state = computed<Ket>(() => [complex(Math.sqrt(p.value)), complex(Math.sqrt(1 - p.value))])
