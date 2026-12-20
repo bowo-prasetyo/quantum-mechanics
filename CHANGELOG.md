@@ -4,7 +4,7 @@
 
 ### Model values wait for the evidence (rule)
 
-- **A new house rule and an addition to product principle 12:** a model value that bears on an open prediction (an expected curve or distribution, a model probability or score, a number worked out for the current setup) stays hidden until the evidence decides that prediction. Until now the explanation waited for the evidence, but from Intermediate up four pages could show the model's answer beside it: Stern–Gerlach, Bell test, double slit and measurement uncertainty. Found while comparing Quantica with QuVis for the family paper. This entry changes the rule only; the pages follow in a separate pull request.
+- **A new house rule and an addition to product principle 12:** beside a simulated sample, a model value that bears on an open prediction (an expected curve or distribution, a model probability, spread or score) stays hidden until the evidence decides that prediction. Until now the explanation waited for the evidence, but from Intermediate up four pages could show the model's answer beside the sample: Stern–Gerlach, Bell test, double slit and measurement uncertainty. Found while comparing Quantica with QuVis for the family paper. *Mathematics*, which explains the results and may state them, stays open as reference, and its heading will ask learners to open it after the run (the product owner's choice). This entry changes the rule only; the pages follow in a separate pull request.
 
 ### README status brought up to date
 
