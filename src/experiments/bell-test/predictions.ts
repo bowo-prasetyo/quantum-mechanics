@@ -1,4 +1,4 @@
-import { Z_95, Z_POWER_95, type Correlations } from '@/physics'
+import { Z_POWER_95, eventsToDecide, type Correlations } from '@/physics'
 import { decidedAfter, decidedWhenAll, observedWhen, type Prediction } from '@/experiments/prediction'
 import { BEST_ANGLES, COMBINATIONS, DEFAULT_CARD, cardToText, isRun, modelCorrelations, sameSetup, tally, type Look, type Pair, type PairRun, type Source } from './model'
 
@@ -63,13 +63,12 @@ export const ALONE = { alice: 0, bob: 45 } as const
 export const ALONE_FRACTIONS = { half: 0.5, toward: Math.cos(Math.PI / 8) ** 2, away: Math.sin(Math.PI / 8) ** 2 } as const
 /**
  * Pairs that decide it: the wrong options lie on both sides of ½, 0.354 away,
- * so the observed fraction must land within half that gap of ½ in 95 % of
- * samples, two-sided: n ≥ (1.96 × 0.5 / 0.177)² = 30.7. Counts are whole
- * numbers, so at 31 only 94 % of 400 seeded samples land nearer ½; with the
- * same margin as S, 1.25 × 30.7 = 39 pairs, predictions.test.ts finds at
- * least 95 %.
+ * so the observed fraction must land nearer ½ than either of them. By the
+ * exact binomial distribution (eventsToDecide), from 33 pairs on it does so in
+ * at least 95 % of samples; the normal approximation's 31 pairs fall short,
+ * at 93 %.
  */
-export const REQUIRED_ALONE = Math.max(MIN_PAIRS, Math.ceil(S_MARGIN * ((Z_95 * 0.5) / (Math.min(ALONE_FRACTIONS.toward - 0.5, 0.5 - ALONE_FRACTIONS.away) / 2)) ** 2))
+export const REQUIRED_ALONE = Math.max(MIN_PAIRS, eventsToDecide(ALONE_FRACTIONS.half, [ALONE_FRACTIONS.toward, ALONE_FRACTIONS.away]))
 
 /** How many different answer cards, each with all four combinations of settings measured, decide the card prediction. */
 export const CARDS_TO_TRY = 2

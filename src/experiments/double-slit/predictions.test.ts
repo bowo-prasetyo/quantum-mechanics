@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { Z_POWER_95, chiSquare, chiSquareCritical, createRandom, electronWavelength, sampleCounts, sampleFromTable } from '@/physics'
-import { BINS, DEFAULTS, ENERGY, SEPARATION, binProbabilities, detectionTable, histogram, type DetectionRun, type SlitSetting } from './model'
-import { MIN_DETECTIONS, PREDICTIONS, RULE_MARGIN, SPACING_ENERGIES, requiredFor, requiredForSpacing } from './predictions'
+import { DECISION_TARGET, chiSquare, chiSquareCritical, createRandom, electronWavelength, logLikelihoodRatio, sampleCounts, sampleFromTable } from '@/physics'
+import { BINS, DEFAULTS, ENERGY, SEPARATION, binProbabilities, detectionTable, detectionsToTellPatterns, histogram, type DetectionRun, type SlitSetting } from './model'
+import { MIN_DETECTIONS, PREDICTIONS, SPACING_ENERGIES, requiredFor, requiredForSpacing } from './predictions'
 
 const prediction = (id: string) => PREDICTIONS.find((p) => p.id === id)!
 function run(setting: SlitSetting, n: number, energy: number = DEFAULTS.energy, separation: number = DEFAULTS.separation, seed = 1): DetectionRun {
@@ -10,11 +10,14 @@ function run(setting: SlitSetting, n: number, energy: number = DEFAULTS.energy, 
   const positions = Array.from({ length: n }, () => sampleFromTable(table, random))
   return { energy, separation, setting, positions, heights: positions.map(() => 0.5) }
 }
-/** The share of seeded samples of size n from `truth` whose chi-squared statistic rejects `candidate` at 95 %. */
-function rejectionRate(truth: readonly number[], candidate: readonly number[], n: number, seeds = 40): number {
-  let rejected = 0
-  for (let seed = 1; seed <= seeds; seed++) if (chiSquare(sampleCounts(truth, n, createRandom(seed)), candidate) > chiSquareCritical(BINS - 1, Z_POWER_95)) rejected++
-  return rejected / seeds
+/** The share of seeded samples of size n from `truth` that are more likely under `truth` than under every wrong pattern. */
+function correctRate(truth: readonly number[], wrong: readonly (readonly number[])[], n: number, seeds = 1000): number {
+  let correct = 0
+  for (let seed = 1; seed <= seeds; seed++) {
+    const counts = sampleCounts(truth, n, createRandom(seed))
+    if (wrong.every((q) => logLikelihoodRatio(counts, truth, q) > 0)) correct++
+  }
+  return correct / seeds
 }
 
 describe('double-slit predictions', () => {
@@ -24,28 +27,32 @@ describe('double-slit predictions', () => {
     expect(SPACING_ENERGIES.high / SPACING_ENERGIES.low).toBe(4)
   })
 
-  it('need at least the floor of detections, and the decision rule’s number where it asks for more', () => {
-    expect(requiredFor(200, 270, 'both')).toBeGreaterThan(MIN_DETECTIONS * RULE_MARGIN)
-    expect(requiredFor(200, 270, 'which-path')).toBe(MIN_DETECTIONS * RULE_MARGIN)
-    for (const energy of [50, 200, 800]) for (const separation of [150, 270, 600]) {
-      expect(requiredFor(energy, separation, 'both')).toBeLessThan(500)
-      expect(requiredForSpacing(separation)).toBeGreaterThanOrEqual(MIN_DETECTIONS)
+  it('need the floor of detections, which is more than the decision rule asks for at every setting of the sliders', () => {
+    for (let energy = ENERGY.min; energy <= ENERGY.max; energy += ENERGY.step) for (let separation = SEPARATION.min; separation <= SEPARATION.max; separation += SEPARATION.step) {
+      for (const setting of ['both', 'which-path'] as const) {
+        expect(detectionsToTellPatterns(energy, separation, setting), `${setting} ${energy} eV ${separation} nm`).toBeLessThan(MIN_DETECTIONS)
+        expect(requiredFor(energy, separation, setting)).toBe(MIN_DETECTIONS)
+      }
     }
+    for (let separation = SEPARATION.min; separation <= SEPARATION.max; separation += SEPARATION.step) expect(requiredForSpacing(separation)).toBeGreaterThanOrEqual(MIN_DETECTIONS)
   })
 
-  it('decide only with samples that reject the wrong pattern, checked by seeded simulation across the sliders', () => {
-    for (const energy of [50, 800]) for (const separation of [150, 420, 600]) {
+  it('decide only with samples more likely under the correct pattern than the wrong ones, in at least 95 % of 1000 seeded samples across the sliders', () => {
+    for (const energy of [50, 350, 800]) for (const separation of [150, 240, 420, 600]) {
       const coherent = binProbabilities(energy, separation, 'both')
       const incoherent = binProbabilities(energy, separation, 'which-path')
-      expect(rejectionRate(coherent, incoherent, requiredFor(energy, separation, 'both')), `stripes ${energy} eV ${separation} nm`).toBeGreaterThanOrEqual(0.85)
-      expect(rejectionRate(incoherent, coherent, requiredFor(energy, separation, 'which-path')), `which-path ${energy} eV ${separation} nm`).toBeGreaterThanOrEqual(0.85)
+      // Also at the rule's own number, below the floor, where the bound alone must deliver the target.
+      for (const n of [detectionsToTellPatterns(energy, separation, 'both'), requiredFor(energy, separation, 'both')])
+        expect(correctRate(coherent, [incoherent], n), `stripes ${energy} eV ${separation} nm, ${n}`).toBeGreaterThanOrEqual(DECISION_TARGET)
+      for (const n of [detectionsToTellPatterns(energy, separation, 'which-path'), requiredFor(energy, separation, 'which-path')])
+        expect(correctRate(incoherent, [coherent], n), `which-path ${energy} eV ${separation} nm, ${n}`).toBeGreaterThanOrEqual(DECISION_TARGET)
     }
-    const separation = DEFAULTS.separation
-    const observed = binProbabilities(800, separation, 'both')
-    const n = requiredForSpacing(separation)
-    expect(rejectionRate(observed, binProbabilities(800, separation, 'both', electronWavelength(200)), n)).toBeGreaterThanOrEqual(0.85)
-    expect(rejectionRate(observed, binProbabilities(800, separation, 'both', electronWavelength(200) / 4), n)).toBeGreaterThanOrEqual(0.85)
-  })
+    for (const separation of [150, DEFAULTS.separation, 600]) {
+      const observed = binProbabilities(800, separation, 'both')
+      const wrong = [binProbabilities(800, separation, 'both', electronWavelength(200)), binProbabilities(800, separation, 'both', electronWavelength(200) / 4)]
+      expect(correctRate(observed, wrong, requiredForSpacing(separation)), `spacing ${separation} nm`).toBeGreaterThanOrEqual(DECISION_TARGET)
+    }
+  }, 60_000)
 
   it('collect, then decide, as detections with the tested setup reach the required number', () => {
     const stripes = prediction('stripes')

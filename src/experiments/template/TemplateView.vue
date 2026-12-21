@@ -199,8 +199,8 @@ const section = (key: Parameters<typeof translate>[1]) => translate(locale.value
         </template>
         <template v-if="advanced">
           <h3>{{ tx('How many events decide') }}</h3>
-          <p>{{ tx('The number of ups follows a binomial distribution. Two candidate probabilities p₁ and p₂ can be told apart at 95 % confidence once their expected fractions are further apart than 1.96 times the sum of their spreads:') }}</p>
-          <MathFormula display tex="\Pr(N_{\uparrow} = k) = \binom{N}{k} P^k (1-P)^{N-k}, \qquad N \ge \left(\frac{1.96\,(\sigma_1 + \sigma_2)}{|p_1 - p_2|}\right)^{2}, \quad \sigma_i = \sqrt{p_i(1-p_i)}" />
+          <p>{{ tx('The number of ups follows a binomial distribution. A prediction is decided from the fewest events N at which the observed fraction k/N lands nearer the correct probability p than the wrong one q in at least 95 % of samples, at N and at every larger number:') }}</p>
+          <MathFormula display tex="\Pr(N_{\uparrow} = k) = \binom{N}{k} P^k (1-P)^{N-k}, \qquad \sum_{k:\,|k/N - p| \,<\, |k/N - q|} \binom{N}{k}\, p^{k} (1-p)^{N-k} \;\ge\; 0.95" />
           <p>{{ tx('The prediction cards use this rule: each statistical card says how many events it needs, and waits for them.') }}</p>
         </template>
       </section>

@@ -1,5 +1,5 @@
 import {
-  binnedDetectionProbabilities, electronWavelength, eventsToDistinguishDistributions, fringeSpacing, tabulateDensity, twoSlitIntensity, uniformGrid,
+  binnedDetectionProbabilities, electronWavelength, eventsToDecideDistributions, fringeSpacing, tabulateDensity, twoSlitIntensity, uniformGrid,
   type DensityTable, type SlitSetting, type TwoSlitSetup,
 } from '@/physics'
 
@@ -97,7 +97,7 @@ export function spacing(energy: number, separationNm: number): number {
 export function detectionsToTellPatterns(energy: number, separationNm: number, setting: 'both' | 'which-path'): number {
   const coherent = binProbabilities(energy, separationNm, 'both')
   const incoherent = binProbabilities(energy, separationNm, 'which-path')
-  return setting === 'both' ? eventsToDistinguishDistributions(coherent, incoherent) : eventsToDistinguishDistributions(incoherent, coherent)
+  return setting === 'both' ? eventsToDecideDistributions(coherent, [incoherent]) : eventsToDecideDistributions(incoherent, [coherent])
 }
 
 const sameSetup = (run: DetectionRun, energy: number, separation: number, setting: SlitSetting) =>

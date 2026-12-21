@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createRandom, type AnswerCard } from '@/physics'
+import { DECISION_TARGET, createRandom, decisionAccuracy, type AnswerCard } from '@/physics'
 import { BEST_ANGLES, DEFAULT_CARD, measuredS, sendPairs, tally, type PairRun } from './model'
 import { EXPECTED_S, MEASURED_S, MEASURED_S_SD, P_VALUE_COMPLETE, TRIALS, MEASUREMENT_HOURS } from './published'
 import {
@@ -71,12 +71,13 @@ describe('Bell test predictions', () => {
   it('count Alice’s results only where she is at 0° and Bob at 45°, with enough pairs to tell ½ from 85 % and 15 %', () => {
     expect(ALONE_FRACTIONS.toward).toBeCloseTo(0.854, 3)
     expect(ALONE_FRACTIONS.away).toBeCloseTo(0.146, 3)
-    expect(REQUIRED_ALONE).toBe(39)
+    expect(REQUIRED_ALONE).toBe(33)
+    for (let m = REQUIRED_ALONE; m <= 3 * REQUIRED_ALONE; m++) expect(decisionAccuracy(0.5, [ALONE_FRACTIONS.toward, ALONE_FRACTIONS.away], m), `at ${m}`).toBeGreaterThanOrEqual(DECISION_TARGET)
     const random = createRandom(9)
     const run = sendPairs('entangled', BEST_ANGLES, DEFAULT_CARD, 400, random)
     const counted = run.pairs.filter((p) => run.angles.alice[p.alice] === ALONE.alice && run.angles.bob[p.bob] === ALONE.bob).length
     expect(pairsAlone([run])).toBe(counted)
-    // By seeded simulation: at the required count, Alice’s fraction of up is nearer ½ than 0.85 or 0.15 in at least 95 % of samples.
+    // Seeded samples agree with the exact chance that Alice’s fraction of up is nearer ½ than 0.85 or 0.15.
     let nearer = 0
     for (let seed = 1; seed <= 400; seed++) {
       const r = createRandom(seed)
@@ -84,7 +85,8 @@ describe('Bell test predictions', () => {
       const up = pairs.filter((p) => p.x === 1).length / pairs.length
       if (Math.abs(up - 0.5) < Math.abs(up - ALONE_FRACTIONS.toward) && Math.abs(up - 0.5) < Math.abs(up - ALONE_FRACTIONS.away)) nearer++
     }
-    expect(nearer / 400).toBeGreaterThanOrEqual(0.95)
+    const exact = decisionAccuracy(0.5, [ALONE_FRACTIONS.toward, ALONE_FRACTIONS.away], REQUIRED_ALONE)
+    expect(Math.abs(nearer / 400 - exact)).toBeLessThanOrEqual(4 * Math.sqrt((exact * (1 - exact)) / 400))
   })
 
   it('decide the card prediction once two different cards are measured with every combination, and give |S| = 2 for each', () => {

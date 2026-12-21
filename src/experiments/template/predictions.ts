@@ -32,8 +32,9 @@ function eventsElsewhere(runs: readonly MeasurementRun[], p: number): number {
  * - pattern: 20 events. A strictly alternating or a sorted sequence of 20
  *   events at P = 0.5 has probability 2 × 0.5²⁰ ≈ 2 × 10⁻⁶ under the model, so
  *   20 events tell “random order” from both wrong options.
- * - frequency: eventsToDistinguish(0.7, 0.5). Telling 0.7 from the nearest wrong
- *   option, 0.5, needs the most events; “always up” is ruled out by the first down.
+ * - frequency: eventsToDistinguish(0.7, 0.5), the exact binomial count from
+ *   which a sample tells 0.7 from 0.5 in at least 95 % of samples, whichever is
+ *   true. Telling 0.7 from the nearest wrong option, 0.5, needs the most events; “always up” is ruled out by the first down.
  * - amplitude: eventsToDistinguish(0.2, √0.2). The wrong option takes the
  *   amplitude, √0.2 ≈ 0.447, for the probability.
  */

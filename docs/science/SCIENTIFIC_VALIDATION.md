@@ -104,18 +104,20 @@ The page's Mathematics and *Meaning* promise 2 % at every setting. The explanati
 
 The page (`stern-gerlach/model.ts`) draws every atom's path from the Born probabilities with the seeded generator. The oven's atoms enter as up or down along z with probability ½ each. A χ² test of up, down and blocked counts (4000 atoms, three seeds, every angle on the slider, all three setups) checks the sampled frequencies against the exact ones at z = 3.719. Outcomes the model forbids, such as down at 0° or up at 180°, never occur.
 
-Each prediction is decided by the number of atoms on the screen that tells the correct fraction of up from the nearest wrong option's fraction (`eventsToDistinguish`, 95 %), and never fewer than 20. The wrong options that are not fractions (a smear, a middle spot, one spot half way) are ruled out by where atoms land, and 20 atoms make a run of one outcome from a coin toss unmistakable (2 × 0.5²⁰ ≈ 2 × 10⁻⁶). In 1000 seeded samples of exactly that many atoms, the observed fraction was closer to the correct option than to every wrong one in:
+Each prediction is decided by the fewest atoms on the screen from which the observed fraction of up lands nearer the correct option's fraction than every wrong option's in at least 95 % of samples, at that number and every larger one, by the exact binomial distribution (`eventsToDecide` in `src/physics/statistics.ts`), and never fewer than 20. The wrong options that are not fractions (a smear, a middle spot, one spot half way) are ruled out by where atoms land, and 20 atoms make a run of one outcome from a coin toss unmistakable (2 × 0.5²⁰ ≈ 2 × 10⁻⁶). The exact chance that a sample of exactly that many atoms is decided correctly is:
 
-| Prediction | Atoms | Correct |
+| Prediction | Atoms | Correct (exact) |
 |---|---|---|
 | Two spots (one magnet) | 20 | 100 % |
 | Repeat along z | 20 | 100 % |
-| Perpendicular, 90° | 20 | 98.3 % |
-| Erasure, z then x then z | 54 | 96.7 % |
-| 60°, three quarters against a half | 54 | 98.0 % |
+| Perpendicular, 90° | 20 | 97.9 % |
+| Erasure, z then x then z | 49 | 95.7 % |
+| 60°, three quarters against a half | 41 | 96.7 % |
 | Reversed, 180° | 20 | 100 % |
 
-`predictions.test.ts` requires at least 95 % for each. No empirical value is used. The *Meaning* section describes the 1922 experiment only qualitatively (a beam of silver atoms split in two). Gerlach and Stern's paper stays under candidate sources until its values are used.
+`predictions.test.ts` requires at least 95 % at each number and every number up to three times it, and checks that 1000 seeded samples agree with the exact chance to within four standard errors.
+
+Until December 2026 the numbers came from a normal approximation, n ≥ (1.96 (σ₁ + σ₂)/|p₁ − p₂|)², the count at which two 95 % intervals stop overlapping. That does not guarantee 95 % correct decisions where a probability is near 0 or 1: for ½ against "all up" it asks for 4 atoms, which decide correctly only 11 times in 16 (69 %), and the page relied on its floor of 20. It also asked for more than needed elsewhere (54 instead of 49 and 41). `statistics.test.ts` records the 69 %. No empirical value is used. The *Meaning* section describes the 1922 experiment only qualitatively (a beam of silver atoms split in two). Gerlach and Stern's paper stays under candidate sources until its values are used.
 
 ### Harmonic oscillator (built)
 
@@ -173,7 +175,7 @@ The page (`blackbody/model.ts`) uses nm, K, kW/m² and W m⁻² sr⁻¹ nm⁻¹.
 
 The page (`measurement-uncertainty/model.ts`) draws each result from the Born-rule density, by inverse transform on 4001 points, with the seeded generator; each particle gives one result, for position or for momentum. Results lie within ±10 nm and ±800 eV/c, which hold all but less than 10⁻³ of the probability at every setting (`model.test.ts`). A χ² test of the 50-bin histograms (4000 results, bins pooled to at least five expected, three seeds, every width, both states, both quantities) checks the sampled results against the exact bin probabilities at z = 3.719, and sample spreads of 20 000 results approach the exact ones.
 
-Predictions about how widely results spread (narrow against wide packet; two packets against one) compare the ratio of two sample spreads with the ratio each option claims, and need 30 results in each sample. Predictions about where results land compare the fractions in a few regions with each option's (`eventsToDistinguishDistributions`, 95 %), and need at least 30. The reason for 30 is beside it in `predictions.ts`: a sample spread from 30 Gaussian results is typically within 13 % of the exact one, so the factors of four and six between options are unmistakable, and 30 results rule out the options no fraction describes. In 1000 seeded samples of exactly that many results, the most likely option was the correct one in:
+Predictions about how widely results spread (narrow against wide packet; two packets against one) compare the ratio of two sample spreads with the ratio each option claims, and need 30 results in each sample. Predictions about where results land compare the fractions in a few regions with each option's, and need the number of results after which a sample is more likely under the correct option than under every wrong one in at least 95 % of samples (`eventsToDecideDistributions`, a proven bound described under the double slit below), and at least 30. The reason for 30 is beside it in `predictions.ts`: a sample spread from 30 Gaussian results is typically within 13 % of the exact one, so the factors of four and six between options are unmistakable, and 30 results rule out the options no fraction describes. In 1000 seeded samples of exactly that many results, the most likely option was the correct one in:
 
 | Prediction | Results | Correct |
 |---|---|---|
@@ -181,9 +183,17 @@ Predictions about how widely results spread (narrow against wide packet; two pac
 | Momentum spread, 0.5 nm against 2 nm | 30 in each | 100 % |
 | Expectation value of two packets | 30 | 100 % |
 | Momentum spread, two packets against one | 30 in each | 100 % |
-| Bands in momentum (two packets) | 74 | 99.6 % |
+| Bands in momentum (two packets) | 57 | 99.1 % |
 
 `predictions.test.ts` requires at least 95 % for each. No empirical value is used; the *Meaning* section describes slit diffraction only qualitatively.
+
+### Double slit: deciding the pattern predictions (built)
+
+The page draws each detection from the exact far-field pattern with the seeded generator and bins the screen into 100 bins. A pattern prediction is decided once a sample from the true pattern p would be more likely under p than under every wrong pattern q, Σ_b N_b ln(p_b/q_b) > 0, in at least 95 % of samples. The number of detections that guarantees it comes from the Chernoff bound at s = ½: a sample of N events is at least as likely under q as under p with probability at most BC(p, q)^N, where BC = Σ_b √(p_b q_b) is the Bhattacharyya coefficient. `eventsToDecideDistributions` returns the smallest N with Σ_q BC(p, q)^N ≤ 0.05. The bound holds exactly for every N, however sparse the bins, and falls as N grows, so the decision stays correct in at least 95 % of samples at every larger number too. `statistics.test.ts` checks it against the exact multinomial sum for three outcomes.
+
+Over every setting of the sliders (50 to 800 eV, 150 to 600 nm, 512 cases), the bound asks for 28 to 74 detections. The page never decides before 100, so that the stripes, or their absence, are plain to see in the histogram; at 100 detections, the worst of the 512 cases was decided correctly in 99.7 % of 1000 seeded samples. The spacing prediction at 800 eV, against both wrong spacings, also needs 100. `double-slit/predictions.test.ts` requires at least 95 % in 1000 seeded samples at the bound's own number and at the page's, at twelve settings and for the spacing prediction.
+
+Until December 2026 the page used a χ² test instead: the number of detections after which about 95 % of samples from p would reject q at the 5 % level, by normal approximations to the χ² distribution, multiplied by a margin of 1.25. With most of the 100 bins expecting one or two detections, both approximations fail. At the numbers it named (125 to 268), only 91.6 % of 1000 seeded samples rejected the incoherent pattern at 800 eV and 240 nm (11 of 72 cases checked fell below 95 %), and the test rejected even the true pattern in 10 to 19 % of samples, not 5 %. The product owner found the shortfall while reviewing the family paper.
 
 ### Davisson and Germer's measurements (built)
 
@@ -218,15 +228,15 @@ The double-slit page shows, in a second panel labelled as a published measuremen
 
 The page (`bell-test/model.ts`) picks each side's setting at random for every pair, as in a real Bell test, and draws the outcomes from the singlet, the hidden-direction model or the learner's answer card. The card source flips both answers together at random for each pair, so each side alone sees a fair coin while the products, and so the correlations, are unchanged.
 
-The two predictions about S wait for n pairs in every combination of settings at the best angles, where each correlation from n pairs has variance (1 − E²)/n: n = ⌈1.25 Σ(1 − E²) (2 × 1.645 / Δ)²⌉, with Δ the gap between the correct |S| and the nearest wrong option. The single-side prediction needs the observed fraction to land within half the 0.354 gap of ½, two-sided: ⌈1.25 (1.96 × 0.5 / 0.177)²⌉. The margin of 1.25 is there because counts are whole numbers and the normal approximation is rough at these sizes. "Always opposite" at equal angles is decided after 20 pairs, which rule out a coin (0.5²⁰ ≈ 10⁻⁶); the card prediction after two different cards measured with every combination, since a card's |S| is exactly 2, not a statistic. In 1000 seeded samples of exactly that many pairs, the measured value was closer to the correct option than to every wrong one in:
+The two predictions about S wait for n pairs in every combination of settings at the best angles, where each correlation from n pairs has variance (1 − E²)/n: n = ⌈1.25 Σ(1 − E²) (2 × 1.645 / Δ)²⌉, with Δ the gap between the correct |S| and the nearest wrong option. The single-side prediction needs the observed fraction to land nearer ½ than 0.85 or 0.15, which by the exact binomial distribution it does in at least 95 % of samples from 33 pairs on (`eventsToDecide`). For the predictions about S, the margin of 1.25 is there because counts are whole numbers and the normal approximation is rough at these sizes. "Always opposite" at equal angles is decided after 20 pairs, which rule out a coin (0.5²⁰ ≈ 10⁻⁶); the card prediction after two different cards measured with every combination, since a card's |S| is exactly 2, not a statistic. In 1000 seeded samples of exactly that many pairs, the measured value was closer to the correct option than to every wrong one in:
 
 | Prediction | Pairs | Correct |
 |---|---|---|
 | S for entangled pairs, 2√2 against 2 and 4 | 40 per combination | 96.3 % |
 | S for the hidden direction, 2 against 2√2 and 0 | 60 per combination | 97.2 % |
-| Alice alone at 0° with Bob at 45°, ½ against 0.85 and 0.15 | 39 | 97.6 % |
+| Alice alone at 0° with Bob at 45°, ½ against 0.85 and 0.15 | 33 | 96.5 % (exact) |
 
-`predictions.test.ts` requires at least 95 % for each, over 400 seeds.
+`predictions.test.ts` requires at least 95 % for each over 400 seeds for S, and for Alice alone at least 95 % exactly at 33 pairs and above, with 400 seeded samples agreeing with the exact chance.
 
 ### The loophole-free Bell test (built)
 

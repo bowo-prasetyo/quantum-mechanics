@@ -1,30 +1,18 @@
-import { eventsToDistinguishDistributions, electronWavelength } from '@/physics'
+import { eventsToDecideDistributions, electronWavelength } from '@/physics'
 import { decidedByAny, observedWhen, type EvidenceStatus, type Prediction } from '@/experiments/prediction'
 import { binProbabilities, detectionsToTellPatterns, detectionsWith, isRun, setupsWith, type Dataset, type DetectionRun, type Look, type SlitSetting } from './model'
 
 /**
  * The fewest detections any pattern prediction accepts. The decision rule
- * (eventsToDistinguishDistributions) rests on the chi-squared approximation,
- * which needs most of the 100 bins to expect more than a handful of events;
- * below 100 detections most bins are empty and the rule can promise more
- * than the sample shows. Where the rule asks for fewer (telling a which-path
- * sample from the interference pattern can need only a dozen), the floor
- * decides. predictions.test.ts checks by seeded simulation that samples of
- * this size reject the wrong pattern.
+ * (eventsToDecideDistributions) is a proven bound and needs no floor to hold:
+ * telling the two patterns apart takes 28 to 74 detections at 95 %. The
+ * floor is there so that the stripes, or their absence, are plain to see in
+ * the histogram of 100 bins before the explanation opens; at it, seeded
+ * samples decide correctly in more than 99 % of cases (predictions.test.ts).
  */
 export const MIN_DETECTIONS = 100
 
-/**
- * A margin on the decision rule. The rule is designed so that about 95 % of
- * samples of the size it names reject the wrong pattern, but its normal
- * approximation overstates that when many bins expect only a few events: at
- * 800 eV and 420 nm only 76 % did, in 200 seeded samples. With the rule’s
- * number multiplied by 1.25, at least 93 % rejected at every one of 16 setups
- * spread over the sliders (50 to 800 eV, 150 to 600 nm), for both patterns.
- */
-export const RULE_MARGIN = 1.25
-
-const withMargin = (events: number) => Math.ceil(RULE_MARGIN * Math.max(MIN_DETECTIONS, events))
+const atLeastFloor = (events: number) => Math.max(MIN_DETECTIONS, events)
 
 /** The energies the spacing prediction compares: four times the energy. */
 export const SPACING_ENERGIES = { low: 200, high: 800 } as const
@@ -43,20 +31,21 @@ export function modelBearsOn(setting: SlitSetting, energy: number): string[] {
 
 /** Detections that decide a pattern prediction at one setup. */
 export function requiredFor(energy: number, separation: number, setting: 'both' | 'which-path'): number {
-  return withMargin(detectionsToTellPatterns(energy, separation, setting))
+  return atLeastFloor(detectionsToTellPatterns(energy, separation, setting))
 }
 
 /**
- * Detections at 800 eV that tell the observed spacing from both wrong
- * options: the spacing of the 200 eV pattern (unchanged), and a quarter of it
- * (the wavelength scaling with 1/E instead of 1/√E).
+ * Detections at 800 eV after which a sample is more likely under the observed
+ * spacing than under both wrong options in at least 95 % of samples: the
+ * spacing of the 200 eV pattern (unchanged), and a quarter of it (the
+ * wavelength scaling with 1/E instead of 1/√E).
  */
 export function requiredForSpacing(separation: number): number {
   const { low, high } = SPACING_ENERGIES
   const observed = binProbabilities(high, separation, 'both')
   const unchanged = binProbabilities(high, separation, 'both', electronWavelength(low))
   const quarter = binProbabilities(high, separation, 'both', electronWavelength(low) / 4)
-  return withMargin(Math.max(eventsToDistinguishDistributions(observed, unchanged), eventsToDistinguishDistributions(observed, quarter)))
+  return atLeastFloor(eventsToDecideDistributions(observed, [unchanged, quarter]))
 }
 
 const patternEvidence = (setting: 'both' | 'which-path') =>
