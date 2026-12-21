@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { Z_95, binomialStandardError, chiSquare, chiSquareCritical, eventsToDistinguish } from './statistics'
+import { createRandom } from './random'
+import {
+  DECISION_TARGET, Z_95, binomialProbability, binomialStandardError, chiSquare, chiSquareCritical, decisionAccuracy, eventsToDecide, eventsToDistinguish,
+} from './statistics'
 
 describe('binomial standard error', () => {
   it('is √(p(1 − p)/n)', () => {
@@ -19,25 +22,87 @@ describe('binomial standard error', () => {
   })
 })
 
-describe('events needed to tell two probabilities apart', () => {
-  it('separates the z-sigma intervals of the two frequencies at the returned count', () => {
-    for (const [p1, p2] of [[0.5, 0.6], [0.5, 1], [0.25, 0.75], [0.02, 0.05]] as const) {
-      const n = eventsToDistinguish(p1, p2)
-      const separated = (m: number) => Math.abs(p1 - p2) >= Z_95 * (binomialStandardError(p1, m) + binomialStandardError(p2, m))
-      expect(separated(n), `${p1} vs ${p2} at ${n}`).toBe(true)
-      if (n > 1) expect(separated(n - 1), `${p1} vs ${p2} at ${n - 1}`).toBe(false)
+describe('binomial probabilities', () => {
+  it('match the binomial formula and sum to one', () => {
+    expect(binomialProbability(4, 2, 0.5)).toBeCloseTo(6 / 16, 14)
+    expect(binomialProbability(10, 3, 0.2)).toBeCloseTo(120 * 0.2 ** 3 * 0.8 ** 7, 14)
+    for (const [n, p] of [[1, 0.3], [54, 0.75], [500, 0.02]] as const) {
+      let total = 0
+      for (let k = 0; k <= n; k++) total += binomialProbability(n, k, p)
+      expect(total, `n = ${n}, p = ${p}`).toBeCloseTo(1, 12)
     }
   })
 
-  it('needs four times as many events to halve the gap', () => {
+  it('put every event on one outcome when the probability is 0 or 1', () => {
+    expect(binomialProbability(5, 5, 1)).toBe(1)
+    expect(binomialProbability(5, 4, 1)).toBe(0)
+    expect(binomialProbability(5, 0, 0)).toBe(1)
+  })
+
+  it('rejects impossible counts', () => {
+    expect(() => binomialProbability(5, 6, 0.5)).toThrow(RangeError)
+    expect(() => binomialProbability(5, 2.5, 0.5)).toThrow(RangeError)
+  })
+})
+
+describe('deciding a prediction from a sample', () => {
+  it('gives the exact chance of a correct decision, counting a frequency half way as undecided', () => {
+    // Half up against "all up" after 4 events: correct when 0, 1 or 2 are up (11 of 16 sequences); 3 of 4 is half way.
+    expect(decisionAccuracy(0.5, [1], 4)).toBeCloseTo(11 / 16, 14)
+    // A certainty is always decided correctly.
+    expect(decisionAccuracy(1, [0.5, 0.75], 3)).toBe(1)
+    expect(decisionAccuracy(0, [0.5], 1)).toBe(1)
+  })
+
+  it('agrees with seeded samples', () => {
+    const random = createRandom(11)
+    for (const [p, wrong, n] of [[0.5, [1, 0.75], 49], [0.75, [0.5], 41], [0.3, [0.1], 60]] as const) {
+      const exact = decisionAccuracy(p, wrong, n)
+      let correct = 0
+      const samples = 4000
+      for (let s = 0; s < samples; s++) {
+        let up = 0
+        for (let i = 0; i < n; i++) if (random.next() < p) up++
+        const f = up / n
+        if (wrong.every((q) => Math.abs(f - p) < Math.abs(f - q))) correct++
+      }
+      expect(Math.abs(correct / samples - exact), `${p} against ${wrong.join(', ')} at ${n}`).toBeLessThan(4 * Math.sqrt((exact * (1 - exact)) / samples))
+    }
+  })
+
+  it('needs enough events that every sample of that size or larger decides correctly at least 95 % of the time', () => {
+    for (const [p, wrong] of [[0.5, [1]], [0.5, [1, 0.75]], [0.75, [0.5]], [0.3, [0.1]], [0.1, [0.02]], [0.5, [0.6]], [0.5, [0.854, 0.146]]] as const) {
+      const n = eventsToDecide(p, wrong)
+      for (let m = n; m <= 3 * n + 50; m++) expect(decisionAccuracy(p, wrong, m), `${p} against ${wrong.join(', ')} at ${m}`).toBeGreaterThanOrEqual(DECISION_TARGET)
+      if (n > 1) expect(decisionAccuracy(p, wrong, n - 1), `${p} against ${wrong.join(', ')} at ${n - 1}`).toBeLessThan(DECISION_TARGET)
+    }
+  })
+
+  it('needs more than the normal approximation where a probability is near 0 or 1', () => {
+    // The approximation's count n ≥ (1.96 (σ₁ + σ₂)/|p₁ − p₂|)² decides only 69 % of samples correctly for ½ against 1.
+    const approximate = (p1: number, p2: number) => Math.ceil(((Z_95 * (Math.sqrt(p1 * (1 - p1)) + Math.sqrt(p2 * (1 - p2)))) / Math.abs(p1 - p2)) ** 2)
+    expect(approximate(0.5, 1)).toBe(4)
+    expect(decisionAccuracy(0.5, [1], 4)).toBeLessThan(0.7)
+    expect(eventsToDecide(0.5, [1])).toBe(13)
+    expect(eventsToDecide(1, [0.5])).toBe(1)
+  })
+
+  it('tells two probabilities apart whichever is true', () => {
+    expect(eventsToDistinguish(0.5, 1)).toBe(13)
+    expect(eventsToDistinguish(0.5, 0.75)).toBe(Math.max(eventsToDecide(0.5, [0.75]), eventsToDecide(0.75, [0.5])))
+  })
+
+  it('needs about four times as many events to halve the gap', () => {
     const wide = eventsToDistinguish(0.5, 0.7)
     const narrow = eventsToDistinguish(0.5, 0.6)
-    expect(narrow / wide).toBeGreaterThan(3.5)
+    expect(narrow / wide).toBeGreaterThan(3.3)
     expect(narrow / wide).toBeLessThan(4.6)
   })
 
-  it('refuses identical probabilities, which no sample can separate', () => {
+  it('refuses identical probabilities, which no sample can separate, and decisions without a wrong option', () => {
     expect(() => eventsToDistinguish(0.3, 0.3)).toThrow(RangeError)
+    expect(() => eventsToDecide(0.3, [])).toThrow(RangeError)
+    expect(() => decisionAccuracy(0.3, [0.5], 0)).toThrow(RangeError)
   })
 })
 

@@ -119,9 +119,9 @@ const copy: CopyDictionary = {
     'Memutar alat sebesar θ memutar keadaan dengan exp(−iθσ_y/2). Satu putaran penuh mengalikan keadaan dengan −1, sebuah fase global yang tidak mengubah probabilitas apa pun:',
     '装置を θ だけ回すと、状態は exp(−iθσ_y/2) で回ります。1 回転すると状態は −1 倍になりますが、これはどの確率も変えない全体位相です。',
   ],
-  'Each statistical card waits until enough atoms tell the correct fraction from the nearest wrong option at 95 % confidence:': [
-    'Setiap kartu statistik menunggu sampai cukup banyak atom untuk membedakan fraksi yang benar dari pilihan salah terdekat dengan tingkat keyakinan 95 %:',
-    '統計的な予想カードはそれぞれ、正しい割合と最も近い誤った選択肢を信頼度 95 % で見分けられるだけの原子が届くまで待ちます。',
+  'Each statistical card waits for the fewest atoms N from which the observed fraction k/N lands nearer the correct probability p than every wrong option q in at least 95 % of samples, at N and at every larger number. The binomial distribution gives that chance exactly:': [
+    'Setiap kartu statistik menunggu jumlah atom N terkecil yang membuat fraksi teramati k/N lebih dekat ke probabilitas yang benar p daripada ke setiap pilihan salah q pada sedikitnya 95 % sampel, pada N dan pada setiap jumlah yang lebih besar. Sebaran binomial memberikan probabilitas itu secara eksak:',
+    '統計的な予想カードはそれぞれ、観測された割合 k/N が少なくとも 95 % の標本で、どの誤った選択肢 q よりも正しい確率 p に近くなる最小の原子数 N まで待ちます。N より多い原子数でも同じです。二項分布がその確率を正確に与えます：',
   ],
   'Each atom is treated as a spin ½ whose only effect on its path is the push of each magnet: up or down along that magnet’s axis, by the same amount. The magnets are perfect, the blocks stop every atom in the lower beam, and nothing is lost on the way. The oven’s atoms are unpolarised. The spots’ size stands for the beam’s width and is not computed. Outcomes are drawn by a seeded pseudo-random generator from the Born-rule probabilities; they are simulated, not measured.': [
     'Setiap atom diperlakukan sebagai spin ½ yang satu-satunya pengaruh pada lintasannya adalah dorongan setiap magnet: ke atas atau ke bawah sepanjang sumbu magnet itu, dengan besar yang sama. Magnetnya sempurna, penghalang menghentikan setiap atom di berkas bawah, dan tidak ada yang hilang di perjalanan. Atom dari tungku tidak terpolarisasi. Ukuran bintik mewakili lebar berkas dan tidak dihitung. Hasil diambil oleh pembangkit bilangan acak semu berbenih dari probabilitas aturan Born; hasil itu disimulasikan, bukan diukur.',

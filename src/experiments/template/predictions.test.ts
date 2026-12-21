@@ -13,8 +13,8 @@ describe('template predictions', () => {
   it('need enough events to tell the options apart', () => {
     // A strictly alternating or sorted order of 20 fair events has probability 2 × 0.5²⁰.
     expect(2 * 0.5 ** REQUIRED.pattern).toBeLessThan(1e-5)
-    expect(REQUIRED.frequency).toBe(89)
-    expect(REQUIRED.amplitude).toBe(51)
+    expect(REQUIRED.frequency).toBe(76)
+    expect(REQUIRED.amplitude).toBe(48)
   })
 
   it('count only the events at the setting each prediction tests', () => {
@@ -26,7 +26,7 @@ describe('template predictions', () => {
   it('collect, then decide, as the events reach the required number', () => {
     const frequency = prediction('frequency')
     expect(frequency.evidence([])).toEqual({ kind: 'none' })
-    expect(frequency.evidence([batch(0.7, 50)])).toEqual({ kind: 'collecting', events: 50, required: 89 })
+    expect(frequency.evidence([batch(0.7, 50)])).toEqual({ kind: 'collecting', events: 50, required: 76 })
     expect(frequency.evidence([batch(0.7, 50), batch(0.7, 50, 2)])).toEqual({ kind: 'decided' })
     expect(frequency.evidence([batch(0.5, 500)])).toEqual({ kind: 'none' })
   })

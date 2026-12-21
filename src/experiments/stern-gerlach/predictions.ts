@@ -1,4 +1,4 @@
-import { eventsToDistinguish } from '@/physics'
+import { eventsToDecide } from '@/physics'
 import { decidedAfter, type Prediction } from '@/experiments/prediction'
 import { sameApparatus, type AtomRun, type Setup } from './model'
 
@@ -30,10 +30,11 @@ export const MIN_ATOMS = 20
 /**
  * The fraction of up each option claims, where it claims one; `null` marks an
  * option ruled out by where the atoms land rather than by how many are up
- * (a smear, a middle spot, one spot half way). predictions.test.ts checks by
- * seeded simulation that, at the number of atoms below, the observed fraction
- * of up is closer to the correct option’s than to every wrong option’s in at
- * least 95 % of samples.
+ * (a smear, a middle spot, one spot half way). At the number of atoms below,
+ * and at every larger number, the observed fraction of up is closer to the
+ * correct option’s than to every wrong option’s with probability at least
+ * 95 %, by the exact binomial distribution (eventsToDecide).
+ * predictions.test.ts checks that, and that seeded samples agree with it.
  */
 export const OPTION_FRACTIONS: Record<PredictionId, Record<string, number | null>> = {
   spots: { two: 0.5, smear: null, middle: null },
@@ -45,15 +46,15 @@ export const OPTION_FRACTIONS: Record<PredictionId, Record<string, number | null
 }
 
 /**
- * Atoms on the screen that decide each prediction: enough to tell the
- * correct fraction from the nearest wrong one (eventsToDistinguish, 95 %),
- * and never fewer than MIN_ATOMS.
+ * Atoms on the screen that decide each prediction: enough that the observed
+ * fraction lands nearer the correct option than every wrong one in at least
+ * 95 % of samples (eventsToDecide, exact), and never fewer than MIN_ATOMS.
  */
 function required(id: PredictionId, correct: string): number {
   const fractions = OPTION_FRACTIONS[id]
   const right = fractions[correct]
   const wrong = Object.entries(fractions).filter(([key, f]) => key !== correct && f !== null).map(([, f]) => f!)
-  const needed = right === null || right === undefined ? 1 : Math.max(1, ...wrong.map((f) => eventsToDistinguish(right, f)))
+  const needed = right === null || right === undefined || wrong.length === 0 ? 1 : eventsToDecide(right, wrong)
   return Math.max(MIN_ATOMS, needed)
 }
 

@@ -76,11 +76,11 @@ describe('template experiment (P0 acceptance)', () => {
     await lockIn(target, 'half')
     expect(target.dataset.stage).toBe('observe')
 
-    // 80 events: still too few to tell 0.7 from 0.5, so the card says nothing about the prediction yet.
-    await press(runButtons(root)[1]!, 8)
+    // 70 events: still too few to tell 0.7 from 0.5, so the card says nothing about the prediction yet.
+    await press(runButtons(root)[1]!, 7)
     expect(target.dataset.stage).toBe('observe')
     const progress = target.querySelector('progress')!
-    expect(progress.getAttribute('value')).toBe('80')
+    expect(progress.getAttribute('value')).toBe('70')
     expect(progress.getAttribute('max')).toBe(String(REQUIRED.frequency))
     expect(target.textContent).toContain(formatNumber(REQUIRED.frequency))
     expect(target.textContent).not.toContain(frequency.explanation)

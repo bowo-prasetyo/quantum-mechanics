@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createRandom } from '@/physics'
+import { DECISION_TARGET, createRandom, decisionAccuracy } from '@/physics'
 import { ANGLE, sendAtoms, type AtomRun, type Hit } from './model'
 import { CORRECT, MIN_ATOMS, OPTION_FRACTIONS, PREDICTIONS, REQUIRED, SETTINGS, atomsAt } from './predictions'
 
@@ -23,8 +23,8 @@ describe('Stern–Gerlach predictions', () => {
     for (const { angle } of Object.values(SETTINGS)) expect((angle - ANGLE.min) % ANGLE.step).toBe(0)
   })
 
-  it('need 20 atoms where a few rule out every wrong option, and 54 to tell three quarters from a half', () => {
-    expect(REQUIRED).toEqual({ spots: MIN_ATOMS, repeat: 20, perpendicular: 20, erase: 54, angle: 54, opposite: 20 })
+  it('need 20 atoms where a few rule out every wrong option, and 41 to tell three quarters from a half', () => {
+    expect(REQUIRED).toEqual({ spots: MIN_ATOMS, repeat: 20, perpendicular: 20, erase: 49, angle: 41, opposite: 20 })
   })
 
   it('count only atoms on the screen with the apparatus they ask for; with one magnet the angle does not matter', () => {
@@ -38,16 +38,17 @@ describe('Stern–Gerlach predictions', () => {
     expect(erase.evidence([])).toEqual({ kind: 'none' })
     expect(erase.evidence([runWith('two', 90, 30, 30)])).toEqual({ kind: 'none' })
     expect(erase.hint?.([runWith('two', 90, 30, 30)])).toBe('Choose three magnets and turn the middle one to 90° to test this prediction.')
-    expect(erase.evidence([runWith('three', 90, 20, 20)])).toEqual({ kind: 'collecting', events: 40, required: 54 })
+    expect(erase.evidence([runWith('three', 90, 20, 20)])).toEqual({ kind: 'collecting', events: 40, required: 49 })
     expect(erase.hint?.([runWith('three', 90, 20, 20)])).toBeNull()
     expect(erase.evidence([runWith('three', 90, 27, 27)])).toEqual({ kind: 'decided' })
     expect(prediction('spots').evidence([runWith('one', 0, 10, 10)])).toEqual({ kind: 'decided' })
     for (const p of PREDICTIONS) expect(p.hint?.([]) ?? null, p.id).toBeNull()
   })
 
-  // At the number of atoms that decides it, the observed fraction of up must be closer to the correct option’s than to every
-  // wrong option’s in at least 95 % of samples (1000 seeds), and no atom may land where a wrong option’s spot would be.
-  it.each(Object.keys(SETTINGS) as (keyof typeof SETTINGS)[])('decide %s correctly in at least 95 %% of seeded samples', (id) => {
+  // At the number of atoms that decides it, and at every larger number, the observed fraction of up is closer to the correct
+  // option’s than to every wrong option’s with probability at least 95 %, by the exact binomial distribution. Seeded samples
+  // (1000) must agree with that probability, and no atom may land where a wrong option’s spot would be.
+  it.each(Object.keys(SETTINGS) as (keyof typeof SETTINGS)[])('decide %s correctly in at least 95 %% of samples', (id) => {
     const fractions = OPTION_FRACTIONS[id]
     const right = fractions[CORRECT[id]]!
     const wrong = Object.entries(fractions).filter(([key, f]) => key !== CORRECT[id] && f !== null).map(([, f]) => f!)
@@ -58,7 +59,10 @@ describe('Stern–Gerlach predictions', () => {
       const fraction = hits.filter((h) => h.outcome === 0).length / hits.length
       if (wrong.every((w) => Math.abs(fraction - right) < Math.abs(fraction - w))) correct += 1
     }
-    expect(correct / 1000).toBeGreaterThanOrEqual(0.95)
+    if (wrong.length === 0) return
+    for (let m = REQUIRED[id]; m <= 3 * REQUIRED[id]; m++) expect(decisionAccuracy(right, wrong, m), `${id} at ${m}`).toBeGreaterThanOrEqual(DECISION_TARGET)
+    const exact = decisionAccuracy(right, wrong, REQUIRED[id])
+    expect(Math.abs(correct / 1000 - exact), id).toBeLessThanOrEqual(4 * Math.sqrt((exact * (1 - exact)) / 1000) + 1e-12)
   })
 
   it('name a correct option that exists, with fractions for every option, and credible wrong options', () => {

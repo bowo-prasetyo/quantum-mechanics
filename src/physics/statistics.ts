@@ -24,19 +24,91 @@ export function binomialStandardError(p: number, n: number): number {
   return Math.sqrt((p * (1 - p)) / n)
 }
 
+/** The decisions a statistical prediction must get right in at least this share of samples. */
+export const DECISION_TARGET = 0.95
+
+function logChoose(n: number, k: number): number {
+  return logGamma(n + 1) - logGamma(k + 1) - logGamma(n - k + 1)
+}
+
+/** ln Γ(x) for x > 0, by the Lanczos approximation (g = 7, nine terms), accurate to about 1e-15 relative. */
+function logGamma(x: number): number {
+  const c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7]
+  if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - logGamma(1 - x)
+  const y = x - 1
+  let a = c[0]!
+  const t = y + 7.5
+  for (let i = 1; i < 9; i++) a += c[i]! / (y + i)
+  return 0.5 * Math.log(2 * Math.PI) + (y + 0.5) * Math.log(t) - t + Math.log(a)
+}
+
+/** The binomial probability of k successes in n events, each with probability p. */
+export function binomialProbability(n: number, k: number, p: number): number {
+  assertCount(n)
+  assertProbability(p)
+  if (!Number.isInteger(k) || k < 0 || k > n) throw new RangeError('k must be a whole number from 0 to n.')
+  if (p === 0) return k === 0 ? 1 : 0
+  if (p === 1) return k === n ? 1 : 0
+  return Math.exp(logChoose(n, k) + k * Math.log(p) + (n - k) * Math.log(1 - p))
+}
+
+function assertOptions(p: number, wrong: readonly number[]): void {
+  assertProbability(p)
+  if (wrong.length === 0) throw new RangeError('A decision needs at least one wrong option.')
+  for (const q of wrong) {
+    assertProbability(q, 'wrong option')
+    if (q === p) throw new RangeError('Identical probabilities cannot be told apart by any sample.')
+  }
+}
+
 /**
- * The fewest independent events after which a frequency can tell two
- * probabilities apart: the z-sigma intervals around p₁ and p₂ no longer
- * overlap, n ≥ (z(σ₁ + σ₂)/|p₁ − p₂|)² with σ = √(p(1 − p)).
+ * The exact probability that, after n independent events with probability p,
+ * the observed frequency k/n is strictly closer to p than to every wrong
+ * option: the chance that a sample of that size decides the prediction
+ * correctly. A frequency exactly half way counts as undecided, not correct.
  */
-export function eventsToDistinguish(p1: number, p2: number, z = Z_95): number {
-  assertProbability(p1, 'p1')
-  assertProbability(p2, 'p2')
-  if (!(z > 0) || !Number.isFinite(z)) throw new RangeError('z must be a positive number.')
-  const gap = Math.abs(p1 - p2)
-  if (gap === 0) throw new RangeError('Identical probabilities cannot be told apart by any sample.')
-  const spread = Math.sqrt(p1 * (1 - p1)) + Math.sqrt(p2 * (1 - p2))
-  return Math.max(1, Math.ceil(((z * spread) / gap) ** 2))
+export function decisionAccuracy(p: number, wrong: readonly number[], n: number): number {
+  assertOptions(p, wrong)
+  assertCount(n)
+  let total = 0
+  for (let k = 0; k <= n; k++) {
+    const f = k / n
+    const d = Math.abs(f - p)
+    if (wrong.every((q) => d < Math.abs(f - q))) total += binomialProbability(n, k, p)
+  }
+  return Math.min(1, total)
+}
+
+/**
+ * The fewest events from which a sample decides a prediction correctly in at
+ * least `target` of samples, for every larger sample too: the observed
+ * frequency is strictly closer to the correct probability p than to every
+ * wrong option, by the exact binomial distribution. Counts are whole numbers,
+ * so the accuracy rises unevenly and can dip below the target just after it
+ * first reaches it; the returned count is the one after the last dip.
+ *
+ * Beyond H = ⌈ln(2/(1 − target)) / (2t²)⌉ events, where t is half the gap to
+ * the nearest wrong option, Hoeffding's inequality bounds the chance of
+ * crossing either half-way point by 2·exp(−2nt²) ≤ 1 − target, so only counts
+ * up to H need checking.
+ */
+export function eventsToDecide(p: number, wrong: readonly number[], target = DECISION_TARGET): number {
+  assertOptions(p, wrong)
+  if (!(target > 0 && target < 1)) throw new RangeError('target must lie between 0 and 1.')
+  const half = Math.min(...wrong.map((q) => Math.abs(q - p))) / 2
+  const horizon = Math.ceil(Math.log(2 / (1 - target)) / (2 * half * half))
+  let from = 1
+  for (let n = 1; n <= horizon; n++) if (decisionAccuracy(p, wrong, n) < target) from = n + 1
+  return from
+}
+
+/**
+ * The fewest events from which a sample tells two probabilities apart in at
+ * least `target` of samples, whichever of the two is true: the larger of
+ * eventsToDecide(p₁, [p₂]) and eventsToDecide(p₂, [p₁]).
+ */
+export function eventsToDistinguish(p1: number, p2: number, target = DECISION_TARGET): number {
+  return Math.max(eventsToDecide(p1, [p2], target), eventsToDecide(p2, [p1], target))
 }
 
 /** Pearson's χ² statistic of observed counts against expected probabilities. */

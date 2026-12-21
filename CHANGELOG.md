@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 (2026-12-21)
+
+### Statistical predictions decided by the exact binomial distribution
+
+- **A statistical prediction now waits for the fewest events from which a sample decides it correctly in at least 95 % of samples, at that number and every larger one, computed exactly from the binomial distribution** (`eventsToDecide` and `decisionAccuracy` in `src/physics/statistics.ts`). Before, the count came from a normal approximation: the number at which two 95 % intervals stop overlapping. That approximation does not deliver 95 % where a probability is near 0 or 1: for ½ against "all up" it asked for 4 events, which decide correctly only 69 % of the time. Pages were saved by their floors and margins, but the rule itself overstated what it guaranteed. The product owner found this while reviewing the family paper.
+  - **Stern–Gerlach:** erasure (z, x, z) now needs 49 atoms instead of 54, and the 60° magnet 41 instead of 54; the others stay at the floor of 20. The exact chances of a correct decision are 97.9 %, 95.7 % and 96.7 % for the three that are not certain.
+  - **Bell test:** Alice alone needs 33 pairs instead of 39, from the exact rule instead of a normal approximation with a 1.25 margin.
+  - **Template:** 76 and 48 events instead of 89 and 51.
+  - **Advanced mathematics:** the Stern–Gerlach page and the template now state the exact rule, in all three languages, in place of the 1.96 formula.
+  - **Tests:** each page checks the exact chance is at least 95 % at its number and every number up to three times it, and that seeded samples agree with the exact chance; the engine's tests record the 69 % of the old rule. `eventsToDistinguish(p₁, p₂)` keeps its name and now gives the exact count, whichever probability is true.
+
 ## 1.0.0 (2026-12-21)
 
 ### Citation

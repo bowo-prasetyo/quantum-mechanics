@@ -79,9 +79,9 @@ const copy: Record<string, readonly [string, string]> = {
     'この状態は上と下の重ね合わせです。各結果の確率は、その振幅の絶対値の 2 乗です：',
   ],
   'How many events decide': ['Berapa banyak kejadian yang memutuskan', '何回の事象で判断できるか'],
-  'The number of ups follows a binomial distribution. Two candidate probabilities p₁ and p₂ can be told apart at 95 % confidence once their expected fractions are further apart than 1.96 times the sum of their spreads:': [
-    'Jumlah hasil atas mengikuti distribusi binomial. Dua probabilitas calon p₁ dan p₂ dapat dibedakan dengan keyakinan 95 % setelah selisih bagian yang diharapkan lebih besar daripada 1,96 kali jumlah sebarannya:',
-    '上の回数は二項分布に従います。2 つの候補の確率 p₁ と p₂ は、期待される割合の差がばらつきの和の 1.96 倍を超えると、95 % の信頼度で見分けられます：',
+  'The number of ups follows a binomial distribution. A prediction is decided from the fewest events N at which the observed fraction k/N lands nearer the correct probability p than the wrong one q in at least 95 % of samples, at N and at every larger number:': [
+    'Jumlah hasil atas mengikuti distribusi binomial. Sebuah prediksi diputuskan mulai dari jumlah kejadian N terkecil yang membuat fraksi teramati k/N lebih dekat ke probabilitas yang benar p daripada ke probabilitas yang salah q pada sedikitnya 95 % sampel, pada N dan pada setiap jumlah yang lebih besar:',
+    '上の回数は二項分布に従います。予想は、観測された割合 k/N が少なくとも 95 % の標本で、誤った確率 q よりも正しい確率 p に近くなる最小の事象数 N から判定されます。N より多い事象数でも同じです：',
   ],
   'The prediction cards use this rule: each statistical card says how many events it needs, and waits for them.': [
     'Kartu prediksi menggunakan aturan ini: setiap kartu statistik menyebutkan berapa banyak kejadian yang diperlukannya, lalu menunggunya.',

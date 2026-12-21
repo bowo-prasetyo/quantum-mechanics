@@ -22,7 +22,7 @@ Dependencies point one way: pages use components, the engine and i18n; the engin
 |---|---|---|
 | `complex.ts`, `linear-algebra.ts` | Complex numbers, kets, operators, inner products, Hermitian and unitary checks, expectation values | Pauli algebra, unitarity of rotations, ⟨σ_z⟩ = cos θ |
 | `random.ts` | xoshiro128\*\* seeded by splitmix32; `createRandom(seed)`, `freshSeed()` | Agreement with an independent implementation; χ² uniformity |
-| `statistics.ts` | Binomial standard error, `eventsToDistinguish(p₁, p₂)`, Pearson χ² and its critical value, `eventsToDistinguishDistributions(p, q)` | Exact values and known quantiles; seeded rejection rates |
+| `statistics.ts` | Binomial standard error and probabilities, `decisionAccuracy`, `eventsToDecide(p, wrong)`, `eventsToDistinguish(p₁, p₂)`, Pearson χ² and its critical value, `eventsToDistinguishDistributions(p, q)` | Exact values and known quantiles; seeded rejection rates |
 | `sampling.ts` | Drawing outcomes, sequences and counts; inverse-transform sampling of a tabulated density | Born-rule χ² convergence over several seeds; Gaussian fractions |
 | `measurement.ts` | Born probabilities in an orthonormal basis; projective measurement | cos²(θ/2); global versus relative phase; repeated measurement |
 | `grid.ts` | 1D grids, trapezoid integration, normalisation, ⟨x⟩, spread, probability in a region | Second-order convergence; Gaussian moments |
@@ -45,7 +45,7 @@ Tolerances are in `tolerances.ts` and match the [scientific validation policy](.
 
 A prediction (`src/experiments/prediction.ts`) has an `evidence` function: a pure function of the runs so far that returns `none`, `collecting` (with events and required) or `decided`. `PredictionCard` moves from *Predict* to *Collect evidence* when the learner locks in, shows a progress bar and "not decided yet" while collecting, and shows the explanation only when the evidence is decided.
 
-- `decidedAfter(required, count)` is for statistical predictions. `required` usually comes from `eventsToDistinguish(p₁, p₂)`: the number of events after which the correct option's frequency and the nearest wrong option's are more than 1.96 combined standard deviations apart. The reason for each number is written beside it and tested.
+- `decidedAfter(required, count)` is for statistical predictions. `required` usually comes from `eventsToDecide(p, wrong)`: the fewest events from which the observed frequency lands nearer the correct probability than every wrong option in at least 95 % of samples, at that number and every larger one, by the exact binomial distribution. `eventsToDistinguish(p₁, p₂)` is the same for two probabilities, whichever is true. The reason for each number is written beside it and tested.
 - `eventsToDistinguishDistributions(p, q)` is the same idea for whole distributions: the events after which about 95% of samples from p reject q in a χ² test at 5%. Its approximations overstate the power when many bins are sparse, so a page checks its own use by seeded simulation. The double slit measured the worst of 16 setups at 76% with 200 seeds each, and adds `RULE_MARGIN = 1.25` with a floor of `MIN_DETECTIONS = 100`: every setup then rejects in at least 93% of seeds (`double-slit/predictions.test.ts`).
 - `decidedWhenAll(tallies)` and `decidedByAny(tallies)` combine several `{events, required}` tallies: a prediction that compares two setups needs enough events in both, or one that either of two runs can settle.
 - `observedWhen(test)` is for deterministic predictions that one run settles.

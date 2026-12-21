@@ -260,8 +260,8 @@ const halfAngle = computed(() => angle.value / 2)
           <MathFormula display tex="\hat S_\theta = \frac{\hbar}{2}\left(\cos\theta\,\sigma_z + \sin\theta\,\sigma_x\right), \qquad \hat S_\theta|{\uparrow_\theta}\rangle = +\frac{\hbar}{2}|{\uparrow_\theta}\rangle, \qquad \langle{\uparrow}|\hat S_\theta|{\uparrow}\rangle = \frac{\hbar}{2}\cos\theta" />
           <p>{{ tx('Turning the apparatus by θ turns the state by exp(−iθσ_y/2). A full turn multiplies the state by −1, a global phase that changes no probability:') }}</p>
           <MathFormula display tex="e^{-i\theta\sigma_y/2} = \begin{pmatrix} \cos\frac{\theta}{2} & -\sin\frac{\theta}{2} \\ \sin\frac{\theta}{2} & \cos\frac{\theta}{2} \end{pmatrix}, \qquad e^{-i\pi\sigma_y} = -I" />
-          <p>{{ tx('Each statistical card waits until enough atoms tell the correct fraction from the nearest wrong option at 95 % confidence:') }}</p>
-          <MathFormula display tex="N \ge \left(\frac{1.96\,(\sigma_1 + \sigma_2)}{|p_1 - p_2|}\right)^{2}, \quad \sigma_i = \sqrt{p_i(1-p_i)}" />
+          <p>{{ tx('Each statistical card waits for the fewest atoms N from which the observed fraction k/N lands nearer the correct probability p than every wrong option q in at least 95 % of samples, at N and at every larger number. The binomial distribution gives that chance exactly:') }}</p>
+          <MathFormula display tex="\sum_{k:\,|k/N - p| \,<\, |k/N - q|} \binom{N}{k}\, p^{k} (1-p)^{N-k} \;\ge\; 0.95" />
         </template>
       </section>
     </details>
