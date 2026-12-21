@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file, or cite the archived version you used."
+type: software
+title: "Quantica: interactive experiments on the foundations of quantum physics"
+abstract: "Quantica is a free, browser-based learning app with interactive experiments on the foundations of quantum physics, from the failures of classical physics to the quantum description. The learner predicts what nature does, runs the experiment, then explores the mathematics. Predictions about random outcomes are decided only by enough events, every result is labelled by kind, and interpretive statements are marked as observation, prediction, postulate or interpretation. It runs in English, Indonesian and Japanese, without accounts or tracking."
+authors:
+  - given-names: Bowo
+    family-names: Prasetyo
+repository-code: "https://github.com/bowo-prasetyo/quantum-mechanics"
+url: "https://bowo-prasetyo.github.io/quantum-mechanics/"
+license: MIT
+keywords:
+  - "physics education"
+  - "quantum mechanics"
+  - "interactive simulation"
+  - "predict-observe-explain"
+  - "quantum measurement"

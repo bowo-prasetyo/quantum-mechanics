@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 (2026-12-21)
+
+### Citation
+
+- **`CITATION.cff` describes the app for citation:** its title, a short abstract, its author, licence, source and live site. GitHub shows it as "Cite this repository", and Zenodo uses it to archive each GitHub Release with a DOI.
 
 ### Model values wait for the evidence (pages)
 

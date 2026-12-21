@@ -1,7 +1,7 @@
 {
   "name": "quantum-mechanics",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Interactive experiments about the foundations of quantum physics: predict what nature does, run the experiment, then discover the mathematics.",
   "type": "module",
   "license": "MIT",
