@@ -138,45 +138,66 @@ export function chiSquareCritical(degreesOfFreedom: number, z: number): number {
   return degreesOfFreedom * (1 - a + z * Math.sqrt(a)) ** 3
 }
 
-/** Upper standard-normal quantile for a one-sided 95% bound: the power used by eventsToDistinguishDistributions. */
+/** Upper standard-normal quantile for a one-sided 95% bound (the Bell test's predictions about S). */
 export const Z_POWER_95 = 1.6448536269514722
 
+function assertDistribution(p: readonly number[], name: string): void {
+  if (p.some((x) => !(x >= 0))) throw new RangeError(`${name} must have no negative probabilities.`)
+  if (Math.abs(p.reduce((s, x) => s + x, 0) - 1) > 1e-9) throw new RangeError(`${name} must sum to 1.`)
+}
+
 /**
- * The fewest independent events after which a sample drawn from distribution
- * p is expected to reject distribution q: Pearson’s χ² of counts drawn from p,
- * tested against q over k + 1 outcomes, has mean about k + λ and variance
- * about 2(k + 2λ), with λ = n Σ (pᵢ − qᵢ)²/qᵢ. The answer is the smallest n
- * whose statistic, 1.645 standard deviations below its mean, still exceeds
- * q’s 95% critical value: so about 95% of such samples reject q at the 5%
- * level. Every qᵢ must be positive.
- *
- * Both approximations assume most outcomes expect more than a few events.
- * When many outcomes are sparse, fewer samples than designed reject q: a
- * caller checks its own use by seeded simulation and adds a margin where
- * needed (the double-slit page measures and documents one).
+ * The Bhattacharyya coefficient Σ √(pᵢ qᵢ) of two distributions over the same
+ * outcomes: 1 for identical distributions, 0 for ones that never share an
+ * outcome.
  */
-export function eventsToDistinguishDistributions(p: readonly number[], q: readonly number[]): number {
+export function bhattacharyyaCoefficient(p: readonly number[], q: readonly number[]): number {
   if (p.length !== q.length || p.length < 2) throw new RangeError('Two distributions over the same outcomes, at least two, are needed.')
-  let distance = 0
-  for (let i = 0; i < p.length; i++) {
-    if (!(q[i]! > 0)) throw new RangeError('Every outcome of the rejected distribution needs a positive probability.')
-    distance += (p[i]! - q[i]!) ** 2 / q[i]!
+  assertDistribution(p, 'p')
+  assertDistribution(q, 'q')
+  return p.reduce((s, x, i) => s + Math.sqrt(x * q[i]!), 0)
+}
+
+/**
+ * log(P(counts | p) / P(counts | q)): positive when the counts are more likely
+ * under p than under q. An outcome observed that one distribution forbids
+ * makes it ±∞.
+ */
+export function logLikelihoodRatio(counts: readonly number[], p: readonly number[], q: readonly number[]): number {
+  if (counts.length !== p.length || p.length !== q.length) throw new RangeError('Counts and distributions need the same outcomes.')
+  let sum = 0
+  for (let i = 0; i < counts.length; i++) {
+    const k = counts[i]!
+    if (k === 0) continue
+    if (p[i] === q[i]) continue
+    if (!(q[i]! > 0)) return Infinity
+    if (!(p[i]! > 0)) return -Infinity
+    sum += k * Math.log(p[i]! / q[i]!)
   }
-  if (!(distance > 0)) throw new RangeError('Identical distributions cannot be told apart by any sample.')
-  const k = p.length - 1
-  const critical = chiSquareCritical(k, Z_POWER_95)
-  const enough = (n: number) => {
-    const lambda = n * distance
-    return k + lambda - Z_POWER_95 * Math.sqrt(2 * (k + 2 * lambda)) >= critical
-  }
-  let hi = 1
-  while (!enough(hi)) hi *= 2
-  let lo = hi / 2
-  if (hi === 1) return 1
-  while (hi - lo > 1) {
-    const mid = Math.floor((lo + hi) / 2)
-    if (enough(mid)) hi = mid
-    else lo = mid
-  }
-  return hi
+  return sum
+}
+
+/**
+ * The fewest independent events after which a sample from distribution p is
+ * more likely under p than under every wrong distribution in at least
+ * `target` of samples, at that number and every larger one.
+ *
+ * A sample of n events from p is at least as likely under a wrong q as under
+ * p with probability at most BC(p, q)ⁿ, the Bhattacharyya coefficient to the
+ * n-th power (the Chernoff bound at s = ½, exact for every n, with no
+ * approximation for sparse outcomes). So the chance of any wrong decision is
+ * at most Σ_q BC(p, q)ⁿ, which falls as n grows: the answer is the smallest n
+ * that brings it to 1 − target. The bound is conservative; seeded samples
+ * decide correctly more often (double-slit and measurement tests).
+ */
+export function eventsToDecideDistributions(p: readonly number[], wrong: readonly (readonly number[])[], target = DECISION_TARGET): number {
+  if (wrong.length === 0) throw new RangeError('At least one wrong distribution is needed.')
+  if (!(target > 0 && target < 1)) throw new RangeError('target must lie between 0 and 1.')
+  const coefficients = wrong.map((q) => bhattacharyyaCoefficient(p, q))
+  if (coefficients.some((c) => c >= 1 - 1e-12)) throw new RangeError('Identical distributions cannot be told apart by any sample.')
+  const error = (n: number) => coefficients.reduce((s, c) => s + c ** n, 0)
+  const largest = Math.max(...coefficients)
+  let n = largest > 0 ? Math.max(1, Math.ceil(Math.log(1 - target) / Math.log(largest))) : 1
+  while (error(n) > 1 - target) n++
+  return n
 }

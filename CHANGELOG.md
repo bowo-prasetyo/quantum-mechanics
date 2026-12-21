@@ -11,6 +11,14 @@
   - **Advanced mathematics:** the Stern–Gerlach page and the template now state the exact rule, in all three languages, in place of the 1.96 formula.
   - **Tests:** each page checks the exact chance is at least 95 % at its number and every number up to three times it, and that seeded samples agree with the exact chance; the engine's tests record the 69 % of the old rule. `eventsToDistinguish(p₁, p₂)` keeps its name and now gives the exact count, whichever probability is true.
 
+### Pattern predictions decided by a proven bound
+
+- **The double slit and the measurement page now decide a prediction about a whole distribution once a sample is more likely under the correct distribution than under every wrong one in at least 95 % of samples, with the number of events from a proven bound** (`eventsToDecideDistributions`, `bhattacharyyaCoefficient` and `logLikelihoodRatio` in `src/physics/statistics.ts`). The chance of a wrong decision after N events is at most Σ_q (Σ_b √(p_b q_b))^N, the Chernoff bound, which holds however sparse the bins. Before, the count came from normal approximations to a χ² test, with a 1.25 margin on the double slit. With most of the 100 bins expecting one or two detections, those approximations fail: at 800 eV the stripes prediction was decided correctly in only 91.6 to 94 % of seeded samples, and the χ² test rejected even the true pattern in 10 to 19 % of them. The product owner found this too.
+  - **Double slit:** the bound asks for 28 to 74 detections across the sliders; every pattern prediction now needs the floor of 100, kept so the stripes are plain to see (before: 125 to 268). At 100, the worst setting is decided correctly in 99.7 % of 1000 seeded samples. The 1.25 margin is gone.
+  - **Measurement and uncertainty:** the bands in momentum need 57 results instead of 74 (99.1 % correct in 1000 seeded samples).
+  - **Advanced mathematics:** the double-slit page states the likelihood rule and its bound, in all three languages, in place of the χ² test.
+  - **Tests:** the engine checks the bound against the exact multinomial sum; the double slit checks, with 1000 seeded samples at twelve settings, at least 95 % at the bound's own number and at the page's (before: at least 85 % with 40).
+
 ## 1.0.0 (2026-12-21)
 
 ### Citation

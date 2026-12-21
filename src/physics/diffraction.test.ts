@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createRandom } from './random'
 import { sampleCounts } from './sampling'
-import { chiSquare, chiSquareCritical, eventsToDistinguishDistributions } from './statistics'
+import { DECISION_TARGET, chiSquare, chiSquareCritical, eventsToDecideDistributions, logLikelihoodRatio } from './statistics'
 import { ATOMIC_MASS_CONSTANT, ELECTRON_MASS, ELEMENTARY_CHARGE } from './constants'
 import {
   binnedDetectionProbabilities, deBroglieWavelength, electronWavelength, envelopeHalfWidth, fringeSpacing, sinc, twoSlitIntensity, type TwoSlitSetup,
@@ -103,27 +103,15 @@ describe('electron wavelength', () => {
 })
 
 describe('telling two distributions apart', () => {
-  it('needs enough detections that most samples from the interference pattern reject the no-interference pattern', () => {
+  it('needs few enough detections that most samples from the interference pattern are more likely under it than without interference', () => {
     const both = binnedDetectionProbabilities(setup, 'both', 1.5e-3, 60)
     const incoherent = binnedDetectionProbabilities(setup, 'which-path', 1.5e-3, 60)
-    const n = eventsToDistinguishDistributions(both, incoherent)
-    expect(n).toBeGreaterThan(20)
+    const n = eventsToDecideDistributions(both, [incoherent])
+    expect(n).toBeGreaterThan(10)
     expect(n).toBeLessThan(2000)
-    let rejected = 0
-    for (let seed = 1; seed <= 40; seed++) {
-      const counts = sampleCounts(both, n, createRandom(seed))
-      if (chiSquare(counts, incoherent) > chiSquareCritical(59, 1.6448536269514722)) rejected++
-    }
-    // Designed for about 95% of samples; a fixed set of 40 seeds must reject in at least 34 (85%).
-    expect(rejected).toBeGreaterThanOrEqual(34)
-  })
-
-  it('rejects identical distributions and impossible outcomes', () => {
-    expect(() => eventsToDistinguishDistributions([0.5, 0.5], [0.5, 0.5])).toThrow(RangeError)
-    expect(() => eventsToDistinguishDistributions([0.5, 0.5], [1, 0])).toThrow(RangeError)
-  })
-
-  it('needs more events the closer the distributions are', () => {
-    expect(eventsToDistinguishDistributions([0.6, 0.4], [0.5, 0.5])).toBeGreaterThan(eventsToDistinguishDistributions([0.8, 0.2], [0.5, 0.5]))
+    let correct = 0
+    for (let seed = 1; seed <= 1000; seed++) if (logLikelihoodRatio(sampleCounts(both, n, createRandom(seed)), both, incoherent) > 0) correct++
+    // The bound promises at least 95 %; 1000 seeds resolve that to about ±1.4 % at two standard errors.
+    expect(correct / 1000).toBeGreaterThanOrEqual(DECISION_TARGET)
   })
 })

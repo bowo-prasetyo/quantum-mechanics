@@ -175,7 +175,7 @@ The page (`blackbody/model.ts`) uses nm, K, kW/m² and W m⁻² sr⁻¹ nm⁻¹.
 
 The page (`measurement-uncertainty/model.ts`) draws each result from the Born-rule density, by inverse transform on 4001 points, with the seeded generator; each particle gives one result, for position or for momentum. Results lie within ±10 nm and ±800 eV/c, which hold all but less than 10⁻³ of the probability at every setting (`model.test.ts`). A χ² test of the 50-bin histograms (4000 results, bins pooled to at least five expected, three seeds, every width, both states, both quantities) checks the sampled results against the exact bin probabilities at z = 3.719, and sample spreads of 20 000 results approach the exact ones.
 
-Predictions about how widely results spread (narrow against wide packet; two packets against one) compare the ratio of two sample spreads with the ratio each option claims, and need 30 results in each sample. Predictions about where results land compare the fractions in a few regions with each option's (`eventsToDistinguishDistributions`, 95 %), and need at least 30. The reason for 30 is beside it in `predictions.ts`: a sample spread from 30 Gaussian results is typically within 13 % of the exact one, so the factors of four and six between options are unmistakable, and 30 results rule out the options no fraction describes. In 1000 seeded samples of exactly that many results, the most likely option was the correct one in:
+Predictions about how widely results spread (narrow against wide packet; two packets against one) compare the ratio of two sample spreads with the ratio each option claims, and need 30 results in each sample. Predictions about where results land compare the fractions in a few regions with each option's, and need the number of results after which a sample is more likely under the correct option than under every wrong one in at least 95 % of samples (`eventsToDecideDistributions`, a proven bound described under the double slit below), and at least 30. The reason for 30 is beside it in `predictions.ts`: a sample spread from 30 Gaussian results is typically within 13 % of the exact one, so the factors of four and six between options are unmistakable, and 30 results rule out the options no fraction describes. In 1000 seeded samples of exactly that many results, the most likely option was the correct one in:
 
 | Prediction | Results | Correct |
 |---|---|---|
@@ -183,9 +183,17 @@ Predictions about how widely results spread (narrow against wide packet; two pac
 | Momentum spread, 0.5 nm against 2 nm | 30 in each | 100 % |
 | Expectation value of two packets | 30 | 100 % |
 | Momentum spread, two packets against one | 30 in each | 100 % |
-| Bands in momentum (two packets) | 74 | 99.6 % |
+| Bands in momentum (two packets) | 57 | 99.1 % |
 
 `predictions.test.ts` requires at least 95 % for each. No empirical value is used; the *Meaning* section describes slit diffraction only qualitatively.
+
+### Double slit: deciding the pattern predictions (built)
+
+The page draws each detection from the exact far-field pattern with the seeded generator and bins the screen into 100 bins. A pattern prediction is decided once a sample from the true pattern p would be more likely under p than under every wrong pattern q, Σ_b N_b ln(p_b/q_b) > 0, in at least 95 % of samples. The number of detections that guarantees it comes from the Chernoff bound at s = ½: a sample of N events is at least as likely under q as under p with probability at most BC(p, q)^N, where BC = Σ_b √(p_b q_b) is the Bhattacharyya coefficient. `eventsToDecideDistributions` returns the smallest N with Σ_q BC(p, q)^N ≤ 0.05. The bound holds exactly for every N, however sparse the bins, and falls as N grows, so the decision stays correct in at least 95 % of samples at every larger number too. `statistics.test.ts` checks it against the exact multinomial sum for three outcomes.
+
+Over every setting of the sliders (50 to 800 eV, 150 to 600 nm, 512 cases), the bound asks for 28 to 74 detections. The page never decides before 100, so that the stripes, or their absence, are plain to see in the histogram; at 100 detections, the worst of the 512 cases was decided correctly in 99.7 % of 1000 seeded samples. The spacing prediction at 800 eV, against both wrong spacings, also needs 100. `double-slit/predictions.test.ts` requires at least 95 % in 1000 seeded samples at the bound's own number and at the page's, at twelve settings and for the spacing prediction.
+
+Until December 2026 the page used a χ² test instead: the number of detections after which about 95 % of samples from p would reject q at the 5 % level, by normal approximations to the χ² distribution, multiplied by a margin of 1.25. With most of the 100 bins expecting one or two detections, both approximations fail. At the numbers it named (125 to 268), only 91.6 % of 1000 seeded samples rejected the incoherent pattern at 800 eV and 240 nm (11 of 72 cases checked fell below 95 %), and the test rejected even the true pattern in 10 to 19 % of samples, not 5 %. The product owner found the shortfall while reviewing the family paper.
 
 ### Davisson and Germer's measurements (built)
 

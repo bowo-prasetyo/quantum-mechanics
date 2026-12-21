@@ -16,7 +16,7 @@ describe('measurement and uncertainty predictions', () => {
   })
 
   it('need 30 results in each sample, and 74 to tell the momentum bands from a smooth bell', () => {
-    expect(REQUIRED).toEqual({ repeat: MIN_RESULTS, tradeoff: MIN_RESULTS, expectation: MIN_RESULTS, product: MIN_RESULTS, fringes: 74 })
+    expect(REQUIRED).toEqual({ repeat: MIN_RESULTS, tradeoff: MIN_RESULTS, expectation: MIN_RESULTS, product: MIN_RESULTS, fringes: 57 })
   })
 
   it('count only results with the state and quantity they ask for, and need every sample', () => {

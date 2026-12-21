@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { createRandom } from './random'
 import {
-  DECISION_TARGET, Z_95, binomialProbability, binomialStandardError, chiSquare, chiSquareCritical, decisionAccuracy, eventsToDecide, eventsToDistinguish,
+  DECISION_TARGET, Z_95, bhattacharyyaCoefficient, binomialProbability, binomialStandardError, chiSquare, chiSquareCritical, decisionAccuracy, eventsToDecide,
+  eventsToDecideDistributions, eventsToDistinguish, logLikelihoodRatio,
 } from './statistics'
 
 describe('binomial standard error', () => {
@@ -127,5 +128,82 @@ describe('χ² test', () => {
     expect(() => chiSquare([1], [1])).toThrow(RangeError)
     expect(() => chiSquare([1, 2], [1, 0])).toThrow(RangeError)
     expect(() => chiSquareCritical(0, 3)).toThrow(RangeError)
+  })
+})
+
+describe('deciding between distributions from a sample', () => {
+  const p = [0.5, 0.3, 0.2]
+  const wrong = [[0.2, 0.4, 0.4], [0.8, 0.1, 0.1]]
+
+  /** The exact chance that n events from p are more likely under p than under every wrong option, by summing the multinomial distribution. */
+  function exactAccuracy(n: number): number {
+    let sum = 0
+    for (let a = 0; a <= n; a++) for (let b = 0; a + b <= n; b++) {
+      const counts = [a, b, n - a - b]
+      if (wrong.every((q) => logLikelihoodRatio(counts, p, q) > 0)) sum += binomialProbability(n, a, p[0]!) * binomialProbability(n - a, b, p[1]! / (1 - p[0]!))
+    }
+    return sum
+  }
+
+  it('gives the Bhattacharyya coefficient: 1 for identical distributions, 0 for ones that share no outcome', () => {
+    expect(bhattacharyyaCoefficient(p, p)).toBeCloseTo(1, 12)
+    expect(bhattacharyyaCoefficient([1, 0], [0, 1])).toBe(0)
+    expect(bhattacharyyaCoefficient([0.5, 0.5], [1, 0])).toBeCloseTo(Math.SQRT1_2, 12)
+  })
+
+  it('compares likelihoods, with an outcome one distribution forbids deciding against it', () => {
+    expect(logLikelihoodRatio([3, 1], [0.75, 0.25], [0.5, 0.5])).toBeCloseTo(3 * Math.log(1.5) + Math.log(0.5), 12)
+    expect(logLikelihoodRatio([2, 1], [0.5, 0.5], [1, 0])).toBe(Infinity)
+    expect(logLikelihoodRatio([2, 1], [1, 0], [0.5, 0.5])).toBe(-Infinity)
+    expect(logLikelihoodRatio([0, 0], [0.5, 0.5], [0.9, 0.1])).toBe(0)
+  })
+
+  it('names a number from which the exact multinomial chance of a correct decision is at least the target, at that number and above', () => {
+    const n = eventsToDecideDistributions(p, wrong)
+    for (let m = n; m <= n + 40; m++) expect(exactAccuracy(m), `${m} events`).toBeGreaterThanOrEqual(DECISION_TARGET)
+    // The bound is conservative: at the number it names, the exact chance is well above the target.
+    expect(exactAccuracy(n)).toBeGreaterThan(0.99)
+  })
+
+  it('bounds the chance of a wrong decision by Σ BC(p, q)ⁿ at every number of events', () => {
+    for (const n of [1, 5, 20, 60]) {
+      const bound = wrong.reduce((s, q) => s + bhattacharyyaCoefficient(p, q) ** n, 0)
+      expect(1 - exactAccuracy(n), `${n} events`).toBeLessThanOrEqual(bound + 1e-12)
+    }
+  })
+
+  it('takes the smallest such number, and more events the closer the distributions are', () => {
+    const n = eventsToDecideDistributions(p, wrong)
+    const bound = (m: number) => wrong.reduce((s, q) => s + bhattacharyyaCoefficient(p, q) ** m, 0)
+    expect(bound(n)).toBeLessThanOrEqual(1 - DECISION_TARGET)
+    expect(bound(n - 1)).toBeGreaterThan(1 - DECISION_TARGET)
+    expect(eventsToDecideDistributions([0.6, 0.4], [[0.5, 0.5]])).toBeGreaterThan(eventsToDecideDistributions([0.8, 0.2], [[0.5, 0.5]]))
+    expect(eventsToDecideDistributions([1, 0], [[0, 1]])).toBe(1)
+  })
+
+  it('agrees with seeded samples drawn one event at a time', () => {
+    const n = 25
+    const random = createRandom(23)
+    let correct = 0
+    const samples = 4000
+    for (let s = 0; s < samples; s++) {
+      const counts = [0, 0, 0]
+      for (let e = 0; e < n; e++) {
+        const u = random.next()
+        counts[u < p[0]! ? 0 : u < p[0]! + p[1]! ? 1 : 2]! += 1
+      }
+      if (wrong.every((q) => logLikelihoodRatio(counts, p, q) > 0)) correct++
+    }
+    const exact = exactAccuracy(n)
+    expect(Math.abs(correct / samples - exact)).toBeLessThan(4 * Math.sqrt((exact * (1 - exact)) / samples))
+  })
+
+  it('rejects identical distributions, mismatched outcomes and ones that are not distributions', () => {
+    expect(() => eventsToDecideDistributions([0.5, 0.5], [[0.5, 0.5]])).toThrow(RangeError)
+    expect(() => eventsToDecideDistributions([0.5, 0.5], [])).toThrow(RangeError)
+    expect(() => eventsToDecideDistributions([0.5, 0.5], [[0.2, 0.3, 0.5]])).toThrow(RangeError)
+    expect(() => eventsToDecideDistributions([0.5, 0.6], [[0.2, 0.8]])).toThrow(RangeError)
+    expect(() => eventsToDecideDistributions([0.5, 0.5], [[1.2, -0.2]])).toThrow(RangeError)
+    expect(() => logLikelihoodRatio([1, 2, 3], [0.5, 0.5], [0.5, 0.5])).toThrow(RangeError)
   })
 })
