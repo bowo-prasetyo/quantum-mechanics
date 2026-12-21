@@ -177,7 +177,7 @@ const SIMULATION: readonly Prediction<PairRun>[] = [
       { id: 'angles', label: 'It depends on the angles: at the entangled pairs’ best angles a card can reach about 2.8' },
     ],
     correct: 'two',
-    explanation: 'Every card gives |S| = 2 exactly, at any angles, because the angles never enter. Write S = x(y − y′) + x′(y + y′), with x and x′ Alice’s answers and y and y′ Bob’s, each ±1. Either y and y′ are equal, and the first bracket is 0 while the second is ±2, or they differ, and the reverse. Any local model hands out cards, perhaps a different one for each pair, so its S is an average of values between −2 and 2: |S| ≤ 2. That is the CHSH inequality. It needs only that each answer is fixed before the measurement and does not depend on the setting chosen on the other side.',
+    explanation: 'Every card gives |S| = 2 exactly, at any angles, because the angles never enter. Write S = x(y − y′) + x′(y + y′), with x and x′ Alice’s answers and y and y′ Bob’s, each ±1. Either y and y′ are equal, and the first bracket is 0 while the second is ±2, or they differ, and the reverse. Any local model hands out cards, perhaps a different one for each pair, so its S is an average of values between −2 and 2: |S| ≤ 2. That is the CHSH inequality. It needs only that the cards a pair can carry, and how often each is handed out, do not depend on the settings chosen, and that neither answer depends on the setting on the other side. Random local answers obey it too, because they can be written as such a mixture of cards.',
     evidence: decidedAfter(CARDS_TO_TRY, cardsTried),
     hint: (runs) => (cardsTried(runs) > 0 && cardsTried(runs) < CARDS_TO_TRY ? 'Change the card and measure it too to test this prediction.' : null),
   },

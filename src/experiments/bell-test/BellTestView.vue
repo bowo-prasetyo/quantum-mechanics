@@ -220,7 +220,7 @@ const firstRow = computed(() => rows.value[0]!)
     </header>
     <ShareExperiment />
     <ExperimentGuide
-      :focus="tx('Entangled pairs agree in a way that no answers fixed in advance can match, yet neither side can use them to send a message.')"
+      :focus="tx('Entangled pairs agree in a way that no local model can match, yet neither side can use them to send a message.')"
       :prompt="tx('If two gloves are packed in separate boxes, finding the left one tells you the other is right. Is entanglement just that?')"
       :action="tx('Lock in a prediction, choose a source and the four angles, and send pairs in batches. Watch each correlation and the score S as the pairs add up.')"
       :reflect="tx('What would a source have to do to score above 2, and what would that mean for the particles?')"
@@ -408,7 +408,7 @@ const firstRow = computed(() => rows.value[0]!)
         </template>
         <template v-if="advanced">
           <h3>{{ tx('Why answers fixed in advance stop at 2') }}</h3>
-          <p>{{ tx('If each particle carries answers x, x′ for Alice’s settings and y, y′ for Bob’s, each ±1, then one bracket below is 0 and the other is ±2. Averaging over any mixture of such cards keeps the score within ±2:') }}</p>
+          <p>{{ tx('If each particle carries answers x, x′ for Alice’s settings and y, y′ for Bob’s, each ±1, then one bracket below is 0 and the other is ±2. Averaging over any mixture of such cards keeps the score within ±2, provided the mixture does not depend on the settings chosen. A local model with random answers can be written as such a mixture, so it obeys the same limit:') }}</p>
           <MathFormula display tex="x y - x y' + x' y + x' y' = x\,(y - y') + x'\,(y + y') = \pm 2 \quad\Rightarrow\quad |S| \le 2" />
           <h3>{{ tx('Why quantum mechanics stops at 2√2') }}</h3>
           <p>{{ tx('With A, A′, B, B′ the spin operators along the four directions, each squaring to the identity, the square of the CHSH operator is bounded, and so is its expectation value (Tsirelson’s bound):') }}</p>

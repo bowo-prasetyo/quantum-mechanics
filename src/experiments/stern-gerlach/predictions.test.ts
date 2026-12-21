@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { DECISION_TARGET, createRandom, decisionAccuracy } from '@/physics'
-import { ANGLE, sendAtoms, type AtomRun, type Hit } from './model'
-import { CORRECT, MIN_ATOMS, OPTION_FRACTIONS, PREDICTIONS, REQUIRED, SETTINGS, atomsAt } from './predictions'
+import { ANGLE, SPOT_SPREAD, sendAtoms, type AtomRun, type Hit } from './model'
+import { CORRECT, MIN_ATOMS, OPTION_FRACTIONS, PREDICTIONS, REQUIRED, SETTINGS, SPOT_REGION, atomsAt } from './predictions'
 
 const prediction = (id: string) => PREDICTIONS.find((p) => p.id === id)!
 const runWith = (setup: AtomRun['setup'], angle: number, ups: number, downs = 0): AtomRun => ({
@@ -18,6 +18,23 @@ function sample(id: keyof typeof SETTINGS, count: number, seed: number): Hit[] {
   return hits.slice(0, count)
 }
 
+/** Standard normal distribution function, by Simpson's rule on the density from 0 (error below 10⁻¹²). */
+function normalCdf(z: number): number {
+  const steps = 2000
+  const h = Math.abs(z) / steps
+  const f = (t: number) => Math.exp(-t * t / 2) / Math.sqrt(2 * Math.PI)
+  let sum = f(0) + f(Math.abs(z))
+  for (let i = 1; i < steps; i++) sum += (i % 2 ? 4 : 2) * f(i * h)
+  const half = (sum * h) / 3
+  return z >= 0 ? 0.5 + half : 0.5 - half
+}
+
+/** Chance that an atom at y = centre + SPOT_SPREAD × (standard normal) lands in a spot region. */
+function inRegions(centre: number): number {
+  const band = (c: number) => normalCdf((c + SPOT_REGION - centre) / SPOT_SPREAD) - normalCdf((c - SPOT_REGION - centre) / SPOT_SPREAD)
+  return band(1) + band(-1)
+}
+
 describe('Stern–Gerlach predictions', () => {
   it('ask for angles on the slider’s steps', () => {
     for (const { angle } of Object.values(SETTINGS)) expect((angle - ANGLE.min) % ANGLE.step).toBe(0)
@@ -25,6 +42,21 @@ describe('Stern–Gerlach predictions', () => {
 
   it('need 20 atoms where a few rule out every wrong option, and 41 to tell three quarters from a half', () => {
     expect(REQUIRED).toEqual({ spots: MIN_ATOMS, repeat: 20, perpendicular: 20, erase: 49, angle: 41, opposite: 20 })
+  })
+
+  it('need enough atoms that a smear could not pass for two spots, with the regions and the smear defined in the model', () => {
+    expect(SPOT_REGION).toBeCloseTo(0.28, 12)
+    // Under a classical smear the deflection is uniform on [−1, 1], blurred by the beam's spread (midpoint rule).
+    const steps = 4000
+    let smear = 0
+    for (let i = 0; i < steps; i++) smear += inRegions(-1 + (2 * (i + 0.5)) / steps) / steps
+    expect(smear).toBeCloseTo(0.28, 3)
+    expect(smear ** MIN_ATOMS).toBeLessThan(1e-11)
+    expect(smear ** MIN_ATOMS).toBeGreaterThan(8e-12)
+    // Under the model, every atom lands in a region and both spots are occupied.
+    const inside = inRegions(1)
+    const twoSpots = inside ** MIN_ATOMS - 2 * (inside / 2) ** MIN_ATOMS
+    expect(twoSpots).toBeCloseTo(0.99873, 5)
   })
 
   it('count only atoms on the screen with the apparatus they ask for; with one magnet the angle does not matter', () => {

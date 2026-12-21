@@ -29,9 +29,9 @@ const copy: CopyDictionary = {
     'Kirim pasangan partikel ke Alice dan Bob, yang masing-masing mengukur partikelnya pada salah satu dari dua sudut yang dipilih secara acak. Ramalkan seberapa kuat hasil mereka sepakat, lalu bandingkan pasangan terbelit dengan model yang setiap partikelnya membawa jawabannya sendiri.',
     '粒子の対をアリスとボブに送ります。2 人はそれぞれ、ランダムに選んだ 2 つの角度のどちらかで自分の粒子を測ります。2 人の結果がどれだけ強く一致するかを予想し、もつれた対と、各粒子が答えを持ち運ぶモデルとを比べましょう。',
   ],
-  'Entangled pairs agree in a way that no answers fixed in advance can match, yet neither side can use them to send a message.': [
-    'Pasangan terbelit sepakat dengan cara yang tidak dapat ditandingi oleh jawaban apa pun yang ditetapkan sebelumnya, tetapi tidak ada sisi yang dapat memakainya untuk mengirim pesan.',
-    'もつれた対は、前もって決められたどんな答えにもまねできない一致を示します。それでも、どちらの側もそれを使ってメッセージを送ることはできません。',
+  'Entangled pairs agree in a way that no local model can match, yet neither side can use them to send a message.': [
+    'Pasangan terbelit sepakat dengan cara yang tidak dapat ditandingi oleh model lokal apa pun, tetapi tidak ada sisi yang dapat memakainya untuk mengirim pesan.',
+    'もつれた対は、どんな局所的なモデルにもまねできない一致を示します。それでも、どちらの側もそれを使ってメッセージを送ることはできません。',
   ],
   'If two gloves are packed in separate boxes, finding the left one tells you the other is right. Is entanglement just that?': [
     'Jika dua sarung tangan dikemas dalam kotak terpisah, menemukan yang kiri memberi tahu Anda bahwa yang lain adalah yang kanan. Apakah keterbelitan hanya seperti itu?',
@@ -176,9 +176,9 @@ const copy: CopyDictionary = {
     'n 個の対から測った各相関は分散 (1 − E²)/n でばらつくので、測定されたスコアのばらつきは次のとおりです。',
   ],
   'Why answers fixed in advance stop at 2': ['Mengapa jawaban yang ditetapkan sebelumnya berhenti di 2', '前もって決められた答えが 2 で止まる理由'],
-  'If each particle carries answers x, x′ for Alice’s settings and y, y′ for Bob’s, each ±1, then one bracket below is 0 and the other is ±2. Averaging over any mixture of such cards keeps the score within ±2:': [
-    'Jika setiap partikel membawa jawaban x, x′ untuk pengaturan Alice dan y, y′ untuk pengaturan Bob, masing-masing ±1, maka salah satu kurung di bawah bernilai 0 dan yang lain ±2. Merata-ratakan campuran kartu semacam itu apa pun membuat skor tetap dalam ±2:',
-    '各粒子がアリスの設定に対する答え x、x′ と、ボブの設定に対する答え y、y′（それぞれ ±1）を持っているなら、下の括弧の一方は 0、もう一方は ±2 です。そのようなカードをどう混ぜて平均しても、スコアは ±2 の範囲に収まります。',
+  'If each particle carries answers x, x′ for Alice’s settings and y, y′ for Bob’s, each ±1, then one bracket below is 0 and the other is ±2. Averaging over any mixture of such cards keeps the score within ±2, provided the mixture does not depend on the settings chosen. A local model with random answers can be written as such a mixture, so it obeys the same limit:': [
+    'Jika setiap partikel membawa jawaban x, x′ untuk pengaturan Alice dan y, y′ untuk pengaturan Bob, masing-masing ±1, maka salah satu kurung di bawah bernilai 0 dan yang lain ±2. Merata-ratakan campuran kartu semacam itu apa pun membuat skor tetap dalam ±2, asalkan campuran itu tidak bergantung pada pengaturan yang dipilih. Model lokal dengan jawaban acak dapat ditulis sebagai campuran semacam itu, sehingga model itu mematuhi batas yang sama:',
+    '各粒子がアリスの設定に対する答え x、x′ と、ボブの設定に対する答え y、y′（それぞれ ±1）を持っているなら、下の括弧の一方は 0、もう一方は ±2 です。そのようなカードをどう混ぜて平均しても、混ぜ方が選ばれた設定によらない限り、スコアは ±2 の範囲に収まります。ランダムな答えを持つ局所的なモデルもそのような混合として書けるので、同じ限界に従います。',
   ],
   'Why quantum mechanics stops at 2√2': ['Mengapa mekanika kuantum berhenti di 2√2', '量子力学が 2√2 で止まる理由'],
   'With A, A′, B, B′ the spin operators along the four directions, each squaring to the identity, the square of the CHSH operator is bounded, and so is its expectation value (Tsirelson’s bound):': [
@@ -245,9 +245,9 @@ const copy: CopyDictionary = {
     'Untuk singlet, mekanika kuantum meramalkan korelasi E(a, b) = −cos(a − b), yang memberikan |S| hingga 2√2 ≈ 2,83, dan hasil setiap sisi sendiri adalah atas dengan probabilitas ½ apa pun yang diukur sisi lainnya.',
     '一重項について、量子力学は相関 E(a, b) = −cos(a − b) を予測し、|S| は最大 2√2 ≈ 2.83 になります。また各側の結果だけを見ると、反対側が何を測っても上の確率は ½ です。',
   ],
-  'Any model in which each particle carries answers fixed before the measurement, and neither answer depends on the setting chosen on the other side, gives |S| ≤ 2: the CHSH inequality.': [
-    'Setiap model yang setiap partikelnya membawa jawaban yang ditetapkan sebelum pengukuran, dan tidak ada jawaban yang bergantung pada pengaturan yang dipilih di sisi lain, memberikan |S| ≤ 2: ketaksamaan CHSH.',
-    '各粒子が測定の前に決まった答えを持ち、どちらの答えも反対側で選ばれた設定によらないモデルは、どれも |S| ≤ 2 を与えます。これが CHSH 不等式です。',
+  'Any local model gives |S| ≤ 2: the CHSH inequality. In a local model, each side’s result depends only on its own setting and on what the pair carries from the source, and the settings are chosen independently of what the pair carries. The results need not be fixed in advance: random local results obey the same limit.': [
+    'Setiap model lokal memberikan |S| ≤ 2: ketaksamaan CHSH. Dalam model lokal, hasil setiap sisi hanya bergantung pada pengaturannya sendiri dan pada apa yang dibawa pasangan dari sumber, dan pengaturannya dipilih tanpa bergantung pada apa yang dibawa pasangan. Hasilnya tidak harus ditetapkan sebelumnya: hasil lokal yang acak mematuhi batas yang sama.',
+    '局所的なモデルは、どれも |S| ≤ 2 を与えます。これが CHSH 不等式です。局所的なモデルでは、各側の結果はその側の設定と、対が源から持ってきたものだけで決まり、設定は対が持ってきたものとは無関係に選ばれます。結果が前もって決まっている必要はありません。ランダムな局所的な結果も同じ限界に従います。',
   ],
   'Two particles can share one state, such as the singlet, that is not a pair of states, one for each particle; the Born rule gives the probabilities of their joint outcomes from it.': [
     'Dua partikel dapat berbagi satu keadaan, seperti singlet, yang bukan sepasang keadaan, satu untuk setiap partikel; aturan Born memberikan probabilitas hasil gabungan keduanya dari keadaan itu.',
