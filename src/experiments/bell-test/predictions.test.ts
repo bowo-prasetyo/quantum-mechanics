@@ -36,7 +36,7 @@ describe('Bell test predictions', () => {
     const run = sendPairs('entangled', equal, DEFAULT_CARD, MIN_PAIRS, random)
     expect(run.pairs.every((p) => p.x !== p.y)).toBe(true)
     expect(pairsAtEqualAngles([run])).toBe(MIN_PAIRS)
-    expect(prediction('same-angle').evidence([run])).toEqual({ kind: 'decided' })
+    expect(prediction('same-angle').evidence([run])).toEqual({ kind: 'decided', random: true })
     const local = sendPairs('direction', equal, DEFAULT_CARD, 100, random)
     expect(prediction('same-angle').evidence([local])).toEqual({ kind: 'none' })
     const best = sendPairs('entangled', BEST_ANGLES, DEFAULT_CARD, 100, random)
@@ -51,7 +51,7 @@ describe('Bell test predictions', () => {
     expect(REQUIRED_PER_COMBINATION.direction).toBe(60)
     const lopsided: PairRun = { source: 'entangled', angles: BEST_ANGLES, card: DEFAULT_CARD, pairs: Array.from({ length: 500 }, () => ({ alice: 0 as const, bob: 0 as const, x: 1 as const, y: -1 as const })) }
     expect(prediction('chsh').evidence([lopsided])).toMatchObject({ kind: 'collecting' })
-    expect(prediction('chsh').evidence([sampleWithEach('entangled', REQUIRED_PER_COMBINATION.chsh, 1)])).toEqual({ kind: 'decided' })
+    expect(prediction('chsh').evidence([sampleWithEach('entangled', REQUIRED_PER_COMBINATION.chsh, 1)])).toEqual({ kind: 'decided', random: true })
   })
 
   it.each([
@@ -99,6 +99,7 @@ describe('Bell test predictions', () => {
     const other: AnswerCard = { alice: [1, -1], bob: [1, 1] }
     const second = sendPairs('cards', BEST_ANGLES, other, 40, random)
     expect(prediction('cards').evidence([first, second])).toEqual({ kind: 'decided' })
+    // Each card gives the same S every time: the decision rests on no random sample, so the card says nothing about one.
     for (const run of [first, second]) expect(Math.abs(measuredS(tally(run.pairs))!)).toBe(2)
     // Each side alone still sees both answers: the source flips both answers at random.
     expect(new Set(first.pairs.map((p) => p.x)).size).toBe(2)

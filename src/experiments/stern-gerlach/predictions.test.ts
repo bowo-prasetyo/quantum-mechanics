@@ -72,8 +72,8 @@ describe('Stern–Gerlach predictions', () => {
     expect(erase.hint?.([runWith('two', 90, 30, 30)])).toBe('Choose three magnets and turn the middle one to 90° to test this prediction.')
     expect(erase.evidence([runWith('three', 90, 20, 20)])).toEqual({ kind: 'collecting', events: 40, required: 49 })
     expect(erase.hint?.([runWith('three', 90, 20, 20)])).toBeNull()
-    expect(erase.evidence([runWith('three', 90, 27, 27)])).toEqual({ kind: 'decided' })
-    expect(prediction('spots').evidence([runWith('one', 0, 10, 10)])).toEqual({ kind: 'decided' })
+    expect(erase.evidence([runWith('three', 90, 27, 27)])).toEqual({ kind: 'decided', random: true })
+    expect(prediction('spots').evidence([runWith('one', 0, 10, 10)])).toEqual({ kind: 'decided', random: true })
     for (const p of PREDICTIONS) expect(p.hint?.([]) ?? null, p.id).toBeNull()
   })
 

@@ -1,5 +1,5 @@
 import { eventsToDecideDistributions, electronWavelength } from '@/physics'
-import { decidedByAny, observedWhen, type EvidenceStatus, type Prediction } from '@/experiments/prediction'
+import { DECIDED_BY_SAMPLE, decidedByAny, observedWhen, type EvidenceStatus, type Prediction } from '@/experiments/prediction'
 import { binProbabilities, detectionsToTellPatterns, detectionsWith, isRun, setupsWith, type Dataset, type DetectionRun, type Look, type SlitSetting } from './model'
 
 /**
@@ -61,7 +61,7 @@ function spacingEvidence(runs: readonly DetectionRun[]): EvidenceStatus {
       { events: detectionsWith(runs, low, separation, 'both'), required: requiredFor(low, separation, 'both') },
       { events: detectionsWith(runs, high, separation, 'both'), required: requiredForSpacing(separation) },
     ]
-    if (tallies.every((t) => t.events >= t.required)) return { kind: 'decided' }
+    if (tallies.every((t) => t.events >= t.required)) return DECIDED_BY_SAMPLE
     const progress = { events: tallies.reduce((s, t) => s + Math.min(t.events, t.required), 0), required: tallies.reduce((s, t) => s + t.required, 0) }
     if (!best || progress.events / progress.required > best.events / best.required) best = progress
   }

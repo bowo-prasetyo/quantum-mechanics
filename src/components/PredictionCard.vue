@@ -62,6 +62,7 @@ function retry() { selected.value = null; committed.value = false }
       </p>
       <p v-if="!wasRight"><strong>{{ t('app.prediction.youPredicted') }}</strong> {{ chosen?.label }}</p>
       <p><strong>{{ t('app.prediction.observed') }}</strong> {{ correctOption?.label }}</p>
+      <p v-if="evidence.kind === 'decided' && evidence.random" class="sample-note">{{ t('app.prediction.sampleNote') }}</p>
       <p>{{ prediction.explanation }}</p>
       <button class="btn" type="button" @click="retry">{{ t('app.prediction.again') }}</button>
     </div>
@@ -89,5 +90,6 @@ fieldset { border:0; margin:0 0 12px; padding:0; display:grid; gap:6px; }
 .verdict { font-weight:700; }
 .verdict.right { color:var(--success); }
 .verdict.wrong { color:var(--warn); }
+.sample-note { font-size:.9rem; color:var(--text-muted); }
 .explain .btn { align-self:flex-start; }
 </style>

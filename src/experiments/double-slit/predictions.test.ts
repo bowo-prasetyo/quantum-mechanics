@@ -60,7 +60,7 @@ describe('double-slit predictions', () => {
     expect(stripes.evidence([])).toEqual({ kind: 'none' })
     expect(stripes.evidence([run('which-path', 500)])).toEqual({ kind: 'none' })
     expect(stripes.evidence([run('both', 50)])).toEqual({ kind: 'collecting', events: 50, required })
-    expect(stripes.evidence([run('both', 50), run('both', required - 50, DEFAULTS.energy, DEFAULTS.separation, 2)])).toEqual({ kind: 'decided' })
+    expect(stripes.evidence([run('both', 50), run('both', required - 50, DEFAULTS.energy, DEFAULTS.separation, 2)])).toEqual({ kind: 'decided', random: true })
     // Detections at another energy start a separate sample: they do not add up with these.
     expect(stripes.evidence([run('both', required - 1), run('both', 50, 400)]).kind).toBe('collecting')
   })
@@ -71,7 +71,7 @@ describe('double-slit predictions', () => {
     const high = requiredForSpacing(270)
     expect(spacing.evidence([run('both', 5000, 200)]).kind).toBe('collecting')
     expect(spacing.evidence([run('both', low, 200), run('both', high, 800, 300)]).kind).toBe('collecting')
-    expect(spacing.evidence([run('both', low, 200), run('both', high, 800)])).toEqual({ kind: 'decided' })
+    expect(spacing.evidence([run('both', low, 200), run('both', high, 800)])).toEqual({ kind: 'decided', random: true })
     expect(spacing.hint?.([run('both', 10, 200), run('both', 10, 800, 300)])).toBe('Keep the same slit separation at both energies.')
     expect(spacing.hint?.([run('both', 10, 400)])).toMatch(/^Set the energy/)
   })
