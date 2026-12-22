@@ -108,9 +108,9 @@ const copy: Record<string, readonly [string, string]> = {
     'Kejadian yang berulang saling bebas: setiap kejadian disiapkan ulang dalam keadaan yang sama.',
     '繰り返される事象は独立です。各事象は同じ状態で新たに用意されます。',
   ],
-  'Whether a single outcome is undetermined until it happens, or fixed by something the theory leaves out, is a question of interpretation. Bell tests rule out local properties fixed in advance, but they do not decide between the interpretations that remain.': [
-    'Apakah satu hasil belum ditentukan sampai terjadi, atau ditetapkan oleh sesuatu yang tidak dicakup teori, adalah soal interpretasi. Uji Bell menyingkirkan sifat lokal yang ditetapkan sebelumnya, tetapi tidak memutuskan di antara interpretasi yang tersisa.',
-    '1 回の結果が起こるまで決まっていないのか、理論が扱わない何かによって決まっているのかは、解釈の問題です。ベルテストは、あらかじめ決まった局所的な性質を排除しますが、残る解釈のどれが正しいかは決めません。',
+  'Whether a single outcome is undetermined until it happens, or fixed by something the theory leaves out, is a question of interpretation. Bell tests rule out local properties fixed in advance, if the settings are chosen independently of them, but they do not decide between the interpretations that remain.': [
+    'Apakah satu hasil belum ditentukan sampai terjadi, atau ditetapkan oleh sesuatu yang tidak dicakup teori, adalah soal interpretasi. Uji Bell menyingkirkan sifat lokal yang ditetapkan sebelumnya, jika pengaturan dipilih tanpa bergantung padanya, tetapi tidak memutuskan di antara interpretasi yang tersisa.',
+    '1 回の結果が起こるまで決まっていないのか、理論が扱わない何かによって決まっているのかは、解釈の問題です。ベルテストは、設定がそれとは無関係に選ばれる限り、あらかじめ決まった局所的な性質を排除しますが、残る解釈のどれが正しいかは決めません。',
   ],
   'Every event is prepared in the same state and measured in the up/down basis by a perfect detector, with no losses or noise. The outcomes are drawn by a seeded pseudo-random generator from the Born-rule probabilities; they are simulated, not measured.': [
     'Setiap kejadian disiapkan dalam keadaan yang sama dan diukur dalam basis atas/bawah oleh detektor sempurna, tanpa kehilangan atau derau. Hasilnya diambil oleh pembangkit bilangan acak semu berbenih dari probabilitas aturan Born; hasilnya disimulasikan, bukan diukur.',

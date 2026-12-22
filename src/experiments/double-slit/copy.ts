@@ -134,9 +134,9 @@ const copy: CopyDictionary = {
     'Elektron bebas dengan momentum p memiliki panjang gelombang λ = h/p, yaitu hubungan de Broglie.',
     '運動量 p の自由電子は波長 λ = h/p をもちます。これがド・ブロイの関係式です。',
   ],
-  'Whether each electron goes through both slits, follows one path guided by a wave, or has no path at all until it is detected is a question of interpretation. Every standard interpretation predicts the same pattern.': [
-    'Apakah setiap elektron melewati kedua celah, mengikuti satu lintasan yang dipandu gelombang, atau tidak memiliki lintasan sama sekali sampai terdeteksi adalah soal interpretasi. Semua interpretasi baku meramalkan pola yang sama.',
-    '各電子が両方のスリットを通るのか、波に導かれて 1 本の経路をたどるのか、検出されるまで経路をもたないのかは、解釈の問題です。標準的な解釈はどれも同じ模様を予測します。',
+  'Whether each electron goes through both slits, follows one path guided by a wave, or has no path at all until it is detected is a question of interpretation. Interpretations that reproduce the predictions of quantum mechanics, as these three do, predict the same pattern.': [
+    'Apakah setiap elektron melewati kedua celah, mengikuti satu lintasan yang dipandu gelombang, atau tidak memiliki lintasan sama sekali sampai terdeteksi adalah soal interpretasi. Interpretasi yang mereproduksi prediksi mekanika kuantum, seperti ketiganya, meramalkan pola yang sama.',
+    '各電子が両方のスリットを通るのか、波に導かれて 1 本の経路をたどるのか、検出されるまで経路をもたないのかは、解釈の問題です。量子力学の予測を再現する解釈は、この 3 つのように、どれも同じ模様を予測します。',
   ],
   // Davisson and Germer
   'Wavelengths from the angles of {count} beams against h/p from their voltages, with the line where the two are equal; {within} lie within 3 % of it': [

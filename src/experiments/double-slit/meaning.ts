@@ -8,5 +8,5 @@ export const MEANING: readonly MeaningStatement[] = [
   { kind: 'prediction', text: 'The model predicts bright stripes λL/d apart inside an envelope set by the width of each slit, and one smooth band when the slit each electron passes is recorded.' },
   { kind: 'postulate', text: 'The amplitudes of alternatives that leave no record add, and the probability is the squared magnitude of the sum: the Born rule.' },
   { kind: 'postulate', text: 'A free electron of momentum p has a wavelength λ = h/p, de Broglie’s relation.' },
-  { kind: 'interpretation', text: 'Whether each electron goes through both slits, follows one path guided by a wave, or has no path at all until it is detected is a question of interpretation. Every standard interpretation predicts the same pattern.' },
+  { kind: 'interpretation', text: 'Whether each electron goes through both slits, follows one path guided by a wave, or has no path at all until it is detected is a question of interpretation. Interpretations that reproduce the predictions of quantum mechanics, as these three do, predict the same pattern.' },
 ]

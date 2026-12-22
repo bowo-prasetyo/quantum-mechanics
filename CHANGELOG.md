@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Interpretation statements say which interpretations agree
+
+- **Four interpretation statements claimed agreement more widely than they showed.** The product owner found this while reviewing the family paper. The Bell test said "They all agree on every probability on this page" of three positions, one of which, questioning the free choice of settings, leads to models beyond quantum mechanics that need not make the same predictions. The double slit said "Every standard interpretation predicts the same pattern" without saying which interpretations count. In all three languages:
+  - **Bell test:** the two interpretations that keep the predictions of quantum mechanics agree on every probability, and in neither can the correlations carry a message. Models that question the free choice of settings go beyond quantum mechanics as usually stated, and need not make the same predictions.
+  - **Double slit:** interpretations that reproduce the predictions of quantum mechanics, as the three named do, predict the same pattern.
+  - **Measurement and uncertainty, and Stern–Gerlach:** "All of them" and "They all agree" now say "Both" and "Interpretations of both kinds", so each claim covers the views the statement names.
+  - **Template:** Bell tests rule out local properties fixed in advance "if the settings are chosen independently of them", the assumption the Bell test page now states.
+
 ## 1.2.0 (2026-12-22)
 
 ### The Bell bound's assumptions, and the Stern–Gerlach minimum defined
