@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.5.0 (2026-12-22)
 
 ### Cards decide whichever option is true, and observations say where they were made
 
