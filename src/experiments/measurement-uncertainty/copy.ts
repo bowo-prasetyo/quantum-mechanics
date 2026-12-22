@@ -168,9 +168,9 @@ const copy: CopyDictionary = {
     'Rapat probabilitas menemukan posisi x adalah |ψ(x)|², dan menemukan momentum p adalah |φ(p)|², dengan φ transformasi Fourier dari ψ: aturan Born untuk posisi dan untuk momentum.',
     '位置 x を見いだす確率密度は |ψ(x)|²、運動量 p を見いだす確率密度は |φ(p)|² です。ここで φ は ψ のフーリエ変換です（位置と運動量についてのボルンの規則）。',
   ],
-  'Whether a particle has a position and a momentum that the state does not describe, or has no such values until one is measured, is a question of interpretation. In pilot-wave theory every particle always has a position; in the Copenhagen interpretation neither quantity has a value until it is measured. All of them predict the same spreads, and the same uncertainty relation.': [
-    'Apakah sebuah partikel memiliki posisi dan momentum yang tidak dijelaskan oleh keadaan, atau tidak memiliki nilai semacam itu sampai salah satunya diukur, adalah soal interpretasi. Dalam teori gelombang pilot setiap partikel selalu memiliki posisi; dalam interpretasi Kopenhagen tidak satu pun besaran itu memiliki nilai sampai diukur. Semuanya meramalkan sebaran yang sama, dan hubungan ketidakpastian yang sama.',
-    '粒子が状態には記述されない位置と運動量を持っているのか、それとも測定されるまでそのような値を持たないのかは、解釈の問題です。パイロット波理論ではどの粒子も常に位置を持ち、コペンハーゲン解釈ではどちらの量も測定されるまで値を持ちません。どの解釈も同じ広がりと同じ不確定性関係を予測します。',
+  'Whether a particle has a position and a momentum that the state does not describe, or has no such values until one is measured, is a question of interpretation. In pilot-wave theory every particle always has a position; in the Copenhagen interpretation neither quantity has a value until it is measured. Both predict the same spreads, and the same uncertainty relation.': [
+    'Apakah sebuah partikel memiliki posisi dan momentum yang tidak dijelaskan oleh keadaan, atau tidak memiliki nilai semacam itu sampai salah satunya diukur, adalah soal interpretasi. Dalam teori gelombang pilot setiap partikel selalu memiliki posisi; dalam interpretasi Kopenhagen tidak satu pun besaran itu memiliki nilai sampai diukur. Keduanya meramalkan sebaran yang sama, dan hubungan ketidakpastian yang sama.',
+    '粒子が状態には記述されない位置と運動量を持っているのか、それとも測定されるまでそのような値を持たないのかは、解釈の問題です。パイロット波理論ではどの粒子も常に位置を持ち、コペンハーゲン解釈ではどちらの量も測定されるまで値を持ちません。どちらも同じ広がりと同じ不確定性関係を予測します。',
   ],
 }
 

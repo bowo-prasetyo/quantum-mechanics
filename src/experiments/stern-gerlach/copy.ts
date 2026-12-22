@@ -166,9 +166,9 @@ const copy: CopyDictionary = {
     'Setelah pengukuran, atom dijelaskan oleh keadaan hasil yang ditemukan: atom yang keluar dari berkas atas sebuah magnet berada dalam keadaan atas sepanjang sumbu magnet itu.',
     '測定の後、原子は得られた結果の状態で記述されます。磁石の上側のビームから出てきた原子は、その磁石の軸に沿って上です。',
   ],
-  'Whether an atom had a spin along x before the magnet along x measured it is a question of interpretation. Some interpretations say it had no such value; in others, such as pilot-wave theory, the outcome is fixed by details of the atom and the apparatus that the state does not describe. They all agree on every probability on this page.': [
-    'Apakah sebuah atom sudah memiliki spin sepanjang x sebelum magnet sepanjang x mengukurnya adalah soal interpretasi. Sebagian interpretasi menyatakan atom itu tidak memiliki nilai semacam itu; dalam interpretasi lain, seperti teori gelombang pilot, hasilnya ditentukan oleh rincian atom dan alat yang tidak dijelaskan oleh keadaan. Semuanya sepakat tentang setiap probabilitas di halaman ini.',
-    'x 方向の磁石で測られる前に、原子が x に沿ったスピンを持っていたかどうかは解釈の問題です。そのような値はなかったとする解釈もあれば、パイロット波理論のように、状態には記述されない原子と装置の細部によって結果が決まるとする解釈もあります。どの解釈も、このページのすべての確率について一致します。',
+  'Whether an atom had a spin along x before the magnet along x measured it is a question of interpretation. Some interpretations say it had no such value; in others, such as pilot-wave theory, the outcome is fixed by details of the atom and the apparatus that the state does not describe. Interpretations of both kinds agree on every probability on this page.': [
+    'Apakah sebuah atom sudah memiliki spin sepanjang x sebelum magnet sepanjang x mengukurnya adalah soal interpretasi. Sebagian interpretasi menyatakan atom itu tidak memiliki nilai semacam itu; dalam interpretasi lain, seperti teori gelombang pilot, hasilnya ditentukan oleh rincian atom dan alat yang tidak dijelaskan oleh keadaan. Interpretasi dari kedua jenis itu sepakat tentang setiap probabilitas di halaman ini.',
+    'x 方向の磁石で測られる前に、原子が x に沿ったスピンを持っていたかどうかは解釈の問題です。そのような値はなかったとする解釈もあれば、パイロット波理論のように、状態には記述されない原子と装置の細部によって結果が決まるとする解釈もあります。どちらの種類の解釈も、このページのすべての確率について一致します。',
   ],
 }
 
