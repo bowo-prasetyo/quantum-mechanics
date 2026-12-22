@@ -112,9 +112,9 @@ const copy: CopyDictionary = {
     'Pita gelap berada di tempat cos ka = 0, yaitu di p = (n + ½)πħ/a. Untuk a = 3 nm, pita pertama berada di sekitar 103 eV/c.',
     '暗い帯は cos ka = 0 となる p = (n + ½)πħ/a にあります。a = 3 nm では最初の暗い帯は約 103 eV/c です。',
   ],
-  'Each card waits for at least 30 results in each sample it needs. A card about where results land also waits until 95 % of samples from the correct distribution p over a few regions would reject each wrong option q in a χ² test, which grows with:': [
-    'Setiap kartu menunggu setidaknya 30 hasil di setiap sampel yang dibutuhkannya. Kartu tentang di mana hasil mendarat juga menunggu sampai 95 % sampel dari sebaran yang benar p atas beberapa daerah akan menolak setiap pilihan yang salah q dalam uji χ², yang tumbuh seiring:',
-    '各カードは、必要な標本それぞれに少なくとも 30 個の結果がそろうまで待ちます。結果の出る場所についてのカードは、いくつかの領域にわたる正しい分布 p からの標本の 95 % が、χ² 検定で誤った選択肢 q をそれぞれ棄却できるようになるまで待ちます。その検定の強さは次の量とともに増します。',
+  'Each card waits for at least 30 results in each sample it needs. A card about where results land also waits for the fewest results n at which a sample, sorted into a few regions, is more likely under the true distribution p than under every other option q in at least 95 % of samples, whichever option is true. A bound that needs no approximation guarantees it:': [
+    'Setiap kartu menunggu setidaknya 30 hasil di setiap sampel yang dibutuhkannya. Kartu tentang di mana hasil mendarat juga menunggu jumlah hasil n terkecil yang membuat sampel, yang dibagi ke beberapa daerah, lebih mungkin terjadi menurut sebaran sebenarnya p daripada menurut setiap pilihan lain q pada sedikitnya 95 % sampel, pilihan mana pun yang benar. Sebuah batas atas yang tidak memerlukan pendekatan menjaminnya:',
+    '各カードは、必要な標本それぞれに少なくとも 30 個の結果がそろうまで待ちます。結果の出る場所についてのカードは、さらに、どの選択肢が正しい場合でも、いくつかの領域に分けた標本が少なくとも 95 % の標本で、ほかのどの選択肢 q よりも真の分布 p のもとで起こりやすくなる最小の結果の数 n まで待ちます。近似を使わない上界がそれを保証します：',
   ],
   // Meaning and assumptions
   'Each particle is prepared in the same state, at one instant, and measured at once, with no time for the state to evolve. The measurements are perfect: each gives an exact value, so all of the spread comes from the state, none from the instrument. Only one dimension is modelled. Results are drawn from the Born-rule densities, inside the ranges shown, by a seeded pseudo-random generator; they are simulated, not measured.': [

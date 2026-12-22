@@ -1,10 +1,10 @@
-import { eventsToDecideDistributions, electronWavelength } from '@/physics'
+import { eventsToTellDistributionsApart, electronWavelength } from '@/physics'
 import { DECIDED_BY_SAMPLE, decidedByAny, observedWhen, type EvidenceStatus, type Prediction } from '@/experiments/prediction'
 import { binProbabilities, detectionsToTellPatterns, detectionsWith, isRun, setupsWith, type Dataset, type DetectionRun, type Look, type SlitSetting } from './model'
 
 /**
  * The fewest detections any pattern prediction accepts. The decision rule
- * (eventsToDecideDistributions) is a proven bound and needs no floor to hold:
+ * (eventsToTellDistributionsApart) is a proven bound and needs no floor to hold:
  * telling the two patterns apart takes 28 to 74 detections at 95 %. The
  * floor is there so that the stripes, or their absence, are plain to see in
  * the histogram of 100 bins before the explanation opens; at it, seeded
@@ -35,17 +35,17 @@ export function requiredFor(energy: number, separation: number, setting: 'both' 
 }
 
 /**
- * Detections at 800 eV after which a sample is more likely under the observed
- * spacing than under both wrong options in at least 95 % of samples: the
- * spacing of the 200 eV pattern (unchanged), and a quarter of it (the
- * wavelength scaling with 1/E instead of 1/√E).
+ * Detections at 800 eV after which a sample is most likely under the true
+ * spacing in at least 95 % of samples, whichever option is true. The wrong
+ * options are the spacing of the 200 eV pattern (unchanged), and a quarter of
+ * it (the wavelength scaling with 1/E instead of 1/√E).
  */
 export function requiredForSpacing(separation: number): number {
   const { low, high } = SPACING_ENERGIES
   const observed = binProbabilities(high, separation, 'both')
   const unchanged = binProbabilities(high, separation, 'both', electronWavelength(low))
   const quarter = binProbabilities(high, separation, 'both', electronWavelength(low) / 4)
-  return atLeastFloor(eventsToDecideDistributions(observed, [unchanged, quarter]))
+  return atLeastFloor(eventsToTellDistributionsApart([observed, unchanged, quarter]))
 }
 
 const patternEvidence = (setting: 'both' | 'which-path') =>

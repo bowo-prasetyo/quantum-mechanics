@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { DECISION_TARGET, createRandom, decisionAccuracy, type AnswerCard } from '@/physics'
-import { BEST_ANGLES, DEFAULT_CARD, measuredS, sendPairs, tally, type PairRun } from './model'
+import { DECISION_TARGET, LOCAL_BOUND, createRandom, decisionAccuracy, scoreDecisionAccuracy, scoreProbability, type AnswerCard } from '@/physics'
+import { BEST_ANGLES, DEFAULT_CARD, measuredS, modelCorrelations, sendPairs, tally, type PairRun } from './model'
 import { EXPECTED_S, MEASURED_S, MEASURED_S_SD, P_VALUE_COMPLETE, TRIALS, MEASUREMENT_HOURS } from './published'
 import {
   ALONE, ALONE_FRACTIONS, CARDS_TO_TRY, MIN_PAIRS, PREDICTIONS, REQUIRED_ALONE, REQUIRED_PER_COMBINATION, S_OPTIONS, cardsTried, pairsAlone, pairsAtEqualAngles,
@@ -44,11 +44,17 @@ describe('Bell test predictions', () => {
     expect(prediction('same-angle').hint?.([best])).toBe('Choose entangled pairs and set one of Bob’s angles equal to one of Alice’s to test this prediction.')
   })
 
-  it('wait for enough pairs in every combination before deciding the score S, as the formula gives', () => {
-    // Σ(1 − E²) = 2 for the singlet, gap 2√2 − 2 = 0.83: 1.25 × 2 × (3.29/0.83)² = 40 per combination.
-    expect(REQUIRED_PER_COMBINATION.chsh).toBe(40)
-    // Σ(1 − E²) = 3 for the hidden direction, gap 0.83: 1.25 × 3 × (3.29/0.83)² = 60.
-    expect(REQUIRED_PER_COMBINATION.direction).toBe(60)
+  it('wait for enough pairs in every combination before deciding the score S, by exact sums over equal correlations', () => {
+    // The sums take the four correlations as equal in size, as they are at the best angles for both sources.
+    for (const [source, size] of [['entangled', S_OPTIONS.chsh.above], ['direction', S_OPTIONS.direction.two]] as const) {
+      for (const e of modelCorrelations(source, BEST_ANGLES, DEFAULT_CARD)) expect(Math.abs(e), source).toBeCloseTo(size / 4, 12)
+    }
+    expect(REQUIRED_PER_COMBINATION).toEqual({ chsh: 49, direction: 49 })
+    for (const id of ['chsh', 'direction'] as const) {
+      const options: number[] = Object.values(S_OPTIONS[id])
+      const n = REQUIRED_PER_COMBINATION[id]
+      for (const truth of options) for (let m = n; m <= 3 * n; m++) expect(scoreDecisionAccuracy(truth, options.filter((q) => q !== truth), m), `${id}, if ${truth} is true, at ${m}`).toBeGreaterThanOrEqual(DECISION_TARGET)
+    }
     const lopsided: PairRun = { source: 'entangled', angles: BEST_ANGLES, card: DEFAULT_CARD, pairs: Array.from({ length: 500 }, () => ({ alice: 0 as const, bob: 0 as const, x: 1 as const, y: -1 as const })) }
     expect(prediction('chsh').evidence([lopsided])).toMatchObject({ kind: 'collecting' })
     expect(prediction('chsh').evidence([sampleWithEach('entangled', REQUIRED_PER_COMBINATION.chsh, 1)])).toEqual({ kind: 'decided', random: true })
@@ -57,15 +63,24 @@ describe('Bell test predictions', () => {
   it.each([
     ['chsh', 'entangled', S_OPTIONS.chsh.above, [S_OPTIONS.chsh.two, S_OPTIONS.chsh.four]],
     ['direction', 'direction', S_OPTIONS.direction.two, [S_OPTIONS.direction.same, S_OPTIONS.direction.zero]],
-  ] as const)('at the required count, a sample’s |S| is nearer the correct option than every wrong one in at least 95 %% of seeded samples (%s)', (id, source, right, wrong) => {
+  ] as const)('at the required count, seeded samples agree with the exact chance that |S| is nearer the correct option than every wrong one (%s)', (id, source, right, wrong) => {
     const n = REQUIRED_PER_COMBINATION[id]
+    const seeds = 1000
     let nearer = 0
-    const seeds = 400
+    let above = 0
     for (let seed = 1; seed <= seeds; seed++) {
       const s = Math.abs(measuredS(tally(sampleWithEach(source, n, seed).pairs))!)
       if (wrong.every((w) => Math.abs(s - right) < Math.abs(s - w))) nearer++
+      if (s > LOCAL_BOUND + 1e-9) above++
     }
-    expect(nearer / seeds).toBeGreaterThanOrEqual(0.95)
+    const agrees = (count: number, exact: number) => expect(Math.abs(count / seeds - exact)).toBeLessThanOrEqual(4 * Math.sqrt((exact * (1 - exact)) / seeds))
+    const exact = scoreDecisionAccuracy(right, wrong, n)
+    expect(exact).toBeGreaterThanOrEqual(DECISION_TARGET)
+    agrees(nearer, exact)
+    // The local limit binds the expected score, not each sample: the hidden direction exceeds 2 by chance almost half the time.
+    const exactAbove = scoreProbability(right, n, (size) => size > LOCAL_BOUND + 1e-9)
+    agrees(above, exactAbove)
+    if (source === 'direction') expect(exactAbove).toBeGreaterThan(0.45)
   })
 
   it('count Alice’s results only where she is at 0° and Bob at 45°, with enough pairs to tell ½ from 85 % and 15 %', () => {

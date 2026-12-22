@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createRandom } from './random'
 import {
   DECISION_TARGET, Z_95, bhattacharyyaCoefficient, binomialProbability, binomialStandardError, chiSquare, chiSquareCritical, decisionAccuracy, eventsToDecide,
-  eventsToDecideDistributions, eventsToDistinguish, logLikelihoodRatio,
+  eventsToDecideDistributions, eventsToDistinguish, eventsToTellApart, eventsToTellDistributionsApart, logLikelihoodRatio,
 } from './statistics'
 
 describe('binomial standard error', () => {
@@ -91,6 +91,22 @@ describe('deciding a prediction from a sample', () => {
   it('tells two probabilities apart whichever is true', () => {
     expect(eventsToDistinguish(0.5, 1)).toBe(13)
     expect(eventsToDistinguish(0.5, 0.75)).toBe(Math.max(eventsToDecide(0.5, [0.75]), eventsToDecide(0.75, [0.5])))
+  })
+
+  it('asks for the same number whichever option is true, where the count for one truth can be a single event', () => {
+    // If the correct option is a certainty, eventsToDecide asks for one event, which a coin toss imitates half the time.
+    expect(eventsToDecide(1, [0.5, 0.75])).toBe(1)
+    const options = [1, 0.5, 0.75]
+    const n = eventsToTellApart(options)
+    expect(n).toBe(49)
+    expect(eventsToTellApart([0.75, 1, 0.5])).toBe(n)
+    for (const p of options) for (let m = n; m <= 3 * n; m++) expect(decisionAccuracy(p, options.filter((q) => q !== p), m), `${p} at ${m}`).toBeGreaterThanOrEqual(DECISION_TARGET)
+    expect(Math.min(...options.map((p) => decisionAccuracy(p, options.filter((q) => q !== p), n - 1)))).toBeLessThan(DECISION_TARGET)
+    expect(() => eventsToTellApart([0.5])).toThrow(RangeError)
+    const distributions = [[0.6, 0.3, 0.1], [0.2, 0.3, 0.5], [0.4, 0.4, 0.2]]
+    const each = distributions.map((p, i) => eventsToDecideDistributions(p, distributions.filter((_, j) => j !== i)))
+    expect(eventsToTellDistributionsApart(distributions)).toBe(Math.max(...each))
+    expect(() => eventsToTellDistributionsApart([[0.5, 0.5]])).toThrow(RangeError)
   })
 
   it('needs about four times as many events to halve the gap', () => {

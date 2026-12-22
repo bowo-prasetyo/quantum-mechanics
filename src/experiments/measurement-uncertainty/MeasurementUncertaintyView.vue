@@ -265,8 +265,8 @@ const sigmaK = computed(() => 1 / (2 * width.value))
           <p>{{ tx('Two packets at ±a overlap by E = exp(−a²/2σ²). Their momentum amplitudes interfere, which gives bands in momentum and leaves the overall momentum spread almost unchanged:') }}</p>
           <MathFormula display tex="|\phi(k)|^2 = |G(k)|^2\,\frac{1 + \cos 2ka}{1 + E}, \qquad \sigma_x^2 = \sigma^2 + \frac{a^2}{1 + E}, \qquad \sigma_k^2 = \frac{1}{4\sigma^2}\,\frac{1 + E\,(1 - a^2/\sigma^2)}{1 + E}" />
           <p>{{ tx('The bands are dark where cos ka = 0, at p = (n + ½)πħ/a. For a = 3 nm the first is at about 103 eV/c.') }}</p>
-          <p>{{ tx('Each card waits for at least 30 results in each sample it needs. A card about where results land also waits until 95 % of samples from the correct distribution p over a few regions would reject each wrong option q in a χ² test, which grows with:') }}</p>
-          <MathFormula display tex="\lambda = n\sum_i \frac{(p_i - q_i)^2}{q_i}" />
+          <p>{{ tx('Each card waits for at least 30 results in each sample it needs. A card about where results land also waits for the fewest results n at which a sample, sorted into a few regions, is more likely under the true distribution p than under every other option q in at least 95 % of samples, whichever option is true. A bound that needs no approximation guarantees it:') }}</p>
+          <MathFormula display tex="\sum_q \Big(\sum_i \sqrt{p_i\, q_i}\Big)^{n} \le 0.05" />
         </template>
       </section>
     </details>

@@ -103,12 +103,22 @@ export function eventsToDecide(p: number, wrong: readonly number[], target = DEC
 }
 
 /**
- * The fewest events from which a sample tells two probabilities apart in at
- * least `target` of samples, whichever of the two is true: the larger of
- * eventsToDecide(p₁, [p₂]) and eventsToDecide(p₂, [p₁]).
+ * The fewest events from which a sample tells several probabilities apart in
+ * at least `target` of samples, whichever of them is true: the largest of
+ * eventsToDecide(p, the others) with each option p taken in turn as the truth.
+ *
+ * This is the count a prediction card waits for. eventsToDecide alone would
+ * depend on which option is correct: if that is a certainty it asks for one
+ * event, although a coin toss imitates it half the time.
  */
+export function eventsToTellApart(options: readonly number[], target = DECISION_TARGET): number {
+  if (options.length < 2) throw new RangeError('At least two options are needed.')
+  return Math.max(...options.map((p, i) => eventsToDecide(p, options.filter((_, j) => j !== i), target)))
+}
+
+/** eventsToTellApart for two probabilities. */
 export function eventsToDistinguish(p1: number, p2: number, target = DECISION_TARGET): number {
-  return Math.max(eventsToDecide(p1, [p2], target), eventsToDecide(p2, [p1], target))
+  return eventsToTellApart([p1, p2], target)
 }
 
 /** Pearson's χ² statistic of observed counts against expected probabilities. */
@@ -137,9 +147,6 @@ export function chiSquareCritical(degreesOfFreedom: number, z: number): number {
   const a = 2 / (9 * degreesOfFreedom)
   return degreesOfFreedom * (1 - a + z * Math.sqrt(a)) ** 3
 }
-
-/** Upper standard-normal quantile for a one-sided 95% bound (the Bell test's predictions about S). */
-export const Z_POWER_95 = 1.6448536269514722
 
 function assertDistribution(p: readonly number[], name: string): void {
   if (p.some((x) => !(x >= 0))) throw new RangeError(`${name} must have no negative probabilities.`)
@@ -200,4 +207,14 @@ export function eventsToDecideDistributions(p: readonly number[], wrong: readonl
   let n = largest > 0 ? Math.max(1, Math.ceil(Math.log(1 - target) / Math.log(largest))) : 1
   while (error(n) > 1 - target) n++
   return n
+}
+
+/**
+ * The fewest events after which a sample tells several distributions apart in
+ * at least `target` of samples, whichever of them is true: the largest of
+ * eventsToDecideDistributions(p, the others) with each taken in turn as the truth.
+ */
+export function eventsToTellDistributionsApart(options: readonly (readonly number[])[], target = DECISION_TARGET): number {
+  if (options.length < 2) throw new RangeError('At least two options are needed.')
+  return Math.max(...options.map((p, i) => eventsToDecideDistributions(p, options.filter((_, j) => j !== i), target)))
 }

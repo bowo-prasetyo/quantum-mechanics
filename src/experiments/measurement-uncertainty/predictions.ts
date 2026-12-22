@@ -1,4 +1,4 @@
-import { eventsToDecideDistributions } from '@/physics'
+import { eventsToTellDistributionsApart } from '@/physics'
 import { decidedAfter, decidedWhenAll, type Prediction } from '@/experiments/prediction'
 import { exactSpread, probabilityBetween, resultsAt, sameSetting, type MeasurementRun, type Quantity, type Setting } from './model'
 
@@ -100,15 +100,14 @@ export const CORRECT: Record<PredictionId, string> = { repeat: 'spread', tradeof
 
 /**
  * Results that decide a prediction, in each of its samples: enough to tell
- * the correct region probabilities from every wrong option’s
- * (eventsToDecideDistributions: more likely under the correct option than under every wrong one in at least 95 % of samples), and never fewer than MIN_RESULTS.
+ * the options’ region probabilities apart, whichever option is true
+ * (eventsToTellDistributionsApart: most likely under the true option in at
+ * least 95 % of samples), and never fewer than MIN_RESULTS.
  */
 function required(id: PredictionId): number {
   const options = OPTION_REGIONS[id]
   if (!options) return MIN_RESULTS
-  const right = options[CORRECT[id]]!
-  const wrong = Object.entries(options).filter(([key, q]) => key !== CORRECT[id] && q !== null).map(([, q]) => q!)
-  return Math.max(MIN_RESULTS, eventsToDecideDistributions(right, wrong))
+  return Math.max(MIN_RESULTS, eventsToTellDistributionsApart(Object.values(options).filter((q) => q !== null)))
 }
 
 export const REQUIRED = Object.fromEntries((Object.keys(SAMPLES) as PredictionId[]).map((id) => [id, required(id)])) as Record<PredictionId, number>

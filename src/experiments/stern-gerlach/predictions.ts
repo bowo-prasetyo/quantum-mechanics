@@ -1,4 +1,4 @@
-import { eventsToDecide } from '@/physics'
+import { eventsToTellApart } from '@/physics'
 import { decidedAfter, type Prediction } from '@/experiments/prediction'
 import { SPOT_SPREAD, sameApparatus, type AtomRun, type Setup } from './model'
 
@@ -15,12 +15,11 @@ export const SETTINGS = {
 type PredictionId = keyof typeof SETTINGS
 
 /**
- * The fewest atoms on the screen that decide any prediction. Every wrong
- * option for spots, repeat, perpendicular and opposite is ruled out by a few
- * atoms: a smear or a middle spot by the first atom that lands in an outer
- * spot, “all up” or “all down” by the first atom in the other spot, and a
- * coin toss by a long run of one outcome. Twenty atoms make that run
- * unmistakable: twenty of one kind from a coin toss has probability
+ * The fewest atoms on the screen that decide any prediction. A few atoms rule
+ * out every wrong option for spots, perpendicular and opposite: a smear or a
+ * middle spot by the first atom that lands in an outer spot, “all up” or “all
+ * down” by the first atom in the other spot, and a coin toss by a long run of
+ * one outcome. Twenty atoms make that run unmistakable: twenty of one kind from a coin toss has probability
  * 2 × 0.5²⁰ ≈ 2 × 10⁻⁶, and under a smear, the classical prediction, the
  * chance that twenty atoms all land in the two spot regions (SPOT_REGION) is
  * about 0.28²⁰ ≈ 9 × 10⁻¹². The smear is that of a classical moment pointing
@@ -44,9 +43,9 @@ export const SPOT_REGION = 4 * SPOT_SPREAD
  * The fraction of up each option claims, where it claims one; `null` marks an
  * option ruled out by where the atoms land rather than by how many are up
  * (a smear, a middle spot, one spot half way). At the number of atoms below,
- * and at every larger number, the observed fraction of up is closer to the
- * correct option’s than to every wrong option’s with probability at least
- * 95 %, by the exact binomial distribution (eventsToDecide).
+ * and at every larger number, the observed fraction of up is closest to the
+ * true option’s with probability at least 95 %, whichever option is true, by
+ * the exact binomial distribution (eventsToTellApart).
  * predictions.test.ts checks that, and that seeded samples agree with it.
  */
 export const OPTION_FRACTIONS: Record<PredictionId, Record<string, number | null>> = {
@@ -60,19 +59,18 @@ export const OPTION_FRACTIONS: Record<PredictionId, Record<string, number | null
 
 /**
  * Atoms on the screen that decide each prediction: enough that the observed
- * fraction lands nearer the correct option than every wrong one in at least
- * 95 % of samples (eventsToDecide, exact), and never fewer than MIN_ATOMS.
+ * fraction lands nearest the true option in at least 95 % of samples,
+ * whichever option is true (eventsToTellApart, exact), and never fewer than
+ * MIN_ATOMS. The number does not depend on which option is correct, so
+ * options that are the same need the same number.
  */
-function required(id: PredictionId, correct: string): number {
-  const fractions = OPTION_FRACTIONS[id]
-  const right = fractions[correct]
-  const wrong = Object.entries(fractions).filter(([key, f]) => key !== correct && f !== null).map(([, f]) => f!)
-  const needed = right === null || right === undefined || wrong.length === 0 ? 1 : eventsToDecide(right, wrong)
-  return Math.max(MIN_ATOMS, needed)
+function required(id: PredictionId): number {
+  const fractions = Object.values(OPTION_FRACTIONS[id]).filter((f) => f !== null)
+  return fractions.length < 2 ? MIN_ATOMS : Math.max(MIN_ATOMS, eventsToTellApart(fractions))
 }
 
 export const CORRECT: Record<PredictionId, string> = { spots: 'two', repeat: 'all', perpendicular: 'half', erase: 'half', angle: 'three', opposite: 'down' }
-export const REQUIRED = Object.fromEntries((Object.keys(SETTINGS) as PredictionId[]).map((id) => [id, required(id, CORRECT[id])])) as Record<PredictionId, number>
+export const REQUIRED = Object.fromEntries((Object.keys(SETTINGS) as PredictionId[]).map((id) => [id, required(id)])) as Record<PredictionId, number>
 
 /** The predictions whose apparatus this is: the model's values here bear on them. */
 export function predictionsAt(apparatus: { setup: Setup; angle: number }): PredictionId[] {

@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Cards decide whichever option is true, and observations say where they were made
+
+A peer review of the paper about these rules found four faults.
+
+- **The number of events no longer depends on the answer.** `eventsToDecide` took the correct option as true. If that was a certainty it asked for one event, which a coin toss imitates half the time, and only a page's floor hid it: with 20 atoms, three quarters up would have passed for "all up" in 9 % of samples. Cards now use `eventsToTellApart` and `eventsToTellDistributionsApart`, which take each option in turn as the truth.
+  - **Stern–Gerlach:** the repeated measurement needs 49 atoms instead of 20, and the 60° magnet 49 instead of 41, the number the page already showed at Advanced. Cards with the same options now need the same number.
+  - **Double slit, measurement and uncertainty, and Alice alone:** no number changes.
+- **The Bell scores are decided by exact sums.** They still used the normal approximation, with a margin, that version 1.1.0 removed elsewhere. `pairsToTellScoresApart` sums the exact distribution of |S|: 49 pairs per combination for both cards, instead of 40 and 60.
+- **The Bell test no longer says that a local model's score never exceeds 2.** The limit binds the expected score. A sample from the hidden-direction model exceeds 2 by chance almost half the time, and the page now says so. Its interpretation statement also said, in effect, that giving up results that exist before measurement is a way out of the limit; random local results obey it too. It now says what else must go, and names the many-worlds view.
+- **Observations have two headings,** *in the model* and *in the laboratory*, so that a simulated score no longer shares one with a measurement. There are still four kinds of statement; each observation now carries a `source`.
+- **Stern–Gerlach, *Meaning*:** says that whether a measurement changed something physical or only our description is open, and that the postulate about the state afterwards does not answer it.
+- **Measurement and uncertainty, Advanced mathematics:** still described the χ² test that version 1.1.0 replaced. It now gives the bound the cards use.
+
 ## 1.4.0 (2026-12-22)
 
 ### The prediction card no longer calls the model's answer "the evidence"
