@@ -4,9 +4,10 @@ import { expectation, isNormalized, type Operator } from './linear-algebra'
 import { createRandom } from './random'
 import { spinComponent } from './spin'
 import { CLOSED_FORM_TOLERANCE } from './tolerances'
+import { DECISION_TARGET } from './statistics'
 import {
   ALL_CARDS, LOCAL_BOUND, SINGLET, TSIRELSON_BOUND, angleBetween, cardCorrelations, chsh, correlationsAt, hiddenDirectionCorrelation, hiddenDirectionOutcome,
-  sampleHiddenDirection, sampleSinglet, singletCorrelation, singletJointProbabilities, tensor,
+  pairsToTellScoresApart, sampleHiddenDirection, sampleSinglet, scoreDecisionAccuracy, scoreProbability, singletCorrelation, singletJointProbabilities, tensor,
 } from './bell'
 
 const DEG = Math.PI / 180
@@ -125,5 +126,43 @@ describe('sampling pairs', () => {
       product += x * y
     }
     expect(Math.abs(product / n - hiddenDirectionCorrelation(0, 45 * DEG))).toBeLessThan(0.02)
+  })
+})
+
+describe('deciding between scores', () => {
+  const Q = TSIRELSON_BOUND
+
+  it('gives the exact distribution of |S|, against a direct sum over the four combinations', () => {
+    // Four independent binomial counts of n = 3 pairs, each raising the score with probability (1 + s/4)/2.
+    const n = 3
+    const choose = [1, 3, 3, 1]
+    for (const s of [0, 2, Q]) {
+      const p = (1 + s / 4) / 2
+      const pmf = choose.map((c, k) => c * p ** k * (1 - p) ** (n - k))
+      let direct = 0
+      for (let a = 0; a <= n; a++) for (let b = 0; b <= n; b++) for (let c = 0; c <= n; c++) for (let d = 0; d <= n; d++) {
+        const size = Math.abs([a, b, c, d].reduce((sum, k) => sum + (2 * k - n) / n, 0))
+        if (size > 2 + 1e-9) direct += pmf[a]! * pmf[b]! * pmf[c]! * pmf[d]!
+      }
+      expect(scoreProbability(s, n, (size) => size > 2 + 1e-9), `s = ${s}`).toBeCloseTo(direct, 10)
+      expect(scoreProbability(s, n, () => true)).toBeCloseTo(1, 10)
+    }
+  })
+
+  it('finds the fewest pairs that decide in at least 95 % of samples, whichever score is true, there and beyond', () => {
+    for (const options of [[Q, 2, 4], [2, Q, 0]]) {
+      const n = pairsToTellScoresApart(options)
+      const worst = (m: number) => Math.min(...options.map((s) => scoreDecisionAccuracy(s, options.filter((q) => q !== s), m)))
+      for (let m = n; m <= 3 * n; m++) expect(worst(m), `${options.join(', ')} at ${m}`).toBeGreaterThanOrEqual(DECISION_TARGET)
+      expect(worst(n - 1)).toBeLessThan(DECISION_TARGET)
+    }
+    expect(() => pairsToTellScoresApart([2])).toThrow(RangeError)
+    expect(() => pairsToTellScoresApart([2, 2])).toThrow(RangeError)
+  })
+
+  it('lets a finite sample from a model at the local limit exceed 2 by chance, nearly half the time', () => {
+    const above = scoreProbability(LOCAL_BOUND, 60, (size) => size > 2 + 1e-9)
+    expect(above).toBeGreaterThan(0.45)
+    expect(above).toBeLessThan(0.5)
   })
 })

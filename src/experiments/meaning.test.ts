@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { STATEMENT_KINDS, type MeaningStatement } from './meaning'
+import { OBSERVATION_SOURCES, STATEMENT_KINDS, type MeaningStatement } from './meaning'
 
 /**
  * Every experiment's Meaning section separates what was observed, what the
@@ -32,8 +32,16 @@ describe('Meaning statements', () => {
       })
 
       it('names a simulation as a simulation in its observations', () => {
-        // An observation is either from a real laboratory or explicitly from this simulation.
-        for (const statement of MEANING.filter((s) => s.kind === 'observation')) expect(statement.text).toMatch(/simulation|real|measured|laborator|experiment/i)
+        // Each observation says where it was made, and its text agrees: from the page's model, or from a real laboratory.
+        for (const statement of MEANING) {
+          if (statement.kind !== 'observation') continue
+          expect(OBSERVATION_SOURCES, statement.text).toContain(statement.source)
+          if (statement.source === 'model') expect(statement.text).toMatch(/^In this (simulation|exact model)\b/)
+          else {
+            expect(statement.text).toMatch(/\b(real|laborator(y|ies))\b/i)
+            expect(statement.text).not.toMatch(/\bIn this (simulation|exact model)\b/)
+          }
+        }
       })
     })
   }

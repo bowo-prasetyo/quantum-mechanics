@@ -40,8 +40,8 @@ describe('Stern–Gerlach predictions', () => {
     for (const { angle } of Object.values(SETTINGS)) expect((angle - ANGLE.min) % ANGLE.step).toBe(0)
   })
 
-  it('need 20 atoms where a few rule out every wrong option, and 41 to tell three quarters from a half', () => {
-    expect(REQUIRED).toEqual({ spots: MIN_ATOMS, repeat: 20, perpendicular: 20, erase: 49, angle: 41, opposite: 20 })
+  it('need 20 atoms where a few rule out every wrong option, and 49 wherever three quarters must be told from a half', () => {
+    expect(REQUIRED).toEqual({ spots: MIN_ATOMS, repeat: 49, perpendicular: 20, erase: 49, angle: 49, opposite: 20 })
   })
 
   it('need enough atoms that a smear could not pass for two spots, with the regions and the smear defined in the model', () => {
@@ -77,8 +77,8 @@ describe('Stern–Gerlach predictions', () => {
     for (const p of PREDICTIONS) expect(p.hint?.([]) ?? null, p.id).toBeNull()
   })
 
-  // At the number of atoms that decides it, and at every larger number, the observed fraction of up is closer to the correct
-  // option’s than to every wrong option’s with probability at least 95 %, by the exact binomial distribution. Seeded samples
+  // At the number of atoms that decides it, and at every larger number, the observed fraction of up is closest to the true
+  // option’s with probability at least 95 %, whichever option is true, by the exact binomial distribution. Seeded samples
   // (1000) must agree with that probability, and no atom may land where a wrong option’s spot would be.
   it.each(Object.keys(SETTINGS) as (keyof typeof SETTINGS)[])('decide %s correctly in at least 95 %% of samples', (id) => {
     const fractions = OPTION_FRACTIONS[id]
@@ -92,7 +92,11 @@ describe('Stern–Gerlach predictions', () => {
       if (wrong.every((w) => Math.abs(fraction - right) < Math.abs(fraction - w))) correct += 1
     }
     if (wrong.length === 0) return
-    for (let m = REQUIRED[id]; m <= 3 * REQUIRED[id]; m++) expect(decisionAccuracy(right, wrong, m), `${id} at ${m}`).toBeGreaterThanOrEqual(DECISION_TARGET)
+    const claimed = [right, ...wrong]
+    for (const truth of claimed) {
+      const others = claimed.filter((f) => f !== truth)
+      for (let m = REQUIRED[id]; m <= 3 * REQUIRED[id]; m++) expect(decisionAccuracy(truth, others, m), `${id}, if ${truth} is true, at ${m}`).toBeGreaterThanOrEqual(DECISION_TARGET)
+    }
     const exact = decisionAccuracy(right, wrong, REQUIRED[id])
     expect(Math.abs(correct / 1000 - exact), id).toBeLessThanOrEqual(4 * Math.sqrt((exact * (1 - exact)) / 1000) + 1e-12)
   })

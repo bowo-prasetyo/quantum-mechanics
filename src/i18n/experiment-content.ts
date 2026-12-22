@@ -551,14 +551,14 @@ const catalogues: LocalizedCatalogues = {
         explanation: "Setiap pasangan memberikan hasil berlawanan, meskipun setiap hasil sendiri-sendiri adalah atas atau bawah secara acak. Sejauh ini hal ini mudah dijelaskan tanpa apa pun yang kuantum: sumber dapat memberi kedua partikel spin yang berlawanan, atau instruksi yang berlawanan, ketika membuatnya. Uji Bell menanyakan apakah instruksi semacam itu, yang ditetapkan sebelumnya, juga dapat menjelaskan apa yang terjadi ketika penganalisis mengarah ke arah yang berbeda.",
       },
       'chsh': {
-        question: "Skor S menggabungkan seberapa kuat hasil-hasil itu sepakat pada empat kombinasi pengaturan. Jika setiap pasangan membawa instruksi yang ditetapkan sebelumnya, S tidak pernah dapat lebih besar dari 2. Untuk pasangan terbelit, dengan Alice pada 0° dan 90° dan Bob pada 45° dan 135°, seberapa besar S yang Anda perkirakan?",
+        question: "Skor S menggabungkan seberapa kuat hasil-hasil itu sepakat pada empat kombinasi pengaturan. Jika setiap pasangan membawa instruksi yang ditetapkan sebelumnya, S tidak dapat lebih besar dari 2, kecuali karena kebetulan dalam sampel yang pendek. Untuk pasangan terbelit, dengan Alice pada 0° dan 90° dan Bob pada 45° dan 135°, seberapa besar S yang Anda perkirakan?",
         task: "Pilih pasangan terbelit dengan sudut Alice 0° dan 90° dan sudut Bob 45° dan 135°, dan kirim pasangan sampai buktinya memutuskan.",
         options: {
           'above': "Sekitar 2,8: di atas batas untuk instruksi yang ditetapkan sebelumnya",
           'two': "Paling banyak 2: partikel-partikel itu pasti membawa jawabannya sendiri",
           'four': "4, nilai terbesar yang mungkin: pasangan-pasangan itu berkorelasi sempurna",
         },
-        explanation: "|S| yang terukur mendekati 2,8, jauh di atas 2, dan selisihnya makin jelas seiring datangnya lebih banyak pasangan. Mekanika kuantum meramalkan 2√2 ≈ 2,83 pada sudut-sudut ini, nilai terbesar yang diizinkannya. Tidak ada sumber yang memberikan jawaban kepada setiap partikel sebelumnya, betapa pun cerdiknya, yang dapat mencetak lebih dari 2 setelah setiap pasangan dihitung, sehingga korelasi ini tidak dapat berasal dari instruksi yang ditetapkan ketika pasangan dibuat lalu dibawa berpisah. Inilah yang ditunjukkan Bell pada tahun 1964.",
+        explanation: "|S| yang terukur mendekati 2,8, jauh di atas 2, dan selisihnya makin jelas seiring datangnya lebih banyak pasangan. Mekanika kuantum meramalkan 2√2 ≈ 2,83 pada sudut-sudut ini, nilai terbesar yang diizinkannya. Tidak ada sumber yang memberikan jawaban kepada setiap partikel sebelumnya, betapa pun cerdiknya, yang dapat mencetak lebih dari 2 dalam jangka panjang, setelah setiap pasangan dihitung, sehingga korelasi ini tidak dapat berasal dari instruksi yang ditetapkan ketika pasangan dibuat lalu dibawa berpisah. Inilah yang ditunjukkan Bell pada tahun 1964.",
       },
       'alone': {
         question: "Penganalisis Alice berada pada 0° dan penganalisis Bob pada 45°. Dengan hanya melihat hasil Alice, berapa fraksi yang atas?",
@@ -578,7 +578,7 @@ const catalogues: LocalizedCatalogues = {
           'same': "Sekitar 2,8, seperti pasangan terbelit: arah tersembunyi menjelaskan semuanya",
           'zero': "Sekitar 0: arah-arah acak itu saling meniadakan",
         },
-        explanation: "Model arah tersembunyi mencetak sekitar 2, tidak pernah jelas di atasnya. Pada sudut yang sama model ini memberikan hasil yang berlawanan sempurna, persis seperti pasangan terbelit, tetapi antara 0° dan 90° korelasinya turun mengikuti garis lurus alih-alih mengikuti −cos(a − b). Pada sudut-sudut ini setiap korelasi bernilai ±0,5 alih-alih ±0,71, dan S = 2 tepat, batas lokal. Memutar penganalisis tidak akan menaikkannya: model ini, seperti setiap model yang partikelnya membawa jawabannya sendiri, tetap pada atau di bawah 2.",
+        explanation: "Model arah tersembunyi mencetak sekitar 2: karena kebetulan, sampel jatuh sedikit di atasnya hampir sesering di bawahnya, tetapi tidak mendekati 2,8. Pada sudut yang sama model ini memberikan hasil yang berlawanan sempurna, persis seperti pasangan terbelit, tetapi antara 0° dan 90° korelasinya turun mengikuti garis lurus alih-alih mengikuti −cos(a − b). Pada sudut-sudut ini setiap korelasi bernilai ±0,5 alih-alih ±0,71, dan nilai harapan S tepat 2, batas lokal. Memutar penganalisis tidak akan menaikkannya: tidak ada model yang partikelnya membawa jawabannya sendiri yang dapat mencetak lebih dari 2 dalam jangka panjang.",
       },
       'cards': {
         question: "Tulis sendiri instruksinya: sebuah kartu jawaban memberikan jawaban Alice untuk setiap pengaturannya dan jawaban Bob untuk setiap pengaturannya. Dapatkah suatu kartu membuat |S| lebih besar dari 2?",
@@ -1135,14 +1135,14 @@ const catalogues: LocalizedCatalogues = {
         explanation: "どの対も逆の結果になりますが、それぞれの結果だけを見ると上か下かはランダムです。ここまでは量子的なものを持ち出さなくても簡単に説明できます。源が対をつくるときに、2 個の粒子に逆向きのスピン、つまり逆の指示を与えておけばよいのです。ベルテストが問うのは、前もって決められたそのような指示で、検出器が違う向きのときに起こることまで説明できるかどうかです。",
       },
       'chsh': {
-        question: "スコア S は、4 通りの設定の組み合わせで結果がどれだけ強く一致するかをまとめたものです。各対が前もって決められた指示を持っているなら、S が 2 より大きくなることはありません。もつれた対で、アリスを 0° と 90°、ボブを 45° と 135° にしたとき、S はどのくらいになると予想しますか？",
+        question: "スコア S は、4 通りの設定の組み合わせで結果がどれだけ強く一致するかをまとめたものです。各対が前もって決められた指示を持っているなら、短い標本での偶然を除いて、S が 2 より大きくなることはありません。もつれた対で、アリスを 0° と 90°、ボブを 45° と 135° にしたとき、S はどのくらいになると予想しますか？",
         task: "もつれた対を選び、アリスの角度を 0° と 90°、ボブの角度を 45° と 135° にして、証拠が決着するまで対を送りましょう。",
         options: {
           'above': "約 2.8：前もって決められた指示の限界を超える",
           'two': "最大 2：粒子は答えを自分で持ち運んでいたはず",
           'four': "可能な最大値の 4：対は完全に相関している",
         },
-        explanation: "測定される |S| は 2 を大きく超える 2.8 付近になり、対が増えるほどその差ははっきりします。量子力学はこれらの角度で、量子力学が許す最大値 2√2 ≈ 2.83 を予測します。各粒子に前もって答えを渡す源は、どれほど巧妙でも、すべての対を数えれば 2 を超えることはできません。したがってこの相関は、対がつくられたときに決まって運ばれていく指示からは生じえません。これが 1964 年にベルが示したことです。",
+        explanation: "測定される |S| は 2 を大きく超える 2.8 付近になり、対が増えるほどその差ははっきりします。量子力学はこれらの角度で、量子力学が許す最大値 2√2 ≈ 2.83 を予測します。各粒子に前もって答えを渡す源は、どれほど巧妙でも、すべての対を数えて長く続ければ、2 を超えることはできません。したがってこの相関は、対がつくられたときに決まって運ばれていく指示からは生じえません。これが 1964 年にベルが示したことです。",
       },
       'alone': {
         question: "アリスの検出器は 0°、ボブの検出器は 45° です。アリスの結果だけを見ると、上の割合はどれだけでしょうか？",
@@ -1162,7 +1162,7 @@ const catalogues: LocalizedCatalogues = {
           'same': "もつれた対と同じ約 2.8：隠れた方向ですべて説明できる",
           'zero': "約 0：ランダムな方向が打ち消し合う",
         },
-        explanation: "隠れた方向のモデルのスコアは約 2 で、はっきり上回ることはありません。同じ角度では、もつれた対とまったく同じように完全に逆の結果を出しますが、0° から 90° の間では相関が −cos(a − b) に従わず直線的に下がります。これらの角度では各相関が ±0.71 ではなく ±0.5 になり、S はちょうど局所的な限界の 2 です。検出器を回しても上がりません。このモデルは、粒子が答えを持ち運ぶすべてのモデルと同じく、2 以下にとどまります。",
+        explanation: "隠れた方向のモデルのスコアは約 2 です。偶然によって標本は 2 を少し下回るのとほぼ同じ頻度で少し上回りますが、2.8 には近づきません。同じ角度では、もつれた対とまったく同じように完全に逆の結果を出しますが、0° から 90° の間では相関が −cos(a − b) に従わず直線的に下がります。これらの角度では各相関が ±0.71 ではなく ±0.5 になり、S の期待値はちょうど局所的な限界の 2 です。検出器を回しても上がりません。粒子が答えを持ち運ぶモデルは、どれも長く続ければ 2 を超えることはできません。",
       },
       'cards': {
         question: "指示を自分で書いてみましょう。回答カードには、アリスの各設定に対する答えとボブの各設定に対する答えが書かれています。|S| を 2 より大きくできるカードはあるでしょうか？",

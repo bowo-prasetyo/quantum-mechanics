@@ -8,7 +8,7 @@
  *
  * Quantum outcomes are random, so most evidence is statistical (vision
  * principle 12). A statistical prediction says how many events decide it,
- * usually from eventsToDecide() in the engine: the explanation unlocks only
+ * usually from eventsToTellApart() in the engine: the explanation unlocks only
  * when the run has that many, and until then the card says the sample is still
  * too small rather than calling the learner right or wrong. A deterministic
  * prediction (one run settles it) uses `observedWhen`.

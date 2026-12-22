@@ -33,6 +33,7 @@ import type { Ket } from './linear-algebra'
 import { bornProbabilities } from './measurement'
 import type { Random } from './random'
 import { spinBasis } from './spin'
+import { DECISION_TARGET, binomialProbability } from './statistics'
 
 export type Sign = 1 | -1
 
@@ -101,6 +102,53 @@ export function correlationsAt(correlation: (a: number, b: number) => number, al
 export const LOCAL_BOUND = 2
 /** Tsirelson’s bound for quantum correlations, |S| ≤ 2√2. */
 export const TSIRELSON_BOUND = 2 * Math.SQRT2
+
+/** The largest |S| four correlations between −1 and 1 can give. */
+export const ALGEBRAIC_BOUND = 4
+
+/**
+ * The exact probability of each |S| measured from n pairs at each of the four
+ * combinations, summed where `counts` accepts it, when the true score is s and
+ * the four correlations share it equally, |E| = s/4, as they do at the best
+ * angles for the singlet and for the hidden direction.
+ *
+ * Each pair then raises the score with probability p = (1 + s/4)/2, whatever
+ * its combination, so the number K that do is binomial(4n, p) and the measured
+ * score is S = (2K − 4n)/n. Of all ways to share a score, the equal one gives
+ * S its largest variance, Σ(1 − E²)/n.
+ */
+export function scoreProbability(s: number, n: number, counts: (size: number) => boolean): number {
+  if (!(Math.abs(s) <= ALGEBRAIC_BOUND)) throw new RangeError('A CHSH score lies between −4 and 4.')
+  const p = (1 + s / ALGEBRAIC_BOUND) / 2
+  let total = 0
+  for (let k = 0; k <= 4 * n; k++) if (counts(Math.abs(2 * k - 4 * n) / n)) total += binomialProbability(4 * n, k, p)
+  return Math.min(1, total)
+}
+
+/** The exact chance that |S| from n pairs at each combination lands strictly nearer the true score than every other option. */
+export function scoreDecisionAccuracy(s: number, others: readonly number[], n: number): number {
+  return scoreProbability(s, n, (size) => others.every((q) => Math.abs(size - s) < Math.abs(size - q)))
+}
+
+/**
+ * The fewest pairs at each combination from which |S| tells several scores
+ * apart in at least `target` of samples, whichever of them is true, at that
+ * number and every larger one.
+ *
+ * An error needs the score to miss by t, half the smallest gap, so the
+ * fraction K/4n to miss by t/8. Hoeffding's inequality bounds the chance of
+ * that by 2·exp(−2 · 4n · (t/8)²), which is below 1 − target beyond
+ * H = 8 ln(2/(1 − target))/t² pairs: only counts up to H need checking.
+ */
+export function pairsToTellScoresApart(options: readonly number[], target = DECISION_TARGET): number {
+  const gaps = options.flatMap((p, i) => options.slice(i + 1).map((q) => Math.abs(p - q)))
+  if (gaps.length === 0 || Math.min(...gaps) === 0) throw new RangeError('At least two different scores are needed.')
+  const half = Math.min(...gaps) / 2
+  const decides = (n: number) => options.every((s, i) => scoreDecisionAccuracy(s, options.filter((_, j) => j !== i), n) >= target)
+  let n = Math.ceil((8 * Math.log(2 / (1 - target))) / (half * half))
+  while (n > 1 && decides(n - 1)) n--
+  return n
+}
 
 /** An answer card: Alice’s answers for her settings a and a′, and Bob’s for b and b′. */
 export interface AnswerCard {

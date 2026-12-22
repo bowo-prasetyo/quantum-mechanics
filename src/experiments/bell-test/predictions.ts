@@ -1,6 +1,6 @@
-import { Z_POWER_95, eventsToDecide, type Correlations } from '@/physics'
+import { eventsToTellApart, pairsToTellScoresApart } from '@/physics'
 import { decidedAfter, decidedWhenAll, observedWhen, type Prediction } from '@/experiments/prediction'
-import { BEST_ANGLES, COMBINATIONS, DEFAULT_CARD, cardToText, isRun, modelCorrelations, sameSetup, tally, type Look, type Pair, type PairRun, type Source } from './model'
+import { BEST_ANGLES, COMBINATIONS, DEFAULT_CARD, cardToText, isRun, sameSetup, tally, type Look, type Pair, type PairRun, type Source } from './model'
 
 /**
  * The fewest pairs that decide a prediction about single outcomes. For
@@ -10,37 +10,22 @@ import { BEST_ANGLES, COMBINATIONS, DEFAULT_CARD, cardToText, isRun, modelCorrel
  */
 export const MIN_PAIRS = 20
 
-/**
- * A margin on the count of pairs for the predictions about S. The count is
- * designed so that a sample is closer to the correct value of |S| than to
- * every wrong one in about 95 % of samples; predictions.test.ts checks, by
- * 400 seeded samples each, that with this margin it is in at least 95 %.
- */
-export const S_MARGIN = 1.25
-
-/**
- * Pairs needed for each combination of settings so that a measured S lands
- * nearer the true value than a wrong one: each correlation from n pairs has
- * variance (1 − E²)/n, so S has variance Σ(1 − E²)/n, and one-sided 95 %
- * confidence needs 1.645 standard deviations within half the gap.
- */
-export function pairsPerCombination(correlations: Correlations, trueS: number, wrongS: readonly number[]): number {
-  const variance = correlations.reduce((sum, e) => sum + (1 - e * e), 0)
-  const gap = Math.min(...wrongS.map((w) => Math.abs(Math.abs(trueS) - w)))
-  return Math.ceil(S_MARGIN * variance * ((2 * Z_POWER_95) / gap) ** 2)
-}
-
 /** The value of |S| each option of the two predictions about S claims. */
 export const S_OPTIONS = {
   chsh: { above: 2 * Math.SQRT2, two: 2, four: 4 },
   direction: { two: 2, same: 2 * Math.SQRT2, zero: 0 },
 } as const
 
-const entangledBest = modelCorrelations('entangled', BEST_ANGLES, DEFAULT_CARD)
-const directionBest = modelCorrelations('direction', BEST_ANGLES, DEFAULT_CARD)
+/**
+ * Pairs needed in each combination of settings so that a measured |S| lands
+ * nearest the true option in at least 95 % of samples, whichever option is
+ * true, at that number and every larger one: exact binomial sums
+ * (pairsToTellScoresApart). They take the four correlations as equal in size,
+ * as they are at the best angles for both sources (predictions.test.ts).
+ */
 export const REQUIRED_PER_COMBINATION = {
-  chsh: pairsPerCombination(entangledBest, S_OPTIONS.chsh.above, [S_OPTIONS.chsh.two, S_OPTIONS.chsh.four]),
-  direction: pairsPerCombination(directionBest, S_OPTIONS.direction.two, [S_OPTIONS.direction.same, S_OPTIONS.direction.zero]),
+  chsh: pairsToTellScoresApart(Object.values(S_OPTIONS.chsh)),
+  direction: pairsToTellScoresApart(Object.values(S_OPTIONS.direction)),
 } as const
 
 /**
@@ -62,13 +47,12 @@ export const ALONE = { alice: 0, bob: 45 } as const
 /** The fraction of Alice’s results that each option claims are up. */
 export const ALONE_FRACTIONS = { half: 0.5, toward: Math.cos(Math.PI / 8) ** 2, away: Math.sin(Math.PI / 8) ** 2 } as const
 /**
- * Pairs that decide it: the wrong options lie on both sides of ½, 0.354 away,
- * so the observed fraction must land nearer ½ than either of them. By the
- * exact binomial distribution (eventsToDecide), from 33 pairs on it does so in
- * at least 95 % of samples; the normal approximation's 31 pairs fall short,
- * at 93 %.
+ * Pairs that decide it: the wrong options lie on both sides of ½, 0.354 away.
+ * By the exact binomial distribution (eventsToTellApart), from this number on
+ * the observed fraction lands nearest the true option in at least 95 % of
+ * samples, whichever is true.
  */
-export const REQUIRED_ALONE = Math.max(MIN_PAIRS, eventsToDecide(ALONE_FRACTIONS.half, [ALONE_FRACTIONS.toward, ALONE_FRACTIONS.away]))
+export const REQUIRED_ALONE = Math.max(MIN_PAIRS, eventsToTellApart(Object.values(ALONE_FRACTIONS)))
 
 /** How many different answer cards, each with all four combinations of settings measured, decide the card prediction. */
 export const CARDS_TO_TRY = 2
@@ -124,7 +108,7 @@ const SIMULATION: readonly Prediction<PairRun>[] = [
   {
     id: 'chsh',
     minLevel: 'beginner',
-    question: 'The score S combines how strongly the results agree at four combinations of settings. If each pair carries instructions fixed in advance, S can never be larger than 2. For entangled pairs, with Alice at 0° and 90° and Bob at 45° and 135°, what size do you expect S to be?',
+    question: 'The score S combines how strongly the results agree at four combinations of settings. If each pair carries instructions fixed in advance, S cannot be larger than 2, apart from chance in a short run. For entangled pairs, with Alice at 0° and 90° and Bob at 45° and 135°, what size do you expect S to be?',
     task: 'Choose entangled pairs with Alice’s angles at 0° and 90° and Bob’s at 45° and 135°, and send pairs until the evidence decides.',
     options: [
       { id: 'above', label: 'About 2.8: above the limit for instructions fixed in advance' },
@@ -132,7 +116,7 @@ const SIMULATION: readonly Prediction<PairRun>[] = [
       { id: 'four', label: '4, the largest possible: the pairs are perfectly correlated' },
     ],
     correct: 'above',
-    explanation: 'The measured |S| comes out near 2.8, well above 2, and the gap grows clearer as more pairs arrive. Quantum mechanics predicts 2√2 ≈ 2.83 at these angles, the largest value it allows. No source that hands each particle its answers in advance, however cleverly, can score more than 2 once every pair is counted, so these correlations cannot come from instructions fixed when the pair was made and carried apart. This is what Bell showed in 1964.',
+    explanation: 'The measured |S| comes out near 2.8, well above 2, and the gap grows clearer as more pairs arrive. Quantum mechanics predicts 2√2 ≈ 2.83 at these angles, the largest value it allows. No source that hands each particle its answers in advance, however cleverly, can score more than 2 in the long run, once every pair is counted, so these correlations cannot come from instructions fixed when the pair was made and carried apart. This is what Bell showed in 1964.',
     evidence: decidedWhenAll((runs) => combinationsAtBest(runs, 'entangled').map((events) => ({ events, required: REQUIRED_PER_COMBINATION.chsh }))),
     hint: (runs) => (sent(runs) && !atBest(runs, 'entangled') ? 'Choose entangled pairs with Alice at 0° and 90° and Bob at 45° and 135° to test this prediction.' : null),
   },
@@ -162,7 +146,7 @@ const SIMULATION: readonly Prediction<PairRun>[] = [
       { id: 'zero', label: 'About 0: the random directions cancel out' },
     ],
     correct: 'two',
-    explanation: 'The hidden-direction model scores about 2, never clearly above it. At equal angles it gives perfectly opposite results, just like the entangled pairs, but between 0° and 90° its correlation falls in a straight line instead of following −cos(a − b). At these angles each correlation is ±0.5 instead of ±0.71, and S = 2 exactly, the local limit. Turning the analysers will not raise it: this model, like every model whose particles carry their answers, stays at or below 2.',
+    explanation: 'The hidden-direction model scores about 2: by chance, a sample lands a little above it almost as often as below, but it does not approach 2.8. At equal angles it gives perfectly opposite results, just like the entangled pairs, but between 0° and 90° its correlation falls in a straight line instead of following −cos(a − b). At these angles each correlation is ±0.5 instead of ±0.71, and the expected S is exactly 2, the local limit. Turning the analysers will not raise it: no model whose particles carry their answers can score more than 2 in the long run.',
     evidence: decidedWhenAll((runs) => combinationsAtBest(runs, 'direction').map((events) => ({ events, required: REQUIRED_PER_COMBINATION.direction }))),
     hint: (runs) => (usedSource(runs, 'direction') && !atBest(runs, 'direction') ? 'Set Alice’s angles to 0° and 90° and Bob’s to 45° and 135° to test this prediction.' : null),
   },

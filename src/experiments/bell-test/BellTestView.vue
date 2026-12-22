@@ -396,7 +396,7 @@ const firstRow = computed(() => rows.value[0]!)
         <MathFormula display tex="E(a,b) = \frac{N_{=} - N_{\neq}}{N}, \qquad S = E(a,b) - E(a,b') + E(a',b) + E(a',b')" />
         <p>{{ tx('For entangled pairs, quantum mechanics predicts a correlation that depends only on the angle between the analysers. At the first combination of settings now chosen:') }}</p>
         <MathFormula display :tex="`E(a,b) = -\\cos(a - b) = -\\cos ${texNumber(firstRow.difference)}^\\circ = ${texNumber(-Math.cos((firstRow.difference * Math.PI) / 180), 3)}`" />
-        <p>{{ tx('Answers fixed in advance keep |S| at or below 2. Entangled pairs reach 2√2 ≈ 2.83 at 0°, 90°, 45° and 135°.') }}</p>
+        <p>{{ tx('Answers fixed in advance keep |S| at or below 2, apart from chance in a short run. Entangled pairs reach 2√2 ≈ 2.83 at 0°, 90°, 45° and 135°.') }}</p>
         <template v-if="intermediate">
           <h3>{{ tx('The singlet and its probabilities') }}</h3>
           <p>{{ tx('The pair is prepared in the singlet, a state of the two spins together that is not a state of each one separately. The Born rule gives the probability that the two results agree:') }}</p>
@@ -413,8 +413,8 @@ const firstRow = computed(() => rows.value[0]!)
           <h3>{{ tx('Why quantum mechanics stops at 2√2') }}</h3>
           <p>{{ tx('With A, A′, B, B′ the spin operators along the four directions, each squaring to the identity, the square of the CHSH operator is bounded, and so is its expectation value (Tsirelson’s bound):') }}</p>
           <MathFormula display tex="\hat{\mathcal{B}} = A\otimes(B - B') + A'\otimes(B + B'), \qquad \hat{\mathcal{B}}^2 = 4\,I - [A, A'] \otimes [B, B'], \qquad |S| \le \sqrt{\|\hat{\mathcal{B}}^2\|} \le 2\sqrt{2}" />
-          <p>{{ tx('The score prediction waits until every combination has enough pairs that the measured |S| lands nearer the true value than the nearest wrong option in about 95 % of samples, with a margin of 1.25 checked by simulation:') }}</p>
-          <MathFormula display tex="n \ge 1.25 \sum_{k=1}^{4} \left(1 - E_k^2\right) \left(\frac{2 \times 1.645}{\Delta}\right)^{2}" />
+          <p>{{ tx('The score predictions wait for the fewest pairs n in every combination from which the measured |S| lands nearest the true option in at least 95 % of samples, whichever option is true, at n and at every larger number. At the best angles the four correlations are equal in size, so for a true score s the number K of the 4n pairs that raise the score follows a binomial distribution, which gives that chance exactly:') }}</p>
+          <MathFormula display tex="P(K) = \binom{4n}{K}\, p^{K} (1-p)^{4n-K}, \qquad p = \frac{1}{2}\left(1 + \frac{s}{4}\right), \qquad |S| = \frac{|2K - 4n|}{n}" />
         </template>
       </section>
     </details>
