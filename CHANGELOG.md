@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### The Bell bound's assumptions, and the Stern–Gerlach minimum defined
+
+- **The Bell test now states the assumptions behind |S| ≤ 2.** The Meaning prediction said that any model in which each particle carries answers fixed before the measurement gives |S| ≤ 2. Fixed answers are not what the bound needs, and not enough: it holds for any local model, one in which each side's result depends only on its own setting and on what the pair carries from the source, with the settings chosen independently of what the pair carries; random local results obey it too. The statement, the page's focus line, the answer-card explanation and the Advanced mathematics (the mixture of answer cards must not depend on the settings) now say so, in all three languages. The product owner found this while reviewing the family paper.
+- **The Stern–Gerlach minimum of 20 atoms now has its terms defined.** `SPOT_REGION` (4 × `SPOT_SPREAD`, fixed from the model, not the data) marks the two spot regions, and the comment says what a classical smear is: a deflection uniform between −1 and 1, blurred by the beam's spread, as for a moment pointing in a random direction. A new test computes both chances: 20 smear atoms all land in the regions with chance about 0.28²⁰ ≈ 9 × 10⁻¹² (the comment said "below 0.3²⁰ ≈ 10⁻¹⁰"), and under the model all 20 land there, with both spots occupied, in 99.87 % of runs.
+
 ## 1.1.0 (2026-12-21)
 
 ### Statistical predictions decided by the exact binomial distribution

@@ -1,6 +1,6 @@
 import { eventsToDecide } from '@/physics'
 import { decidedAfter, type Prediction } from '@/experiments/prediction'
-import { sameApparatus, type AtomRun, type Setup } from './model'
+import { SPOT_SPREAD, sameApparatus, type AtomRun, type Setup } from './model'
 
 /** The apparatus each prediction asks for. The angles lie on the slider’s 15° steps. */
 export const SETTINGS = {
@@ -21,11 +21,24 @@ type PredictionId = keyof typeof SETTINGS
  * spot, “all up” or “all down” by the first atom in the other spot, and a
  * coin toss by a long run of one outcome. Twenty atoms make that run
  * unmistakable: twenty of one kind from a coin toss has probability
- * 2 × 0.5²⁰ ≈ 2 × 10⁻⁶, and under a uniform smear, the classical prediction,
- * the chance that twenty atoms all land within 4σ of the two spots is below
- * 0.3²⁰ ≈ 10⁻¹⁰.
+ * 2 × 0.5²⁰ ≈ 2 × 10⁻⁶, and under a smear, the classical prediction, the
+ * chance that twenty atoms all land in the two spot regions (SPOT_REGION) is
+ * about 0.28²⁰ ≈ 9 × 10⁻¹². The smear is that of a classical moment pointing
+ * in a random direction: its component along the field, and so its
+ * deflection, is uniform between −1 and 1 (in units of the full deflection),
+ * blurred by the beam’s own spread, SPOT_SPREAD. predictions.test.ts computes
+ * both chances.
  */
 export const MIN_ATOMS = 20
+
+/**
+ * The two spot regions, fixed in advance from the model, not from the data:
+ * within this distance of y = +1 or y = −1, in units of the full deflection,
+ * that is, within four standard deviations of each spot’s centre. Under the
+ * model, all MIN_ATOMS atoms land in them, with both spots occupied, in
+ * 99.87 % of runs.
+ */
+export const SPOT_REGION = 4 * SPOT_SPREAD
 
 /**
  * The fraction of up each option claims, where it claims one; `null` marks an

@@ -588,7 +588,7 @@ const catalogues: LocalizedCatalogues = {
           'four': "Ya: kartu yang tepat membuat setiap korelasi ±1 dengan tanda yang tepat, sehingga memberi 4",
           'angles': "Bergantung pada sudutnya: pada sudut terbaik pasangan terbelit sebuah kartu dapat mencapai sekitar 2,8",
         },
-        explanation: "Setiap kartu memberikan |S| = 2 tepat, pada sudut berapa pun, karena sudut tidak pernah ikut masuk. Tulis S = x(y − y′) + x′(y + y′), dengan x dan x′ jawaban Alice dan y dan y′ jawaban Bob, masing-masing ±1. Entah y dan y′ sama, sehingga kurung pertama bernilai 0 dan kurung kedua ±2, atau keduanya berbeda, dan sebaliknya. Setiap model lokal membagikan kartu, mungkin kartu yang berbeda untuk setiap pasangan, sehingga S-nya adalah rata-rata nilai antara −2 dan 2: |S| ≤ 2. Itulah ketaksamaan CHSH. Ketaksamaan ini hanya memerlukan bahwa setiap jawaban ditetapkan sebelum pengukuran dan tidak bergantung pada pengaturan yang dipilih di sisi lain.",
+        explanation: "Setiap kartu memberikan |S| = 2 tepat, pada sudut berapa pun, karena sudut tidak pernah ikut masuk. Tulis S = x(y − y′) + x′(y + y′), dengan x dan x′ jawaban Alice dan y dan y′ jawaban Bob, masing-masing ±1. Entah y dan y′ sama, sehingga kurung pertama bernilai 0 dan kurung kedua ±2, atau keduanya berbeda, dan sebaliknya. Setiap model lokal membagikan kartu, mungkin kartu yang berbeda untuk setiap pasangan, sehingga S-nya adalah rata-rata nilai antara −2 dan 2: |S| ≤ 2. Itulah ketaksamaan CHSH. Ketaksamaan ini hanya memerlukan bahwa kartu yang dapat dibawa pasangan, dan seberapa sering setiap kartu dibagikan, tidak bergantung pada pengaturan yang dipilih, dan bahwa tidak ada jawaban yang bergantung pada pengaturan di sisi lain. Jawaban lokal yang acak juga mematuhinya, karena dapat ditulis sebagai campuran kartu semacam itu.",
       },
       'hensen': {
         question: "Pada tahun 2015 Hensen dan rekan-rekannya membelitkan dua elektron di dalam intan, di laboratorium yang terpisah 1,3 km, dan membiarkan pembangkit bilangan acak yang cepat di setiap sisi memilih setiap pengaturan, terlalu lambat bagi sinyal apa pun yang secepat cahaya untuk memberi tahu sisi lainnya. Berapa skor S mereka yang Anda perkirakan?",
@@ -1172,7 +1172,7 @@ const catalogues: LocalizedCatalogues = {
           'four': "ある：うまく選んだカードならすべての相関を正しい符号の ±1 にでき、4 になる",
           'angles': "角度による：もつれた対に最適な角度なら、カードでも約 2.8 に届く",
         },
-        explanation: "どのカードでも、どんな角度でも |S| はちょうど 2 です。角度がまったく関わらないからです。x と x′ をアリスの答え、y と y′ をボブの答え（それぞれ ±1）として、S = x(y − y′) + x′(y + y′) と書きます。y と y′ が等しければ最初の括弧が 0 で 2 番目が ±2、異なればその逆です。局所的なモデルはどれもカードを配るもので、対ごとに違うカードかもしれませんが、その S は −2 から 2 の値の平均なので |S| ≤ 2 です。これが CHSH 不等式です。必要なのは、各答えが測定の前に決まっていて、反対側で選ばれた設定によらないことだけです。",
+        explanation: "どのカードでも、どんな角度でも |S| はちょうど 2 です。角度がまったく関わらないからです。x と x′ をアリスの答え、y と y′ をボブの答え（それぞれ ±1）として、S = x(y − y′) + x′(y + y′) と書きます。y と y′ が等しければ最初の括弧が 0 で 2 番目が ±2、異なればその逆です。局所的なモデルはどれもカードを配るもので、対ごとに違うカードかもしれませんが、その S は −2 から 2 の値の平均なので |S| ≤ 2 です。これが CHSH 不等式です。必要なのは、対が持てるカードとそれぞれが配られる頻度が選ばれた設定によらないこと、そしてどちらの答えも反対側の設定によらないことだけです。ランダムな局所的な答えも、そのようなカードの混合として書けるので、この不等式に従います。",
       },
       'hensen': {
         question: "2015 年、ヘンセンらは 1.3 km 離れた実験室にあるダイヤモンド中の 2 個の電子をもつれさせ、各側の高速な乱数発生器に毎回の設定を選ばせました。その選択は遅すぎて、光の速さの信号でも反対側に知らせることはできません。彼らのスコア S はどうなったと予想しますか？",
