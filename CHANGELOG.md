@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 (2026-12-22)
 
 ### The Bell bound's assumptions, and the Stern–Gerlach minimum defined
 
