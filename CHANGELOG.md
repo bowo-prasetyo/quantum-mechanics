@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.0 (2026-12-22)
 
 ### The prediction card no longer calls the model's answer "the evidence"
 
