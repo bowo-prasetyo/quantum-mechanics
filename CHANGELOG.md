@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0 (2026-12-22)
 
 ### Interpretation statements say which interpretations agree
 
