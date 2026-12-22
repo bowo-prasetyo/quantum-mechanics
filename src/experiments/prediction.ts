@@ -39,8 +39,14 @@ export type EvidenceStatus =
   | { readonly kind: 'none' }
   /** Relevant events are coming in, but too few to tell the options apart. */
   | { readonly kind: 'collecting'; readonly events: number; readonly required: number }
-  /** The evidence decides between the options: the explanation may be shown. */
-  | { readonly kind: 'decided' }
+  /**
+   * The evidence decides between the options: the explanation may be shown.
+   * `random` marks a decision made by a random sample of the declared size,
+   * which points to the correct option in at least 95 % of samples, not in
+   * every one; the card says so, rather than presenting the answer as what
+   * the learner's own sample must have shown.
+   */
+  | { readonly kind: 'decided'; readonly random?: true }
 
 export interface Prediction<Run> extends PredictionText {
   /** Lowest level at which the prompt is shown. */
@@ -61,16 +67,21 @@ export function observedWhen<Run>(test: (runs: readonly Run[]) => boolean): (run
 
 /**
  * Evidence for a statistical prediction: decided once `count(runs)` relevant
- * events reach `required`. `required` is a whole number of at least one.
+ * events reach `required`. `required` is a whole number of at least one. The
+ * events are random unless `random` is false, as for a count of the learner's
+ * own deterministic trials.
  */
-export function decidedAfter<Run>(required: number, count: (runs: readonly Run[]) => number): (runs: readonly Run[]) => EvidenceStatus {
+export function decidedAfter<Run>(required: number, count: (runs: readonly Run[]) => number, { random = true }: { random?: boolean } = {}): (runs: readonly Run[]) => EvidenceStatus {
   if (!Number.isInteger(required) || required < 1) throw new RangeError('A statistical prediction needs a positive whole number of events.')
   return (runs) => {
     const events = count(runs)
-    if (events >= required) return { kind: 'decided' }
+    if (events >= required) return random ? DECIDED_BY_SAMPLE : { kind: 'decided' }
     return events > 0 ? { kind: 'collecting', events, required } : { kind: 'none' }
   }
 }
+
+/** The status of a prediction decided by random samples of the declared size. */
+export const DECIDED_BY_SAMPLE: EvidenceStatus = { kind: 'decided', random: true }
 
 /** One sample a statistical prediction needs: the events it has and the events that decide it. */
 export interface EvidenceTally {
@@ -92,7 +103,7 @@ export function decidedWhenAll<Run>(tallies: (runs: readonly Run[]) => readonly 
   return (runs) => {
     const all = tallies(runs)
     all.forEach(checkTally)
-    if (all.every((t) => t.events >= t.required)) return { kind: 'decided' }
+    if (all.every((t) => t.events >= t.required)) return DECIDED_BY_SAMPLE
     const events = all.reduce((sum, t) => sum + Math.min(t.events, t.required), 0)
     const required = all.reduce((sum, t) => sum + t.required, 0)
     return events > 0 ? { kind: 'collecting', events, required } : { kind: 'none' }
@@ -109,7 +120,7 @@ export function decidedByAny<Run>(tallies: (runs: readonly Run[]) => readonly Ev
   return (runs) => {
     const all = tallies(runs).filter((t) => t.events > 0)
     all.forEach(checkTally)
-    if (all.some((t) => t.events >= t.required)) return { kind: 'decided' }
+    if (all.some((t) => t.events >= t.required)) return DECIDED_BY_SAMPLE
     if (!all.length) return { kind: 'none' }
     const best = all.reduce((a, b) => (b.events / b.required > a.events / a.required ? b : a))
     return { kind: 'collecting', events: best.events, required: best.required }

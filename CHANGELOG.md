@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### The prediction card no longer calls the model's answer "the evidence"
+
+- **After a statistical prediction was decided, the card said "The evidence matches your prediction" or "differs from" it, then "The evidence shows:" and the correct option.** The comparison was with the model's correct option, not with the learner's own sample, and a sample of the required size points to the correct option in at least 95 % of samples, not in all. In the rare sample that pointed elsewhere, the card told the learner that their evidence showed something it did not. The product owner found this while reviewing the family paper. In all three languages:
+  - The verdict now reads "Your prediction matches the answer" or "differs from the answer", and the correct option is labelled "The answer:".
+  - When a random sample decided the prediction, the card adds: "A random sample decided this. Samples of this size point to the answer at least 19 times in 20, so if yours pointed elsewhere, collect another sample." Deterministic predictions, published data and the Bell test's answer cards, which give the same result every time, show no such note.
+  - `decidedAfter`, `decidedWhenAll` and `decidedByAny` mark their decision `random`, and `decidedAfter` takes `{ random: false }` for a count of deterministic trials. A test checks both.
+
 ## 1.3.0 (2026-12-22)
 
 ### Interpretation statements say which interpretations agree

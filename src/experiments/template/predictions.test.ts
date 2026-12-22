@@ -27,7 +27,7 @@ describe('template predictions', () => {
     const frequency = prediction('frequency')
     expect(frequency.evidence([])).toEqual({ kind: 'none' })
     expect(frequency.evidence([batch(0.7, 50)])).toEqual({ kind: 'collecting', events: 50, required: 76 })
-    expect(frequency.evidence([batch(0.7, 50), batch(0.7, 50, 2)])).toEqual({ kind: 'decided' })
+    expect(frequency.evidence([batch(0.7, 50), batch(0.7, 50, 2)])).toEqual({ kind: 'decided', random: true })
     expect(frequency.evidence([batch(0.5, 500)])).toEqual({ kind: 'none' })
   })
 
